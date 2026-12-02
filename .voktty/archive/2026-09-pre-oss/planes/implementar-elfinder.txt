@@ -1,0 +1,58 @@
+Manual de Integración: elFinder en NEXGestión
+1. Cambio de Estrategia: Media Library
+Se ha decidido sustituir el gestor de medios local por elFinder como interfaz principal de gestión de archivos. El objetivo es centralizar la gestión de ficheros en una herramienta estándar, manteniendo la compatibilidad con el sistema de permisos y el esquema de datos de NEXGestión.
+
+2. Arquitectura de Instalación (Zero-Impact)
+Para garantizar que las actualizaciones del vendor no dañen la personalización, se seguirá esta estructura de directorios:
+
+Vendor (Core de elFinder): /assets/vendor/elfinder/. Aquí solo va el código descargado. No tocar nada en esta carpeta.
+
+Configuración (Connector): actions/media/elfinder_connector.php. Este archivo actuará como el controlador de NEXGestión para el buscador.
+
+Vistas: views/partials/media_picker_modal.php (Refactorizado para cargar el iframe o widget de elFinder).
+
+3. Hoja de Ruta de Implementación
+Fase 1: El Conector Persistente
+El conector debe heredar la sesión de NEXGestión para asegurar que solo usuarios autenticados operen.
+
+Ruta: actions/media/elfinder_connector.php.
+
+Lógica: Debe validar el group_id y user_id antes de inicializar el volumen.
+
+Root Dinámico: La carpeta raíz será /uploads/media/.
+
+Fase 2: Interconexión con Clientes (Carpetas Dinámicas)
+Para gestionar archivos por cliente sin duplicar carpetas manualmente:
+
+Virtualización: El conector PHP leerá el parámetro cliente_id desde la sesión o una petición HTMX.
+
+Mapeo: Al entrar en la vista "Cliente 360", el conector mostrará como "Home" la ruta: /uploads/media/clientes/{cliente_id}/.
+
+Fallback: Si la carpeta no existe, el conector debe crearla automáticamente usando los permisos definidos en el core (0755).
+
+Fase 3: Vinculación Lógica (Comandos Custom)
+No moveremos archivos físicamente fuera de /uploads/media/. Usaremos la tabla core_media para crear vínculos.
+
+Comando vincular_cliente: Un plugin de JS en elFinder que abra tu buscador Spotlight.
+
+Persistencia: Una vez seleccionado el cliente, se dispara un POST a router.php?view=media&action=link_to_entity que inserte el media_id y entity_id en la DB.
+
+4. Portabilidad y Seguridad (Checklist para el Dev)
+Variables CSS: El CSS de elFinder debe ser sobreescrito en un archivo separado (assets/css/elfinder-theme.css) usando las variables :root de NEXGestión (--color-primary, --color-surface, etc.) para que cambie con el tema activo.
+
+Rutas Absolutas: Usar siempre la constante __DIR__ en el conector PHP para evitar errores al mover el proyecto entre entornos de desarrollo y producción.
+
+Auditoría: Cada acción de borrado o subida en elFinder debe invocar a Audit::log() para registrar el evento en core_audit_log.
+
+CSRF & Auth: El conector debe incluir auth.php y verificar que el token de sesión sea válido antes de cualquier operación de escritura.
+
+5. Mantenimiento del Vendor
+Cuando salga una nueva versión de elFinder:
+
+Se descarga la nueva versión en /assets/vendor/elfinder/.
+
+No se toca el conector, ya que vive fuera en /actions/media/.
+
+La aplicación seguirá funcionando con las mejoras del vendor pero manteniendo nuestra lógica de negocio intacta.
+
+Nota: Esta estructura permite que el módulo de escuela_natacion o cualquier extensión futura utilice el mismo gestor simplemente pasando un parámetro de "contexto" al conector.

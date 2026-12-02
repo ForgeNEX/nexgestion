@@ -1,0 +1,289 @@
+Estado de continuidad - CRM Dehesa
+Fecha de corte: 2026-04-27
+Contexto: Continuacion del roadmap en PROMPTS/plan_continuacion.txt
+
+===============================================================================
+RESUMEN EJECUTIVO
+===============================================================================
+
+Se completaron los bloques:
+- Bloque 1: Notificaciones in-app (1.1, 1.2, 1.3)
+- Bloque 2: NEXHooks (2.1, 2.2, 2.3)
+- Bloque 4.1: Worker de cola (bin/worker.php + robustez de reserva de jobs)
+- Bloque 3: Core Triggers
+  - 3.1 Motor de triggers
+  - 3.2 UI de gestion de triggers
+
+Siguiente bloque recomendado para continuar:
+- Iteracion D -> 5.1 (metricas de embudo en dashboard)
+
+===============================================================================
+DETALLE POR BLOQUE COMPLETADO
+===============================================================================
+
+1) BLOQUE 1 - NOTIFICACIONES IN-APP
+- Campana y panel de notificaciones en topbar con SSE.
+- Marcado individual y masivo como leidas.
+- Alias helper core_notify() integrado.
+- Integraciones de negocio:
+  - asignacion de staff a cliente
+  - conversion de prospecto a cliente
+
+Archivos relevantes:
+- views/topbar_icons.php
+- admin.php
+- helpers.php
+- actions/notifications/mark_read.php
+- actions/notifications/mark_all_read.php
+- actions/clients/assign_staff.php
+- actions/prospectos/convert.php
+
+2) BLOQUE 2 - NEXHOOKS
+- add_hook()/do_hook() en GestorModulos.
+- UI slots insertados:
+  - dashboard_widgets
+  - user_profile_cards
+  - client_360_tabs
+  - public_home_cards
+- Logic hooks insertados:
+  - after_client_create
+  - on_prospect_converted
+  - on_task_completed
+  - before_module_uninstall
+- Hook en API de clientes para after_client_create.
+
+Archivos relevantes:
+- src/Modulos/GestorModulos.php
+- views/dashboard.php
+- views/perfil.php
+- views/clientes.php
+- index.php
+- actions/clients/create.php
+- actions/prospectos/convert.php
+- actions/tareas/toggle_status.php
+- actions/modulos/uninstall.php
+- api/resources/ClientsResource.php
+
+3) BLOQUE 4.1 - WORKER DE COLA
+- Nuevo daemon worker:
+  - bin/worker.php
+  - opciones: --queue, --sleep, --max-jobs, --once
+  - cierre limpio en SIGTERM/SIGINT (si pcntl existe)
+- Worker endurecido:
+  - reserva atomica de job para evitar doble procesado concurrente
+  - process() devuelve bool real de ejecucion
+- Wrapper legacy mantenido:
+  - bin/queue_worker.php
+
+Archivos relevantes:
+- src/Queue/Worker.php
+- bin/worker.php
+- bin/queue_worker.php
+
+4) BLOQUE 3.1 - TRIGGER ENGINE
+- Nuevo motor:
+  - src/Triggers/TriggerEngine.php
+- Tabla core_triggers:
+  - MySQL: db/migrations/mysql/20260427_000012_add_core_triggers.sql
+  - SQLite: db/migrations/sqlite/20260427_000011_add_core_triggers.sql
+- Registro de hooks del motor en:
+  - admin.php
+  - router.php
+  - api/resources/ClientsResource.php
+- Eventos soportados:
+  - after_client_create
+  - on_prospect_converted
+  - on_task_completed
+- Condicion simple soportada:
+  - field = value
+- Acciones soportadas:
+  - create_task
+  - send_notification
+  - fire_webhook
+- Placeholders soportados en parametros:
+  - {id}, {name}, {client.id}, {prospect.name}, etc.
+
+5) BLOQUE 3.2 - UI DE TRIGGERS
+- Nueva vista:
+  - views/configuracion_triggers.php
+- Funcionalidad:
+  - listado de triggers
+  - crear trigger
+  - editar trigger (solo no sistema)
+  - activar/desactivar
+  - eliminar (solo no sistema)
+- Bloqueo de triggers del sistema:
+  - is_system = 1 no editable ni eliminable
+- Integrada en Configuracion + ACL:
+  - entrada en views/configuracion.php
+  - vista core y permisos en GestorModulos
+  - ruta POST en router.php
+  - label en admin.php
+
+Semillas de triggers del sistema:
+- MySQL: db/migrations/mysql/20260427_000013_seed_system_triggers.sql
+- SQLite: db/migrations/sqlite/20260427_000012_seed_system_triggers.sql
+
+===============================================================================
+VALIDACIONES REALIZADAS
+===============================================================================
+
+PHP lint (sin errores) en archivos nuevos/modificados de triggers y wiring:
+- src/Triggers/TriggerEngine.php
+- views/configuracion_triggers.php
+- views/configuracion.php
+- src/Modulos/GestorModulos.php
+- router.php
+- admin.php
+- api/resources/ClientsResource.php
+
+Smoke runtime:
+- Registro de TriggerEngine correcto en bootstrap.
+
+Verificacion de datos:
+- core_triggers creado y con semillas:
+  - core_triggers=2
+  - system=2
+
+===============================================================================
+ESTADO GIT AL CIERRE (IMPORTANTE)
+===============================================================================
+
+Habia cambios ya existentes de bloques previos aun sin commit cuando se documento:
+- Worker:
+  - M bin/queue_worker.php
+  - M src/Queue/Worker.php
+  - ?? bin/worker.php
+- Triggers y wiring:
+  - M admin.php
+  - M router.php
+  - M api/resources/ClientsResource.php
+  - M src/Modulos/GestorModulos.php
+  - M views/configuracion.php
+  - ?? views/configuracion_triggers.php
+  - ?? src/Triggers/
+  - ?? db/migrations/mysql/20260427_000012_add_core_triggers.sql
+  - ?? db/migrations/mysql/20260427_000013_seed_system_triggers.sql
+  - ?? db/migrations/sqlite/20260427_000011_add_core_triggers.sql
+  - ?? db/migrations/sqlite/20260427_000012_seed_system_triggers.sql
+
+===============================================================================
+DECISIONES TECNICAS A MANTENER
+===============================================================================
+
+- No se cambio ninguna URL publica/externa existente.
+- Triggers del sistema se marcan con is_system=1 y quedan bloqueados en UI.
+- TriggerEngine se registra por instancia de GestorModulos evitando doble registro.
+- Condicion actual de triggers es intencionalmente simple (field = value) para
+  mantener bajo riesgo en esta iteracion.
+
+===============================================================================
+PENDIENTE RECOMENDADO INMEDIATO
+===============================================================================
+
+Iteracion D (segun plan_continuacion):
+1) 5.1 Embudo de conversion en dashboard
+2) 5.2 Carga de trabajo por usuario
+3) 5.3 Latencia de respuesta en leads
+4) 6.1 Registro de sesiones activas
+5) 6.2 UI sesiones activas + cierre remoto
+
+===============================================================================
+ACTUALIZACION POSTERIOR (MISMA FECHA 2026-04-27)
+===============================================================================
+
+Estado actualizado:
+- Iteracion D completada en su totalidad:
+  - 5.1 Embudo de conversion (KPI + widget SVG)
+  - 5.2 Carga por usuario (tabla + ACL admin/permisos)
+  - 5.3 Latencia de primera respuesta en leads (media + sparkline 30d)
+  - 6.1 Registro de sesiones activas (tabla + tracker en auth)
+  - 6.2 Centro de seguridad de sesiones (listado + cierre remoto por session_id)
+
+Cambios clave aplicados:
+- Dashboard/analitica:
+  - actions/dashboard/stats.php
+  - views/dashboard.php
+- Sesiones activas:
+  - src/Auth/SessionTracker.php (nuevo)
+  - db/migrations/mysql/20260427_000014_add_active_sessions.sql (nuevo)
+  - db/migrations/sqlite/20260427_000013_add_active_sessions.sql (nuevo)
+  - auth.php (track en login y cada request autenticada; cleanup en logout)
+  - logout.php (auth_logout($pdo))
+  - views/configuracion_seguridad.php (tabla de sesiones activas + accion cierre)
+  - actions/configuracion_seguridad/close_session.php (nuevo)
+  - router.php (ruta POST close_session para configuracion_seguridad)
+
+Validaciones ejecutadas:
+- php -l OK en:
+  - actions/dashboard/stats.php
+  - views/dashboard.php
+  - auth.php
+  - logout.php
+  - router.php
+  - src/Auth/SessionTracker.php
+  - views/configuracion_seguridad.php
+  - actions/configuracion_seguridad/close_session.php
+- Smoke tests CLI:
+  - stats de latencia: claves presentes y serie de 30 dias
+  - active_sessions: tabla creada + track/forget funcional
+
+Siguiente tramo recomendado:
+- Iteracion E:
+  1) 7.1 Medios (legacy en 2026-04-27, luego migrado a elFinder) [COMPLETADO]
+  2) 7.2 Modal de seleccion integrado [PENDIENTE]
+- Continuo:
+  - 8.1, 8.2, 8.3, 8.4
+
+Detalle 7.1 implementado:
+- Migraciones core_media:
+  - db/migrations/mysql/20260427_000015_add_core_media.sql
+  - db/migrations/sqlite/20260427_000014_add_core_media.sql
+- Servicio de media:
+  - src/Media/MediaLibrary.php
+  - Subida con validacion MIME/tamano
+  - Almacenamiento en /uploads/media/{YYYY}/{MM}/
+  - Miniaturas para imagenes (GD si esta disponible)
+  - Metodo de permisos canView (owner/admin/entity/public)
+- Accion reusable de subida:
+  - actions/media/upload.php (legacy, retirado)
+- Helper:
+  - helpers.php -> app_media()
+
+Validacion 7.1:
+- php -l OK en los archivos nuevos/modificados.
+- Smoke test CLI:
+  - core_media_exists=1
+  - upload_ok=1
+  - file_exists=1
+
+Detalle 7.2 implementado:
+- Backend de vinculacion media (persistencia `media_id`) terminado en:
+  - actions/tareas/create.php
+  - actions/tareas/update.php
+  - actions/notas/create.php
+  - actions/notas/update.php
+  - actions/clients/add_note.php
+- Explorador/modal integrado en UI con selector y subida rapida:
+  - views/partials/media_picker_modal.php (nuevo partial compartido)
+  - views/tareas.php (Adjuntar/Quitar + estado seleccionado)
+  - views/notas.php (Adjuntar/Quitar + estado seleccionado)
+  - views/clientes.php (nota de cliente en vista detalle)
+- Endpoint de consulta usado por el modal:
+  - router.php -> `view=media&action=search` (legacy, retirado)
+  - actions/media/search.php (legacy, retirado)
+- Endpoint de subida usado por el modal:
+  - router.php -> `view=media&action=upload` (legacy, retirado)
+  - actions/media/upload.php (legacy, retirado)
+
+Validacion 7.2:
+- php -l OK en:
+  - views/partials/media_picker_modal.php
+  - views/tareas.php
+  - views/notas.php
+  - views/clientes.php
+
+Estado iteracion E:
+- 7.1 [COMPLETADO]
+- 7.2 [COMPLETADO]
+- Proximo bloque recomendado: 8.1 Worker + envio masivo de campanas email.

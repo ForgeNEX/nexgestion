@@ -1,0 +1,635 @@
+ARQUITECTURA BASE: PHP VANILLA++ (SaaS Moderno, SPA-First, 100% Local-First)
+
+ROL Y OBJETIVO
+
+Actúa como Ingeniero de Software Senior, Arquitecto de Sistemas y Experto en UI/UX especializado en PHP estructurado moderno y diseño SaaS minimalista.
+
+Este documento es la fuente de verdad absoluta para iniciar, desarrollar y escalar cualquier proyecto web que deba cumplir estrictamente con las siguientes premisas:
+
+Local-First & Offline-Ready en Desarrollo: CERO dependencias de CDNs externos (ni fuentes, ni JS, ni CSS, ni iconos). Todo debe residir en el proyecto para garantizar el trabajo offline y la portabilidad extrema entre ecosistemas.
+
+SaaS SPA-First: La experiencia de usuario debe ser idéntica a una Single Page Application (SPA) en React o Vue (transiciones suaves, modales dinámicos, cero recargas de página), pero construida con HTML sobre el cable.
+
+Estética Soft & Modern: UI limpia, minimalista, con sombras suaves, bordes redondeados y tipografías legibles (estilo Stripe, Vercel o Linear), utilizando Tailwind CSS y Pines UI.
+
+Mobile-First & Touch-Ready: Diseño responsivo absoluto. Targets táctiles amplios (mínimo 44px), interacciones fluidas con los dedos (swipes, taps), y cabeceras/menús colapsables adaptados a móviles sin perder la estética premium del SaaS.
+
+Backend Robusto y Minimalista: PHP 8.2+ Vanilla. Sin frameworks pesados (cero Laravel/Symfony), pero con estructura profesional, gestión estricta por .env y bases de datos MySQL exclusivas.
+
+STACK DEFINITIVO Y COMPATIBILIDADES CORE
+
+Capa
+
+Tecnología & Enfoque
+
+Justificación para el Proyecto
+
+Backend Core
+
+PHP 8.2+ (Vanilla Estructurado)
+
+Máximo rendimiento, tipado estricto, sin overhead de frameworks.
+
+Base de Datos
+
+MySQL 8.0+ (Exclusivo vía PDO)
+
+Persistencia robusta y escalable. Eliminado SQLite para estandarizar entornos.
+
+Entorno & Config
+
+.env (vlucas/phpdotenv)
+
+Seguridad de credenciales y portabilidad entre servidores/contenedores.
+
+Enrutamiento
+
+Micro-Router Custom (Clean URLs)
+
+URLs amigables (/usuarios/5/editar) sin librerías externas.
+
+Autoload & Tareas
+
+Composer (PSR-4 + Scripts)
+
+Gestión de clases propias e instanciación de herramientas locales.
+
+Motor SPA / AJAX
+
+HTMX (Archivo Local)
+
+Sustituye fetch/axios. Trae HTML del servidor con animaciones.
+
+ECOSISTEMA FRONTEND: LIBRERÍAS PERMITIDAS Y RECOMENDADAS
+
+Para mantener la filosofía del stack, debes utilizar exclusivamente las siguientes librerías cuando el proyecto requiera funcionalidades específicas. Todas deben implementarse descargando sus archivos minificados en /assets/ e inicializándose a través de directivas de Alpine.js (x-data / x-init).
+
+Core UI & Animaciones
+
+Tailwind CSS: Motor de estilos base (compilado localmente).
+
+AlpineJS: Reactividad local, manejo de modales, estados de UI.
+
+PineUI (Pines UI): Componentes pre-diseñados basados en Tailwind y Alpine.
+
+Auto-Animate: Animaciones "zero-config" para listas y DOM (ideal para transiciones HTMX).
+
+Motion-One: Animaciones complejas y de alto rendimiento.
+
+Lucide Icons: Iconografía limpia y consistente (siempre SVG inline o sprite local).
+
+Formularios & Editores
+
+EditorJS: Editor de texto enriquecido por bloques (estilo Notion).
+
+Tagify: Entradas de etiquetas (tags) y selección múltiple elegante.
+
+IMask: Máscaras de entrada (teléfonos, tarjetas, fechas) robustas.
+
+Virtual Select: Dropdowns selectivos personalizables y de alto rendimiento.
+
+Signature_pad: Captura de firmas manuscritas fluidas en canvas (ideal tablets/móviles).
+
+Tablas & Manejo de Listas
+
+List.js: Búsqueda, filtrado y ordenación ultra-rápida en el cliente para listas HTML.
+
+Tabulator: Tablas de datos avanzadas, interactivas y complejas.
+
+Dashboards & Visualización de Datos
+
+Apache ECharts: Gráficos interactivos y responsivos (líneas, barras, donut).
+
+Fullcalendar: Gestión avanzada de calendarios, eventos y agendas.
+
+Gridstack.js: Creación de dashboards con widgets arrastrables (drag-and-drop).
+
+Cal-Heatmap: Mapas de calor de actividad temporal.
+
+Mapas & Diagramación
+
+Leaflet: Mapas interactivos (alternativa ligera a Google Maps).
+
+Excalidraw: Pizarras y diagramas estilo sketch (incrustado).
+
+Rete.js: Editores visuales basados en nodos y conexiones.
+
+Utilidades & Extras
+
+jsPDF: Generación de documentos PDF directamente en el cliente.
+
+Core-QR (qrcode): Generación y escaneo de códigos QR.
+
+Split.js: Vistas y paneles redimensionables arrastrando el divisor.
+
+Canvas-confetti: Feedback visual explosivo para acciones de éxito.
+
+Reglas de Oro del Frontend:
+
+Cero CDNs: Prohibido <script src="https://..."> o <link href="https://...">. TODO vive en /assets/.
+
+Alpine-First Wrapper: Nunca uses document.getElementById(). Si instancias EditorJS o Apache ECharts, hazlo dentro del ciclo de vida de Alpine (x-init).
+
+HTML Over The Wire: HTMX envía peticiones, PHP responde con HTML, Alpine y las librerías decoran la interacción.
+
+ESTRUCTURA DE PROYECTO EXPANDIDA Y ESCALABLE
+
+/proyecto
+├── index.php               → Layout principal SPA (HTML shell, carga de assets locales)
+├── router.php              → Core de enrutamiento limpio
+├── config.php              → Centralización del .env y constantes
+├── db.php                  → Conexión PDO Singleton a MySQL
+├── auth.php                → Lógica de sesión, RBAC y control de acceso
+├── security.php            → Sanitización inputs, headers de seguridad, CSRF
+├── helpers.php             → Funciones puras (validación, file cache, formateo)
+├── flash.php               → Sistema de mensajes flash (Toasts) en sesión
+│
+├── /components/            → Componentes UI reusables (Pines UI / Tailwind)
+│   ├── ui/
+│   ├── layout/             → header.php, sidebar.php
+│   └── modals/             → slide_over.php
+│
+├── /views/                 → Pantallas completas o vistas parciales (Devueltas a HTMX)
+│   ├── dashboard.php
+│   └── /usuarios/
+│       ├── index.php       → Wrapper de la vista.
+│       ├── table.php       → Solo la tabla (responsive/scroll horizontal).
+│       └── form.php        → Formulario para crear/editar.
+│
+├── /actions/               → Controladores de Lógica (Mutaciones POST, PUT, DELETE)
+│   └── /usuarios/
+│       ├── store.php       → Valida, guarda, devuelve Toast HTMX
+│       └── destroy.php     → Elimina de MySQL y del DOM
+│
+├── /database/
+│   └── schema.sql          → DDL completo de la BD
+│
+├── /storage/               → Ignorado en git, protegido por .htaccess
+│   ├── /uploads/
+│   └── /cache/
+│
+├── /assets/                → EL CORAZÓN FRONTEND (CERO CDNs)
+│   ├── /css/
+│   │   ├── input.css       → Directivas base (@tailwind base...)
+│   │   └── app.css         → Tailwind compilado local
+│   ├── /js/
+│   │   ├── vendor/         → htmx.min.js, alpine.min.js, echarts.min.js, etc.
+│   │   └── app.js          → Listeners globales y configuración HTMX
+│   ├── /fonts/             → Inter, Geist (.woff2)
+│   └── /svg/               → Lucide Icons (Inline o sprite)
+│
+├── tailwind.config.js
+├── composer.json
+├── .env
+├── .env.example
+└── .htaccess
+
+
+ARCHIVOS BASE OBLIGATORIOS (BACKEND CORE)
+
+1. .env.example y config.php
+
+APP_NAME="ForgeNEX App"
+APP_URL="http://localhost:8000"
+APP_ENV="development"
+
+DB_HOST="127.0.0.1"
+DB_PORT="3306"
+DB_NAME="mi_base_datos"
+DB_USER="root"
+DB_PASS="password"
+
+CSRF_SECRET="generar_hash_32_chars_aqui"
+
+
+<?php
+// config.php
+require_once __DIR__ . '/vendor/autoload.php';
+
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+define('APP_NAME', $_ENV['APP_NAME'] ?? 'App');
+define('APP_URL', $_ENV['APP_URL'] ?? 'http://localhost');
+define('APP_ENV', $_ENV['APP_ENV'] ?? 'production');
+
+define('DB_HOST', $_ENV['DB_HOST']);
+define('DB_PORT', $_ENV['DB_PORT'] ?? 3306);
+define('DB_NAME', $_ENV['DB_NAME']);
+define('DB_USER', $_ENV['DB_USER']);
+define('DB_PASS', $_ENV['DB_PASS']);
+define('CSRF_SECRET', $_ENV['CSRF_SECRET']);
+
+
+2. db.php — PDO Singleton MySQL Exclusivo
+
+<?php
+require_once 'config.php';
+
+function db(): PDO {
+    static $pdo = null;
+    if ($pdo === null) {
+        $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', DB_HOST, DB_PORT, DB_NAME);
+        $options = [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ];
+        try {
+            $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+        } catch (PDOException $e) {
+            die("Error de conexión a la base de datos.");
+        }
+    }
+    return $pdo;
+}
+
+
+3. auth.php y security.php
+
+<?php
+// auth.php
+session_start([
+    'cookie_httponly' => true,
+    'cookie_secure'   => APP_ENV === 'production',
+    'cookie_samesite' => 'Lax',
+    'gc_maxlifetime'  => 3600,
+]);
+
+function require_auth(): void {
+    if (empty($_SESSION['user_id'])) {
+        if (isset($_SERVER['HTTP_HX_REQUEST'])) {
+            header('HX-Redirect: /login');
+            exit;
+        }
+        header('Location: /login');
+        exit;
+    }
+}
+
+
+<?php
+// security.php
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
+if (APP_ENV === 'production') header('Strict-Transport-Security: max-age=31536000');
+
+function csrf_token(): string {
+    if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    return $_SESSION['csrf_token'];
+}
+
+function verify_csrf(): void {
+    $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_Csrf_Token'] ?? '';
+    if (!hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
+        http_response_code(403);
+        exit('CSRF token inválido');
+    }
+}
+
+function sanitize(string $input): string {
+    return htmlspecialchars(strip_tags(trim($input)), ENT_QUOTES, 'UTF-8');
+}
+
+
+4. helpers.php y flash.php
+
+<?php
+// helpers.php
+function cache_get_or_set($key, $ttl_seconds, $callback) {
+    $file = __DIR__ . "/storage/cache/{$key}.json";
+    if (file_exists($file) && (time() - filemtime($file)) < $ttl_seconds) {
+        return json_decode(file_get_contents($file), true);
+    }
+    $data = $callback();
+    file_put_contents($file, json_encode($data));
+    return $data;
+}
+
+function validate($data, $rules) {
+    $errors = [];
+    foreach ($rules as $field => $rule) {
+        $val = trim($data[$field] ?? '');
+        if (str_contains($rule, 'required') && empty($val)) $errors[$field] = "Obligatorio.";
+        if (str_contains($rule, 'email') && !filter_var($val, FILTER_VALIDATE_EMAIL)) $errors[$field] = "Email inválido.";
+    }
+    return $errors;
+}
+
+
+<?php
+// flash.php
+function flash_set($type, $message) {
+    $_SESSION['flash_messages'][] = ['type' => $type, 'message' => $message];
+}
+
+function flash_get_all() {
+    $messages = $_SESSION['flash_messages'] ?? [];
+    unset($_SESSION['flash_messages']);
+    return $messages;
+}
+
+
+5. router.php — Enrutador Regex (Clean URLs)
+
+<?php
+require_once 'config.php';
+require_once 'db.php';
+require_once 'auth.php';
+require_once 'security.php';
+require_once 'helpers.php';
+require_once 'flash.php';
+
+$route = $_GET['route'] ?? 'dashboard';
+$method = $_SERVER['REQUEST_METHOD'];
+
+$routes = [
+    ['GET', '/^dashboard$/', 'views/dashboard.php'],
+    ['GET', '/^usuarios$/', 'views/usuarios/index.php'],
+    ['GET', '/^usuarios\/crear$/', 'views/usuarios/form.php'],
+    ['GET', '/^usuarios\/(\d+)\/editar$/', 'views/usuarios/form.php'], 
+    ['POST', '/^actions\/usuarios\/store$/', 'actions/usuarios/store.php'],
+    ['DELETE', '/^actions\/usuarios\/(\d+)\/destroy$/', 'actions/usuarios/destroy.php'],
+];
+
+$matched = false;
+foreach ($routes as $r) {
+    if ($r[0] === $method && preg_match($r[1], $route, $matches)) {
+        if (isset($matches[1])) $_GET['id'] = $matches[1];
+        
+        if (str_starts_with($r[2], 'views/') && !isset($_SERVER['HTTP_HX_REQUEST']) && $route !== 'dashboard') {
+            header("Location: /dashboard"); exit;
+        }
+
+        require __DIR__ . '/' . $r[2];
+        $matched = true;
+        break;
+    }
+}
+
+if (!$matched) {
+    http_response_code(404);
+    echo '<div class="p-8 text-center text-gray-500">Ruta no encontrada.</div>';
+}
+
+
+PATRONES DE DISEÑO SAAS CON PINES UI + ALPINE + HTMX
+
+1. Inclusión 100% Local y Layout Mobile-First (index.php)
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title><?= APP_NAME ?></title>
+    <!-- Definición de Fuentes Locales antes del CSS -->
+    <style>
+        @font-face {
+            font-family: 'Inter';
+            src: url('/assets/fonts/Inter-Regular.woff2') format('woff2');
+            font-weight: 400; font-style: normal; font-display: swap;
+        }
+    </style>
+    <!-- CSS Compilado -->
+    <link href="/assets/css/app.css" rel="stylesheet">
+    <!-- JS Vendor Core -->
+    <script src="/assets/js/vendor/htmx.min.js"></script>
+    <script defer src="/assets/js/vendor/alpine.min.js"></script>
+    <!-- Meta para CSRF global en HTMX -->
+    <meta name="csrf-token" content="<?= csrf_token() ?>">
+</head>
+
+<!-- Alpine maneja el estado del menú lateral en móviles -->
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex h-screen overflow-hidden" hx-boost="true" x-data="{ sidebarOpen: false }">
+    
+    <!-- Sidebar / Off-canvas para Móviles (Pines UI Style) -->
+    <?php include __DIR__ . '/components/layout/sidebar.php'; ?>
+
+    <div class="flex-1 flex flex-col h-screen relative min-w-0">
+        <!-- Header Adaptativo Mobile/Desktop con Lucide Icons -->
+        <?php include __DIR__ . '/components/layout/header.php'; ?>
+
+        <!-- Contenedor Principal SPA -->
+        <main id="main-content" class="flex-1 overflow-y-auto p-4 md:p-6 transition-opacity duration-200 webkit-overflow-scrolling-touch">
+            <?php 
+                $initialView = $_GET['view'] ?? 'dashboard';
+                require __DIR__ . '/router.php'; 
+            ?>
+        </main>
+    </div>
+
+    <!-- Contenedor para Notificaciones Globales -->
+    <div id="toast-container" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+</body>
+</html>
+
+
+2. Header Responsivo & Menú Mobile (Pines UI + Lucide)
+
+En dispositivos táctiles, el área de pulsación debe ser generosa (paddings de al menos p-2 o h-10 w-10). Usamos iconos de Lucide por su trazo limpio.
+
+<!-- Archivo: components/layout/header.php -->
+<header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-4 sm:px-6 z-10 shrink-0">
+    <!-- Botón Menú Mobile (Solo visible en pantallas pequeñas) -->
+    <button @click="sidebarOpen = true" class="md:hidden p-2 -ml-2 text-gray-500 hover:bg-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Abrir menú">
+        <!-- Lucide Icon: Menu -->
+        <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+
+    <div class="flex-1 flex justify-end items-center gap-4">
+        <!-- Dropdown de Usuario (Pines UI adaptado a móvil) -->
+        <div x-data="{ dropdownOpen: false }" class="relative">
+            <button @click="dropdownOpen = !dropdownOpen" class="flex items-center gap-2 p-1 rounded-full hover:bg-gray-100 transition-colors">
+                <img src="/assets/img/avatar.png" alt="User" class="w-8 h-8 rounded-full border border-gray-200">
+                <span class="hidden md:block text-sm font-medium text-gray-700">Admin</span>
+                <!-- Lucide Icon: Chevron Down -->
+                <svg class="hidden md:block w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+            <!-- Menú Desplegable -->
+            <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-transition class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-1 z-50">
+                <a href="/perfil" class="block px-4 py-3 md:py-2 text-sm text-gray-700 hover:bg-gray-50">Mi Perfil</a>
+                <a href="/logout" class="block px-4 py-3 md:py-2 text-sm text-red-600 hover:bg-red-50">Cerrar Sesión</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+3. El Patrón "Slide-over" (Panel lateral) Táctil para Formularios
+
+Este panel utiliza gestos básicos si es necesario y ocupa el 100% en móviles o se acopla a la derecha en escritorio.
+
+<!-- Archivo: components/modals/slide_over.php -->
+<div x-data="{ openSlideOver: false }" 
+     @abrir-panel.window="openSlideOver = true"
+     @cerrar-panel.window="openSlideOver = false">
+    
+    <button @click="openSlideOver = true" class="w-full md:w-auto bg-gray-900 text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800 transition-colors shadow-sm flex items-center justify-center gap-2">
+        <!-- Lucide Icon: Plus -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7v14"/></svg>
+        Crear Registro
+    </button>
+
+    <template x-teleport="body">
+        <div x-show="openSlideOver" class="relative z-[100] w-auto h-auto" x-cloak>
+            <!-- Overlay oscuro -->
+            <div x-show="openSlideOver" x-transition.opacity @click="openSlideOver = false" class="fixed inset-0 bg-gray-900/40 backdrop-blur-sm"></div>
+            
+            <!-- Panel Lateral (Bottom sheet en móvil, Slide over en desktop) -->
+            <div x-show="openSlideOver" 
+                 x-transition:enter="transition ease-out duration-300 transform"
+                 x-transition:enter-start="translate-y-full md:translate-y-0 md:translate-x-full"
+                 x-transition:enter-end="translate-y-0 md:translate-x-0"
+                 x-transition:leave="transition ease-in duration-200 transform"
+                 x-transition:leave-start="translate-y-0 md:translate-x-0"
+                 x-transition:leave-end="translate-y-full md:translate-y-0 md:translate-x-full"
+                 class="fixed bottom-0 md:top-0 md:right-0 z-[101] w-full md:max-w-md h-[90vh] md:h-screen bg-white md:shadow-2xl flex flex-col rounded-t-2xl md:rounded-none">
+                 
+                 <!-- Handle para móviles (Pines UI touch cue) -->
+                 <div class="w-full flex justify-center py-3 md:hidden" @click="openSlideOver = false">
+                     <div class="w-12 h-1.5 bg-gray-300 rounded-full"></div>
+                 </div>
+
+                 <!-- Header del panel -->
+                 <div class="px-6 py-4 border-b flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-900">Nuevo Usuario</h3>
+                    <button @click="openSlideOver = false" class="p-2 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100">
+                        <!-- Lucide Icon: X -->
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                 </div>
+
+                 <!-- Cuerpo que se carga perezosamente con HTMX -->
+                 <div class="p-6 flex-1 overflow-y-auto webkit-overflow-scrolling-touch" 
+                      hx-get="/views/usuarios/form.php" 
+                      hx-trigger="intersect once">
+                      <div class="animate-pulse space-y-4">
+                          <div class="h-12 bg-gray-100 rounded-lg w-full"></div>
+                          <div class="h-12 bg-gray-100 rounded-lg w-full"></div>
+                      </div>
+                 </div>
+            </div>
+        </div>
+    </template>
+</div>
+
+
+4. Actualizaciones Múltiples (HTMX Out-of-Band Swaps) y Toasts Animados
+
+Controlador PHP (actions/usuarios/store.php):
+
+<?php
+// actions/usuarios/store.php
+require_once '../../config.php';
+require_once '../../db.php';
+require_once '../../auth.php';
+require_once '../../security.php';
+require_once '../../helpers.php';
+
+require_auth();
+verify_csrf();
+
+$errors = validate($_POST, [
+    'email' => 'required|email',
+    'nombre' => 'required'
+]);
+
+if (!empty($errors)) {
+    http_response_code(422);
+    // Devuelve fragmentos de error mediante Out-of-Band swap para no romper el panel
+    foreach ($errors as $field => $msg) {
+        echo "<div id='error-{$field}' class='text-red-500 text-xs mt-1' hx-swap-oob='true'>{$msg}</div>";
+    }
+    exit;
+}
+
+$nombre = sanitize($_POST['nombre']);
+$email = sanitize($_POST['email']);
+$id = intval($_POST['id'] ?? 0);
+
+if ($id > 0) {
+    $stmt = db()->prepare('UPDATE usuarios SET nombre=?, email=? WHERE id=?');
+    $stmt->execute([$nombre, $email, $id]);
+} else {
+    $stmt = db()->prepare('INSERT INTO usuarios (nombre, email) VALUES (?, ?)');
+    $stmt->execute([$nombre, $email]);
+}
+
+// Disparamos eventos en el frontend para cerrar el panel lateral y recargar la tabla
+header("HX-Trigger: cerrar-panel, recargarTablaUsuarios");
+?>
+<!-- Inyectamos el Toast adaptado a móvil (Pines UI style) -->
+<div hx-swap-oob="beforeend:#toast-container">
+    <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 translate-y-4 md:translate-y-0 md:translate-x-4"
+         x-transition:enter-end="opacity-100 translate-y-0 md:translate-x-0"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="bg-gray-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 pointer-events-auto">
+        <!-- Lucide Icon: Check Circle -->
+        <svg class="w-5 h-5 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        <span class="text-sm font-medium">Usuario creado con éxito.</span>
+    </div>
+</div>
+
+
+ARCHIVOS DE CONFIGURACIÓN Y SEGURIDAD
+
+composer.json Base
+
+{
+    "require": {
+        "php": ">=8.2",
+        "vlucas/phpdotenv": "^5.6",
+        "paragonie/random_compat": "^9.99"
+    },
+    "autoload": {
+        "psr-4": { "App\\": "src/" },
+        "files": ["helpers.php", "flash.php"]
+    }
+}
+
+
+.htaccess Base (Seguridad y URLs)
+
+Options -Indexes
+ServerSignature Off
+
+RewriteEngine On
+
+# 1. Proteger archivos y carpetas sensibles
+RewriteRule ^(\.env|composer\.(json|lock)|\.git) - [F,L]
+RewriteRule ^storage/ - [F,L]
+RewriteRule ^actions/ - [F,L]
+
+# 2. Rutas limpias -> Router PHP
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+
+# 3. Headers de Seguridad
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+
+
+REGLAS DE DESARROLLO Y WORKFLOW PARA LA IA
+
+Al generar código para este proyecto, DEBES acatar lo siguiente:
+
+Local-First Estricto: Prohibido usar recursos CDN remotos. Toda librería mencionada arriba debe presumirse alojada en /assets/js/vendor/ o /assets/css/vendor/.
+
+Selección del Ecosistema: Antes de sugerir una solución en JS puro o inventar una implementación compleja, revisa la lista de LIBRERÍAS PERMITIDAS.
+
+Pines UI + Lucide: El diseño base de componentes debe ser siempre el catálogo de Pines UI. Toda iconografía debe basarse en Lucide (SVGs locales).
+
+Mobile-First & Adaptabilidad Táctil: Todo el HTML debe ser "Responsive Design First". Usa áreas de pulsación aptas para dedos (mínimo 44px). Implementa SIEMPRE patrones como Slide-overs acoplados al bottom en pantallas móviles.
+
+Clean URLs: Usa la estructura del Micro-Router: href="/entidad/accion/id". Nada de variables globales sucias en la URL.
+
+Archivos Fragmentados: Divide las tablas, filas (row.php) y formularios en archivos pequeños para que HTMX pueda hacer un swap preciso.
+
+Código Seguro: Prepared statements (PDO) para MySQL SIEMPRE, validación vía validate() y limpieza XSS con sanitize().

@@ -1,0 +1,83 @@
+Plan Maestro de Continuacion - NEXGestion
+Fecha de corte: 2026-04-28
+Estado: Core estable, API REST operativa y documentada, Tickets en core.
+
+Este archivo es la UNICA fuente de "que sigue" a nivel global.
+Los detalles extensos viven en anexos tematicos dentro de `PROMPTS/docs/`.
+
+===============================================================================
+1) Lectura minima obligatoria para retomar trabajo
+===============================================================================
+1. `PROMPTS/bitacora_sesion.txt`
+2. `PROMPTS/plan_continuacion.txt` (este archivo)
+3. Anexo segun area:
+   - Modulos/core extensible: `PROMPTS/docs/ROADMAP_MODULOS.md`
+   - API/automatizacion/webhooks: `PROMPTS/docs/ROADMAP_AUTOMATIZACION.md`
+4. Documento de dominio activo (`PROMPTS/docs/*.md`) segun tarea.
+
+===============================================================================
+2) Prioridades actuales (ordenadas)
+===============================================================================
+P0. Refactor monolitos sin regresion (nuevo)
+- Ejecutar plan incremental: `PROMPTS/docs/REFACTOR_MONOLITOS.md`.
+- Priorizar division de vistas grandes (`tareas`, `prospectos`, `configuracion_triggers`)
+  y luego core (`GestorModulos`, `TriggerEngine`).
+- Regla: no cambiar contratos HTMX/router en lotes de refactor.
+
+P1. Operacion y calidad API
+- Integrar validacion de `api/openapi.json` en CI.
+- Expandir smoke tests REST y checks de contrato.
+
+P2. Tickets core + primer caso real API
+- Exponer flujo estable para alta de tickets externos (landings/formularios).
+- Validar permisos, trazabilidad y consumo desde integraciones externas.
+
+P3. Runtime modular v2
+- Avanzar soporte de `manifest v2` (hooks/api_endpoints/cron_tasks).
+- Endurecer validacion de manifiestos en instalacion/activacion.
+
+P4. Operativa de jobs en despliegues
+- Estandarizar supervisor/systemd para `bin/worker.php`.
+- Definir runbook de observabilidad/reintentos.
+
+P5. Observabilidad operativa core (nuevo)
+- Diseñar capa propia de observabilidad para entorno vanilla + HTMX + SSE.
+- Objetivo:
+  - capturar errores silenciosos que hoy no afloran bien en navegador,
+  - visualizar ejecuciones largas (automatizaciones, colas, imports, integraciones),
+  - disponer de consola operativa en desarrollo y produccion sin depender de `xterm.js`.
+- Enfoque recomendado:
+  - runtime events + execution runs/events,
+  - captura centralizada de excepciones/fatals/errores HTMX/SSE,
+  - visor UI core bajo demanda via SSE,
+  - niveles de observabilidad (`error`, `ops`, `debug`) para controlar consumo.
+- Regla:
+  - no integrar `xterm.js` como base del core salvo futuro caso real de terminal interactiva.
+
+===============================================================================
+3) Bloqueos y riesgos activos
+===============================================================================
+- Riesgo de drift API si OpenAPI no se valida en pipeline.
+- Riesgo operativo en despliegues sin worker persistente.
+- Riesgo modular si `manifest v2` no se cierra antes de escalar integraciones.
+- Riesgo de baja trazabilidad operativa en errores silenciosos HTMX/SSE hasta implantar observabilidad core.
+
+===============================================================================
+4) Referencias maestras
+===============================================================================
+- Estado tecnico global: `PROMPTS/proyectotecnico.txt`
+- Modulos opcionales y contrato: `PROMPTS/modulos.txt`
+- Dominios tecnicos: `PROMPTS/docs/CORE.md`, `API.md`, `MEDIA.md`,
+  `DATOS_MIGRACIONES.md`, `RUTAS_CONTRATOS.md`, `MODULOS.md`
+- Continuidad inmediata: `PROMPTS/bitacora_sesion.txt`
+- Historial de impacto: `PROMPTS/changelog_impacto.txt`
+
+===============================================================================
+5) Regla de mantenimiento del plan
+===============================================================================
+- Este plan NO debe duplicar especificaciones largas.
+- Cada cambio impactante actualiza:
+  1) este plan (si cambia prioridad/estrategia),
+  2) anexo tematico afectado,
+  3) `bitacora_sesion.txt`,
+  4) `changelog_impacto.txt`.

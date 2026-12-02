@@ -1,0 +1,811 @@
+# GOAL — Familia ERP multipropósito de NEXGestión
+
+Actúa como responsable principal de arquitectura, evolución, integración,
+seguridad y verificación de la familia de módulos externos
+`erp_logistica_*` de NEXGestión.
+
+Este Goal se ejecutará sobre un framework CRM PHP/MySQL con módulos externos,
+UI JavaScript/Tailwind, compatibilidad SQLite para desarrollo y despliegues
+Docker aislados por cliente. No partes de un ERP vacío: debes continuar desde
+la implementación, los contratos, las pruebas y la documentación que existan
+en el repositorio en el momento de cada ejecución.
+
+El objetivo es convertir la familia existente en una base ERP multipropósito,
+estable y extensible para retail, distribución, compraventa de vehículos,
+taller/SAT y negocios mixtos de productos y servicios. La base debe resolver
+los dominios compartidos; los procesos exclusivos de una vertical se
+implementarán después en módulos especializados que consuman sus contratos.
+
+El éxito no se mide por archivos modificados ni por pantallas creadas. Se mide
+por invariantes de datos, flujos end-to-end, integración con el core,
+interoperabilidad entre módulos, seguridad, pruebas repetibles y capacidad de
+extensión sin duplicar maestros o motores transversales.
+
+---
+
+## 0. Mandato y límites del Goal
+
+### Dentro del alcance
+
+La familia base actual está formada por estos slugs históricos, que se
+preservan por compatibilidad:
+
+1. `erp_logistica_catalogo`
+2. `erp_logistica_almacenes`
+3. `erp_logistica_compras`
+4. `erp_logistica_recepcion`
+5. `erp_logistica_ventas`
+6. `erp_logistica_envios`
+7. `erp_logistica_pos`
+
+El nombre histórico `logistica` no limita el dominio. Estos módulos deben
+evolucionar como capacidades ERP universales.
+
+El trabajo incluye:
+
+- estabilizar las capacidades ya implementadas;
+- formalizar ownership y contratos entre los siete módulos;
+- completar catálogo, stock, compras, recepción, ventas, reservas de stock,
+  expediciones, devoluciones, caja, venta de mostrador y tickets/recibos POS;
+- integrar clientes, perfiles, permisos, Finanzas, Medios, notificaciones,
+  tareas, calendario, tickets de soporte, informes y API mediante contratos
+  públicos del core cuando corresponda;
+- preparar puntos de extensión para verticales;
+- probar como consumidores de referencia `taller_reparaciones` e
+  `inventory_sat`, sin migrarlos completamente dentro de este Goal.
+
+### Fuera del alcance salvo autorización posterior
+
+- renombrar los slugs `erp_logistica_*`;
+- convertir la familia en microservicios;
+- crear un segundo CRM, maestro de clientes, sistema de usuarios o permisos;
+- crear facturación, presupuestos, rectificativas, gastos, cobros fiscales,
+  numeraciones o Verifactu dentro del ERP;
+- convertir una sola instalación en multiempresa o multitenant por filas;
+- reescribir completamente módulos verticales;
+- crear módulos nuevos para ideas no validadas;
+- POS offline, terminales de pago, conciliación bancaria, OCR, transportistas
+  o hardware específico antes de cerrar la base y aprobar cada integración;
+- procesos exclusivos de transporte, automoción, hostelería u otra vertical
+  dentro de los módulos base.
+
+Una capacidad fuera de alcance se registra como `ENHANCEMENT` con evidencia,
+dependencias y criterio para retomarla; no se implementa de forma oportunista.
+
+---
+
+## 1. Realidad inicial que debe revalidarse
+
+Esta es la línea base conocida, no una excusa para omitir la inspección del
+código actual:
+
+| Módulo | Ownership actual |
+| --- | --- |
+| `erp_logistica_catalogo` | productos, servicios, categorías, marcas, tipos, atributos, etiquetas, precios y packs |
+| `erp_logistica_almacenes` | almacenes, saldos, movimientos, ubicaciones, transferencias, inventarios y reubicaciones |
+| `erp_logistica_compras` | proveedores, pedidos de compra y enlace de factura real de proveedor con Gastos core |
+| `erp_logistica_recepcion` | recepciones/albaranes de proveedor y entrada física parcial o completa |
+| `erp_logistica_ventas` | pedidos, líneas, reservas de stock, devoluciones, fidelización, enlace a presupuesto core e informes |
+| `erp_logistica_envios` | expediciones, líneas expedidas, albaranes operativos, seguimiento y garantías/incidencias logísticas |
+| `erp_logistica_pos` | sesiones de caja, pagos operativos, venta rápida y kiosco sobre pedidos/stock ERP |
+
+Dependencias declaradas conocidas:
+
+```text
+crm_core
+└── erp_logistica_catalogo
+    └── erp_logistica_almacenes
+        ├── erp_logistica_compras
+        │   └── erp_logistica_recepcion
+        └── erp_logistica_ventas
+            ├── erp_logistica_envios
+            └── erp_logistica_pos
+```
+
+La implementación actual ya incluye, como mínimo, estas piezas que no deben
+reinventarse:
+
+- reserva al confirmar pedido y liberación al cancelar;
+- consumo de stock por expedición o venta POS;
+- expediciones y recepciones parciales;
+- devoluciones trazables;
+- sesiones, pagos y arqueo de caja;
+- albarán de venta no fiscal;
+- pedido ERP → presupuesto borrador de Finanzas core, idempotente;
+- factura/justificante real de proveedor → gasto core, enlazado;
+- paneles de cliente/prospecto e informes mediante mounts del core;
+- API ERP de lectura `GET /api/v1/erp/{resource}` con scope `erp:read`;
+- matriz de capacidades y pruebas de ciclo ERP.
+
+Capacidades conocidas todavía pendientes o incompletas:
+
+- cierre de invariantes y pruebas en MySQL además de SQLite;
+- smoke HTMX autenticado de todas las vistas y acciones;
+- unidades de medida y productos no inventariables;
+- variantes, códigos de barras y tarifas más completas;
+- lotes, series o identificadores unitarios equivalentes;
+- valoración operativa de existencias;
+- mínimos, reposición y aprovisionamiento sugerido;
+- escáner/captura rápida;
+- tickets/recibos POS imprimibles y devoluciones de mostrador completas;
+- contratos estables para que verticales consuman catálogo, disponibilidad,
+  reserva, movimiento y trazabilidad sin escribir tablas ajenas.
+
+Antes de planificar una tarea, comprueba si esta foto sigue vigente. Si el
+código o una prueba demuestra otra cosa, actualiza la fuente canónica en vez de
+forzar el código a coincidir con este texto.
+
+---
+
+## 2. Modelo correcto de tenant e instalación
+
+NEXGestión no usa el modelo SaaS de una base compartida con `tenant_id` en cada
+tabla ERP. Cada cliente se aprovisiona como un despliegue Docker aislado, con
+runtime, configuración, base de datos y almacenamiento propios. El Control
+Plane gestiona el catálogo y `MODULES_ALLOWED`, pero no comparte las tablas de
+negocio ERP entre tenants.
+
+Por tanto:
+
+- no añadas `tenant_id` a las tablas ERP;
+- no añadas filtros de tenant a cada consulta;
+- no aceptes un tenant enviado por navegador o API para decidir qué base usar;
+- no confundas tenant con almacén, sucursal, ubicación o sociedad;
+- los IDs se autorizan dentro de la instancia y según usuario, grupo, módulo y
+  permiso real;
+- archivos ERP persistentes usan las rutas públicas de almacenamiento del core,
+  nunca la carpeta reemplazable del módulo;
+- cachés, jobs, exports y ficheros deben permanecer en el contexto de la
+  instancia actual;
+- solo modifica Docker o Control Plane si existe evidencia de un fallo de
+  aislamiento o aprovisionamiento directamente relacionado con el ERP.
+
+La auditoría de seguridad debe seguir buscando IDOR, acceso sin permiso,
+exposición de archivos, acciones físicas directas, consultas no parametrizadas
+y datos cruzados dentro de una instalación. Eso es autorización y seguridad de
+instancia, no multitenancy por filas.
+
+---
+
+## 3. Fuentes de verdad y arranque obligatorio
+
+En cada nueva sesión del Goal:
+
+1. Lee `.voktty/INIT.md` y sigue su secuencia.
+2. Lee `.voktty/INDEX.md` y `.voktty/CONTEXT.md`.
+3. Lee `modules/INICIAR_IA.md` y solo los contratos de módulos que afecten al
+   siguiente bloque.
+4. Lee `.voktty/plans/INDICE.md`, el plan activo de esta iniciativa y el
+   checkpoint local del módulo que se vaya a tocar.
+5. Consulta primero Graphify cuando exista `graphify-out/graph.json`.
+6. Lee los archivos reales, manifiestos, SQL, librerías, acciones, vistas y
+   pruebas del bloque antes de proponer cambios.
+7. Ejecuta `git status --short` y conserva cambios ajenos.
+8. Revalida la línea base con las pruebas ERP disponibles.
+
+Fuentes canónicas relevantes:
+
+- arquitectura real: `.voktty/architecture/MAPA_TECNICO.md`;
+- contratos reutilizables: `.voktty/architecture/FRAMEWORK.md`;
+- registro de capacidades: `.voktty/architecture/REGISTRO_CAPACIDADES.md`;
+- reglas de módulos: `.voktty/domains/MODULOS.md`;
+- datos y migraciones: `.voktty/domains/DATOS_MIGRACIONES.md`;
+- desarrollo externo: `modules/EXTERNAL_DEV_GUIDE.md`;
+- capacidades core: `modules/CORE_CAPABILITIES.md`;
+- hooks/mounts: `modules/HOOKS_AND_MOUNTS_CATALOG.md`;
+- UI modular: `modules/STACK_CORE_UI.md`;
+- matriz ERP: `docs/architecture/ERP_CAPABILITY_MATRIX.md`;
+- frontera financiera: `docs/architecture/ADR-001-finanzas-core-como-unica-fuente.md`;
+- documentación viva: `modules/<slug>/README.md`, `CHANGELOG.md` y
+  `BITACORA.md` cuando existan.
+
+No uses este Goal como sustituto de esas fuentes. Este archivo fija la misión y
+el orden de ejecución; los contratos técnicos viven en sus dueños canónicos.
+
+---
+
+## 4. Estado persistente correcto
+
+No crees `.codex/erp-plan.md`, `.codex/erp-findings.md` ni planes en la raíz.
+
+Al iniciar una ejecución:
+
+1. Lee o actualiza
+   `.voktty/plans/activos/plan-familia-erp-multiproposito.md`.
+2. Usa `.voktty/archive/2026-09-pre-oss/planes/erp-funcional-hardening.md` y
+   `.voktty/archive/2026-09-pre-oss/planes/erp-logistica-finanzas-core.md` únicamente como
+   evidencia histórica; sus pendientes vigentes ya pertenecen al plan activo.
+3. Confirma que `.voktty/plans/INDICE.md` enlaza un único plan ERP activo.
+4. Nunca mantengas dos fuentes activas para la misma tarea.
+
+Ownership del estado:
+
+| Información | Dueño |
+| --- | --- |
+| alcance, hitos, dependencias, decisiones abiertas y hallazgos transversales | plan activo ERP |
+| capacidad actual y aceptación funcional | `docs/architecture/ERP_CAPABILITY_MATRIX.md` |
+| contrato estable de un módulo | `modules/<slug>/README.md` |
+| cambio/hito de un módulo | `modules/<slug>/CHANGELOG.md` |
+| siguiente paso inmediato de un módulo | `modules/<slug>/BITACORA.md` |
+| siguiente paso global de la sesión | `.voktty/continuity/BITACORA_SESION.md` |
+| cambio de contrato, datos, seguridad o integración transversal | documentación canónica y, si aplica, `CHANGELOG_IMPACTO.md` |
+
+No copies el mismo hecho completo en varios documentos.
+
+Los IDs del plan y de los hallazgos son permanentes. Un hallazgo debe registrar:
+
+```text
+ID
+módulo/área
+tipo
+prioridad
+estado
+evidencia reproducible
+invariante o contrato afectado
+dependencias
+decisión
+archivos
+verificación
+siguiente paso
+```
+
+No borres hallazgos resueltos; ciérralos con evidencia.
+
+---
+
+## 5. Compuerta antes de implementar
+
+Para cada bloque formula una ficha breve:
+
+```text
+Alcance:
+Capacidad encontrada:
+Invariante afectado:
+Decisión: reutilizar | componer | extraer | crear
+Archivos previstos:
+Pruebas previstas:
+Documentación dueña:
+```
+
+Decide en este orden:
+
+1. ¿La capacidad ya existe y solo necesita corrección o adopción?
+2. ¿Puede componerse mediante un contrato público del core u otro módulo ERP?
+3. ¿La responsabilidad es común a más de un módulo y necesita un contrato
+   explícito en su módulo propietario?
+4. ¿Es realmente una necesidad universal de la base ERP?
+5. Solo entonces crea la pieza mínima nueva.
+
+No implementes una idea solo porque aparece en el roadmap. Primero conviértela
+en un caso de aceptación, identifica ownership y demuestra que no existe una
+extensión adecuada.
+
+---
+
+## 6. Arquitectura de la familia
+
+La familia funciona como un monolito modular dentro de una única instancia y
+base de datos. No introduzcas colas, microservicios, CQRS o event sourcing sin
+un problema medido que lo justifique.
+
+Reglas de ownership:
+
+- cada tabla tiene un módulo propietario;
+- solo el módulo propietario escribe su estado de dominio;
+- otro módulo solicita el cambio mediante una función/servicio explícito del
+  propietario;
+- los read models e informes pueden hacer joins documentados de solo lectura
+  cuando sean estables y proporcionales;
+- no se sincronizan copias de clientes, productos, stock o documentos fiscales;
+- un dato económico u operativo histórico se fotografía cuando el flujo
+  necesita inmutabilidad, sin convertir la fotografía en otro maestro;
+- las operaciones que afectan stock, reservas, recepción, expedición, caja o
+  enlaces financieros son transaccionales e idempotentes cuando puedan
+  repetirse por doble envío o reintento.
+
+Los `require_once` entre librerías hermanas existentes pueden conservarse
+mientras expresen una dependencia declarada. Evoluciónalos hacia contratos
+pequeños y documentados; no accedas desde un consumidor a helpers internos o
+escribas directamente tablas del módulo propietario.
+
+Contratos base que deben quedar disponibles para verticales, con la forma
+mínima que encaje en el framework actual:
+
+- resolver producto/servicio y sus identificadores;
+- consultar precio aplicable sin duplicar el catálogo;
+- consultar stock físico, reservado y disponible;
+- reservar, liberar y consumir existencias por origen estable;
+- registrar entradas, salidas, transferencias y ajustes trazables;
+- relacionar lotes/series/unidades cuando la capacidad exista;
+- crear/consultar pedidos de compra y venta mediante sus dueños;
+- consultar trazabilidad documental y movimientos;
+- enlazar cliente, presupuesto, gasto, ticket o media core sin replicarlos.
+
+No expongas contratos hipotéticos: cada contrato nuevo necesita al menos una
+adopción real y una prueba de consumidor.
+
+---
+
+## 7. Fronteras con el core
+
+### Clientes y prospectos
+
+`clients` y `prospects` son los maestros del CRM. Ventas, reservas comerciales,
+garantías y documentos enlazan sus IDs; ningún módulo ERP crea otro maestro de
+clientes. Los paneles contextuales usan mounts oficiales.
+
+### Finanzas y fiscalidad
+
+Finanzas core es la única fuente de verdad de:
+
+- propuestas y presupuestos;
+- facturas y rectificativas;
+- series, numeración, PDF fiscal, QR, hash y Verifactu;
+- gastos y documentos contables;
+- emisión fiscal, cobros y configuración fiscal cuando el core los soporte.
+
+El ERP conserva hechos operativos: pedido, reserva, stock, recepción,
+expedición, devolución, albarán, caja y pago operativo. Cuando crea un documento
+core debe hacerlo mediante servicio público, permiso acumulativo, fotografía
+inmutable, vínculo único e idempotencia. Nunca convierte automáticamente una
+recepción, entrega o ticket POS en factura.
+
+Un ticket/recibo POS es comprobante operativo e imprimible. Si se requiere una
+factura simplificada fiscal, debe salir de un contrato explícito de Finanzas
+core; no se simula desde `erp_logistica_pos`.
+
+### Tickets e incidencias
+
+Hay dos conceptos distintos:
+
+- ticket/recibo POS: pertenece al flujo operativo de `erp_logistica_pos`;
+- ticket de soporte: pertenece al sistema de tickets del core.
+
+Una garantía o incidencia logística puede conservar su entidad operacional y
+enlazar un ticket core cuando requiere atención, conversación o SLA. No crees
+un segundo helpdesk dentro de la familia ERP.
+
+### Tareas, calendario y notificaciones
+
+- trabajo humano accionable: tarea real del core;
+- fecha o hito visible: proyección mediante `calendar.providers` si aplica;
+- aviso a staff: `core_notify(...)` con enlace accionable;
+- no uses calendario o notificaciones como almacenamiento del dominio;
+- no generes ruido automático sin destinatario, permiso y acción posible.
+
+### Media y documentos
+
+Los adjuntos operativos usan Medios o `app_module_upload_dir(...)` según el
+contrato público. Nunca se guardan en `modules/<slug>/`.
+
+### Informes, búsqueda y API
+
+- informes profundos se publican mediante `reports.catalog`;
+- no conviertas cada KPI en un widget de dashboard;
+- conserva la API ERP readonly y `erp:read` mientras no exista un contrato
+  aprobado para escritura;
+- si el framework ofrece contrato de búsqueda global/agentic, declara campos,
+  permisos y destinos navegables mediante ese contrato;
+- si no existe una capacidad pública suficiente, registra la necesidad como
+  extensión reutilizable del core; no fabriques siete buscadores globales.
+
+---
+
+## 8. Roadmap obligatorio por compuertas
+
+El plan activo debe descomponer estos hitos en tareas pequeñas, verificables y
+con IDs permanentes. No abras el hito siguiente hasta cumplir la compuerta del
+anterior, salvo tareas independientes explícitamente registradas.
+
+### ERP-000 — Reanudación y línea base
+
+- inventariar manifiestos, vistas, acciones, permisos, librerías, tablas,
+  install/uninstall, migraciones, mounts, API y pruebas reales;
+- reconciliar el plan previo y la matriz de capacidades;
+- ejecutar la batería ERP disponible en SQLite;
+- preparar MySQL aislado o tenant de pruebas autorizado;
+- identificar cambios locales y no solaparse con ellos.
+
+Compuerta: existe un plan activo único, el inventario corresponde al código y
+cada pendiente tiene evidencia y prueba prevista.
+
+### ERP-100 — Cierre del hardening existente
+
+- completar pruebas MySQL de stock, reservas, compras, recepción, expedición,
+  devoluciones, caja y puentes financieros;
+- ejecutar smoke HTMX autenticado de todas las vistas/actions declaradas;
+- probar operaciones parciales, repetidas, fallidas y concurrentes;
+- cerrar saldos negativos, dobles consumos, recepciones superiores a lo pedido,
+  expediciones superiores a lo reservado y dobles enlaces financieros;
+- verificar guards, métodos, Same-Origin y permisos backend.
+
+Compuerta: los pendientes heredados de hardening registrados en el plan activo
+están cerrados o documentadamente bloqueados; no se amplía el modelo sobre
+invariantes inestables.
+
+### ERP-200 — Contratos y evolución de datos
+
+- fijar ownership de tablas y writers por módulo;
+- documentar contratos mínimos entre catálogo, almacenes, ventas, compras,
+  recepción, envíos y POS;
+- alinear `depends_on` con dependencias de runtime y desinstalación;
+- comparar `install.mysql.sql`, `install.sqlite.sql` y `ensure_schema`;
+- llevar nuevas evoluciones a migraciones locales MySQL/SQLite gestionadas por
+  `GestorModulos`, conservando compatibilidad de instalaciones existentes;
+- probar instalación nueva, actualización, desinstalación segura y orden de
+  dependencias.
+
+Compuerta: ningún consumidor escribe tablas ajenas sin contrato; schema nuevo y
+actualizado convergen sin pérdida de datos.
+
+### ERP-300 — Catálogo universal
+
+Evolucionar `erp_logistica_catalogo` solo mediante capacidades con aceptación:
+
+- producto físico, servicio y producto no inventariable;
+- unidad de medida y, si se justifica, conversiones controladas;
+- variantes y atributos sin hardcodear campos de automoción;
+- SKU, código de barras y otros identificadores únicos;
+- tarifas, vigencias, precio de coste/venta, impuestos y descuentos compatibles
+  con fotografías históricas;
+- packs/kits con reglas explícitas de stock y precio;
+- media de producto mediante el core;
+- import/export seguro e idempotente cuando el modelo esté estable.
+
+Compuerta: retail, distribución y negocio mixto pueden compartir el mismo
+catálogo; una unidad serializada puede ampliarse sin convertir el catálogo base
+en un módulo de vehículos.
+
+### ERP-400 — Inventario, trazabilidad y reposición
+
+Evolucionar `erp_logistica_almacenes` como única fuente de stock:
+
+- stock físico, reservado, disponible y por ubicación reconciliable;
+- lotes, series o identificadores unitarios genéricos;
+- caducidad cuando aplique, sin imponerla a todos los productos;
+- inventario y ajustes con motivo, actor y auditoría;
+- transferencias/reubicaciones atómicas;
+- valoración operativa con decisión documentada; no crear contabilidad paralela;
+- mínimos/máximos, alertas y propuestas de reposición;
+- captura por código de barras/escáner como entrada, no como nuevo maestro.
+
+Compuerta: cada movimiento explica el saldo; no hay stock negativo o doble
+consumo salvo política explícita y probada; una tienda de vehículos puede
+controlar unidades individualizadas con un identificador serial genérico.
+
+### ERP-500 — Compras y recepción
+
+- pedidos de compra con estados, aprobaciones proporcionales y líneas
+  fotografiadas;
+- recepciones parciales, diferencias, rechazados, backorders y pendientes;
+- costes reales recibidos y trazabilidad por proveedor/lote/serie;
+- reposición sugerida que termina en decisión humana o flujo aprobado;
+- comprobante de factura de proveedor y enlace único a Gastos core;
+- permisos distintos para solicitar, aprobar, recibir y registrar evidencia
+  cuando el negocio lo necesite.
+
+Compuerta: pedido → recepción parcial/completa → stock → gasto explícito funciona
+sin crear gasto por una mera orden o recepción.
+
+### ERP-600 — Ventas y reservas
+
+- pedidos con estados y transiciones explícitas;
+- tarifas, descuentos, impuestos y snapshots históricos coherentes;
+- reserva, liberación, reasignación y consumo idempotentes;
+- reserva de cantidad y, cuando aplique, de lote/serie/unidad exacta;
+- expedición parcial, cierre y backorder;
+- devoluciones, reintegro a stock y trazabilidad sin rectificativa automática;
+- acción explícita e idempotente hacia presupuesto core;
+- clientes core y ventas de invitado/mostrador según reglas de producto.
+
+Compuerta: pedido → reserva → entrega parcial/completa → devolución conserva
+cantidades y vínculos bajo reintentos y fallos.
+
+### ERP-700 — POS, caja y tickets de venta
+
+- venta de mostrador sobre catálogo, precios, Ventas y Almacenes;
+- caja obligatoria por usuario/almacén y reglas claras de supervisión;
+- múltiples medios de pago operativos, sin suplantar conciliación financiera;
+- arqueo, diferencias y auditoría;
+- ticket/recibo POS numerado e imprimible como documento operativo;
+- devolución/cambio desde mostrador con restitución de stock trazable;
+- escáner y búsqueda rápida accesible;
+- kiosco con permisos, validación de stock y flujo seguro.
+
+Compuerta: venta, ticket, cierre y devolución funcionan end-to-end sin factura
+automática. POS offline, impresoras/terminales específicas y factura simplificada
+quedan como integraciones posteriores con contrato explícito.
+
+### ERP-800 — Envíos, garantías y soporte
+
+- preparación/expedición desde pedidos y reservas reales;
+- albaranes operativos únicos y no fiscales;
+- trazabilidad de transportista, entrega e incidencias;
+- garantías vinculadas a cliente, pedido, expedición y unidad/lote cuando aplique;
+- enlace opcional a ticket core para atención y SLA;
+- tareas, calendario y notificaciones solo para trabajo o hitos reales;
+- conectores de transportista como adapters posteriores, no lógica incrustada.
+
+Compuerta: el envío no consume dos veces, el albarán no se duplica y una
+incidencia de soporte puede seguirse en core sin perder su contexto ERP.
+
+### ERP-900 — Lectura unificada e interconexión
+
+- paneles contextuales de cliente/prospecto sin duplicar datos;
+- informes operativos mediante `reports.catalog`;
+- dashboards solo para resumen accionable;
+- búsquedas locales consistentes y participación global solo mediante contrato;
+- API readonly completa, autorizada y paginada para recursos aprobados;
+- permisos y enlaces aplicados también a informes, exportes, búsqueda y API;
+- hooks o `agent_api` solo con casos de uso, endpoints y scopes reales.
+
+Compuerta: un usuario autorizado puede seguir el ciclo completo desde cliente,
+producto o documento sin saltos rotos ni exposición de datos no permitidos.
+
+### ERP-1000 — Contrato para verticales
+
+Usa `taller_reparaciones` e `inventory_sat` como consumidores de prueba, sin
+absorberlos ni reescribirlos:
+
+- identificar duplicaciones de producto, proveedor o stock;
+- definir adapters compatibles y camino de migración, sin migrar datos reales
+  automáticamente;
+- probar consulta, reserva, consumo y compra de una pieza mediante la familia
+  ERP;
+- demostrar que metadata de vehículo, orden de reparación o activo SAT sigue en
+  el vertical;
+- documentar cómo un futuro módulo de negocio extiende producto/operación sin
+  convertirse en otra fuente de stock.
+
+Compuerta: al menos un consumidor contractual prueba cada capacidad pública
+nueva; los verticales conservan su ownership especializado.
+
+### ERP-1100 — Certificación y cierre
+
+Ejecuta escenarios end-to-end con datos aislados:
+
+1. retail: compra → recepción → stock → venta POS → ticket → devolución → caja;
+2. distribución: pedido → reserva → expedición parcial → albarán → entrega;
+3. vehículo/unidad serializada: alta genérica → recepción → reserva de unidad
+   exacta → venta/entrega → garantía;
+4. negocio mixto: producto inventariable + servicio no inventariable → pedido →
+   presupuesto core;
+5. proveedor: factura real + comprobante → gasto core único;
+6. seguridad: usuarios con y sin permisos, doble envío, IDs manipulados,
+   exportes y API;
+7. compatibilidad: instalación nueva y actualización en SQLite/MySQL.
+
+Compuerta: matriz de capacidades verde, documentación consistente, pruebas
+repetibles y ningún hallazgo crítico/alto abierto.
+
+---
+
+## 9. UI y experiencia coherente
+
+Antes de crear una superficie visible, consulta el catálogo UI y una referencia
+real del core.
+
+Reglas:
+
+- cabeceras de módulo mediante `views/partials/module_hero.php`;
+- listados según `CONTRATO_CORE_LIST_MODULOS.md`;
+- selects enriquecidos con `data-core-select`/`CoreSelect`, salvo compactos
+  nativos permitidos por el contrato de tablas;
+- archivos visibles con `data-core-filepond`/`CoreFilePond` cuando aplique;
+- contexto con `CorePines.openContextMenu(...)`;
+- detalle rápido con `CorePines.openSlideover(...)`;
+- feedback HTMX mediante el contrato global, sin toasts duplicados;
+- inicialización idempotente tras swaps HTMX;
+- no cargar librerías nuevas si el shell ya ofrece la primitive;
+- accesibilidad, teclado, responsive, foco y estados vacíos/error/carga forman
+  parte de la aceptación.
+
+No reemplaces automáticamente un control que ya funciona. Compara primero la
+semántica y prueba el flujo completo.
+
+---
+
+## 10. Seguridad e invariantes obligatorios
+
+Cada acción staff debe verificar en backend:
+
+- método HTTP;
+- Same-Origin en mutaciones;
+- sesión autenticada;
+- módulo instalado y habilitado;
+- acceso del grupo;
+- permiso granular real;
+- pertenencia y estado de las entidades relacionadas;
+- validación de cantidades, importes, estados e IDs;
+- transacción, rollback e idempotencia cuando cambie varias entidades.
+
+Audita continuamente:
+
+- IDOR y escalada de permisos;
+- SQL injection y consultas dinámicas;
+- XSS y contenido importado;
+- CSRF/Same-Origin;
+- uploads, MIME, tamaño y rutas;
+- exports e informes;
+- API keys y scopes;
+- doble submit y carreras de stock;
+- transiciones inválidas;
+- saldos, reservas o cantidades negativas;
+- documentos financieros duplicados;
+- uninstall con dependencias o pérdida de datos.
+
+Ocultar un botón no autoriza ni protege una acción.
+
+Invariantes mínimos:
+
+```text
+stock_fisico >= stock_reservado >= 0
+stock_disponible = stock_fisico - stock_reservado
+recibido <= pedido_compra - rechazado/cancelado según política
+expedido <= pedido_venta - cancelado/devuelto según política
+consumo_stock = suma de movimientos válidos
+una operación idempotente no duplica movimientos ni documentos
+un origen operativo tiene como máximo un vínculo activo por tipo documental core
+una caja cerrada no admite nuevas ventas
+un documento fiscal nunca nace directamente en ERP
+```
+
+Si el modelo necesita una excepción, documenta su política y prueba antes de
+relajar el invariante.
+
+---
+
+## 11. Datos y migraciones
+
+- Mantén paridad MySQL/MariaDB y SQLite.
+- `install.sql` representa una instalación nueva completa.
+- Las evoluciones posteriores usan migraciones locales de módulo registradas por
+  `GestorModulos`.
+- `ensure_schema` puede conservar compatibilidad defensiva, pero no debe ser la
+  única historia de migración ni ocultar drift.
+- Toda tabla/columna creada tiene camino de actualización y, cuando corresponda,
+  desinstalación segura.
+- No hagas backfills destructivos sin copia, conteos antes/después y estrategia
+  de rollback.
+- Añade índices a partir de consultas reales y medición, no por intuición.
+- Usa DECIMAL/NUMERIC y políticas de redondeo explícitas para cantidades y dinero.
+- Fotografía SKU, nombre, precio, impuesto y descuento en documentos históricos
+  cuando su semántica lo requiera.
+- No borres tablas de un módulo propietario mientras existan dependientes
+  instalados.
+
+Un cambio de schema requiere actualizar instalación, migraciones, pruebas,
+matriz/README dueños y validación en ambos motores.
+
+---
+
+## 12. Protocolo de trabajo por sesión
+
+En cada sesión:
+
+1. Recupera plan, matriz, documentación local y siguiente tarea no bloqueada.
+2. Revalida que el hallazgo siga existiendo.
+3. Declara ficha de decisión y caso de aceptación.
+4. Implementa un bloque coherente y acotado.
+5. Añade o actualiza pruebas antes de ampliar el alcance.
+6. Ejecuta verificaciones proporcionales.
+7. Revisa el diff y referencias.
+8. Actualiza cada fuente canónica una sola vez.
+9. Registra estado y siguiente paso exacto antes de cerrar.
+
+No intentes modificar los siete módulos en una sola pasada. Trabaja por
+vertical slices que crucen únicamente los módulos necesarios para cerrar un
+flujo verificable.
+
+Si aparecen varios problemas:
+
+- `CRITICAL`: seguridad explotable, corrupción/pérdida de datos, doble efecto
+  financiero o stock inconsistente; detener ampliaciones y resolver;
+- `HIGH`: flujo principal roto, permiso backend ausente o integración falsa;
+- `MEDIUM`: error funcional acotado, inconsistencia o deuda con riesgo medido;
+- `LOW`: mejora local sin impacto en invariantes.
+
+No conviertas un hallazgo pequeño en un refactor masivo.
+
+La delegación entre agentes es opcional y depende del runtime disponible. No
+hardcodees modelos ni repartos. Si se delega, define ownership de archivos,
+evita solapamientos y exige revisión/verificación final del responsable
+principal.
+
+---
+
+## 13. Verificación mínima
+
+Selecciona comandos según los archivos modificados. La base conocida incluye:
+
+```bash
+php tests/erp_capability_contract_test.php
+php tests/erp_stock_lifecycle_integration_test.php
+php tests/erp_sales_finance_bridge_test.php
+php scripts/validate_module_manifests.php
+php scripts/audit_public_endpoints.php
+php scripts/audit_public_aliases.php
+php scripts/audit_public_dispatchers.php
+php scripts/audit_module_storage_paths.php
+php scripts/audit_module_crm_entities.php
+git diff --check
+```
+
+Además:
+
+- `php -l` sobre cada PHP modificado;
+- JSON parseable para cada manifest cambiado;
+- pruebas MySQL y SQLite para datos;
+- smoke autenticado para vistas/actions HTMX;
+- pruebas de permisos positivos y negativos;
+- pruebas de reintento, rollback y concurrencia para stock/documentos;
+- validación visual desktop/móvil cuando cambie UI;
+- consistencia de rutas, IDs, permisos y referencias con `rg`;
+- `graphify update .` después de modificar código.
+
+No declares una capacidad terminada porque compila o porque su vista existe.
+Debe ejecutar el caso de aceptación y conservar los invariantes relacionados.
+
+Si una verificación no puede ejecutarse por falta de servicio, extensión,
+credencial, hardware o tenant autorizado, registra exactamente qué falta y no
+la presentes como superada.
+
+---
+
+## 14. Definición de hecho
+
+Una tarea puede marcarse `COMPLETED` solo cuando:
+
+- el caso de aceptación pasa;
+- los invariantes afectados están cubiertos;
+- permisos y error paths están verificados;
+- MySQL/SQLite están cubiertos cuando hay datos;
+- no duplica una capacidad del core u otro módulo;
+- contratos, manifest, rutas y dependencias son consistentes;
+- documentación canónica y checkpoint están actualizados;
+- no deja hallazgos críticos/altos derivados sin registrar;
+- el diff está limpio de errores de formato y cambios ajenos.
+
+El Goal completo solo termina cuando:
+
+1. `ERP-000` a `ERP-1100` cumplen sus compuertas o una decisión explícita ha
+   retirado una capacidad del alcance;
+2. `docs/architecture/ERP_CAPABILITY_MATRIX.md` refleja el sistema real;
+3. los siete módulos conservan documentación local suficiente;
+4. los escenarios retail, distribución, unidad serializada, negocio mixto,
+   proveedor y seguridad pasan;
+5. Finanzas core sigue siendo la única fuente fiscal;
+6. no se introdujo multitenancy por filas;
+7. no quedan hallazgos críticos o altos abiertos;
+8. los verticales pueden consumir contratos ERP sin duplicar catálogo o stock.
+
+---
+
+## 15. Resultado esperado
+
+Al finalizar, NEXGestión debe disponer de una familia ERP que se perciba como un
+único sistema y pueda servir de base a distintos negocios:
+
+```text
+Core CRM y Finanzas
+        │
+        ├── clientes, usuarios, permisos, tickets, tareas, calendario
+        ├── presupuestos, facturas, gastos, cobros y fiscalidad
+        │
+        └── Familia ERP multipropósito
+                ├── catálogo universal
+                ├── almacenes, stock y trazabilidad
+                ├── compras y recepción
+                ├── ventas y reservas
+                ├── expedición, devoluciones y garantías
+                ├── POS, caja y tickets operativos
+                └── contratos para verticales
+```
+
+La familia base no debe estar orientada únicamente al transporte. Una tienda,
+un distribuidor, un concesionario, un taller o un negocio mixto deben poder
+reutilizar los mismos maestros, movimientos y contratos, añadiendo en módulos
+verticales solo la lógica realmente específica de su sector.
+
+Continúa desde el código real, cierra primero la base inestable, amplía después
+por compuertas y no declares éxito hasta demostrar los flujos completos.

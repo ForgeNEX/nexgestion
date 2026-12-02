@@ -1,0 +1,124 @@
+Lee esto y sigue por donde ibamos.
+
+Contexto:
+Estamos trabajando en NEXGestion como framework CRM, no como una coleccion de
+vistas corregidas una a una. El objetivo actual es universalizar la UIX desde la
+raiz: primitives, contratos, Theme V2, guardas y adopcion por familias. La
+referencia TailAdmin se usa solo para aprender su disciplina de composicion
+repetible, no para migrar la app ni copiar pantallas completas.
+
+Antes de actuar:
+1. Sigue .voktty/INIT.md completo.
+2. Revisa git status --short y preserva cambios ajenos.
+3. Consulta Graphify con una pregunta enfocada sobre UIX framework si
+   graphify-out/graph.json existe.
+4. Lee estos documentos canonicos:
+   - .voktty/architecture/CONTRATO_UIX_FRAMEWORK.md
+   - .voktty/architecture/CONTRATO_CORE_HERO.md
+   - .voktty/architecture/CONTRATO_CORE_TOOLBAR.md
+   - .voktty/architecture/CONTRATO_CORE_KPI_CARD.md
+   - .voktty/architecture/CONTRATO_CORE_STATES.md
+   - .voktty/architecture/CONTRATO_CORE_OVERLAY_MENU.md
+   - .voktty/plans/activos/plan-uix-universalizacion-core.md
+   - .voktty/plans/activos/matriz-adopcion-uix-framework.md
+   - .voktty/continuity/BITACORA_SESION.md
+   - .voktty/architecture/FRAMEWORK.md
+   - .voktty/architecture/REGISTRO_CAPACIDADES.md
+   - .voktty/architecture/CATALOGO_PATRONES_UI.md
+
+Estado donde quedamos:
+- UIX-100 CoreForm/CoreChoice/CoreAction esta estable con bridge legacy en
+  Modal CorePines y guarda inicial.
+- UIX-200 CoreList columns esta estable tras pilotos Habitaciones y Estancias.
+- UIX-300 CorePines.openAssignmentPicker esta validado en Clientes y Prospectos.
+- UIX-400 cerro la matriz de adopcion y UIX-401 activo la guarda CoreList
+  columns limitada a los pilotos declarados.
+- UIX-500 documento CoreHero / ModuleHero.
+- UIX-600 documento la frontera de toolbar fuera de tabla.
+- UIX-700 documento CoreKpiCard para KPI/cards y dashboards mixtos.
+- UIX-800 documento CoreStates para empty, no_results, error, loading,
+  skeleton, badge, indicator, progress y feedback visual. El runtime piloto
+  es `views/partials/core_state.php`, adoptado en Prospectos para error
+  operativo, cero resultados por filtros, vacío inicial y columnas ocultas, y
+  en Clientes para vacío inicial, cero resultados con filtros y columnas
+  ocultas.
+- UIX-801 publico `tools/refactor-audit/core-states-guard.php`,
+  `composer guard:core-states` y `tests/core_states_guard_test.php` como guarda
+  opt-in de CoreStates sobre `prospectos-list` y `clientes-list`. La guarda no
+  audita badges, indicators, loading, skeleton, progress ni feedback global.
+- El smoke manual de CoreStates en Prospectos y Clientes queda validado por el
+  usuario tras UIX-801: `empty`, `no_results` y columnas ocultas parecen
+  correctos en ambos consumidores piloto.
+- UIX-900 documento CoreOverlayMenu para overlays ligeros, menus anclados y
+  utilidades: Copy paso a runtime en UIX-R100 y Dropdown anclado en UIX-R200.
+  Popover acotado queda como candidato CorePines. Command pertenece al
+  shell/Spotlight, Banner a avisos persistentes y Switch a CoreChoice/native
+  input salvo evidencia contraria.
+- UIX-1000 documento la adopcion UIX para modulos externos en
+  `CONTRATO_UIX_MODULOS_EXTERNOS.md` y en la guia distribuible
+  `modules/STACK_CORE_UI.md`: cada modulo declara familias como `adopted`,
+  `compatible`, `legacy` o `exception`; Escuela Natacion queda como evidencia
+  real, sin convertir su logica vertical en core.
+- UIX-R100 publico `CorePines.copyText()` como utilidad minima de Copy to
+  Clipboard. Hover Card delega `data-copy-value` en la primitive y
+  `views/tickets_view.php` usa la API para `Copiar enlace` dentro del menu
+  CorePines existente.
+- UIX-R200 publica `CorePines.openDropdownMenu()` como menu de acciones
+  anclado. `views/tickets_view.php#ticket-detail-more-btn` migra `Más acciones`
+  y conserva `Copiar enlace`, `Volver a lista` y `Eliminar ticket` con las
+  mismas rutas, payloads, confirmacion, fallback HTMX/HTML y feedback.
+- UIX-R210 reutiliza `CorePines.openAssignmentPicker()` para etiquetas del
+  detalle de Tickets y descarta crear Popover genérico para asignaciones.
+  AssignmentPicker admite `closeOnToggle: false` y estado vacío declarado; el
+  detalle conserva `assign_tag`/`unassign_tag`, payloads y feedback de error.
+- UIX-R220 reutiliza `CorePines.openAssignmentPicker()` para etiquetas por fila
+  del listado de Tickets. `views/tickets.php` elimina `ticket-tags-popover`,
+  conserva `assign_tag`/`unassign_tag`, filtros CoreList, chips y CRUD del
+  catálogo en su modal propio.
+- El smoke autenticado de etiquetas de Tickets con AssignmentPicker queda
+  validado por el usuario en detalle y listado.
+- UIX-R230 reutiliza `CorePines.openAssignmentPicker()` para etiquetas por fila
+  del listado de Tareas. `views/tareas.php` elimina
+  `task-labels-assign-popover`, conserva `assign_label`/`unassign_label`,
+  payloads, refresh HTMX, gestión del catálogo en `task-labels-modal` y
+  feedback de dominio. Queda pendiente smoke autenticado específico de Tareas.
+- UIX-R231 corrige `CorePines.openAssignmentPicker()` para catálogos largos:
+  el scroll interno del panel ya no dispara cierre exterior; scroll de
+  documento/viewport, resize, Escape y clic exterior siguen cerrando.
+
+Reglas importantes:
+- No migrar vista por vista por estetica.
+- No resolver localmente un problema que pertenezca a una primitive.
+- Decidir siempre: reutilizar -> componer -> extraer al core -> crear.
+- El dominio conserva rutas, endpoints, permisos, SQL, payloads, textos de
+  negocio y feedback propio.
+- El core gobierna markup, foco, teclado, estados, portal, geometria,
+  accesibilidad, Theme V2 y guardas cuando la capacidad es repetible.
+- No tocar runtime, vistas ni modulos hasta tener contrato, evidencia y
+  consumidor real del lote.
+
+Siguiente paso exacto:
+Primero hacer smoke autenticado de etiquetas de Tareas: catálogo vacío y con
+varias etiquetas, desplazar un catálogo largo con rueda/trackpad/barra,
+alternar asignar/quitar, cerrar por Escape/clic exterior y confirmar refresh
+HTMX/tema. Si pasa, elegir la siguiente familia UIX repetible con consumidor
+real. Si se sigue en CoreStates, caracterizar primero
+`loading`, `skeleton`, badge/indicator/progress o feedback con un consumidor
+concreto; no crear auditoría global ni cambiar rutas, consultas, permisos,
+fallback o HTMX por arrastre.
+
+Entrega esperada:
+Caracterizar el alcance de la guarda antes de editar, reutilizar
+`core_state.php`, actualizar contrato/capacidad solo si el runtime cambia,
+ejecutar pruebas proporcionales y `graphify update .`.
+
+Verificacion minima:
+- rg de referencias a la matriz/plan/contrato.
+- php -l views/partials/core_state.php.
+- composer test:core-states si se toca CoreStates, Prospectos o Clientes.
+- git diff --check.
+- Si se toca codigo en una fase posterior, ejecutar pruebas proporcionales y
+  graphify update .
+- Para UIX-R230: `php tests/tareas_labels_assignment_picker_contract_test.php`
+  y `php tests/core_pines_assignment_picker_contract_test.php`.
+- Para UIX-R231: `composer test:core-pines:assignment-picker`.

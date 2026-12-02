@@ -1,0 +1,356 @@
+CORECHAT - PLAN TOTAL DE CONTINUIDAD
+Fecha base: 2026-07-04
+
+1. VISION DEL PRODUCTO
+
+CoreChat no es un chat accesorio. Es el centro de operaciones del CRM.
+
+Objetivo:
+- Unificar conversación, contexto de negocio, menciones a entidades y automatización.
+- Sustituir el modelo de "mensajes sueltos por canal" por una estructura tipo Zulip:
+  Canal -> Topics -> Mensajes.
+- Convertirse en la capa operativa universal desde la que el equipo habla de clientes, tareas, notas, leads, proyectos y agentes IA.
+
+Principios definidos:
+- Disponible en todo el CRM mediante lanzador flotante con badges.
+- La vista principal del chat es completa, no modal.
+- Los mensajes deben citar usuarios y entidades reales del sistema.
+- Las menciones deben ser vivas: si cambia una tarea o nota, el chat debe reflejarlo.
+- El diseño debe heredar el sistema de temas del core.
+- La estética buscada es más SaaS corporativo, más simétrica y más operativa que el aspecto HTML-crm tradicional.
+- El protagonista visual del composer es Tiptap.
+
+
+2. STACK DECIDIDO
+
+Backend:
+- PHP
+- MySQL
+
+Frontend:
+- Alpine.js
+- Tiptap
+- CorePines / PineUI
+- Tagify
+- Virtual Select
+
+Realtime:
+- Fase actual: polling sobre eventos
+- Fase futura: Laravel Echo / WebSockets
+
+Restricciones:
+- Sin React/Vue
+- Sin CDNs
+- Todo autocontenido dentro del core
+
+
+3. MODELO FUNCIONAL DEFINIDO
+
+Unidad organizativa:
+- Canal: espacio estable de trabajo.
+- Topic: conversación concreta dentro de un canal.
+- Mensaje: respuesta dentro de un topic.
+
+Ejemplos:
+- Canal: #operaciones-ventas
+- Topic: Renovación propuesta de Acme
+- Mensajes: respuestas cronológicas dentro del topic
+
+Reglas UX acordadas:
+- El botón flotante no abre modal: lleva a la vista completa de CoreChat.
+- En la vista completa no debe mostrarse el botón flotante.
+- El scroll de conversación debe existir solo dentro del panel de mensajes.
+- El composer debe quedar fijo abajo.
+- El canal activo debe llevar el acento visual principal.
+- La interfaz debe evitar bloques redundantes y texto de marketing interno.
+
+
+4. MENCIONES Y CONTEXTO VIVO
+
+Tipos de mención previstos:
+- Usuario: @pedro
+- Tarea: @tarea_45
+- Nota: @nota_12
+
+Comportamiento definido:
+- La mención guarda tipo, id, etiqueta, URL y version_token.
+- Si cambia la entidad citada, la mención en mensajes históricos puede cambiar de estado:
+  active / updated / deleted / forbidden
+- Las menciones deben acabar siendo links al destino real dentro del CRM.
+
+Meta futura:
+- El topic debe poder servir como contexto operativo de una entidad.
+- Los agentes IA leerán topics, ejecutarán acciones y devolverán resultados dentro del mismo ecosistema.
+
+
+5. ARQUITECTURA DE DATOS YA DEFINIDA
+
+Tablas creadas:
+- chat_channels
+- chat_channel_members
+- chat_topics
+- chat_topic_followers
+- chat_messages
+- chat_message_edits
+- chat_mentions
+- chat_entity_links
+- chat_notifications
+- chat_events
+- chat_agents
+- chat_agent_runs
+- chat_agent_tool_events
+
+Idea clave del modelo:
+- chat_channels: contenedor estable
+- chat_topics: conversación temática dentro del canal
+- chat_messages: mensajes dentro del topic
+- chat_mentions: registro de menciones detectadas en el mensaje
+- chat_entity_links: enlace estructurado entre mensaje y entidad CRM
+- chat_events: stream interno para polling/realtime
+- chat_notifications: unread, mentions, actividad
+- chat_agents*: base para IA y automatización
+
+
+6. ESTADO DE IMPLEMENTACION ACTUAL
+
+Ya existe:
+- Migración de base de datos completa para CoreChat.
+- Vista principal CoreChat integrada en router/admin.
+- Lanzador flotante con contador.
+- Seed inicial automático:
+  - un canal base
+  - un topic inicial
+  - un mensaje sistema inicial
+- Bootstrap de estado del chat.
+- Carga de detalle de topic.
+- Composer Tiptap integrado.
+- Envío real de mensajes a base de datos.
+- Lookup de menciones:
+  - usuarios
+  - tareas
+  - notas
+- Polling de eventos del topic.
+- Detección básica de cambios en menciones.
+- Creación básica de topics desde UI.
+
+Estado funcional real:
+- Ya se puede navegar por canal/topic.
+- Ya se pueden crear topics.
+- Ya se pueden enviar respuestas dentro de un topic.
+- Ya existe un layout operativo inicial.
+
+
+7. ARCHIVOS CLAVE YA TOCADOS
+
+Backend:
+- router.php
+- admin.php
+- actions/corechat/_common.php
+- actions/corechat/bootstrap_state.php
+- actions/corechat/unread_counters.php
+- actions/corechat/topic_detail.php
+- actions/corechat/mention_lookup.php
+- actions/corechat/message_post.php
+- actions/corechat/events_since.php
+- actions/corechat/topic_create.php
+
+Frontend:
+- views/corechat.php
+- views/partials/corechat/launcher.php
+- assets/css/corechat.css
+- assets/js/corechat-shell.js
+- assets/js/src/corechat-editor.js
+- assets/js/corechat-editor.bundle.js
+- scripts/build-corechat.mjs
+
+Documentación previa relacionada:
+- PROMPTS/bitacora_sesion.txt
+- PROMPTS/changelog_impacto.txt
+- PROMPTS/proyectotecnico.txt
+- PROMPTS/docs/CORE.md
+- PROMPTS/docs/RUTAS_CONTRATOS.md
+
+
+8. DECISIONES UX YA TOMADAS
+
+Se descartó:
+- Reutilizar el viejo módulo de chat externo.
+- Hacerlo como chat plano común.
+- Hacerlo modal.
+- Hacerlo demasiado "colorido" o decorativo.
+
+Se aprobó:
+- Empezar de cero como core interno.
+- Usar estética heredada del tema del core.
+- Evolucionar el CRM visualmente hacia algo más Slack/Zulip/Perfex en orden y simetría.
+- Mantener Tiptap como pieza protagonista del editor.
+- Aprovechar al máximo el stack ya existente del core.
+
+
+9. PROBLEMAS YA DETECTADOS DURANTE LA IMPLEMENTACION
+
+Problemas ya vistos:
+- Doble inicialización de Alpine / duplicado visual.
+- Errores de variables no definidas en Alpine.
+- Guardado correcto en backend pero falso error de comunicación en frontend.
+- Scroll de página completo en lugar de scroll interno de mensajes.
+- Lanzador visible dentro de la propia vista CoreChat.
+- Composer sin limpiar correctamente tras enviar.
+- Toolbar inicialmente sin comportamiento real.
+- Error de Tiptap:
+  "Applying a mismatched transaction"
+
+Mitigaciones ya aplicadas:
+- Eliminación de inicialización manual duplicada.
+- Hidratación inicial server-side para reducir flash.
+- Control del host #main-content cuando el chat está activo.
+- Scroll encapsulado dentro del panel de conversación.
+- x-ignore sobre el mount del editor.
+- Acciones de toolbar con mousedown.prevent.
+- Cola segura para ejecutar comandos del editor.
+- Relabel del composer:
+  ya no "publica topic", ahora responde dentro del topic.
+
+
+10. UI ACTUAL Y LIMPIEZA VISUAL DEFINIDA
+
+Dirección aprobada:
+- Columna de canales compacta.
+- Sin bloque introductorio tipo marketing.
+- Canales resumidos como #slug.
+- Descripción del canal accesible por tooltip de CorePines.
+- Cabecera de topics simplificada al canal activo + botón crear.
+- Mantener acento visual en el canal/topic activo.
+
+Pendiente visual inmediato:
+- Convertir la lista de topics a una fila más densa y menos tipo tarjeta grande.
+- Refinar densidad de mensajes y spacing general.
+- Mejorar jerarquía de estados, badges y acciones secundarias.
+
+
+11. CONTRATO FUNCIONAL DE LA VISTA FINAL DESEADA
+
+Columna 1:
+- Lista de canales
+- badges de actividad
+- tooltip de descripción
+
+Columna 2:
+- Lista de topics del canal activo
+- creación rápida de topic
+- filtros futuros por estado/following/unread
+
+Columna 3:
+- cabecera del topic activo
+- hilo de mensajes con scroll propio
+- composer Tiptap fijo
+- menciones vivas
+- futura actividad de agentes
+
+
+12. FASES DE CONTINUIDAD RECOMENDADAS
+
+FASE 1 - Estabilización shell
+- Rematar errores de Tiptap
+- Ajustar density del layout
+- Terminar limpieza visual
+- Garantizar que la navegación no recargue ni haga flash perceptible
+
+FASE 2 - Topics y navegación operativa
+- Crear topics con UI real, no prompt nativo
+- Resolver/archivar topics
+- Marcar follow mode
+- Unread por topic/canal
+- Persistencia de selección y estado
+
+FASE 3 - Menciones y entidades
+- Afinar lookup de menciones
+- Render con links reales
+- Vista previa contextual
+- Sincronización de estados updated/deleted/forbidden
+- Mejorar chips de entidad y navegación al destino
+
+FASE 4 - Notificaciones y badges
+- Badges reales de unread y mentions
+- Marcar leído
+- Actividad del usuario
+- Separar unread general de mentions prioritarias
+
+FASE 5 - Realtime
+- Sustituir polling por Laravel Echo / WebSockets
+- Eventos:
+  - message.posted
+  - topic.created
+  - topic.updated
+  - mention.updated
+  - notification.created
+
+FASE 6 - IA y centro de control
+- Integrar agentes IA como participantes del sistema
+- Crear runs por topic
+- Registrar eventos de herramientas
+- Permitir que un agente lea contexto del topic y responda
+- Conectar vía API/n8n/backends externos
+
+FASE 7 - Convergencia con el CRM
+- Usar CoreChat como capa transversal del sistema
+- Convertir tareas, notas, leads, clientes y proyectos en nodos conversables
+- Reescribir luego el sistema de temas del core con el mismo lenguaje visual
+
+
+13. NECESIDADES TECNICAS FUTURAS
+
+Backend:
+- endpoints de create/update/resolve/archive topic
+- unread state real por usuario
+- notificaciones reales por menciones y respuestas
+- permisos por canal
+- soft-delete / edición de mensajes
+
+Frontend:
+- modal/slideover CorePines para crear topic
+- toolbar Tiptap más robusta
+- virtualización de mensajes si escala
+- mejor estado vacío y skeletons
+- shortcuts de teclado
+
+Infra:
+- WebSockets
+- cola para eventos y agentes
+- observabilidad de eventos del chat
+
+
+14. RIESGOS TECNICOS A VIGILAR
+
+- Tiptap + Alpine puede romperse si Alpine toca el DOM interno del editor.
+- Si el chat crece mucho, el polling será insuficiente.
+- Si las menciones dependen de consultas pesadas, el topic_detail se puede volver caro.
+- El diseño debe seguir heredando el tema del core sin volverse inconsistente.
+- Los agentes IA no deben nacer como parche; deben vivir sobre las tablas chat_agent_runs y chat_agent_tool_events.
+- El unread debe diseñarse bien desde el principio para no terminar como Slack caótico.
+
+
+15. SIGUIENTE PASO RECOMENDADO AL RETOMAR
+
+Orden sugerido:
+1. Rematar la limpieza visual del shell.
+2. Convertir creación de topic a modal CorePines real.
+3. Revisar a fondo el error residual de Tiptap si aún aparece.
+4. Implementar resolve/archive/follow mode.
+5. Activar unread real y mentions navegables.
+6. Después pasar a realtime.
+
+
+16. RESUMEN ESTRATEGICO
+
+CoreChat debe crecer como infraestructura operativa del CRM, no como widget de chat.
+
+Su forma final prevista es:
+- estructura tipo Zulip
+- look corporativo heredado del core
+- editor Tiptap
+- menciones vivas a entidades del sistema
+- badges y estado operativo en tiempo real
+- agentes IA integrados sobre el mismo grafo conversacional
+
+La base ya existe. Lo que sigue es estabilizar shell + UX, densificar topics y convertirlo en sistema nervioso real del CRM.

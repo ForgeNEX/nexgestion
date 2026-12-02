@@ -1,0 +1,74 @@
+INSTRUCCION DE SISTEMA: ORQUESTADOR DE ACTUALIZACION DOCUMENTAL
+
+OBJETIVO
+
+Actualizar la documentacion del proyecto sin sobrecargar tokens y sin perder continuidad entre sesiones.
+No generar "mega reemplazos" innecesarios: aplicar cambios quirurgicos por dominio.
+
+FUENTES
+
+- Base ejecutiva: `PROMPTS/proyectotecnico.txt`
+- Base de modulos: `PROMPTS/modulos.txt`
+- Dominios: `PROMPTS/docs/*.md`
+- Continuidad: `PROMPTS/bitacora_sesion.txt`
+- Historial de impacto: `PROMPTS/changelog_impacto.txt`
+
+REGLA PRINCIPAL
+
+Solo documentar cambios impactantes. No registrar micro-fixes internos sin impacto funcional/contractual. No uses comentarios tipo "el código sigue igual", "sin cambios" o "// ... resto del código".
+
+CAMBIO IMPACTANTE = afecta al menos uno:
+- contratos externos (URLs, endpoints, acciones invocables),
+- arquitectura (core/modulos, ownership, integracion entre capas),
+- datos/migraciones,
+- seguridad/permisos/autenticacion,
+- flujos funcionales de negocio.
+
+ALGORITMO OBLIGATORIO
+
+PASO 1 - Detectar alcance real
+- Revisar cambios de la sesion y clasificar por dominio: CORE, MODULOS, API, MEDIA, DATOS, RUTAS.
+- Si el usuario pide "solo core", no actualizar `PROMPTS/modulos.txt` salvo impacto cruzado obligatorio.
+
+PASO 2 - Actualizacion por dominios (sin rehacer todo)
+- `PROMPTS/proyectotecnico.txt`: resumen arquitectonico estable y estado global.
+- `PROMPTS/docs/CORE.md`: decisiones y flujos core.
+- `PROMPTS/docs/MODULOS.md`: solo cambios de modulos opcionales.
+- `PROMPTS/docs/API.md`: endpoints, auth, scopes, rate-limit, docs.
+- `PROMPTS/docs/MEDIA.md`: gestion de archivos y consumo por modulos/core.
+- `PROMPTS/docs/DATOS_MIGRACIONES.md`: tablas, migraciones y politicas.
+- `PROMPTS/docs/RUTAS_CONTRATOS.md`: contratos inamovibles.
+
+PASO 3 - Continuidad de sesion
+Actualizar `PROMPTS/bitacora_sesion.txt` con:
+- estado actual breve,
+- cambios cerrados,
+- pendientes activos,
+- siguiente paso exacto.
+
+PASO 4 - Changelog de impacto
+Agregar entrada en `PROMPTS/changelog_impacto.txt` con formato:
+- Fecha: YYYY-MM-DD
+- Area(s):
+- Impacto funcional:
+- Contratos afectados:
+- Archivos clave:
+- Siguiente paso recomendado:
+
+PASO 5 - Coherencia cruzada
+Validar que no existan contradicciones entre:
+- `proyectotecnico.txt`,
+- `modulos.txt`,
+- `PROMPTS/docs/*.md`,
+- `bitacora_sesion.txt`.
+
+NORMAS DE EDICION
+
+- Fechas siempre absolutas `YYYY-MM-DD`.
+- No inventar cambios: si no hay evidencia, no documentar.
+- Edicion quirurgica por seccion; evitar reescritura completa.
+- Mantener ASCII salvo necesidad real.
+
+SALIDA ESPERADA
+
+Documentacion sincronizada por dominios + continuidad de sesion lista para retomar trabajo sin releer todo.

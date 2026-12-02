@@ -1,0 +1,1769 @@
+GUIA INICIAL - MODULO EXTERNO DE GESTION HOTELERA LIGERA / ALOJAMIENTOS
+
+Objetivo
+
+Diseñar un modulo externo portable para NEXGestion orientado a:
+- apartamentos turisticos,
+- viviendas vacacionales,
+- pequenos hoteles,
+- moteles,
+- hostales,
+- alojamientos con habitaciones o unidades reservables,
+- negocios pequenos o medianos que gestionan una o varias ubicaciones.
+
+La primera version NO se conecta todavia a Airbnb, Booking ni channel managers.
+La primera version debe resolver bien la operativa manual diaria para despues poder acoplar:
+- integraciones externas,
+- domotica,
+- control de accesos,
+- automatizaciones,
+sin rehacer el modelo.
+
+
+1) Enfoque de producto recomendado
+
+Nombre provisional del modulo:
+- `hospitality_ops`
+- alternativa descriptiva: `alojamientos_ops`
+- alternativa funcional: `pms_ligero`
+
+Idea de producto:
+- no modelarlo como "motor de booking online" al principio,
+- no modelarlo tampoco como "solo reservas",
+- modelarlo como un mini PMS / backoffice operativo de alojamiento con foco en:
+  - sedes o propiedades,
+  - inventario de unidades,
+  - calendario de ocupacion,
+  - reservas manuales,
+  - check-in / check-out,
+  - cobros y extras,
+  - limpieza / mantenimiento,
+  - documentos del huesped,
+  - accesos y domotica futura,
+  - operativa multi-sitio.
+
+Decision clave:
+- la reserva es una entidad central, pero NO la unica.
+- el verdadero centro del modulo debe ser la operacion de la unidad alojativa:
+  - disponibilidad,
+  - ocupacion,
+  - acceso,
+  - limpieza,
+  - bloqueo,
+  - salida.
+
+Resumen de enfoque:
+- no es un "modulo de reservas",
+- es un "modulo de gestion hotelera ligera para alojamientos pequenos y multi-sitio".
+
+
+2) Que debe cubrir la V1 manual
+
+Bloques funcionales minimos:
+
+1. Inventario de alojamiento
+- propiedades o edificios
+- habitaciones / apartamentos / unidades
+- tipos de unidad
+- capacidad base y maxima
+- estado operativo:
+  - disponible
+  - ocupada
+  - pendiente_limpieza
+  - bloqueada
+  - mantenimiento
+
+2. Reservas y estancias
+- alta manual de reserva
+- editar fechas
+- asignar unidad
+- registrar huesped principal
+- registrar acompanantes
+- estado de reserva:
+  - borrador
+  - pendiente_confirmacion
+  - confirmada
+  - checkin_realizado
+  - checkout_realizado
+  - cancelada
+  - no_show
+
+3. Cobro basico
+- precio por noche
+- extras
+- descuento manual
+- importe total
+- senal / anticipo
+- pendiente de cobro
+- estado de pago:
+  - pendiente
+  - parcial
+  - pagado
+  - devuelto
+
+4. Operativa diaria
+- vista de calendario por unidad
+- llegadas de hoy
+- salidas de hoy
+- estancias activas
+- unidades pendientes de limpieza
+- incidencias o bloqueos
+
+5. Accesos y control operativo
+- definir modo de acceso por unidad:
+  - llave fisica
+  - teclado/pin
+  - cerradura inteligente
+  - recepcion
+- preparar acceso temporal por estancia
+- registrar incidencias de acceso
+- permitir convivencia entre unidades manuales y smart
+
+6. Documentacion
+- contrato / parte de entrada
+- documentos de identidad
+- observaciones internas
+- QR rapido para abrir ficha de reserva
+
+
+3) Modelo funcional recomendado
+
+Separar claramente 7 niveles:
+
+A. Alojamiento / propiedad
+- hotel
+- edificio
+- bloque de apartamentos
+- casa rural
+
+B. Unidad reservable
+- habitacion
+- apartamento
+- suite
+- estudio
+- bungalow
+
+C. Reserva
+- periodo
+- unidad
+- huesped principal
+- canal manual
+- importes
+- estado operativo
+
+D. Estancia operativa
+- check-in
+- check-out
+- limpieza
+- acceso
+- incidencias
+- cobro
+
+E. Huespedes
+- huesped principal
+- acompanantes
+- documento identificativo
+- telefono
+- email
+
+F. Dispositivos y accesos
+- cerradura
+- teclado
+- gateway
+- pin temporal
+- credencial
+
+G. Operacion interna
+- limpieza
+- mantenimiento
+- bloqueo
+- auditoria de acceso
+- tareas operativas
+
+Esto permite crecer luego hacia:
+- multi-propiedad,
+- multi-sede,
+- integracion con canales,
+- partes de viajeros,
+- automatizaciones,
+- portal del cliente/huesped,
+- cerraduras o accesos.
+
+
+3.1) Linea futura de domotica y accesos
+
+Entre las evoluciones naturales del modulo debe contemplarse:
+- conexion con domotica,
+- cerraduras inteligentes,
+- apertura temporal por reserva,
+- auditoria de accesos.
+
+Caso concreto previsto:
+- integracion por API con `TTLock`.
+
+Regla de arquitectura:
+- la reserva NO debe depender directamente de la API del proveedor,
+- debe existir una capa intermedia de "control de acceso" para poder soportar despues:
+  - TTLock,
+  - otros proveedores,
+  - codigos manuales,
+  - llaves fisicas,
+  - pin temporal offline.
+
+En otras palabras:
+- `res_reservations` representa la estancia,
+- `res_units` representa la unidad fisica,
+- la futura capa de accesos representa como se entra a esa unidad.
+
+
+4) Entidades recomendadas para la base del modulo
+
+Nota de naming:
+- si se quiere reflejar mejor el alcance nuevo, en implementacion real puede merecer mas usar prefijo `hos_` o `stay_` que `res_`.
+- en esta guia mantengo `res_` por continuidad, pero el concepto ya es mas amplio que "reserva".
+
+V1 minima:
+
+- `res_properties`
+  - alojamiento, sede o propiedad
+
+- `res_units`
+  - habitaciones / apartamentos / unidades
+
+- `res_unit_types`
+  - doble, suite, estudio, apartamento 2 habitaciones, etc.
+
+- `res_reservations`
+  - cabecera de reserva o estancia prevista
+
+- `res_stays`
+  - capa operativa de estancia real si luego se quiere separar la reserva comercial del uso efectivo
+
+- `res_reservation_guests`
+  - acompanantes / ocupantes
+
+- `res_reservation_extras`
+  - parking, cuna, desayuno, late checkout, mascota, etc.
+
+- `res_housekeeping_tasks`
+  - limpieza, revision, cambio de sabanas, repaso
+
+- `res_maintenance_blocks`
+  - bloqueos por averia, reforma, uso interno
+
+- `res_unit_incidents`
+  - incidencias de habitacion/unidad
+
+- `res_payment_moves`
+  - senal, cobro final, devolucion, efectivo, transferencia
+
+- `res_documents`
+  - referencia documental si se quiere trazabilidad propia
+  - idealmente apoyarse en Medios core
+
+Tablas futuras recomendadas para domotica/accesos:
+
+- `res_access_devices`
+  - dispositivo o cerradura vinculada a una unidad
+
+- `res_access_credentials`
+  - pin, codigo temporal, llave digital o credencial emitida
+
+- `res_access_logs`
+  - eventos de acceso y respuesta del proveedor
+
+- `res_access_providers`
+  - configuracion por proveedor si se quiere desacoplar multi-brand desde el inicio
+
+Campos importantes desde el principio:
+
+En `res_units`:
+- `property_id`
+- `unit_code`
+- `name`
+- `unit_type_id`
+- `site_group`
+- `capacity_base`
+- `capacity_max`
+- `floor_label`
+- `status`
+- `clean_status`
+- `access_mode`
+- `default_nightly_rate`
+- `notes`
+
+En `res_reservations`:
+- `property_id`
+- `unit_id`
+- `client_id` opcional si se enlaza con `clients`
+- `source_channel`
+- `booking_reference`
+- `guest_name`
+- `guest_email`
+- `guest_phone`
+- `checkin_date`
+- `checkout_date`
+- `adults`
+- `children`
+- `babies`
+- `pets`
+- `status`
+- `payment_status`
+- `stay_status`
+- `nightly_rate`
+- `subtotal_amount`
+- `extras_amount`
+- `discount_amount`
+- `deposit_amount`
+- `total_amount`
+- `balance_due_amount`
+- `internal_notes`
+- `guest_notes`
+- `arrival_time_expected`
+- `departure_time_expected`
+
+Campo futuro util:
+- `external_channel`
+- `external_channel_reservation_id`
+
+Aunque al principio no se usen, ayudan a no rehacer el esquema.
+
+Campos futuros utiles para acceso:
+- en `res_units`
+  - `access_mode`
+  - `access_provider`
+  - `access_device_ref`
+- en `res_reservations`
+  - `access_window_start`
+  - `access_window_end`
+  - `access_status`
+  - `access_notes`
+
+
+5) Integracion con el core del CRM
+
+Decisiones recomendadas:
+
+- Cliente del CRM:
+  - opcion A: crear cliente core solo cuando interese fidelizar o facturar
+  - opcion B: enlazar cada reserva a `clients` desde el inicio si el negocio trabaja recurrentes
+  - recomendacion V1:
+    - guardar datos del huesped en la reserva,
+    - permitir vinculo opcional con `clients`.
+
+- Calendario core:
+  - NO usar el calendario core como master de ocupacion.
+  - La ocupacion y la operacion de estancia deben vivir en tablas del modulo.
+  - Si interesa, publicar eventos resumen al calendario core:
+    - check-in
+    - check-out
+    - limpieza programada
+    - mantenimiento
+
+- Tareas core:
+  - usar `create_task` para recordatorios reales:
+    - llamar al huesped
+    - revisar pago pendiente
+    - preparar check-in tardio
+
+- Notas core:
+  - usar `create_note` para registrar incidencias relevantes fuera del modulo si aporta valor transversal.
+
+- Medios core:
+  - usar Medios para:
+    - DNI/pasaporte
+    - contratos firmados
+    - partes PDF
+    - fotos de danos o incidencias
+
+- Domotica / accesos:
+  - la integracion debe vivir dentro del modulo, no en core.
+  - el modulo puede publicar tareas/eventos al core, pero la logica de cerraduras debe seguir siendo propia.
+  - si la API de TTLock falla, la reserva debe seguir existiendo y el sistema debe reflejar:
+    - acceso pendiente,
+    - acceso emitido,
+    - acceso fallido,
+    - acceso revocado.
+
+
+6) Librerias del stack que SI tienen sentido aqui
+
+Las mas utiles para esta V1:
+
+1. `FullCalendar`
+- vista principal de ocupacion.
+- Recomendado:
+  - timeline o resource timeline conceptual si la implementacion local lo permite,
+  - si no, vista mensual/semanal custom agrupada por unidad.
+- Uso:
+  - ver reservas por unidad,
+  - arrastrar para mover estancia,
+  - estirar para ampliar o recortar noches,
+  - click en hueco libre para crear reserva.
+
+2. `Tabulator`
+- para listado potente de reservas, estancias y operativa.
+- ideal para:
+  - reservas futuras,
+  - llegadas,
+  - salidas,
+  - historico,
+  - cobros pendientes,
+  - unidades bloqueadas,
+  - incidencias.
+
+3. `Alpine.js`
+- para interacciones ligeras HTMX-safe:
+  - filtros,
+  - calculadora de precio,
+  - paneles de extras,
+  - selector de ocupacion.
+
+4. `CoreSelect`
+- obligatorio para selects ricos nuevos:
+  - propiedad
+  - unidad
+  - huesped vinculado
+  - estado
+  - canal
+
+5. `CoreFilePond`
+- obligatorio para subidas visibles:
+  - DNI
+  - contrato
+  - justificante de pago
+  - fotos de incidencia
+
+6. `Tagify`
+- extras y etiquetas operativas:
+  - parking
+  - cuna
+  - mascota
+  - late checkout
+  - VIP
+  - revisar documentacion
+
+7. `IMask`
+- importes, telefonos, fechas y horas.
+
+8. `Apache ECharts`
+- dashboard:
+  - ocupacion mensual
+  - ADR
+  - ingresos por propiedad
+  - reservas por canal manual
+
+9. `core-qr`
+- QR por reserva para recepcion o acceso rapido del staff.
+
+10. `signature_pad`
+- firma de parte de entrada o contrato de hospedaje.
+
+11. `jsPDF`
+- parte de viajeros
+- recibo
+- ficha de entrada
+
+12. `Leaflet`
+- solo si se gestionan varias viviendas dispersas.
+- para un hotel pequeno no es prioritario en V1.
+
+13. `Gridstack`
+- util para dashboard interno de gobernanza,
+- pero no imprescindible en la primera iteracion.
+
+14. `core-qr`
+- ademas del uso recepcionista, puede servir en fase futura para:
+  - abrir la ficha de acceso,
+  - regenerar pin temporal,
+  - validar entrega manual de acceso.
+
+
+7) Vistas recomendadas del modulo
+
+Menu inicial recomendado:
+
+- `Operaciones`
+  - dashboard operativo del dia
+
+- `Calendario`
+  - ocupacion por unidad
+
+- `Estancias`
+  - listado principal de reservas/estancias
+
+- `Llegadas y salidas`
+  - vista operativa del dia
+
+- `Habitaciones`
+  - inventario de unidades
+
+- `Limpieza`
+  - pendientes y estado
+
+- `Accesos`
+  - dispositivos, pines y estados de acceso
+
+- `Bloqueos`
+  - mantenimiento / uso interno / cierres
+
+Opcional en V1.1:
+- `Huespedes`
+- `Cobros`
+- `Documentos`
+- `Incidencias`
+
+
+8) Flujo UX recomendado
+
+Entrada principal:
+- el usuario debe entrar por `Calendario` o `Llegadas y salidas`, no por una pantalla abstracta.
+
+Patron recomendado:
+- `Calendario` como centro de mando,
+- `Operaciones` como cuadro diario,
+- `Estancias` como tabla operativa,
+- `Habitaciones` como configuracion del inventario,
+- `Limpieza` como cola de trabajo,
+- `Accesos` como superficie tecnica separada.
+
+Flujos clave:
+
+1. Crear reserva desde hueco libre
+- click en calendario
+- panel lateral / slideover
+- fechas prellenadas
+- unidad preseleccionada
+- datos huesped
+- precio y extras
+- guardar
+
+2. Editar reserva existente
+- click en bloque de reserva
+- slideover con resumen + edicion
+- mover fechas por drag and drop si es cambio simple
+
+3. Check-in
+- abrir ficha
+- confirmar huespedes
+- subir documentos
+- capturar firma
+- marcar check-in realizado
+
+4. Check-out
+- marcar salida
+- revisar cobro restante
+- generar tarea de limpieza
+- cambiar unidad a pendiente_limpieza
+
+5. Bloquear unidad
+- crear bloqueo por mantenimiento
+- rango de fechas
+- motivo
+- unidad desaparece de disponibilidad
+
+6. Preparar acceso de la reserva
+- al confirmar o acercarse el check-in:
+  - generar acceso temporal,
+  - definir ventana horaria valida,
+  - registrar resultado del proveedor,
+  - permitir regenerar o revocar acceso.
+
+
+9) Estados de negocio recomendados
+
+Estado de unidad:
+- disponible
+- ocupada
+- pendiente_limpieza
+- limpia_inspeccion
+- bloqueada
+- mantenimiento
+
+Estado de reserva:
+- borrador
+- pendiente_confirmacion
+- confirmada
+- en_curso
+- checkin_realizado
+- checkout_realizado
+- cancelada
+- no_show
+
+Estado de pago:
+- pendiente
+- parcial
+- pagado
+- reembolsado
+
+Estado de limpieza:
+- no_requerida
+- pendiente
+- en_proceso
+- completada
+- revisada
+
+Estado de acceso futuro:
+- no_requerido
+- pendiente_generacion
+- generado
+- enviado
+- activo
+- fallido
+- revocado
+- expirado
+
+
+10) Ideas de automatizacion futura
+
+El modulo debe nacer preparado para automatizaciones del core:
+
+- cuando una reserva se confirma:
+  - crear evento de check-in
+  - crear tarea de verificacion de documentacion si falta algo
+
+- cuando llega el dia del check-out:
+  - crear tarea de limpieza
+
+- cuando hay saldo pendiente 24h antes del check-in:
+  - crear tarea o notificacion
+
+- cuando una unidad entra en mantenimiento:
+  - bloquear disponibilidad
+
+- cuando una reserva queda confirmada:
+  - preparar acceso temporal si la unidad usa cerradura inteligente
+
+- cuando una reserva se cancela:
+  - revocar acceso emitido si existia
+
+- cuando se completa el check-out:
+  - cerrar ventana de acceso
+
+Nodos futuros para `automation_nodes`:
+- `reserva_creada`
+- `reserva_confirmada`
+- `checkin_realizado`
+- `checkout_realizado`
+- `pago_pendiente`
+- `unidad_bloqueada`
+- `acceso_generado`
+- `acceso_fallido`
+- `acceso_revocado`
+
+
+11) Contrato portable recomendado para el modulo
+
+Slug sugerido:
+- `hospitality_ops`
+
+Slugs alternativos validos:
+- `alojamientos_ops`
+- `pms_ligero`
+
+Views sugeridas:
+- `hospitality_ops_dashboard`
+- `hospitality_ops_estancias`
+- `hospitality_ops_calendario`
+- `hospitality_ops_llegadas_salidas`
+- `hospitality_ops_habitaciones`
+- `hospitality_ops_limpieza`
+- `hospitality_ops_accesos`
+- `hospitality_ops_bloqueos`
+
+Acciones sugeridas:
+- `create_reservation`
+- `update_reservation`
+- `cancel_reservation`
+- `complete_checkin`
+- `complete_checkout`
+- `assign_unit`
+- `create_block`
+- `update_unit_status`
+- `create_housekeeping_task`
+- `upload_guest_document`
+- `generate_access_credential`
+- `revoke_access_credential`
+- `sync_access_device`
+
+Permisos sugeridos:
+- `hospitality.ver`
+- `hospitality.gestionar`
+- `hospitality.checkin`
+- `hospitality.checkout`
+- `hospitality.cobros`
+- `hospitality.habitaciones`
+- `hospitality.limpieza`
+- `hospitality.accesos`
+- `hospitality.reportes`
+
+
+12) Plan de construccion recomendado
+
+Fase 0 - Diseno del contrato
+- definir slug, manifiesto, vistas y permisos
+- definir entidades y estados oficiales
+- decidir si `clients` sera opcional o obligatorio
+
+Fase 1 - Base operativa minima
+- inventario de propiedades y unidades
+- tabla de estancias/reservas
+- alta/edicion manual
+- validacion de solapes
+- estados basicos
+
+Resultado esperado:
+- ya se pueden registrar reservas sin dobles asignaciones.
+
+Fase 2 - Calendario operativo
+- vista calendario por unidad
+- crear reserva desde hueco
+- mover/estirar reserva
+- filtro por propiedad y estado
+
+Resultado esperado:
+- el usuario ya trabaja casi todo desde calendario.
+
+Fase 3 - Check-in / check-out / limpieza
+- flujo de entrada y salida
+- documentos y firma
+- tareas de limpieza
+- bloqueos por mantenimiento
+- incidencias de unidad
+
+Resultado esperado:
+- operativa diaria resuelta sin hojas externas.
+
+Fase 4 - Cobro y reporting
+- movimientos de cobro
+- pendiente por reserva
+- dashboard con KPIs
+- exportaciones
+
+Resultado esperado:
+- direccion ya tiene control economico basico.
+
+Fase 5 - Preparacion para integraciones
+- campos externos de canal
+- cola de sync futura
+- mapeo de estados externo/interno
+- estrategia iCal / API futura
+
+Resultado esperado:
+- el modelo queda listo para conectarse luego a Booking/Airbnb.
+
+Fase 6 - Domotica y accesos
+- vincular unidades con cerraduras o dispositivos
+- integrar proveedor inicial `TTLock`
+- emitir credenciales temporales por reserva
+- revocar accesos al cancelar o finalizar estancia
+- registrar logs y errores del proveedor
+
+Resultado esperado:
+- la unidad puede operar con acceso digital sin romper la reserva si la API externa falla.
+
+
+13) Reglas tecnicas importantes
+
+- no tocar core para que el modulo funcione.
+- no usar calendario core como master de reservas.
+- usar toolbar, filtros, columnas y footer con el patron visual oficial del core.
+- todos los `select` visibles nuevos deben ir con `data-core-select`.
+- todos los `input[type=file]` visibles nuevos deben ir con `data-core-filepond`.
+- el feedback HTMX debe seguir el contrato:
+  - `data-action-feedback="1"`
+  - `data-feedback-type="success|error"`
+  - `data-feedback-message="..."`
+- no crear endpoints publicos directos en `modules/.../public` como contrato.
+
+
+14) Recomendacion de alcance realista para empezar
+
+Si hay que empezar bien y sin inflar el alcance:
+
+Primera iteracion exacta:
+- propiedades
+- habitaciones/unidades
+- estancias/reservas
+- calendario
+- bloqueos
+- llegadas/salidas del dia
+
+Dejar para segunda iteracion:
+- documentos
+- firma
+- cobros detallados
+- limpieza avanzada
+- portal del huesped
+- integraciones Booking/Airbnb
+- domotica TTLock
+
+
+15) Propuesta concreta de MVP
+
+Nombre interno:
+- `Modulo de Gestion Hotelera Ligera`
+
+Promesa del MVP:
+- "Controlar manualmente disponibilidad, estancias, llegadas, salidas, accesos y bloqueos desde un unico backoffice operativo."
+
+Pantallas MVP:
+- Operaciones
+- Calendario
+- Estancias
+- Habitaciones
+- Accesos
+- Bloqueos
+- Llegadas y salidas
+
+Tablas MVP:
+- `res_properties`
+- `res_units`
+- `res_reservations`
+- `res_maintenance_blocks`
+
+Tablas V1.1:
+- `res_reservation_guests`
+- `res_reservation_extras`
+- `res_housekeeping_tasks`
+- `res_payment_moves`
+
+Tablas V2 orientadas a acceso:
+- `res_access_devices`
+- `res_access_credentials`
+- `res_access_logs`
+
+
+16) Siguiente paso recomendado
+
+Antes de escribir codigo:
+
+1. cerrar el nombre/slug definitivo del modulo;
+2. cerrar las entidades exactas de la Fase 1;
+3. definir el `manifest.json` inicial;
+4. dibujar el mapa de vistas y permisos;
+5. decidir si el calendario sale con FullCalendar puro o con una tabla temporal tipo planner si hiciera falta una iteracion mas simple.
+
+Conclusion practica
+
+La mejor idea inicial no es intentar copiar Booking.
+La mejor idea inicial es construir un mini PMS / ERP operativo de alojamiento:
+- propiedades o sedes,
+- unidades,
+- disponibilidad,
+- estancias,
+- check-in/check-out,
+- accesos,
+- bloqueos,
+- limpieza,
+- cobro basico.
+
+Si esa base queda limpia, el modulo sera portable, desinstalable y preparado para integraciones futuras sin rehacer el negocio.
+
+La integracion con `TTLock` encaja muy bien como fase posterior, pero debe entrar como subsistema de acceso desacoplado:
+- reserva,
+- unidad,
+- dispositivo,
+- credencial,
+- log de acceso.
+
+Si se modela asi desde el principio, despues podras conectar cerraduras inteligentes sin contaminar la logica central de reservas.
+
+
+17) Blueprint tecnico recomendado - Fase 1
+
+Objetivo de esta fase
+
+Construir un modulo externo desinstalable que ya permita:
+- crear propiedades o sedes,
+- crear habitaciones o unidades,
+- registrar estancias manuales,
+- evitar solapes,
+- ver calendario operativo,
+- bloquear unidades por mantenimiento o uso interno,
+- trabajar varias ubicaciones desde un mismo backoffice.
+
+Alcance exacto de Fase 1
+
+Incluido:
+- propiedades
+- unidades
+- tipos de unidad
+- estancias/reservas manuales
+- bloqueos operativos
+- vista calendario
+- vista llegadas/salidas
+- dashboard operativo basico
+
+No incluido todavia:
+- cobros completos
+- partes firmados
+- documentos
+- limpieza avanzada
+- TTLock real
+- integracion con canales
+- portal de huesped
+
+
+18) Propuesta concreta de `manifest.json`
+
+Slug final recomendado:
+- `hospitality_ops`
+
+Capacidades recomendadas:
+- `hospitality.stays.core`
+- `hospitality.units.core`
+- `hospitality.access.future`
+
+Consumos recomendados:
+- ninguno obligatorio en Fase 1
+- opcionales futuros:
+  - `core.media`
+  - `core.calendar`
+  - `core.notify`
+
+Propuesta de vistas iniciales:
+
+- `hospitality_ops_dashboard`
+  - permiso: `hospitality.ver`
+  - entrada rapida operativa
+
+- `hospitality_ops_estancias`
+  - permiso: `hospitality.ver`
+  - listado maestro de estancias
+
+- `hospitality_ops_calendario`
+  - permiso: `hospitality.ver`
+  - ocupacion por unidad
+
+- `hospitality_ops_llegadas_salidas`
+  - permiso: `hospitality.ver`
+  - operativa diaria
+
+- `hospitality_ops_habitaciones`
+  - permiso: `hospitality.habitaciones`
+  - inventario de unidades
+
+- `hospitality_ops_bloqueos`
+  - permiso: `hospitality.gestionar`
+  - bloqueos y cierres operativos
+
+Propuesta de acciones iniciales:
+
+- `create_property`
+  - permiso: `hospitality.gestionar`
+  - metodos: `POST`
+
+- `update_property`
+  - permiso: `hospitality.gestionar`
+  - metodos: `POST`
+
+- `create_unit`
+  - permiso: `hospitality.habitaciones`
+  - metodos: `POST`
+
+- `update_unit`
+  - permiso: `hospitality.habitaciones`
+  - metodos: `POST`
+
+- `create_reservation`
+  - permiso: `hospitality.gestionar`
+  - metodos: `POST`
+
+- `update_reservation`
+  - permiso: `hospitality.gestionar`
+  - metodos: `POST`
+
+- `cancel_reservation`
+  - permiso: `hospitality.gestionar`
+  - metodos: `POST`
+
+- `create_block`
+  - permiso: `hospitality.gestionar`
+  - metodos: `POST`
+
+- `update_block`
+  - permiso: `hospitality.gestionar`
+  - metodos: `POST`
+
+- `calendar_feed`
+  - permiso: `hospitality.ver`
+  - metodos: `GET`
+
+- `reservation_payload`
+  - permiso: `hospitality.ver`
+  - metodos: `GET`
+
+Ejemplo estructural de manifiesto:
+
+```json
+{
+  "name": "Hospitality Ops",
+  "slug": "hospitality_ops",
+  "version": "0.1.0",
+  "description": "Mini PMS para alojamientos pequenos y multi-sitio.",
+  "author": "NEXGestion",
+  "depends_on": [],
+  "conflicts_with": [],
+  "suggests": [],
+  "provides": [
+    "hospitality.stays.core",
+    "hospitality.units.core",
+    "hospitality.access.future"
+  ],
+  "consumes": [],
+  "views": [
+    {
+      "id": "hospitality_ops_dashboard",
+      "title": "Operaciones",
+      "file": "dashboard.php",
+      "permissions": ["hospitality.ver"]
+    },
+    {
+      "id": "hospitality_ops_estancias",
+      "title": "Estancias",
+      "file": "estancias.php",
+      "permissions": ["hospitality.ver"]
+    },
+    {
+      "id": "hospitality_ops_calendario",
+      "title": "Calendario",
+      "file": "calendario.php",
+      "permissions": ["hospitality.ver"]
+    },
+    {
+      "id": "hospitality_ops_llegadas_salidas",
+      "title": "Llegadas y salidas",
+      "file": "llegadas_salidas.php",
+      "permissions": ["hospitality.ver"]
+    },
+    {
+      "id": "hospitality_ops_habitaciones",
+      "title": "Habitaciones",
+      "file": "habitaciones.php",
+      "permissions": ["hospitality.habitaciones"]
+    },
+    {
+      "id": "hospitality_ops_bloqueos",
+      "title": "Bloqueos",
+      "file": "bloqueos.php",
+      "permissions": ["hospitality.gestionar"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "create_property",
+      "file": "create_property.php",
+      "permission": "hospitality.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "update_property",
+      "file": "update_property.php",
+      "permission": "hospitality.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "create_unit",
+      "file": "create_unit.php",
+      "permission": "hospitality.habitaciones",
+      "methods": ["POST"]
+    },
+    {
+      "id": "update_unit",
+      "file": "update_unit.php",
+      "permission": "hospitality.habitaciones",
+      "methods": ["POST"]
+    },
+    {
+      "id": "create_reservation",
+      "file": "create_reservation.php",
+      "permission": "hospitality.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "update_reservation",
+      "file": "update_reservation.php",
+      "permission": "hospitality.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "cancel_reservation",
+      "file": "cancel_reservation.php",
+      "permission": "hospitality.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "create_block",
+      "file": "create_block.php",
+      "permission": "hospitality.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "update_block",
+      "file": "update_block.php",
+      "permission": "hospitality.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "calendar_feed",
+      "file": "calendar_feed.php",
+      "permission": "hospitality.ver",
+      "methods": ["GET"]
+    },
+    {
+      "id": "reservation_payload",
+      "file": "reservation_payload.php",
+      "permission": "hospitality.ver",
+      "methods": ["GET"]
+    }
+  ]
+}
+```
+
+
+19) Estructura de carpetas recomendada
+
+```text
+modules/hospitality_ops/
+├── manifest.json
+├── README.md
+├── lib.php
+├── views/
+│   ├── dashboard.php
+│   ├── estancias.php
+│   ├── calendario.php
+│   ├── llegadas_salidas.php
+│   ├── habitaciones.php
+│   └── bloqueos.php
+├── actions/
+│   ├── create_property.php
+│   ├── update_property.php
+│   ├── create_unit.php
+│   ├── update_unit.php
+│   ├── create_reservation.php
+│   ├── update_reservation.php
+│   ├── cancel_reservation.php
+│   ├── create_block.php
+│   ├── update_block.php
+│   ├── calendar_feed.php
+│   └── reservation_payload.php
+├── db/
+│   ├── mysql/
+│   │   ├── install.sql
+│   │   └── uninstall.sql
+│   └── sqlite/
+│       ├── install.sql
+│       └── uninstall.sql
+└── mounts/
+    └── sidebar_hospitality.php
+```
+
+Responsabilidad de cada bloque:
+
+- `lib.php`
+  - consultas comunes
+  - helpers de disponibilidad
+  - validacion de solapes
+  - helpers de calendario
+
+- `views/`
+  - solo render y control de flujo visual
+
+- `actions/`
+  - mutaciones, validacion y respuestas HTMX
+
+- `db/`
+  - schema portable por driver
+
+- `mounts/`
+  - registro de acceso al modulo en sidebar u otros puntos
+
+
+20) Esquema SQL inicial recomendado
+
+Tablas base obligatorias de Fase 1:
+- `res_properties`
+- `res_unit_types`
+- `res_units`
+- `res_reservations`
+- `res_maintenance_blocks`
+
+Objetivo del schema:
+- soportar multi-sitio,
+- soportar distintas unidades por propiedad,
+- permitir reservas y bloqueos sin colisiones,
+- dejar la puerta abierta a accesos y limpieza sin rehacer IDs ni relaciones.
+
+Esquema conceptual:
+
+`res_properties`
+- una sede, alojamiento o ubicacion operativa
+
+Campos:
+- `id`
+- `name`
+- `code`
+- `property_type`
+- `address_line`
+- `postal_code`
+- `city`
+- `province`
+- `country`
+- `timezone`
+- `contact_phone`
+- `contact_email`
+- `is_active`
+- `created_at`
+- `updated_at`
+
+`res_unit_types`
+- catalogo simple de tipos de unidad
+
+Campos:
+- `id`
+- `name`
+- `code`
+- `description`
+- `default_capacity_base`
+- `default_capacity_max`
+- `is_active`
+
+`res_units`
+- inventario real reservable
+
+Campos:
+- `id`
+- `property_id`
+- `unit_type_id`
+- `unit_code`
+- `name`
+- `floor_label`
+- `capacity_base`
+- `capacity_max`
+- `status`
+- `clean_status`
+- `access_mode`
+- `default_nightly_rate`
+- `notes`
+- `sort_order`
+- `is_active`
+- `created_at`
+- `updated_at`
+
+`res_reservations`
+- reserva o estancia prevista
+
+Campos:
+- `id`
+- `property_id`
+- `unit_id`
+- `client_id`
+- `source_channel`
+- `booking_reference`
+- `guest_name`
+- `guest_email`
+- `guest_phone`
+- `checkin_date`
+- `checkout_date`
+- `arrival_time_expected`
+- `departure_time_expected`
+- `adults`
+- `children`
+- `babies`
+- `pets`
+- `status`
+- `stay_status`
+- `payment_status`
+- `nightly_rate`
+- `subtotal_amount`
+- `discount_amount`
+- `total_amount`
+- `balance_due_amount`
+- `internal_notes`
+- `guest_notes`
+- `created_by`
+- `updated_by`
+- `created_at`
+- `updated_at`
+
+`res_maintenance_blocks`
+- bloqueos operativos no comerciales
+
+Campos:
+- `id`
+- `property_id`
+- `unit_id`
+- `block_type`
+- `title`
+- `reason`
+- `start_date`
+- `end_date`
+- `status`
+- `created_by`
+- `created_at`
+- `updated_at`
+
+Reglas de negocio SQL/logica obligatorias:
+
+1. `res_units.property_id` -> FK a `res_properties.id`
+2. `res_units.unit_type_id` -> FK nullable a `res_unit_types.id`
+3. `res_reservations.unit_id` -> FK a `res_units.id`
+4. `res_maintenance_blocks.unit_id` -> FK a `res_units.id`
+5. `checkout_date` siempre debe ser mayor que `checkin_date`
+6. no permitir reservas solapadas activas en la misma unidad
+7. no permitir bloqueo solapado con reserva activa sin flujo explicito de override
+8. no eliminar propiedades con unidades hijas activas sin control
+
+Validacion de solapes recomendada:
+
+Una reserva colisiona si existe otra reserva activa para la misma unidad donde:
+- `new.checkin_date < existing.checkout_date`
+- y `new.checkout_date > existing.checkin_date`
+
+Estados que deben contar como ocupacion real:
+- `pendiente_confirmacion`
+- `confirmada`
+- `en_curso`
+- `checkin_realizado`
+
+Estados que NO deben bloquear disponibilidad:
+- `cancelada`
+- `no_show`
+- `checkout_realizado`
+
+Los bloqueos deben contar como ocupacion tecnica cuando esten:
+- `activos`
+- `programados`
+
+
+21) Contrato visual de las vistas Fase 1
+
+`hospitality_ops_estancias`
+- vista tipo tabla obligatoria del core
+- toolbar derecha:
+  - `Filtros`
+  - `Orden`
+  - `Columnas`
+  - `Restablecer vista`
+- tabla en card blanca
+- footer fuera de card
+
+`hospitality_ops_habitaciones`
+- mismo patron tabla core
+- alta inline con `open_create=1`
+- filtros por propiedad, estado y tipo
+
+`hospitality_ops_calendario`
+- hero corto
+- filtros arriba por propiedad, estado y rango
+- calendario como pieza principal
+- click en celda libre abre slideover
+- click en reserva abre slideover de detalle
+
+`hospitality_ops_llegadas_salidas`
+- vista orientada a operacion del dia
+- tres bloques minimos:
+  - llegadas hoy
+  - salidas hoy
+  - estancias activas
+
+`hospitality_ops_dashboard`
+- KPIs cortos y accionables
+- no un dashboard decorativo
+- minimos:
+  - ocupacion hoy
+  - llegadas hoy
+  - salidas hoy
+  - unidades bloqueadas
+  - pendientes de check-in
+
+
+22) Orden recomendado de implementacion real
+
+Sprint 1
+- `manifest.json`
+- SQL install/uninstall
+- `lib.php`
+- vista `Habitaciones`
+- vista `Estancias`
+- acciones create/update de propiedades, unidades y reservas
+
+Sprint 2
+- vista `Calendario`
+- `calendar_feed`
+- slideover create/edit
+- validacion fuerte de solapes
+
+Sprint 3
+- vista `Llegadas y salidas`
+- dashboard operativo
+- bloqueos operativos
+
+Sprint 4
+- preparar columnas y estructura futura para accesos
+- dejar hueco limpio para TTLock sin implementarlo aun
+
+Sprint 5
+- vista `Accesos`
+- alta manual de dispositivo por unidad
+- emision manual de PIN/credencial por estancia
+- expiracion/revocacion manual
+- bitacora tecnica de eventos de acceso
+
+Sprint 6
+- adaptador `TTLock`
+- sincronizacion de dispositivo por `external_device_id`
+- alta/revocacion remota de PIN o credencial
+- trazabilidad de request/response en `res_access_logs`
+- politicas de reintento y resincronizacion
+
+Sprint 7
+- descubrimiento/import de locks TTLock
+- mapeo asistido lock -> unidad
+- auditoria remota mas rica
+- resincronizacion por rango o estado
+- evaluacion de webhooks/eventos push si TTLock los permite
+
+Sprint 8
+- resincronizacion masiva por propiedad o proveedor
+- conciliacion de credenciales remotas ya existentes
+- import de registros de apertura hacia dashboard operativo
+- politicas de discrepancias local/remoto
+
+Sprint 9
+- guia de acceso por unidad
+- plantillas HTML por evento
+- render de variables access journey
+- envio manual por reserva
+
+Sprint 10
+- autoenvio `booking_confirmed`
+- autoenvio `checkin_ready`
+- procesado manual `pre_arrival_24h`
+- preview rica de asunto/texto/html
+
+Incidencia real cerrada durante esta fase
+- la activacion MySQL del modulo fallaba por un seed SQL defectuoso en `res_unit_types`
+- causa: subconsulta derivada sin alias de columnas en `install.mysql.sql`
+- correccion: inserts idempotentes individuales por `code`
+
+
+23) Decision recomendada ahora mismo
+
+Si hay que arrancar ya sin perder tiempo:
+
+1. usar slug `hospitality_ops`
+2. implementar Fase 1 con prefijo de tablas `res_`
+3. tratar reserva y estancia como la misma entidad en la primera version
+4. dejar `res_stays` fuera hasta que aparezca una necesidad real
+5. dejar accesos como estructura futura, no como feature inmediata
+
+Eso da velocidad sin hipotecar la arquitectura.
+
+
+24) Estado actual ya valido tras la cuarta pasada
+
+Ya existe una base suficiente para considerar el MVP hotelero arrancado:
+
+- propiedades y unidades
+- estancias manuales
+- bloqueos
+- calendario operativo
+- llegadas y salidas
+- limpieza ligera
+- check-in/check-out reales
+- base de accesos desacoplada del proveedor
+
+Lo correcto ahora no es saltar directo a Booking/Airbnb ni a `TTLock`.
+Lo correcto es cerrar primero una capa staff manual de accesos:
+
+1. registrar que unidad tiene cerradura/dispositivo
+2. crear PIN o credencial ligada a una reserva
+3. definir `valid_from` y `valid_until`
+4. revocar/expirar credencial desde staff
+5. guardar trazabilidad tecnica minima
+
+Con eso, despues el adaptador `TTLock` solo tendra que sincronizar contra un modelo ya estable.
+
+
+25) Estado actual tras cron unificado
+
+`hospitality_ops` ya no necesita cron propio.
+
+Se integra sobre el mismo entrypoint operativo del CRM:
+
+- `php bin/cron_entry.php`
+
+El modulo expone internamente:
+
+- `hos_run_scheduled_jobs(PDO $pdo, ?string $now = null): array`
+
+Y el core agrega su resultado dentro del JSON final bajo:
+
+- `hospitality_ops`
+
+Flags operativas actuales:
+
+- `HOSPITALITY_OPS_CRON_ENABLED=1`
+- `HOSPITALITY_OPS_MESSAGE_AUTOMATION_ENABLED=1`
+- `HOSPITALITY_OPS_TTLOCK_BULK_SYNC_ENABLED=0`
+
+Jobs batch actuales:
+
+- automatizacion de mensajes `pre_arrival_24h`
+- sync ligera TTLock opcional para dispositivos ya mapeados
+
+Decision correcta en esta fase:
+
+1. no abrir un cron paralelo del modulo
+2. reutilizar el cron unificado del CRM
+3. dejar la observabilidad del batch en la misma salida JSON del core
+4. usar flags para activar sync remota solo cuando el negocio lo necesite
+
+
+26) Siguiente capa ya util: auditoria TTLock
+
+La vista `Accesos` ya puede exponer una auditoria bajo demanda por dispositivo `ttlock` sin crear mas tablas.
+
+Debe resolver cuatro preguntas reales:
+
+1. cuantas credenciales activas tengo localmente
+2. cuantas credenciales activas existen realmente en remoto
+3. cuales estan desalineadas
+4. cuando fue el ultimo sync o conciliacion util
+
+Descuadres minimos a mostrar:
+
+- local activa con `external_credential_id` pero sin remoto
+- remota activa sin fila local
+- local activa sin `external_credential_id`
+- fallos recientes de sync/provision/revocacion/conciliacion
+
+Decision correcta:
+
+- no persistir una nueva tabla de auditoria todavia
+- reutilizar `res_access_logs` + `res_access_credentials`
+- leer remoto bajo demanda solo para dispositivos `ttlock`
+
+
+27) Remediacion minima correcta desde auditoria
+
+Una auditoria sin accion se queda corta.
+
+La siguiente capa correcta es:
+
+1. boton `Sync`
+2. boton `Conciliar`
+3. boton `Reparar`
+
+`Reparar` no debe inventar magia.
+Debe hacer solo esto:
+
+- sincronizar registros remotos
+- conciliar credenciales remotas hacia local
+- recalcular auditoria
+- devolver sugerencias claras si siguen quedando descuadres
+
+Eso da un flujo operativo defendible sin entrar aun en correcciones destructivas.
+
+
+28) Correccion fina por credencial
+
+Tras reparar por dispositivo, el siguiente nivel correcto es la credencial individual.
+
+Casos reales:
+
+1. existe fila local `ttlock` pero sin `external_credential_id`
+2. existe `external_credential_id` pero el remoto ya no existe
+3. existe remoto y local, pero quiero resincronizar campos concretos
+
+La correccion minima defendible:
+
+- si falta `external_credential_id`, intentar match por:
+  - `code_value`,
+  - etiqueta + ventana,
+  - etiqueta unica
+- si el remoto existe, resincronizar
+- si ya no existe y la credencial seguia activa, degradarla a `expired`
+
+
+29) Cierre correcto con comunicaciones
+
+Reparar una credencial sin enlazarlo con el email enviado deja el flujo a medias.
+
+La siguiente capa correcta es:
+
+1. guardar snapshot del acceso enviado en cada delivery
+2. comparar ese snapshot con el acceso vigente real
+3. marcar el delivery si el PIN quedó desfasado
+4. permitir reenvío usando la misma plantilla
+
+Snapshot mínimo suficiente:
+
+- `access_credential_id`
+- hash del PIN/código
+- últimos 4 del PIN para trazabilidad visual sin exponerlo entero
+
+
+30) Regla automática correcta tras reparar acceso
+
+Una vez que ya sabemos que el delivery quedó desfasado, la siguiente automatización útil es muy concreta:
+
+1. si la reserva está cerca de la llegada, reenviar o avisar solo entonces
+2. si ya está en `checked_in`, avisar también
+3. si está demasiado lejos, no molestar todavía
+
+Flags mínimas defendibles:
+
+- `HOSPITALITY_OPS_ACCESS_CHANGE_AUTOSEND_ENABLED=1`
+- `HOSPITALITY_OPS_ACCESS_CHANGE_AUTOSEND_HOURS=24`
+
+
+31) Cuando no se puede autoenviar, hay que hacerlo visible
+
+No basta con intentar autoenviar.
+Hay que hacer visible cuándo no se pudo.
+
+Motivos operativos mínimos:
+
+- falta plantilla `access_changed`
+- está fuera del umbral
+- autoenvío desactivado
+
+Sitios naturales donde mostrarlo:
+
+1. `Dashboard`
+2. `Llegadas y salidas`
+
+
+32) Siguiente paso lógico: drill-down por propiedad
+
+Cuando ya hay alertas visibles, lo correcto es dejar al staff enfocarlas:
+
+1. filtrar por propiedad
+2. filtrar por motivo
+3. ver agrupación por propiedad antes de bajar al detalle
+
+
+33) Volver al centro del módulo: PMS operativo con CRM y cobros
+
+El módulo no puede desviarse a ser solo una consola domótica.
+
+La jerarquía correcta del MVP queda así:
+
+1. propiedades y unidades
+2. calendario y estancias
+3. vínculo con clientes/leads del CRM
+4. cobros y enlaces de pago
+5. accesos manuales o smart
+6. domótica como capa activable
+
+Decisión correcta:
+
+- la domótica complementa la estancia,
+- no reemplaza la reserva,
+- no manda sobre calendario, cobro o cliente.
+
+
+34) Implementación mínima correcta de CRM dentro de reservas
+
+La reserva debe poder vivir en tres modos:
+
+1. huésped manual sin CRM
+2. reserva vinculada a `clients`
+3. reserva vinculada a `prospects`
+
+Regla defendible:
+
+- si se vincula cliente, anular prospecto,
+- si no hay vínculo, la reserva sigue operativa con datos manuales del huésped.
+
+
+35) Implementación mínima correcta de cobros por enlace
+
+Antes de pasarela compleja, lo correcto es soportar dos tipos:
+
+1. `manual_url`
+2. `core_checkout`
+
+Con eso el staff ya puede:
+
+- pegar un enlace externo,
+- o reutilizar `Payments Core`,
+- sin bloquear la reserva si el motor de pagos está apagado.
+
+Tabla mínima suficiente:
+
+- `res_payment_links`
+- un enlace pertenece a una reserva
+- guarda importe, moneda, estado, referencia y URL final
+
+
+36) Superficie inicial correcta
+
+La primera vista que debe unificar esto es `Estancias`.
+
+Debe permitir:
+
+1. crear o editar reserva
+2. vincular cliente o lead
+3. crear enlace de pago
+4. ver estado rápido del enlace
+5. mantener el resto del PMS manual operativo
+
+
+37) Siguiente superficie correcta: `Cobros`
+
+Una vez que `Estancias` ya crea enlaces, falta una bandeja propia.
+
+Debe servir para:
+
+1. filtrar por propiedad
+2. filtrar por estado
+3. ver importe pendiente
+4. ver si el checkout del core existe
+5. abrir el link sin entrar a la reserva
+
+No hace falta una contabilidad completa todavía.
+Sí hace falta visibilidad operativa para el staff.
+
+
+38) Conciliación mínima correcta de cobros
+
+Una vez que existe `res_payment_links`, el PMS no puede vivir aislado del core de pagos.
+
+La conciliación mínima defendible es:
+
+1. leer `payment_orders.status`
+2. leer el último `payment_attempts.external_checkout_url`
+3. actualizar el estado local del link
+4. completar `payment_url` si el checkout real lo devolvió el core
+
+Eso debe correr:
+
+- en cron unificado,
+- y bajo demanda desde `Cobros`.
+
+
+39) Recordatorio de pago correcto antes del check-in
+
+No vale mandar recordatorios a todo el mundo.
+
+La regla mínima correcta es:
+
+1. reserva a 24h de la llegada
+2. saldo pendiente o pago parcial
+3. enlace de pago existente
+4. no estar ya pagado
+
+Evento recomendado:
+
+- `payment_reminder_24h`
+
+Tokens mínimos:
+
+- `{payment_url}`
+- `{payment_amount}`
+- `{payment_currency}`
+- `{payment_status}`

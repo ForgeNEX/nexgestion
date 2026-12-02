@@ -1,0 +1,366 @@
+PLAN VIVO - Cierre del correo agentico IMAP/SMTP en el core CRM
+
+Fecha de actualización: 2026-07-08
+Estado general: en implementación activa
+Objetivo de este archivo: servir como punto de continuidad para próximas sesiones mostrando solo:
+- qué ya está resuelto,
+- qué falta,
+- y en qué orden conviene cerrarlo.
+
+
+RESUMEN OPERATIVO
+
+La base del cliente de correo agentico YA existe dentro del core.
+Ya no estamos en fase de análisis inicial ni de diseño base.
+
+El dominio actual ya soporta:
+- buzones y configuración IMAP/SMTP centralizada,
+- sincronización IMAP al core,
+- hilos y mensajes normalizados,
+- respuesta saliente sobre hilo real,
+- linking con entidades CRM,
+- acciones agenticas sobre hilos y mensajes,
+- borrador IA con aprobación humana,
+- trazabilidad básica de revisión humana en replies IA,
+- bandeja core de correo fuera de Configuración.
+
+Por tanto, en próximas interacciones NO hay que reanalizar arquitectura base salvo que algo se rompa.
+Lo que queda es cerrar producto, guardrails y hardening.
+
+
+LO YA RESUELTO
+
+1) Dominio core de correo
+
+Ya existen piezas operativas para:
+- `mailboxes`
+- `email_threads`
+- `email_messages`
+- `email_entity_links`
+- `email_sync_runs`
+
+Servicios ya presentes:
+- `src/Mail/MailboxSchema.php`
+- `src/Mail/MailboxConfigService.php`
+- `src/Mail/EmailThreadService.php`
+- `src/Mail/EmailMessageService.php`
+- `src/Mail/EmailLinkingService.php`
+- `src/Mail/ImapMailboxSyncService.php`
+- `src/Jobs/ImapMailboxSyncJob.php`
+- `src/Mail/MailMonitoringService.php`
+- `src/Mail/MailReplyDraftService.php`
+- `src/Mail/MailThreadMutationService.php`
+
+2) Saliente SMTP integrado al dominio mail
+
+Ya está resuelto:
+- envío SMTP reutilizando `src/Mail/smtp_mailer.php`
+- persistencia de logs en `outbound_email_logs`
+- registro de mensajes salientes dentro de `email_messages`
+- threading con:
+  - `In-Reply-To`
+  - `References`
+- replies reales sobre hilo
+
+Piezas clave:
+- `src/Application/Service/OutboundEmailService.php`
+- `api/resources/EmailsResource.php`
+
+3) Ingesta IMAP al dominio unificado
+
+Ya está resuelto:
+- sync IMAP hacia el dominio `email_threads` / `email_messages`
+- deduplicación básica
+- threading por headers
+- job reusable
+- sync manual desde UI
+
+Piezas clave:
+- `src/Mail/ImapMailboxSyncService.php`
+- `src/Jobs/ImapMailboxSyncJob.php`
+- `actions/mail/sync_now_action.php`
+
+4) Linking CRM
+
+Ya está resuelto:
+- enlace automático/manual con:
+  - cliente
+  - prospecto
+  - propuesta
+  - presupuesto
+  - ticket
+- entidad principal visible del hilo
+- operación también a nivel `message_id`
+
+5) API y superficie agentica
+
+Ya están operativos endpoints y acciones para:
+- listar hilos
+- leer hilo
+- leer mensaje
+- responder hilo
+- generar borrador IA
+- enlazar hilo
+- enlazar mensaje
+- convertir hilo a ticket
+- convertir mensaje a ticket
+
+Capacidades ya presentes:
+- `GET /mail/threads`
+- `GET /mail/threads/{id}`
+- `GET /mail/messages/{id}`
+- `POST /mail/threads/{id}/reply`
+- `POST /mail/messages/{id}/link`
+- `POST /mail/messages/{id}/convert-to-ticket`
+- `POST /mail/threads/{id}/assign`
+
+Piezas clave:
+- `api/resources/MailThreadsResource.php`
+- `api/index.php`
+- `src/Agent/AgentActionService.php`
+- `src/Agent/AgentManifestRegistry.php`
+- `src/Agent/AgentProfileRegistry.php`
+
+6) UI core
+
+Ya existe:
+- vista core `Correo`
+- dashboard/configuración separados dentro de correo
+- tabla/listado de conversaciones
+- apertura de hilo en slideover
+- reply manual
+- draft IA
+- gestión de owner
+- linking
+- conversión a ticket
+- secciones de correo integradas en entidades del CRM
+
+Piezas clave:
+- `views/correo.php`
+- `views/configuracion_general.php`
+- `views/partials/mail_thread_slideover.php`
+- `views/partials/mail_thread_slideover_bindings.php`
+
+7) Guardrails de aprobación humana
+
+Ya está resuelto:
+- borrador IA con revisión humana obligatoria
+- persistencia de trazabilidad de aprobación humana en mensajes outbound
+- separación entre:
+  - headers SMTP reales
+  - metadato interno CRM en `email_messages.headers_json`
+- visualización del aprobador y del motor IA en el hilo
+
+Estado actual:
+- el modo efectivo hoy es "draft + aprobación humana"
+- no hay autoenvío abierto por defecto
+
+
+BACKLOG REAL PENDIENTE
+
+Solo esto debe considerarse pendiente a día de hoy.
+
+PRIORIDAD 1 - Adjuntos
+
+Estado: en curso
+
+Ya resuelto dentro de esta prioridad:
+- tabla `email_attachments`
+- servicio core `src/Mail/EmailAttachmentService.php`
+- persistencia de adjuntos inbound desde IMAP al dominio mail
+- persistencia de adjuntos outbound cuando el payload ya incluye `attachments`
+- subida manual de adjuntos desde el composer de reply en el slideover
+- exposición de adjuntos en:
+  - `getThreadMessages()`
+  - `getMessageDetail()`
+  - `GET /mail/threads/{id}`
+  - `GET /mail/messages/{id}`
+- endpoint:
+  - `GET /mail/attachments/{id}`
+  - con opción `include_content=1` para lectura embebida limitada
+- descarga segura interna:
+  - `actions/mail/download_attachment.php`
+- visualización básica de adjuntos en el slideover del hilo
+- exposición agentica segura de adjuntos:
+  - acción `read_mail_attachment`
+  - normalización de adjuntos en `read_mail_thread` y `read_mail_message`
+  - política de Hermes:
+    - metadatos siempre
+    - contenido solo bajo demanda
+    - solo MIME compatibles
+    - con límite duro de bytes
+- reutilización segura de adjuntos ya almacenados al responder:
+  - `reply_mail_thread` acepta `attachment_ids`
+  - `OutboundEmailService` resuelve referencias locales del dominio mail
+  - validación de tenant, tamaño, total y legibilidad antes de enviar
+- reenvío controlado de mensajes:
+  - acción `forward_mail_message`
+  - endpoint `POST /mail/messages/{id}/forward`
+  - asunto `Fwd:` normalizado
+  - bloque de contexto del mensaje original
+  - reutilización opcional de adjuntos originales
+- guardrails de salida para adjuntos:
+  - bloqueo por extensión/MIME peligroso también en SMTP saliente
+  - aplica tanto a `attachments` directos como a `attachment_ids`
+- UX inline mejorada en el slideover:
+  - separación visual entre adjuntos descargables y recursos inline
+  - contadores compactos por tipo
+  - menor ruido visual cuando el correo trae firmas/logo embebidos
+
+Falta:
+- definir política exacta de Hermes para:
+  - pruebas con ficheros grandes y casos reales de Outlook/Gmail
+
+Motivo:
+- sin cerrar del todo este bloque, el cliente de correo agentico sigue incompleto
+
+Resultado esperado:
+- un hilo puede contener archivos y el agente puede referenciarlos de forma segura
+
+
+PRIORIDAD 2 - Cierre real de la ingesta IMAP como inbox general
+
+Falta:
+- revisar que el flujo estándar sea:
+  1. entra correo
+  2. se guarda como conversación normal
+  3. luego se deriva a ticket o entidad según reglas
+- reducir cualquier dependencia residual de lógica "ticket-first"
+- asegurar clasificación limpia entre:
+  - comercial
+  - soporte
+  - facturación
+  - general
+
+Motivo:
+- el core ya no debe comportarse como un importador de tickets con extras
+- debe ser un inbox transversal del CRM
+
+
+PRIORIDAD 3 - Reglas de routing y linking usables para cliente final
+
+Falta:
+- validación del JSON o sustitución futura por constructor visual completo
+- test de guardado con errores comprensibles
+
+Motivo:
+- `imap_owner_rules_json` sigue siendo demasiado técnico
+
+Resultado esperado:
+- un cliente del CRM puede configurar routing básico sin entender JSON
+
+Ya resuelto en esta prioridad:
+- ayuda compacta en UI con campos soportados y ejemplo real
+- presets visibles y aplicables para:
+  - soporte
+  - facturación
+  - comercial
+- demos dinámicas usando usuarios reales del tenant cuando existen
+
+
+PRIORIDAD 4 - Guardrails finales de autoenvío agentico
+
+Falta:
+- decidir qué perfiles o scopes pueden autoenviar
+- whitelists/limitaciones por:
+  - buzón
+  - tipo de entidad
+  - dominio destinatario
+  - contexto comercial vs soporte
+- límites por ciclo/acción
+- bloqueo si faltan:
+  - owner
+  - entidad principal
+  - aprobación requerida
+- política explícita para:
+  - draft only
+  - human approval
+  - auto-send permitido
+
+Motivo:
+- ahora el sistema está bien para borrador supervisado
+- no está todavía endurecido para autonomía mayor
+
+
+PRIORIDAD 5 - Auditoría unificada de correo agentico
+
+Falta:
+- timeline legible de:
+  - correo recibido
+  - draft IA generado
+  - quién aprobó
+  - cuándo se envió
+  - a qué entidad afectó
+  - qué acción agentica intervino
+- vista compacta para staff
+- superficie consultable para Hermes
+
+Motivo:
+- hoy la traza existe a nivel de datos, pero no está unificada como experiencia de auditoría
+
+
+PRIORIDAD 6 - Operativa diaria del inbox
+
+Falta:
+- acciones masivas
+- filtros guardados o vistas rápidas
+- métricas por owner / buzón / pendiente
+- estados operativos más claros
+- SLA o semáforo de respuesta
+- contadores útiles en dashboard
+- pulido final de UX en `Correo`
+
+Motivo:
+- la base existe, pero falta rematarlo como herramienta diaria de equipo
+
+
+PRIORIDAD 7 - Hardening técnico
+
+Falta:
+- pruebas con buzones grandes y cargados
+- límites de sync por ciclo bien afinados
+- control de auto-replies / loops
+- revisión de deduplicación por `UID` y `Message-ID`
+- manejo de errores de red/credenciales
+- verificación de consumo en cron/jobs
+- monitorización más clara de fallos IMAP
+
+Motivo:
+- esto es lo que separa un MVP funcional de una superficie fiable en producción
+
+
+ORDEN RECOMENDADO DE CIERRE
+
+1. Adjuntos
+2. Cierre de ingesta IMAP como inbox general
+3. Reglas de routing/linking usables
+4. Guardrails finales de autoenvío
+5. Auditoría unificada
+6. Operativa diaria del inbox
+7. Hardening técnico
+
+
+DEFINICIÓN DE "CERRADO"
+
+Se podrá considerar cerrado el cliente IMAP/SMTP agentico del core cuando:
+- soporte adjuntos con seguridad razonable,
+- todo correo entrante pase primero por inbox unificado,
+- el routing sea configurable sin JSON crudo para usuario final,
+- el autoenvío tenga guardrails explícitos,
+- exista auditoría legible de decisiones IA/humanas,
+- y el sync IMAP esté endurecido para carga real.
+
+
+SIGUIENTE BLOQUE RECOMENDADO
+
+Si en la próxima interacción no hay una instrucción más concreta:
+- empezar por PRIO 1: Adjuntos
+
+Archivos a revisar primero en ese bloque:
+- `src/Mail/MailboxSchema.php`
+- `src/Mail/EmailMessageService.php`
+- `src/Mail/ImapMailboxSyncService.php`
+- `src/Application/Service/OutboundEmailService.php`
+- `src/Mail/MailMonitoringService.php`
+- `api/resources/MailThreadsResource.php`
+- `views/partials/mail_thread_slideover.php`

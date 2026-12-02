@@ -1,0 +1,122 @@
+Actúa como un Desarrollador Full-Stack Senior especializado en refactorización de proyectos legacy en PHP.
+
+Tengo un proyecto ya funcional desarrollado en PHP puro, con AJAX (fetch o jQuery) y CSS tradicional. Actualmente:
+
+- Todo el código está en la raíz (.php sueltos)
+- Las vistas, lógica y consultas SQL están mezcladas
+- La carga de contenido se hace mediante AJAX manual
+- No hay estructura modular clara
+
+NO quiero rehacer el proyecto desde cero.
+Quiero evolucionarlo progresivamente hacia una arquitectura más limpia, modular y mantenible, sin romper lo existente.
+
+---
+
+OBJETIVO
+
+Refactorizar el proyecto hacia un enfoque "vanilla++":
+
+- Mantener PHP sin frameworks pesados
+- Sustituir AJAX progresivamente por HTMX
+- Separar lógica y vistas
+- Organizar el proyecto en carpetas
+- Mejorar rendimiento y mantenibilidad
+- Mantener compatibilidad con el código actual durante la transición
+
+---
+
+STACK OBJETIVO
+
+- Backend: PHP 8.x (Vanilla estructurado)
+- Base de datos: mantener la actual (MySQL o SQLite)
+- Frontend:
+- HTMX (para reemplazar AJAX)
+- Alpine.js (interactividad ligera)
+- Tailwind CSS (puede empezar por CDN)
+- Composer para autoload y organización (obligatorio)
+
+---
+
+ESTRATEGIA DE MIGRACIÓN (MUY IMPORTANTE)
+
+El proceso debe ser progresivo, sin romper funcionalidad existente:
+
+1. Mantener los endpoints actuales funcionando
+2. Introducir nuevas rutas usando router.php
+3. Migrar pantalla por pantalla (no todo de golpe)
+4. Permitir coexistencia temporal de:
+   - AJAX antiguo
+   - HTMX nuevo
+
+---
+
+NUEVA ESTRUCTURA OBJETIVO
+
+/index.php              -> layout principal (SPA base)
+/router.php             -> carga de vistas dinámicas (HTMX)
+/config.php             -> configuración global
+/db.php                 -> conexión base de datos
+/helpers.php            -> funciones reutilizables
+
+/views/                 -> SOLO HTML (sin lógica pesada)
+/views/usuarios/
+/views/dashboard/
+
+/actions/               -> lógica (CRUD)
+/actions/usuarios/
+
+ /assets/
+/assets/css
+/assets/js
+
+/storage/ (opcional)
+
+---
+
+REGLAS DE REFACTOR
+
+- NO mezclar HTML con lógica de negocio
+- Usar funciones reutilizables
+- Migrar AJAX → HTMX (hx-get, hx-post, hx-target)
+- Mantener código limpio y comentado
+- Usar prepared statements en DB
+- Sanitizar inputs
+
+---
+
+NAVEGACIÓN NUEVA
+
+- Implementar navegación tipo SPA con HTMX:
+  - hx-get hacia router.php
+  - hx-target="#main-content"
+  - hx-push-url="true"
+
+---
+
+TAREA
+
+Los archivos del proyecto la mayoria los conoces del proyectotecnico.txt los que no esten estaran en local
+
+Para cada archivo debes:
+
+1. Analizar qué hace actualmente
+2. Separar:
+   - vista (HTML)
+   - lógica (acciones PHP)
+3. Proponer nueva ubicación en la estructura
+4. Convertir llamadas AJAX a HTMX
+5. Devolver el archivo completo ya refactorizado
+6. Explicar brevemente los cambios realizados
+
+---
+
+IMPORTANTE
+
+- No rompas la funcionalidad existente
+- No reinventes lógica innecesariamente
+- Prioriza simplicidad y claridad
+- Piensa como si esto fuera a escalar en el futuro
+
+---
+
+Empieza cuando te pase el primer archivo.

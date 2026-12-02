@@ -1,0 +1,235 @@
+N8N + EXTRACCIONES: PLAN DE INTEGRACION
+
+Objetivo
+- Permitir que n8n lea registros del módulo `Extracciones` por filtros controlados.
+- Permitir, de forma opcional, marcar registros como `contactados` tras enviar emails u otras acciones.
+- Entregar al cliente un workflow demo ya preparado, donde solo tenga que cambiar:
+  - URL del tenant CRM
+  - clave de integración
+  - credenciales externas (DeepSeek, Brevo, etc.)
+
+Principios
+- No usar la API staff normal para automatizaciones externas.
+- Abrir una API específica de integraciones, habilitable por tenant.
+- Limitar capacidades por permisos, no exponer escritura libre.
+- Mantener separado:
+  - estado de revisión comercial
+  - estado de contacto automatizado
+
+Modelo de datos recomendado
+Tabla: core_extraction_records
+- contact_status VARCHAR(30) NOT NULL DEFAULT 'pending'
+  - pending
+  - contacted
+  - replied
+  - bounced
+  - do_not_contact
+- contact_channel VARCHAR(30) NOT NULL DEFAULT ''
+  - email
+  - whatsapp
+  - manual
+  - n8n
+- last_contacted_at DATETIME/TEXT NULL
+- last_contact_note TEXT NULL
+- automation_tags TEXT NULL
+- automation_owner VARCHAR(120) NOT NULL DEFAULT ''
+
+Tabla nueva: core_extraction_integration_keys
+- id
+- integration_name
+- integration_key_hash
+- is_enabled
+- can_read_records
+- can_mark_contacted
+- can_append_note
+- can_update_contact_status
+- allowed_ips
+- created_at
+- updated_at
+- last_used_at
+
+Tabla nueva: core_extraction_integration_logs
+- id
+- integration_key_id
+- action_name
+- request_ip
+- request_meta_json
+- created_at
+
+Endpoints propuestos
+Base:
+- /api/v1/integrations/extractions/...
+
+Auth
+- Header: X-Extraction-Key: {{EXTRACTION_KEY}}
+- Fase 2 opcional:
+  - X-Extraction-Timestamp
+  - X-Extraction-Signature (HMAC)
+
+1. GET /records
+Uso
+- Leer registros filtrados para automatización.
+
+Filtros admitidos
+- batch_id
+- status
+- qualification
+- priority
+- tag
+- email_state
+- contact_status
+- limit
+- order
+
+Respuesta mínima
+- ok
+- data.records[]
+  - record_id
+  - batch_id
+  - batch_name
+  - business_name
+  - address
+  - website
+  - phone_number
+  - emails
+  - quick_note
+  - tags_text
+  - qualification_status
+  - priority_level
+  - contact_status
+  - created_at
+
+2. POST /records/mark-contacted
+Uso
+- Marcar uno o varios registros como contactados tras envío correcto.
+
+Body
+- record_ids[]
+- channel
+- note
+- campaign_name
+
+Efecto
+- contact_status = contacted
+- contact_channel = email|whatsapp|n8n
+- last_contacted_at = now
+- last_contact_note = texto
+
+3. POST /records/update-contact-status
+Uso
+- Marcar replied, bounced, do_not_contact, etc.
+
+Body
+- record_id
+- contact_status
+- channel
+- note
+
+4. GET /export/n8n
+Uso
+- Respuesta optimizada para nodos HTTP Request de n8n.
+- Misma lectura que /records pero con payload simplificado y estable.
+
+Respuesta sugerida
+- ok
+- data.items[]
+  - id
+  - email
+  - business_name
+  - website
+  - phone
+  - address
+  - batch_name
+  - query_text
+  - rating
+  - note
+  - tags
+  - qualification
+  - priority
+
+Permisos de la integración
+- Leer extracciones
+- Marcar contactado
+- Añadir nota automática
+- Actualizar estado de contacto
+
+UI CRM recomendada
+Ubicación
+- Configuración > Automatizaciones > n8n / Extracciones
+
+Controles
+- Activar integración
+- Generar clave
+- Rotar clave
+- Copiar URL base
+- Permisos por checkboxes
+- IP allowlist opcional
+- Descargar workflow demo
+- Copiar workflow demo al portapapeles
+
+Workflow demo base
+Objetivo del demo
+- Obtener extracciones con email y no contactadas
+- Analizar con DeepSeek
+- Redactar email
+- Enviar por Brevo
+- Marcar como contactado en el CRM
+
+Lógica objetivo
+1. Trigger manual o cron
+2. GET al CRM:
+   - solo registros con email
+   - contact_status=pending
+   - qualification in [interesante, prioritario, listo_lead]
+3. Split in Batches
+4. DeepSeek Analyst
+5. DeepSeek Email Writer
+6. Parse JSON Email
+7. Enviar Email (Brevo)
+8. POST mark-contacted al CRM
+9. loop siguiente registro
+
+Diferencias con el ejemplo legacy
+- Sin MySQL directo
+- Sin borrar leads
+- Sin tabla `leads_contactados`
+- El CRM es la fuente de verdad
+- El estado de contacto se marca vía API
+
+Convenciones del workflow demo
+Placeholders
+- {{CRM_BASE_URL}}
+- {{EXTRACTION_KEY}}
+- {{DEEPSEEK_MODEL}}
+- {{BREVO_SENDER}}
+- {{CAMPAIGN_NAME}}
+
+Filtros recomendados por defecto en el demo
+- email_state=has_email
+- contact_status=pending
+- qualification=interesante
+- limit=10
+
+Roadmap sugerido
+Fase 1
+- columnas de contacto en extracciones
+- endpoints de lectura y mark-contacted
+- key habilitable por tenant
+
+Fase 2
+- workflow demo descargable/generable
+- UI de configuración
+- audit log básico
+
+Fase 3
+- firma HMAC
+- IP allowlist
+- plantillas múltiples por canal/campaña
+
+Entrega al cliente
+- workflow demo importable en n8n
+- guía corta:
+  - pegar JSON
+  - configurar 3 credenciales
+  - cambiar URL y clave
+  - activar cron

@@ -1,0 +1,608 @@
+# Documento Técnico de Módulos Desinstalables - NEXGestión
+
+## 1. Alcance y propósito
+- Este documento contiene exclusivamente la arquitectura y estado de los módulos opcionales/desinstalables.
+- El núcleo CRM y su estado general se documentan en `PROMPTS/proyectotecnico.txt`.
+- Regla operativa: los módulos opcionales se trabajan como capacidades desacopladas del core, con contrato estable de instalación, activación, desactivación y desinstalación.
+
+Actualizacion 2026-04-29:
+- Sin cambios estructurales en modulos opcionales.
+- Los cambios de la sesion son de `crm_core` (prospectos/tareas/router interno), sin impacto obligatorio en manifiestos externos.
+
+Actualizacion 2026-05-10:
+- `horeca` cambia a arquitectura multi-carta:
+  - nueva entidad de carta (slug + ajustes propios),
+  - categorias y platos ligados a `menu_id`,
+  - endpoint publico de carta por `?carta=<slug>`.
+- Se formaliza sincronizacion runtime de exposiciones publicas por CLI:
+  - `bin/sync_module_registry.php` debe ejecutarse en deploy/update para alinear manifiestos y alias.
+
+## 2. Arquitectura modular (core + extensiones)
+### 2.1 Componentes principales
+- `src/Modulos/GestorModulos.php`
+  - Descubre manifiestos (`modules/*/manifest.json`).
+  - Sincroniza registro en tabla `modules`.
+  - Resuelve vistas disponibles por estado (`installed`, `enabled`) y permisos de grupo.
+  - Resuelve acciones declarativas (`actions[]`) por vista+acción.
+  - Resuelve montajes declarativos (`mounts[]`) por `point`.
+  - Ejecuta scripts SQL de instalación/desinstalación por driver.
+- `views/modulos.php`
+  - Consola administrativa de módulos.
+  - Operaciones: instalar, activar/desactivar, desinstalar, ajustar acceso/permiso por grupo.
+- `actions/modulos/*`
+  - `toggle.php`, `toggle_access.php`, `toggle_permission.php`, `install.php`, `uninstall.php`.
+- `router.php`
+  - Contrato HTMX para acciones del módulo `modulos`.
+  - Revalida permisos antes de ejecutar acciones.
+- `views/sidebar_menu.php`, `views/configuracion.php`, `views/dashboard.php`, `views/clientes.php`
+  - Puntos de montaje activos del runtime (`sidebar.main`, `admin.settings.modules`, `dashboard.widgets`, `client.profile.panels`).
+
+### 2.1.1 Brecha actual vs objetivo portable
+- Estado actual:
+  - `fichador` ya opera como módulo portable: vistas, acciones y scripts DB viven en `modules/fichador/`.
+  - `router.php` usa dispatcher genérico para acciones declaradas en manifiestos de módulos externos.
+- Objetivo target:
+  - todo módulo externo vive solo en `modules/<slug>/`.
+  - el core no contiene `if` por slug concreto.
+  - copiar carpeta del módulo + instalar desde UI es suficiente para operar.
+
+### 2.2 Estados de módulo
+- `installed`
+  - `0`: módulo no instalado (sin navegación ni permisos efectivos para vistas del módulo).
+  - `1`: módulo instalado (listo para activación/desactivación).
+- `enabled`
+  - `0`: instalado pero inactivo.
+  - `1`: instalado y activo.
+- `is_core`
+  - `1`: módulo núcleo no desinstalable.
+  - `0`: módulo externo desinstalable.
+
+### 2.3 Ciclo de vida soportado
+1. Copiar módulo externo en `modules/<slug>/`.
+2. `GestorModulos` detecta manifiesto y registra metadatos.
+3. Instalar:
+   - ejecuta SQL `install_*` si existe,
+   - marca `installed=1`,
+   - puede activar (`enabled=1`) en el mismo paso.
+4. Desactivar:
+   - mantiene datos y permisos configurados, pero oculta navegación funcional.
+5. Desinstalar:
+   - opcionalmente ejecuta SQL `uninstall_*`,
+   - marca `installed=0` y `enabled=0`,
+   - limpia accesos/permisos de grupo del módulo.
+
+### 2.4 Arquitectura objetivo (plugin portable real)
+- Cada módulo externo debe incluir:
+  - `manifest.json`
+  - `views/`
+  - `actions/`
+  - `db/`
+  - opcional `bootstrap.php`.
+- El core actúa como runtime:
+  - descubre módulos,
+  - valida contrato,
+  - sincroniza permisos,
+  - despacha vistas/acciones de forma genérica.
+- Principio: ningún comportamiento funcional de un módulo externo reside en rutas del core fuera de `GestorModulos` y del dispatcher genérico.
+
+## 3. Contrato de manifiesto externo
+Archivo: `modules/<slug>/manifest.json`
+
+Campos clave:
+- `slug`, `name`, `description`, `version`, `enabled_by_default`.
+- `views[]`:
+  - `id`, `title`, `file`, `menu`, `order`, `permissions[]`.
+- `actions[]`:
+  - `id`, `view`, `file`, `permission`, `methods[]`.
+- `mounts[]`:
+  - `id`, `point`, `file`, `title`, `order`, `permission`, opcionales (`tab_id`, `widget_id`, `size`).
+- `automation_nodes[]` (opcional):
+  - nodos para `Automatizar` (builder visual core),
+  - cada nodo define `key`, `type` (`trigger|condition|action`), `title`, `tags[]` opcional, `defaults` opcional.
+- Scripts opcionales:
+  - `install_sql_mysql`
+  - `install_sql_sqlite`
+  - `uninstall_sql_mysql`
+  - `uninstall_sql_sqlite`
+  - fallback: `install_sql`, `uninstall_sql`.
+
+Validaciones relevantes:
+- `view.id` con regex `^[a-z_]+$`.
+- Resolución de rutas de vistas/scripts restringida al directorio del módulo (evita path traversal).
+- `actions.id` con regex `^[a-z0-9_]+$`.
+- `mounts.id` con regex `^[a-z0-9_]+$`.
+- `mounts.point` normalizado tipo `zona.subzona`.
+- `automation_nodes.key` único por módulo y tipo válido (`trigger|condition|action`).
+
+## 3.1 Contrato propuesto `manifest v2`
+Objetivo: soportar módulos 100% portables, con vistas y acciones declarativas.
+
+Ejemplo:
+```json
+{
+  "manifest_version": 2,
+  "slug": "fichador",
+  "name": "Fichador",
+  "description": "Control horario modular",
+  "version": "0.2.0",
+  "crm_version_min": "0.1.0",
+  "enabled_by_default": false,
+  "permissions": [
+    "fichador_panel.ver",
+    "fichador_panel.fichar",
+    "fichador_admin.ver",
+    "fichador_admin.gestionar"
+  ],
+  "views": [
+    {
+      "id": "fichador_panel",
+      "title": "Fichador",
+      "file": "panel.php",
+      "menu": true,
+      "order": 205,
+      "permissions": ["ver", "fichar"]
+    },
+    {
+      "id": "fichador_admin",
+      "title": "Fichador · Admin",
+      "file": "admin.php",
+      "menu": false,
+      "order": 206,
+      "permissions": ["ver", "gestionar"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "clock",
+      "view": "fichador_panel",
+      "file": "clock.php",
+      "permission": "fichador_panel.fichar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "save_settings",
+      "view": "fichador_admin",
+      "file": "save_settings.php",
+      "permission": "fichador_admin.gestionar",
+      "methods": ["POST"]
+    }
+  ],
+  "install": {
+    "mysql": "db/install.mysql.sql",
+    "sqlite": "db/install.sqlite.sql",
+    "fallback": "db/install.sql"
+  },
+  "uninstall": {
+    "mysql": "db/uninstall.mysql.sql",
+    "sqlite": "db/uninstall.sqlite.sql",
+    "fallback": "db/uninstall.sql"
+  }
+}
+```
+
+Campos nuevos clave de `v2`:
+- `manifest_version`: control de compatibilidad de contrato.
+- `crm_version_min`: bloqueo preventivo por versión mínima de core.
+- `permissions`: declaración explícita de permisos a sembrar.
+- `actions[]`: mapa declarativo de acciones ejecutables por router genérico.
+- `install` / `uninstall` por objeto: evita proliferación de claves sueltas y simplifica parsing.
+
+Reglas de validación recomendadas:
+- `slug`: `^[a-z0-9_]+$`.
+- `actions.id`: `^[a-z0-9_]+$`.
+- `methods`: subconjunto de `GET|POST|PUT|PATCH|DELETE`.
+- `actions.file` y `views.file` confinados al directorio del módulo.
+- `permission` de acción debe existir en `permissions`.
+
+## 3.2 Estructura objetivo de módulo v2
+```text
+modules/<slug>/
+├── manifest.json
+├── bootstrap.php                     [opcional]
+├── views/
+│   └── *.php
+├── actions/
+│   └── *.php
+└── db/
+    ├── install.mysql.sql
+    ├── uninstall.mysql.sql
+    ├── install.sqlite.sql
+    └── uninstall.sqlite.sql
+```
+
+## 4. Contratos externos / URLs inamovibles (módulos)
+- `router.php?view=modulos&action=install`
+- `router.php?view=modulos&action=uninstall`
+- `router.php?view=modulos&action=toggle`
+- `router.php?view=modulos&action=toggle_access`
+- `router.php?view=modulos&action=toggle_permission`
+
+Contratos del módulo Fichador:
+- `router.php?view=fichador_panel&action=clock`
+- `router.php?view=fichador_panel&action=create_absence`
+- `router.php?view=fichador_admin&action=save_settings`
+- `router.php?view=fichador_admin&action=review_absence`
+
+Contratos del módulo Servicios Recurrentes:
+- `router.php?view=servicios_panel&action=create_service`
+- `router.php?view=servicios_panel&action=renew_service`
+- `router.php?view=servicios_admin&action=save_settings`
+- `router.php?view=servicios_admin&action=save_category`
+- `router.php?view=servicios_admin&action=delete_category`
+
+## 4.1 Dispatcher genérico propuesto (router)
+Objetivo: eliminar ramas hardcodeadas por módulo en `router.php`.
+
+Flujo propuesto:
+1. Resolver `view` solicitado con `GestorModulos::obtenerVista(view, groupId)`.
+2. Verificar:
+   - sesión válida,
+   - módulo instalado y habilitado,
+   - acceso de grupo al módulo,
+   - permiso `<view>.ver` para render.
+3. Si hay `action`:
+   - resolver acción declarada en manifest (`actions[]`) por `(view, action)`,
+   - validar método HTTP permitido,
+   - validar permiso de acción,
+   - incluir archivo desde `modules/<slug>/actions/<file>`.
+4. Inyectar resultado en contexto de vista (`$module_action_result`) y renderizar la vista correspondiente.
+
+Firma sugerida en `GestorModulos`:
+- `obtenerAccion(string $viewId, string $actionId): ?array`
+- `ejecutarAccionModulo(array $actionMeta, array $context): array`
+
+Ventajas:
+- Portabilidad real.
+- Menor deuda de `router.php`.
+- Nuevos módulos sin tocar core.
+
+## 5. Módulo opcional actual: Fichador
+### 5.1 Estructura de archivos
+```text
+modules/fichador/
+├── manifest.json
+├── actions/
+│   ├── _schema.php
+│   ├── clock.php
+│   ├── create_absence.php
+│   ├── review_absence.php
+│   └── save_settings.php
+├── views/
+│   ├── panel.php
+│   └── admin.php
+└── db/
+    ├── install.mysql.sql
+    ├── uninstall.mysql.sql
+    ├── install.sqlite.sql
+    └── uninstall.sqlite.sql
+```
+
+## Actualizacion 2026-05-04 (escuela_natacion)
+- Se incorpora modulo externo nuevo: `escuela_natacion`.
+- Estado inicial:
+  - maqueta visual de vistas base,
+  - sin migraciones de datos ejecutadas aun,
+  - sin acciones POST propias aun.
+- Vistas declaradas en manifiesto:
+  - `natacion_alumnos` (menu)
+  - `natacion_pool_tetris` (menu)
+  - `natacion_lista_espera` (menu)
+  - `natacion_finanzas` (menu)
+- Decision de arquitectura:
+  - no se expone dashboard interno del modulo,
+  - widgets del dominio se integraran en dashboard core via mounts.
+- Regla de implementacion futura (acordada):
+  - profesor reutiliza `users` core,
+  - cliente pagador reutiliza `clients` core,
+  - agenda `Pool Tetris` reutiliza calendario core global (drag/drop/semana/dia/hora).
+
+### 5.2 Vistas y permisos
+- `fichador_panel`
+  - finalidad: operación diaria de fichaje.
+  - permisos principales: `fichador_panel.ver`, `fichador_panel.fichar`.
+- `fichador_admin`
+  - finalidad: administración de configuración horaria y gestión de ausencias.
+  - permisos principales: `fichador_admin.ver`, `fichador_admin.gestionar`.
+
+### 5.3 Flujos funcionales
+- Fichaje entrada/salida:
+  - usuario autenticado.
+  - captura de geolocalización vía navegador.
+  - validación según política `geolocation_required`.
+  - persistencia en `time_clock_entries`.
+- Reporte de ausencia/baja:
+  - usuario crea solicitud (`pending`) en `time_clock_absences`.
+- Revisión administrativa:
+  - aprobar/rechazar solicitud,
+  - trazabilidad de revisor y fecha de revisión.
+- Configuración de jornada:
+  - inicio/fin de jornada.
+  - tolerancia en minutos.
+  - geolocalización obligatoria/opcional.
+
+### 5.4 Modelo de datos del módulo
+- `time_clock_settings`
+  - configuración global del módulo.
+  - columnas relevantes: `geolocation_required`, `workday_start`, `workday_end`, `tolerance_minutes`.
+- `time_clock_entries`
+  - eventos de fichaje.
+  - columnas relevantes: `user_id`, `clock_type`, `clocked_at`, `timezone`, `latitude`, `longitude`, `accuracy_meters`, `source_ip`, `user_agent`.
+- `time_clock_absences`
+  - solicitudes de ausencia/baja/vacaciones/permiso.
+  - columnas relevantes: `user_id`, `absence_type`, `start_date`, `end_date`, `status`, `reviewed_by`, `reviewed_at`, `review_notes`.
+
+Compatibilidad DB:
+- MySQL y SQLite con DDL específico por motor.
+- `modules/fichador/actions/_schema.php` asegura esquema mínimo en runtime para evitar deriva entre entornos.
+
+## 5.5 Módulo opcional actual: Servicios Recurrentes
+### 5.5.1 Estructura de archivos
+```text
+modules/servicios_recurrentes/
+├── manifest.json
+├── actions/
+│   ├── create_service.php
+│   ├── renew_service.php
+│   ├── save_settings.php
+│   ├── save_category.php
+│   └── delete_category.php
+├── views/
+│   ├── panel.php
+│   └── admin.php
+├── mounts/
+│   ├── config_button.php
+│   ├── dashboard_widget.php
+│   └── client_panel.php
+└── db/
+    ├── install.mysql.sql
+    ├── uninstall.mysql.sql
+    ├── install.sqlite.sql
+    └── uninstall.sqlite.sql
+```
+
+### 5.5.2 Objetivo funcional
+- Gestionar servicios recurrentes por cliente (dominios, hosting, webs y categorías editables).
+- Registrar fechas de compra/vencimiento y días de renovación.
+- Visibilizar próximos vencimientos y vencidos en panel global y dashboard.
+- Inyectar panel contextual en ficha de cliente (cliente 360).
+
+### 5.5.3 Vistas y permisos
+- `servicios_panel`
+  - finalidad: operación diaria y listado global.
+  - permisos: `servicios_panel.ver`, `servicios_panel.crear`, `servicios_panel.editar`.
+- `servicios_admin`
+  - finalidad: ajuste de categorías y reglas de aviso.
+  - permisos: `servicios_admin.ver`, `servicios_admin.gestionar`.
+
+### 5.5.4 Mounts implementados
+- `admin.settings.modules`
+  - añade botón de configuración a `servicios_admin`.
+- `dashboard.widgets`
+  - añade widget KPI de renovaciones.
+- `client.profile.panels`
+  - inyecta pestaña/panel de servicios en cliente 360 (`tab_id = servicios_recurrentes`).
+- Nota operativa:
+  - no se replica navegación del módulo en `sidebar.main` cuando la vista ya está en `views[].menu=true`, para evitar duplicados en menú.
+
+### 5.5.5 Modelo de datos
+- `recurrent_service_settings`
+  - configuración general (`warning_days`).
+- `recurrent_service_categories`
+  - categorías editables (`name`, `renewal_days`, `is_active`, `sort_order`).
+- `recurrent_services`
+  - vínculo cliente-servicio (`client_id`, `category_id`, `service_name`, `purchased_at`, `expires_at`, `renewal_days`, `status`, `price_amount`).
+
+## 6. Decisiones técnicas clave
+- Separación fuerte entre `core` y `extensiones` para minimizar acoplamiento.
+- Estado `installed` desacoplado de `enabled` para soportar módulos “presentes pero no activos”.
+- Matriz de acceso/permisos por grupo preservada aunque el módulo se desactive.
+- Submenú administrativo en Fichador para reducir ruido visual en operación diaria y controlar exposición por permiso.
+- Se adopta como decisión arquitectónica futura que el core no contendrá lógica funcional por módulo externo específico.
+- Se consolida `mounts[]` como contrato de integración UI contextual para evitar replicar navegación en “Gestión de módulos”.
+
+## 6.1 Seguridad del runtime modular (objetivo)
+- Confinamiento de paths:
+  - `realpath(action/view)` debe quedar dentro de `modules/<slug>/`.
+- Whitelist declarativa:
+  - solo acciones listadas en `manifest.actions[]` se pueden ejecutar.
+- Guardas de estado:
+  - acción bloqueada si `installed=0` o `enabled=0`.
+- Guardas de permiso:
+  - permiso por acción obligatorio (`actions[].permission`).
+- Guardas de montaje:
+  - render de mount condicionado a estado del módulo, acceso de grupo y permiso de mount.
+- Trazabilidad:
+  - registrar evento de acción módulo (actor, módulo, acción, resultado).
+
+## 6.2 Norma SQL de compatibilidad (obligatoria)
+- Toda FK declarada por un módulo debe igualar exactamente tipo, signo y nulabilidad de la PK/UK referenciada en core.
+- Regla crítica actual:
+  - `clients.id` y `users.id` en MySQL son `INT UNSIGNED`.
+  - cualquier FK de módulo hacia esas tablas debe ser `INT UNSIGNED`.
+- Todas las tablas con FK deben usar `ENGINE=InnoDB`.
+- Mantener consistencia de `CHARSET/COLLATE` con core (`utf8mb4` + `utf8mb4_unicode_ci`).
+- No aceptar manifests/scripts que no cumplan esta norma en revisión técnica.
+
+## 6.3 Norma de instaladores idempotentes (obligatoria)
+- `install.mysql.sql` debe ser re-ejecutable y reparar estados parciales.
+- Patrón mínimo:
+  1. `CREATE TABLE IF NOT EXISTS` para base.
+  2. `ALTER TABLE ... MODIFY` para normalizar tipos existentes.
+  3. Si hay tablas hijas con FK que bloquean migración, eliminar/recrear hijas en orden seguro.
+  4. Seeds con `WHERE NOT EXISTS`.
+- Objetivo operativo: una instalación fallida previa no debe exigir limpieza manual para recuperarse.
+
+## 6.3.1 Política de migraciones SQL para trabajo con IA (obligatoria)
+- Aplica tanto a core como a módulos externos cuando haya cambio de esquema/seed técnico.
+- Regla operativa:
+  1. ejecutar y validar el cambio en la BD del entorno actual,
+  2. crear migración versionada en repo para futuras instalaciones/actualizaciones.
+- Un cambio SQL sin migración asociada se considera incompleto.
+- Esta política existe para evitar deriva entre:
+  - base local de desarrollo,
+  - nuevas instalaciones,
+  - entornos que actualizan desde versiones anteriores.
+
+## 6.4 Runbook de error FK `errno: 150`
+- Síntoma:
+  - `Can't create table ... (errno: 150 "Foreign key constraint is incorrectly formed")`
+- Diagnóstico mínimo:
+  1. comparar tipos PK/FK en `information_schema.columns`,
+  2. revisar `SHOW ENGINE INNODB STATUS`,
+  3. corregir tipo/signo/engine/collation.
+- Consulta base recomendada:
+```sql
+SELECT table_name, column_name, column_type, is_nullable
+FROM information_schema.columns
+WHERE table_schema = DATABASE()
+  AND table_name IN ('clients','users','<tabla_modulo_hija>','<tabla_modulo_padre>')
+  AND column_name IN ('id','client_id','user_id','created_by','<fk_custom>')
+ORDER BY table_name, column_name;
+```
+
+## 7. Deuda técnica pendiente (módulos)
+### 7.1 Infraestructura modular
+- Falta comando/CLI oficial de ciclo de vida de módulos (instalar/desinstalar desde terminal con validaciones previas).
+- Falta versión semántica de esquema por módulo (migraciones incrementales; hoy hay install/uninstall base).
+- Falta rollback transaccional robusto para DDL en MySQL (DDL puede autocommit).
+- Falta hardening de validación de manifiesto con esquema JSON formal.
+- Falta observabilidad/auditoría de eventos de módulo (quién instaló, cuándo, qué versión, resultado scripts).
+- Falta contrato `manifest_version` para control explícito de compatibilidad.
+- Falta estandarizar `mount points` de `lead.profile.*` y `user.profile.*` en core para ampliar inyección contextual.
+- Falta mecanismo de hooks/backend events para extender flujos core sin tocar vistas base.
+- Falta test automático de contrato SQL de módulos (lint de FKs contra esquema core MySQL).
+
+### 7.2 Módulo Fichador
+- No hay cálculo consolidado de jornada efectiva, horas extra, pausas y saldo mensual.
+- No hay exportación de reportes (CSV/XLSX/PDF) para administración.
+- No hay anexos/documentación médica en ausencias/bajas.
+- No hay calendario de ausencias con detección de solapes por equipo.
+- Falta paginación/filtrado avanzado en historial administrativo de ausencias.
+- Falta cobertura de tests automatizados de acciones críticas (`clock`, `review_absence`, permisos).
+- Geolocalización depende del navegador/contexto HTTPS; falta fallback corporativo (por ejemplo, políticas por red/dispositivo).
+
+### 7.3 Módulo Servicios Recurrentes
+- Falta acción de baja/cancelación de servicio y edición completa (hoy foco en alta/renovación).
+- Falta alertado proactivo (notificaciones programadas por vencimiento).
+- Falta exportación/reporting de cartera de renovaciones por periodo.
+- Falta soporte multimoneda y facturación vinculada.
+
+## 8. Roadmap técnico recomendado (módulos)
+1. `manifest v2` y validador:
+   - introducir `manifest_version`,
+   - contrato de `actions[]`,
+   - validador estricto en `GestorModulos`.
+2. Dispatcher genérico:
+   - resolver acciones declaradas por módulo,
+   - retirar ramas hardcode de módulos externos en `router.php`.
+3. Encapsulado completo de módulos:
+   - mover acciones de módulos a `modules/<slug>/actions`,
+   - suprimir código funcional específico fuera de `modules/`.
+4. Framework de migraciones por módulo:
+   - versionado interno por `slug`,
+   - `up/down` incremental,
+   - validación previa y post-check.
+5. CLI de módulos:
+   - `module:list`, `module:install`, `module:uninstall`, `module:activate`, `module:deactivate`.
+6. Auditoría y trazabilidad:
+   - tabla `module_events` para lifecycle + errores + actor.
+7. Hardening de permisos:
+   - plantillas de permisos por rol para módulos externos.
+8. Fichador fase 2:
+   - cálculo de horas, reportes exportables y tablero administrativo con KPIs.
+9. Fichador fase 3:
+   - gestión documental de ausencias, aprobaciones multinivel y reglas por convenio.
+
+## 9. Resumen técnico incremental (módulos)
+### 2026-04-25
+- Se implementa infraestructura de módulos instalables/desinstalables con estado `installed`.
+- Se añaden acciones de instalación y desinstalación en router y capa de acciones.
+- Se define contrato de scripts SQL por driver en manifiestos externos y fallback genérico.
+- Se publica primer módulo opcional `fichador` con vistas separadas de operación (`panel`) y administración (`admin`).
+- Se habilita flujo completo de fichaje, reportes de ausencia y revisión administrativa.
+- Se documenta deuda técnica específica para continuidad modular y evolución de Fichador.
+
+### 2026-04-26
+- Se define arquitectura objetivo para módulos 100% portables (plugin-style).
+- Se especifica contrato `manifest v2` con:
+  - `manifest_version`,
+  - `actions[]`,
+  - `permissions` declarativas,
+  - bloques `install`/`uninstall` estructurados.
+- Se documenta dispatcher genérico para `router.php` orientado a eliminar hardcode de módulos externos.
+- Se añade plan de migración por fases para encapsular completamente los módulos dentro de `modules/<slug>/`.
+- Se ejecuta migración efectiva de `fichador`:
+  - acciones movidas a `modules/fichador/actions/*`,
+  - rutas legacy en `actions/fichador/*` retiradas,
+  - `router.php` despacha acciones externas vía manifiesto (`actions[]`).
+- Se implementa contrato de montajes (`mounts[]`) en `GestorModulos` y render en:
+  - sidebar,
+  - configuración admin,
+  - dashboard widgets,
+  - cliente 360.
+- Se añade módulo `servicios_recurrentes` como referencia de integración completa (views+actions+mounts+db).
+- Ajuste de integración UX en sidebar:
+  - retirada duplicidad de entrada de `servicios_recurrentes` (se elimina mount de `sidebar.main`),
+  - eliminación de bloque visual separado "Extensiones" en sidebar para integrar navegación modular de forma natural con el core.
+- Se formaliza norma técnica SQL para módulos:
+  - compatibilidad estricta de FKs con tipos del core,
+  - instaladores MySQL idempotentes con capacidad de auto-reparar instalaciones parciales,
+  - runbook oficial para diagnóstico de `errno: 150`.
+
+### 2026-04-28 (broker_hipotecario: consolidacion modular)
+- El modulo `broker_hipotecario` usa migraciones locales en `db/migrations/mysql` y `db/migrations/sqlite`.
+- Se corrige compatibilidad MariaDB en migraciones MySQL `000028` y `000029`.
+- Se añade backfill `000030` para honorarios de expedientes convertidos desde simulacion.
+- El ciclo de vida modular incorpora actualizacion de modulos instalados para aplicar migraciones pendientes sin reinstalar.
+- El simulador inicializa gastos desde predefinidos activos de admin y permite sobreescritura por operacion + gastos manuales.
+
+Actualizacion 2026-04-30:
+- Impacto modular directo:
+  - `booking` declara mount `layout.widgets` (`booking_client_widget`) para integrarse en el constructor visual de perfil cliente.
+  - Contrato de `layout.widgets` extendido con `defaults.span*` para comportamiento responsive estable en el canvas.
+- Sin cambios de ciclo de vida install/enable/uninstall.
+
+### 2026-05-22
+- Se define Store como servicio externo de plataforma (no modulo interno de tenant).
+- Se formaliza onboarding automatico del tenant en Store durante deploy cuando hay credenciales admin del servicio.
+- Se formaliza identidad interna `crm_instance_id` para firma y federacion con Store.
+
+## Actualizacion 2026-05-25 (impacto cruzado core->modulos)
+- El core expone nuevas capacidades reutilizables para modulos externos:
+  - automatizador visual con catalogo extensible de nodos (`automation_nodes` en manifest),
+  - stack UI local oficial (`Editor.js`, `Tagify`, `GridStack`, `Tabulator`) para evitar librerias duplicadas por modulo.
+- Regla de integracion:
+  - modulos externos deben integrarse a contratos del core (nodos, layouts, media, permisos) en lugar de crear motores paralelos.
+
+## Actualizacion 2026-05-27 (contracts: modulo legal operativo)
+- `modules/contracts` consolida flujo legal completo como modulo externo:
+  - edicion contractual con `EditorJS` (`content_json`),
+  - preview en split pane local (Split.js offline),
+  - IA utilitaria contextual (`Asistente`, `Mejorar`, `Disenar Pro`),
+  - firma externa por enlace tokenizado,
+  - persistencia de PDF firmado en `core_media`.
+- Seguridad de firma:
+  - limite por IP/token,
+  - bloqueo por intentos fallidos,
+  - expiracion de token configurable y auditoria.
+
+## Actualizacion 2026-06-12 (ciclo de vida modular y dependencias)
+- El gestor global de modulos ya aplica cascada real sobre cualquier externo con `depends_on`:
+  - instalar -> instala requeridos,
+  - activar -> reactiva requeridos instalados,
+  - desactivar -> baja hijos y dependencias sin consumidores activos,
+  - desinstalar -> arrastra hijos y dependencias huerfanas.
+- La comparacion de dependencias se normaliza por slug para evitar bloqueos falsos por diferencias de formato.
+- Requisito tecnico reforzado para modulos externos:
+  - `install.sql`, `uninstall.sql` y ensure-schema runtime deben quedar alineados.
+
+## Actualizacion 2026-06-12 (barrido preventivo de modulos externos actuales)
+- Se revisan modulos con `depends_on` para asegurar que no dejan tablas creadas fuera del camino de desinstalacion.
+- Modulos corregidos:
+  - `fichador`
+  - `taller_reparaciones`
+  - `proveedores` (SQLite)
+  - `sistema_seguimientos` (MySQL/SQLite)
+- Resultado operativo:
+  - desaparece la causa tipica de errores `1451` por tablas omitidas,
+  - el ciclo global de desinstalacion en cascada queda usable sobre la base actual.

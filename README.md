@@ -13,6 +13,7 @@
     <img src="https://img.shields.io/badge/Frontend-HTMX%20%2B%20Alpine%203%20%2B%20Tailwind%204-0f172a.svg" alt="HTMX + Alpine 3" />
     <img src="https://img.shields.io/badge/Base%20de%20datos-MySQL%20%2F%20MariaDB%20%7C%20SQLite-4479A1.svg" alt="MySQL | SQLite" />
     <img src="https://img.shields.io/badge/MCP-Developer%20Ready-10b981.svg" alt="MCP Developer Ready" />
+    <a href="https://github.com/voktty/voktty/"><img src="https://img.shields.io/badge/Memoria-Voktty-6366f1.svg" alt="Memoria de proyecto con Voktty" /></a>
   </p>
 
   <p>
@@ -184,6 +185,7 @@ nexgestion/
 ├── app_android_flutter/      # Cliente móvil y escritorio Flutter
 ├── docker/                   # Configuración de contenedores, Nginx, PHP-FPM y tooling
 ├── docs/ & docs_project/     # Documentación técnica, API y manuales de usuario
+├── .voktty/                  # Memoria compartida y continuidad del proyecto (Voktty)
 ├── scripts/                  # Scripts de auditoría de contratos MCP y módulos
 └── tests/                    # Pruebas contractuales y de regresión (PHP y Node)
 ```
@@ -203,6 +205,20 @@ composer guard:modulos
 # Presupuesto de rendimiento del shell
 npm run perf:shell
 ```
+
+---
+
+## Continuidad y memoria del proyecto (Voktty)
+
+La memoria operativa, los contratos de arquitectura, el mapa de dominios, los planes multi-sesión y el relevo entre desarrolladores e IAs de **NEXGestión** están estructurados con **[Voktty](https://github.com/voktty/voktty/)** dentro de [`.voktty/`](.voktty/INIT.md):
+
+- **Punto de entrada y reglas**: [`.voktty/INIT.md`](.voktty/INIT.md), [`.voktty/RULES.md`](.voktty/RULES.md) y [`.voktty/PROJECT.md`](.voktty/PROJECT.md)
+- **Contexto actual**: [`.voktty/CONTEXT.md`](.voktty/CONTEXT.md)
+- **Arquitectura y estándares UIX/framework**: [`.voktty/architecture/`](.voktty/architecture/README.md) ([`FRAMEWORK.md`](.voktty/architecture/FRAMEWORK.md), [`MAPA_TECNICO.md`](.voktty/architecture/MAPA_TECNICO.md), [`REGISTRO_CAPACIDADES.md`](.voktty/architecture/REGISTRO_CAPACIDADES.md))
+- **Fichas de dominio**: [`.voktty/domains/`](.voktty/domains/README.md) (`CORE`, `MODULOS`, `API`, `API_AGENTES`, `DATOS_MIGRACIONES`, `RUTAS_CONTRATOS`, `BOOKING`, `MEDIA`, `PERF_SQL`)
+- **Planes, seguimiento y handoffs**: [`.voktty/plans/INDEX.md`](.voktty/plans/INDEX.md), [`.voktty/plans/TRACKING.md`](.voktty/plans/TRACKING.md) y [`.voktty/continuity/CHANGELOG.md`](.voktty/continuity/CHANGELOG.md)
+
+De este modo, cualquier persona o agente compatible (Claude Code, Codex, Antigravity, Gemini CLI, etc.) puede retomar el contexto técnico real directamente desde el repositorio sin depender de memoria local privada.
 
 ---
 

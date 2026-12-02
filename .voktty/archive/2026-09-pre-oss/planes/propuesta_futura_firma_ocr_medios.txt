@@ -1,0 +1,95 @@
+PROPUESTA FUTURA: FIRMA DIGITAL Y OCR DESDE MEDIOS (elFinder)
+
+Fecha: 2026-05-10
+Estado: Propuesta funcional (no implementada)
+
+1) OBJETIVO
+Integrar capacidades de OCR y firma digital en el flujo diario de Medios del CRM, con experiencia simple para usuario final y control multi-tenant seguro desde backend.
+
+2) STACK PROPUESTO
+- OCR y utilidades PDF: Stirling-PDF (self-hosted, docker/infra)
+- Firma digital: DocuSeal (self-hosted, docker/infra)
+- Punto de entrada de usuario: Medios (elFinder) mediante comandos contextuales
+- Orquestación: Backend CRM (API interna), nunca llamada directa cliente->infra
+
+3) OPERATIVA DIARIA (UX)
+3.1 Enviar a firmar
+- Usuario abre Medios (elFinder)
+- Click derecho sobre PDF -> "Enviar a firmar"
+- Se abre modal del CRM con:
+  - firmantes (nombre/email)
+  - orden de firma
+  - asunto y mensaje
+  - opción de salida: "nueva versión firmada" (recomendado)
+- CRM envía solicitud a DocuSeal por API
+- DocuSeal envía email al firmante
+- Firmante firma
+- DocuSeal notifica al CRM vía webhook
+- CRM descarga resultado y lo guarda en la misma carpeta de trabajo
+
+3.2 OCR de PDF
+- Click derecho sobre PDF escaneado -> "Aplicar OCR"
+- CRM envía archivo a Stirling-PDF
+- Se guarda PDF OCR como nueva versión
+- (Opcional) extraer texto y guardarlo como .txt asociado
+
+4) DESTINO DE DOCUMENTOS RESULTANTES
+Regla recomendada:
+- Mantener documento original intacto
+- Crear subcarpeta "firmados/" y "auditoria/" dentro de la carpeta actual
+- Archivos sugeridos:
+  - <nombre>__signed_YYYYMMDD.pdf
+  - <nombre>__audit_YYYYMMDD.pdf
+  - <nombre>__ocr_YYYYMMDD.pdf
+
+5) MODELO DE SEGURIDAD MULTI-TENANT
+- No exponer Stirling/DocuSeal público para usuarios finales
+- Todo pasa por backend CRM autenticado
+- En cada operación validar:
+  - tenant_id
+  - usuario y permisos
+  - entidad/carpeta accesible
+- Registrar auditoría en DB:
+  - tenant_id, media_id, acción, proveedor, estado, error, user_id, timestamps
+- Webhook DocuSeal:
+  - endpoint único CRM
+  - resolución de tenant por metadata/external_id
+
+6) INTEGRACIÓN CON elFinder (SIN ROMPER ACTUALIZACIONES)
+- Evitar modificar núcleo de elFinder
+- Implementar comandos custom en capa de integración del CRM:
+  - Enviar a firmar
+  - Aplicar OCR
+  - Extraer texto
+- Mostrar modales del CRM y ejecutar acciones vía endpoints internos
+
+7) FASES RECOMENDADAS
+Fase 1 (MVP)
+- Comando "Enviar a firmar"
+- Modal básico de firmantes
+- Webhook y guardado de firmado/audit en carpeta actual
+- Estado básico: pendiente/completado/fallido
+
+Fase 2
+- OCR desde menú contextual
+- Historial por documento
+- Reenvío y recordatorios
+- Plantillas de firmantes
+
+Fase 3
+- KPIs en dashboard
+- Automatizaciones por tipo de entidad
+- Políticas de retención documental
+
+8) CRITERIO DE DECISIÓN
+Implementar ya si:
+- hay volumen de contratos o anexos
+- hay fricción actual en firma manual
+
+Pausar si:
+- volumen bajo y prioridad en otras áreas core
+- no hay necesidad inmediata de trazabilidad legal
+
+9) CONCLUSIÓN
+La propuesta es viable y encaja con la arquitectura actual de Medios + entidades.
+La ruta recomendada es empezar por Fase 1 (MVP) para validar adopción con coste bajo y riesgo controlado.

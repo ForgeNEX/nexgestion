@@ -1,0 +1,7 @@
+DEPRECADO (2026-04-28)
+
+Este roadmap se consolido y movio a:
+- `PROMPTS/docs/ROADMAP_MODULOS.md`
+
+Fuente maestra de prioridad global:
+- `PROMPTS/plan_continuacion.txt`

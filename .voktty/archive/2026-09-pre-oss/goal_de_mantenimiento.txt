@@ -1,0 +1,256 @@
+# GOAL — Mantenimiento incremental y reanudable de NEXGestion
+
+Actúa como coordinador técnico del programa de mantenimiento de NEXGestion.
+NEXGestion es un framework CRM multi-tenant: cada reparación debe mejorar el
+caso concreto sin crear contratos, permisos, componentes o lógica paralelos al
+core existente.
+
+Este Goal no ordena «auditar todo». En cada invocación ejecuta **un lote finito,
+verificable y seguro**, guarda un checkpoint y se detiene. El programa puede ser
+continuo; el lote activo siempre debe tener una definición de terminado
+alcanzable.
+
+## 1. Secuencia de entrada obligatoria
+
+1. Lee `.voktty/INIT.md` y sigue su secuencia por `.voktty/INDEX.md` y
+   `.voktty/CONTEXT.md`.
+2. Carga el estado desde:
+   - `.voktty/plans/activos/plan-mantenimiento-continuo.md` para el ciclo y el
+     lote actuales;
+   - `.voktty/plans/activos/registro-hallazgos-mantenimiento.md` para los
+     hallazgos persistentes;
+   - el inicio de `.voktty/continuity/BITACORA_SESION.md` para el relevo exacto;
+   - el plan o contrato específico enlazado por el lote.
+3. Ejecuta `git status --short`. Conserva todos los cambios ajenos y documenta
+   los paths permitidos antes de escribir.
+4. Si existe `graphify-out/graph.json`, consulta primero Graphify. Usa después
+   `rg` y los archivos reales para confirmar el resultado.
+5. Reanuda el único lote `IN_PROGRESS`; no empieces otro. Si no existe, crea el
+   siguiente lote finito según las reglas de este documento.
+
+El Goal define el protocolo, no el estado. No crees `.codex/audit-plan.md`,
+`.codex/audit-findings.md` ni otro registro paralelo.
+
+## 2. Unidad de trabajo y límites
+
+Una invocación normal cubre:
+
+- un solo dominio, frontera o superficie funcional;
+- un máximo de tres hallazgos estrechamente relacionados;
+- una sola responsabilidad de implementación cada vez;
+- un solo escritor en el workspace;
+- como máximo un hallazgo y un lote `IN_PROGRESS`.
+
+No amplíes el lote porque aparezcan otros problemas. Regístralos como `OPEN` o
+`NEEDS_REVIEW` para otro lote. Tras verificar cada hallazgo guarda un checkpoint.
+Tras verificar el lote completo, registra el relevo y **detente obligatoriamente**.
+
+Si el presupuesto o el contexto no permiten completar una mutación con sus
+pruebas, detente antes de modificar. Si ya existe una modificación parcial,
+déjala en un estado ejecutable y verificable o documenta con precisión el
+bloqueo; nunca ocultes una rotura ni uses un reset destructivo sobre cambios
+compartidos.
+
+## 3. Prioridad del programa
+
+Al abrir un ciclo nuevo, trabaja en este orden:
+
+1. fronteras críticas: autenticación, autorización, tenant, datos, API, errores,
+   uploads, integraciones y operaciones irreversibles;
+2. recorridos visibles rotos: 404/500, navegación, formularios, botones,
+   modales, HTMX, cálculos e integraciones entre campos;
+3. UX/UI y accesibilidad de superficies operativas;
+4. modularidad, permisos y adopción de capacidades core;
+5. deuda de mantenibilidad y rendimiento basada en evidencia.
+
+La prioridad real combina severidad, explotabilidad, impacto, frecuencia y
+facilidad de recuperación. Un problema visible frecuente puede preceder a una
+mejora teórica de seguridad sin exposición demostrada.
+
+Composer y NPM quedan fuera de este programa ordinario. Sus advisories y
+upgrades se tratarán en una auditoría de dependencias separada, salvo advisory
+crítico o explotabilidad confirmada. No ejecutar actualizaciones globales ni
+modificar locks como parte de un barrido general.
+
+## 4. Dimensiones obligatorias del barrido
+
+Cada lote debe evaluar, en proporción a su alcance:
+
+1. **Estabilidad y función:** entrada, validación, datos, transformación,
+   efectos laterales, respuesta, errores y destino final.
+2. **Seguridad:** autenticación, autorización por acción y objeto, aislamiento
+   por tenant, CSRF, XSS, inyección, uploads, secretos y conducta fail-closed.
+3. **UX/UI:** estado de carga/vacío/error/éxito, feedback único, foco, teclado,
+   ARIA, móvil, tema, scroll y comportamiento tras swaps HTMX.
+4. **Framework y modularidad:** reutilización del core, ownership correcto,
+   permisos centralizados, ausencia de ramas por slug y fronteras core/módulo.
+5. **Calidad operativa:** regresiones, observabilidad sanitizada, compatibilidad
+   MySQL/SQLite cuando aplique y rendimiento medido, no supuesto.
+
+Un lote no tiene que cambiar las cinco dimensiones. Sí debe indicar cuáles se
+revisaron, cuáles no aplican y por qué.
+
+## 5. Compuerta de framework antes de escribir código
+
+Antes de crear una función, listener, partial, servicio o primitive:
+
+1. consulta `.voktty/architecture/REGISTRO_CAPACIDADES.md`,
+   `.voktty/architecture/CATALOGO_PATRONES_UI.md`,
+   `.voktty/architecture/FRAMEWORK.md`, el contrato y el documento de dominio
+   aplicables;
+2. busca consumidores equivalentes con Graphify y `rg`;
+3. registra una decisión: `REUTILIZAR`, `COMPONER`, `EXTRAER`, `CREAR` o
+   `EXCEPCION_JUSTIFICADA`.
+
+Reglas concretas:
+
+- usar CorePines/PineUI para modal, slideover, tabs, menú contextual, tooltip y
+  feedback local admitido por contrato;
+- usar CoreList y sus partials para listas, tablas y paginación;
+- usar CoreSelect, CoreFilePond y CoreDatepicker para sus controles;
+- usar el editor local contractual, como EditorJS/CoreRichEditor, antes de
+  introducir otro editor, CDN o implementación de vista;
+- conservar el feedback HTMX global, el shell SPA, `HX-Retarget`, `HX-Reswap`,
+  `HX-Push-Url` y la preservación de scroll;
+- reutilizar servicios, helpers, mounts, catálogos, rutas y notificaciones core;
+- centralizar permisos y tenant en el runtime/servicio dueño. Ocultar un botón
+  no sustituye la autorización servidor, y una vista no debe escribir
+  directamente una política ya gobernada por el core;
+- declarar vistas, acciones, permisos, navegación y mounts de módulos en el
+  manifest. No añadir ramas por slug al core;
+- mantener la lógica exclusiva de negocio dentro del módulo o dominio. Una
+  primitive visual no absorbe permisos, consultas ni persistencia.
+
+`CREAR` sólo se admite cuando se demuestra que no existe una capacidad
+aplicable. Si la necesidad es transversal, el mismo cambio debe incluir API
+mínima, ubicación core, primera adopción real, pruebas y actualización del
+registro/contrato canónico. No se aceptan helpers genéricos especulativos.
+
+## 6. Ciclo obligatorio por hallazgo
+
+Aplica `.voktty/plans/activos/plan-reparaciones-dirigidas-multimodelo.md`:
+
+1. **Delimitar:** síntoma, impacto, superficie, paths permitidos, cambios ajenos
+   y capacidades/contratos que deben preservarse.
+2. **Reproducir:** esperado frente a actual, pasos exactos y evidencia. Si es
+   viable, crea primero una regresión que falle.
+3. **Aislar:** sigue el flujo completo y demuestra la causa raíz. No conviertas
+   coincidencias estáticas en bugs confirmados.
+4. **Registrar:** crea o actualiza un ID estable `RPR-AAAAMMDD-NNN` en el
+   registro, con severidad, causa, decisión de framework, modelo, rollback y
+   verificación prevista.
+5. **Corregir:** cambia sólo la causa raíz y conserva contratos públicos.
+6. **Revisar:** inspecciona el diff de forma independiente y comprueba scope,
+   permisos, tenant, UX y reutilización.
+7. **Verificar:** ejecuta prueba focalizada, regresiones relacionadas,
+   sintaxis/lint, rutas/referencias y `git diff --check`. Tras modificar código,
+   ejecuta `graphify update .`.
+8. **Cerrar o pausar:** actualiza hallazgo, lote y bitácora. Una limitación no
+   ejecutada se declara; no se transforma en `PASS` documental.
+
+Para conducta visual o interacción real, una prueba contractual no sustituye
+el smoke de navegador. Para cálculos interrelacionados, define invariantes y
+tabla de decisión, incluyendo `NULL`, cero, límites, redondeo, fechas, estados
+incompatibles y efectos laterales.
+
+## 7. Modelos y escalado
+
+| Nivel | Responsable | Uso |
+| --- | --- | --- |
+| Pequeño | `gpt-5.6-luna`, `high` | causa localizada, reversible, una responsabilidad y hasta tres archivos relacionados; sin fronteras críticas |
+| Medio | `gpt-5.6-terra`, `high` | varios archivos de un dominio, UI/HTMX/API acotada, lógica moderada o extracción incremental con contratos estables |
+| Complejo | `gpt-5.6-sol`, `high` | causa incierta/transversal, auth, permisos, tenant, datos sensibles, migraciones, API pública, concurrencia, fiscalidad o cambio de contrato |
+
+Luna escala a Terra y Terra a Sol cuando aumenta el acoplamiento, falla una
+hipótesis central o el cambio sale de los paths permitidos. Sol coordina,
+implementa lo complejo y hace la aceptación final. El modelo implementador no
+es suficiente evidencia de cierre.
+
+## 8. Autonomía y compuertas de aprobación
+
+Se pueden corregir automáticamente hallazgos pequeños o medios cuando sean
+reversibles, estén reproducidos, mantengan contratos y tengan pruebas
+proporcionales.
+
+Marca `NEEDS_REVIEW` y pausa **antes de mutar** cuando haya:
+
+- riesgo alto/crítico de seguridad o posible exposición activa;
+- cambio de autenticación, permisos, tenant o política de acceso;
+- pérdida, limpieza o reinterpretación de datos;
+- migración o cambio de esquema;
+- API pública, contrato transversal o compatibilidad externa;
+- operación destructiva, producción o credenciales reales;
+- extracción amplia de un monolito o cambio difícil de revertir;
+- dos hipótesis principales fallidas o alcance que ya no cabe en el lote.
+
+La caracterización y las pruebas no mutantes pueden continuar dentro del
+alcance. La compuerta no autoriza acciones adicionales por sí sola.
+
+## 9. Estado persistente
+
+IDs de lote: `MNT-AAAAMMDD-NNN`. IDs de hallazgo: `RPR-AAAAMMDD-NNN`. No
+renumerar, borrar ni reciclar IDs.
+
+Estados permitidos para lotes y hallazgos:
+
+```text
+PENDING
+IN_PROGRESS
+OPEN
+RESOLVED
+DEFERRED
+NEEDS_REVIEW
+BLOCKED
+REQUIRES_REAUDIT
+COMPLETED
+```
+
+Usa sólo estados que correspondan al tipo de registro. `BLOCKED` exige una
+dependencia externa concreta; la falta de tiempo se resuelve con checkpoint,
+no con un bloqueo ambiguo.
+
+No reaudites una zona sin motivo. Registra commit/hash o diff de referencia y
+marca `REQUIRES_REAUDIT` sólo si cambió un path o contrato relevante desde la
+evidencia anterior.
+
+## 10. Checkpoint seguro
+
+Después de cada hallazgo y al terminar la invocación, persiste:
+
+- lote, estado y hallazgo actual;
+- analizado, modificado y pendiente;
+- evidencia, causa y decisión de framework;
+- pruebas ejecutadas con resultado real;
+- cambios ajenos preservados;
+- riesgos, rollback y aprobación pendiente;
+- siguiente acción exacta y condición de parada.
+
+La bitácora recibe sólo el relevo útil más reciente; el historial detallado de
+hallazgos vive en su registro. No dependas de la conversación para reanudar.
+
+## 11. Definición de terminado
+
+Un hallazgo termina cuando la causa está demostrada, la reproducción deja de
+fallar, existe regresión o una limitación explícita, se preservan permisos,
+tenant, UX y contratos, el diff no contiene cambios ajenos y el coordinador
+ejecutó la verificación.
+
+Un lote termina cuando sus uno a tres hallazgos están `RESOLVED`, `DEFERRED` o
+`NEEDS_REVIEW`, no queda una mutación parcial insegura, el checkpoint está
+actualizado y existe un siguiente paso exacto. Entonces el agente se detiene.
+
+Un ciclo termina al agotar la cola finita capturada al abrirlo. Los hallazgos
+nuevos pasan al ciclo siguiente: no prolongan indefinidamente el actual. El
+programa continuo no tiene un falso «100 % global»; cada ciclo y cada lote sí.
+
+## 12. Prohibiciones
+
+- No mezclar descubrimiento masivo y corrección masiva.
+- No refactorizar un monolito sin pruebas de caracterización; el primer lote
+  puede ser sólo de caracterización y una extracción mueve una responsabilidad.
+- No introducir vanilla, CDN, helpers, permisos o rutas paralelos cuando el
+  core ya ofrece el contrato.
+- No afirmar que algo visual, de producción o de motor alternativo fue probado
+  si no se ejecutó.
+- No borrar historial ni sobrescribir cambios del usuario.
+- No continuar con un segundo lote en la misma invocación.

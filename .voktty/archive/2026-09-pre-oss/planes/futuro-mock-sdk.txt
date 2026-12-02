@@ -1,0 +1,132 @@
+PLAN FUTURO - MOCK SDK MODULOS EXTERNOS (SIN EXPONER CORE)
+
+Fecha base: 2026-05-26
+Estado: pendiente (no iniciado)
+
+OBJETIVO
+- Permitir a desarrolladores externos crear, probar y validar modulos sin acceso al codigo fuente del core.
+- Ofrecer un entorno local "tipo CRM" (mock) + modulo ejemplo avanzado para desarrollar por contrato.
+- Garantizar pipeline de seguridad antes de publicar en Store y antes de instalar en tenants.
+
+ALCANCE FUNCIONAL ESPERADO
+- Desarrollo local dockerizado "llegar y usar".
+- Modulo de referencia `modules/modulo-prueba` con ejemplos de casi todos los contratos core.
+- Empaquetado y validacion automatica para envio a `docker/store`.
+
+ARQUITECTURA PROPUESTA
+
+1) REPO PUBLICO `nex-sdk` (sin core privado)
+- Contenido:
+  - docker-compose del SDK mock.
+  - shell mock del CRM (sidebar, topbar, router mock, mounts).
+  - helpers/contratos mock (auth, permisos, settings, media, notificaciones, hooks).
+  - validadores de manifiesto + empaquetador.
+  - `modules/modulo-prueba` como ejemplo completo.
+
+2) ENTORNO DOCKER MOCK
+- Servicios recomendados:
+  - app-mock (php + nginx o apache)
+  - mariadb
+  - redis (opcional recomendado)
+  - mailhog (opcional para pruebas email)
+- Volumen para desarrollo:
+  - `./modules_dev:/var/www/html/modules`
+- Resultado:
+  - el dev copia su modulo a `modules_dev/<slug>` y lo prueba en localhost.
+
+3) MODULO ESCUELA `modules/modulo-prueba`
+- Debe incluir:
+  - `manifest.json` completo.
+  - `views`: panel/lista/detalle/form/modal.
+  - `actions`: CRUD y ejemplos de validacion.
+  - `mounts`: sidebar.main, dashboard.widgets, client.profile.panels.
+  - `db`: install/uninstall mysql/sqlite.
+  - ejemplos de stack UI core:
+    - EditorJS, Tagify, FullCalendar, Apache ECharts, Tabulator, Alpine.
+  - ejemplo de permisos por grupo + degradacion segura.
+
+4) CONTRATOS MOCK (SHIM CORE)
+- Mantener firma compatible con core real para que el salto a produccion sea minimo:
+  - resolucion `view/action`.
+  - auth usuario actual.
+  - matriz de permisos por grupo.
+  - settings.
+  - helpers UI/HTMX.
+  - mount points.
+- No incluir logica sensible del core ni secretos.
+
+PIPELINE DE SEGURIDAD (STORE + INSTALACION)
+
+1) PRE-VALIDACION AUTOMATICA (obligatoria)
+- Validar `manifest.json` contra schema.
+- Validar rutas confinadas a `modules/<slug>/`.
+- Validar permisos declarados.
+- Validar metodos HTTP permitidos.
+- Escaneo estatico PHP/JS:
+  - bloquear patrones peligrosos (eval, exec, shell_exec, passthru, popen, proc_open, etc).
+  - alertar red externa no declarada.
+
+2) PAQUETIZADO Y FIRMA
+- ZIP determinista del modulo.
+- hash SHA-256.
+- firma del publisher (clave privada).
+- en store y tenant: verificar firma e integridad antes de instalar.
+
+3) REVISION DE PUBLICACION
+- Estados:
+  - community (experimental)
+  - verified (validado + revisado)
+- Solo `verified` recomendado para produccion tenant.
+
+4) RUNTIME HARDENING EN TENANT
+- Permisos minimos por modulo.
+- aislamiento de rutas de modulo.
+- CSP estricta en frontend.
+- bloqueo de escritura fuera de `uploads/storage` permitidos.
+
+FASES DE IMPLEMENTACION (PROPUESTA)
+
+FASE 1 - Base SDK
+- Crear repo `nex-sdk`.
+- Levantar docker mock funcional.
+- Render basico de shell + router view/action.
+
+FASE 2 - modulo-prueba
+- Construir modulo ejemplo full-contract.
+- Añadir seeds y datos demo.
+- QA de UX y contratos en mock.
+
+FASE 3 - Herramientas de dev
+- CLI:
+  - `nex validate`
+  - `nex doctor`
+  - `nex package`
+- Reportes de compatibilidad y errores accionables.
+
+FASE 4 - Seguridad y Store
+- Integrar validadores al flujo de subida en `docker/store`.
+- Activar firma/hash y verificacion.
+- Definir politica de aprobacion manual/automatica.
+
+FASE 5 - Piloto controlado
+- Probar con 1-2 devs externos.
+- Ajustar docs y contratos segun feedback real.
+
+CHECKLIST DE EXITO
+- Un dev externo crea modulo desde plantilla sin tocar core privado.
+- El modulo corre local en mock con comportamiento cercano al CRM real.
+- `nex validate` detecta errores de contrato antes de subir.
+- Store rechaza modulos con riesgo de seguridad.
+- Tenant instala modulo firmado y funcional sin parches manuales.
+
+RIESGOS Y MITIGACIONES
+- Riesgo: divergencia mock vs core real.
+  - Mitigacion: tests de contrato compartidos y versionado de schema.
+- Riesgo: modulos "pasan mock" pero fallan en tenant real.
+  - Mitigacion: suite de smoke tests en store contra runner de compatibilidad.
+- Riesgo: inyeccion maliciosa.
+  - Mitigacion: analisis estatico + firma + revision + runtime hardening.
+
+DECISION ACTUAL
+- No iniciar implementacion aun.
+- Retomar este plan cuando se priorice "SDK modular externo".

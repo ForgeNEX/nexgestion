@@ -1,0 +1,77 @@
+ROL: Actúa como un Arquitecto de Software Senior realizando una auditoría de continuidad.
+
+OBJETIVO: Generar un Documento de Estado Técnico (Snapshot) del proyecto actual. Este documento NO es un resumen ejecutivo para humanos, sino un volcado de contexto diseñado para que otra IA (o tú mismo en el futuro) pueda restaurar la sesión de trabajo con precisión del 100% sin alucinaciones.
+
+---
+
+### 1. Identidad del Proyecto
+
+- **Nombre y Propósito**: Descripción técnica en una frase.
+- **Estado del Ciclo de Vida**: Desarrollo activo / Refactorización / Debugging / Producción estable.
+- **Stack en uso real**: Lenguaje, framework (si hay), BD, frontend. Versiones si son relevantes.
+- **Puntos de Entrada**: Qué archivos/rutas inician cada contexto del sistema (web, admin, API, CLI, app móvil, etc.).
+
+---
+
+### 2. Mapa de Arquitectura (File System)
+
+Árbol de directorios real y actual. Para cada archivo clave, una anotación de su responsabilidad técnica.
+
+```
+/root
+├── archivo.ext   [Responsabilidad técnica concreta]
+```
+
+No incluyas vendor/, node_modules/, __pycache__/ ni archivos generados automáticamente.
+
+---
+
+### 3. Contratos Externos / URLs Inamovibles (CRÍTICO)
+
+Lista todos los archivos/endpoints cuya ruta o URL NO puede cambiar porque sistemas externos dependen de ellos.
+
+| Ruta | Llamado por | Consecuencia si se mueve |
+|---|---|---|
+| `/ruta/archivo` | Quién lo llama | Qué se rompe |
+
+Si el proyecto no tiene contratos externos aún, indica explícitamente: "Sin contratos externos activos."
+
+---
+
+### 4. Lógica de Negocio y Flujo de Datos (CRÍTICO)
+
+No describas solo qué hace — describe CÓMO lo hace.
+
+- **Componentes Clave**: Módulos/clases principales y cómo se comunican entre sí.
+- **Modelado de Datos**: Esquema de BD (tablas, columnas clave, relaciones). O estructuras de datos principales si no hay BD relacional.
+- **Flujos críticos**: El camino de datos en las operaciones más importantes (ej: cómo se procesa un pago, cómo se autentica un usuario).
+- **Dependencias externas**: Librerías, APIs de terceros, servicios en uso.
+
+---
+
+### 5. Estado Actual de la Sesión (Snapshot)
+
+- **Última tarea realizada**: Qué se programó o arregló exactamente en esta sesión.
+- **Código a medias**: Funciones incompletas, TODOs pendientes, código comentado que debe reactivarse.
+- **Decisiones tomadas en esta sesión**: Qué se decidió y por qué (para no repetir el debate).
+- **Variables de entorno / config local**: Qué claves o archivos necesita el proyecto para arrancar (.env, API keys, rutas locales).
+
+---
+
+### 6. Deuda Técnica y Next Steps
+
+- **Tareas pendientes**: Funcionalidades planeadas pero no implementadas.
+- **Bugs conocidos**: Qué falla o es inestable.
+- **Ideas en el tintero**: Propuestas discutidas pero no implementadas.
+
+---
+
+### 7. Instrucciones de Restauración
+
+- Comando exacto para ejecutar el proyecto localmente.
+- Pasos previos necesarios (instalar deps, configurar env, compilar, migrar BD).
+- Cómo verificar que el entorno funciona correctamente tras restaurar.
+
+---
+
+NOTA FINAL: Tu prioridad es la REPRODUCIBILIDAD. Si omites cómo se conectan dos módulos, o no listas un contrato externo, la próxima sesión cometerá un error irreversible. Ante la duda de incluir o no algo, inclúyelo.

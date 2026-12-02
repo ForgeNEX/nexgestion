@@ -1,0 +1,301 @@
+ROADMAP UNIFICADO CORE (analizar.txt + analizar2.txt)
+Fecha base: 2026-05-01
+Estado global: PAUSADO (cierre de sesion 2026-05-01)
+
+Leyenda:
+- ✅ HECHO
+- 🟡 EN CURSO
+- ⬜ PENDIENTE
+- ⏸ DIFERIDO
+
+========================================================================
+FASE 1 - AUTOMATIZACION, INBOUND, MONITORIZACION
+========================================================================
+
+[✅] 1.1 Inbound Engine universal (mappings + ingesta real)
+Evidencia:
+- API: /api/v1/inbound/mappings, /api/v1/inbound/{event}
+- UI: Configuracion > API & Webhooks > Inbound
+- Tablas: webhook_inbound_mappings, inbound_events_log
+
+[✅] 1.2 Hardening inbound (firma + idempotencia + limite payload)
+Evidencia:
+- require_signature + signing_secret por mapping
+- X-Idempotency-Key
+- INBOUND_MAX_PAYLOAD_BYTES en .env.example
+
+[✅] 1.3 Salud worker y cola en cron unificado
+Evidencia:
+- src/Jobs/JobMonitor.php
+- bin/cron_entry.php captura snapshots
+- job_monitor_snapshots
+
+[✅] 1.4 Salud clientes (Health snapshots)
+Evidencia:
+- src/Insights/HealthService.php
+- client_health_snapshots
+
+[✅] 1.5 Vista de salud en Administracion + widget en Dashboard
+Evidencia:
+- views/configuracion_api.php (salud)
+- views/dashboard.php widget health_ops
+
+[✅] 1.6 Triggers encadenados con control anti-bucle (cerrado 2026-05-01)
+Evidencia:
+- Runtime: `src/Triggers/TriggerEngine.php`
+  - límites `max_depth`, `max_event_hits`, `max_actions`
+  - dedupe por clave de ejecución
+  - corte por ciclo en ruta (`path_events`) + traza (`core_trigger_runs`)
+- Diseño-time: `views/configuracion_triggers.php`
+  - validación DAG al guardar `emit_event` (bloqueo de ciclos)
+  - vista grafo de encadenamientos (origen/destino/estado)
+  - simulador dry-run de cadena por evento con contexto JSON y export JSON/CSV
+
+[✅] 1.7 Circuit breaker de webhooks salientes (cerrado 2026-05-01)
+Evidencia:
+- Runtime: `src/Webhook/WebhookDispatcher.php`
+  - bloqueo de envío si `suspended_until` vigente
+  - contador `consecutive_failures` por endpoint
+  - suspensión automática al superar `WEBHOOK_CB_FAIL_THRESHOLD`
+  - recuperación por ventana `WEBHOOK_CB_COOLDOWN_MINUTES`
+- Migraciones:
+  - `db/migrations/mysql/20260501_000046_add_webhook_circuit_breaker.sql`
+  - `db/migrations/sqlite/20260501_000046_add_webhook_circuit_breaker.sql`
+- UI:
+  - `views/configuracion_api.php` muestra estado CB por endpoint
+
+[✅] 1.8 Sliding window rate limiting reforzado por token/IP (cerrado 2026-05-01)
+Evidencia:
+- Runtime:
+  - `api/RateLimit.php`
+    - estrategia sliding window real por timestamps
+    - enforcement dual por bucket `api_key` + `ip`
+    - `Retry-After` y cabecera `X-RateLimit-Policy`
+  - `api/index.php`
+    - extracción IP (`X-Forwarded-For`/`REMOTE_ADDR`)
+    - límite IP derivado de `rate_limit_ip_multiplier` (default 3x)
+
+========================================================================
+FASE 2 - UX OPERATIVA Y PRODUCTIVIDAD
+========================================================================
+
+[✅] 2.1 Constructor visual reutilizable de widgets (core)
+Evidencia:
+- Sistema de rejilla dinamica aplicado en perfil cliente y dashboard
+- Persistencia de layout por usuario/vista
+
+[✅] 2.2 Plantillas de layout base (default + perfiles)
+Evidencia:
+- Plantilla actual establecida como Default 1
+- Aplicada en perfil
+
+[✅] 2.3 Optimizacion anti-flash/FOUT de widgets dinamicos (cerrado 2026-05-01)
+Evidencia:
+- `views/partials/layout_profile_editor.php`
+  - hidratación previa de layout antes de mostrar canvas
+  - `requestAnimationFrame` para primer paint estable
+- Contenedores con ocultación inicial hasta hidratación:
+  - `views/clientes.php` (`#client-profile-layout`)
+  - `views/prospectos.php` (`#prospect-profile-layout`)
+  - `views/dashboard.php` (`#dashboard-layout`)
+
+[✅] 2.4 Calendario core avanzado (vistas/drag & drop/notificaciones) (cerrado 2026-05-01)
+Estado:
+- Gran parte implementada y corregida (scope perfil/lead, navegacion, DnD)
+- Ajuste 2026-05-01:
+  - normalización de tipo `reunion` -> `meeting` en backend/lectura (`router.php`, `src/Calendar/calendar_events.php`)
+  - validación de reuniones: requiere ubicación/enlace o participantes staff
+  - click unificado en eventos semanales para evitar dobles aperturas (modal + preview) (`views/calendario.php`)
+  - modal de reuniones enriquecido: canal, enlace, duración sugerida, recordatorio + resumen en vivo (`views/calendario.php`)
+  - presets de `notify_policy` por tipo en frontend/backend (`views/calendario.php`, `router.php`)
+  - política avanzada por plantilla de notificación (`notify_template`) con resolución backend consistente (`views/calendario.php`, `router.php`)
+  - vista previa dedicada de evento/reunión (`router.php?action=preview_event`, `views/partials/calendar_event_preview.php`)
+  - panel cliente (portal) con bloque de próximas reuniones (`portal.php`)
+
+[✅] 2.5 Spotlight 2.0 (Command Palette con ejecucion de acciones) (cerrado 2026-05-01)
+Evidencia:
+- `views/spotlight.php`
+  - modo comando `>` con parseo de accion/argumento
+  - navegacion rapida entre modulos (`ir ...`)
+  - acciones ejecutables: crear/actualizar tareas, crear clientes/leads y apertura por id
+  - guardas de permiso por accion (`spotlight_can(...)`)
+  - integracion HTMX para ejecucion directa desde resultados
+
+[✅] 2.6 Tablas interactivas tipo "objetos editables" (Leads/Clientes) (cerrado 2026-05-01)
+Evidencia:
+- Leads: edición inline por doble click + persistencia AJAX (`views/prospectos.php`, `actions/prospectos/update_inline.php`)
+- Clientes: edición inline por doble click en `tipo/ciudad/provincia` + persistencia AJAX (`views/clientes.php`, `actions/clients/update_inline.php`)
+- Router: respuestas JSON para `update_inline` en clientes y prospectos (`router.php`)
+
+========================================================================
+FASE 3 - ADMIN API POR DOMINIOS Y PERMISOS
+========================================================================
+
+[✅] 3.1 Reorganizacion API & Webhooks por grupos funcionales
+Evidencia:
+- Conexión API / Saliente / Entrada / Observabilidad / Referencia
+
+[✅] 3.2 Permisos finos por seccion
+Evidencia:
+- configuracion_api.ver_general
+- configuracion_api.ver_keys
+- configuracion_api.ver_webhooks
+- configuracion_api.ver_inbound
+- configuracion_api.ver_salud
+- configuracion_api.ver_referencia
+- Guard backend para POST por seccion
+
+[✅] 3.3 Asignacion por rol en grupos existentes (cerrado 2026-05-01)
+Evidencia:
+- Migraciones de normalización matriz API por grupos:
+  - `db/migrations/mysql/20260501_000049_normalize_configuracion_api_group_matrix.sql`
+  - `db/migrations/sqlite/20260501_000049_normalize_configuracion_api_group_matrix.sql`
+- Reglas aplicadas:
+  - grupos con `configuracion_api.ver=1` reciben matriz fina de secciones
+  - `configuracion_api.ver_keys` restringido a grupos admin
+  - grupos sin `configuracion_api.ver` quedan con secciones finas deshabilitadas
+
+========================================================================
+FASE 4 - DATOS, CONVERSION Y CUMPLIMIENTO
+========================================================================
+
+[✅] 4.1 Atribucion de conversion (touchpoints + ROI) (cerrado 2026-05-01)
+Evidencia:
+- Esquema:
+  - `db/migrations/mysql/20260501_000047_add_core_conversion_logs.sql`
+  - `db/migrations/sqlite/20260501_000047_add_core_conversion_logs.sql`
+- Registro de conversiones:
+  - `actions/prospectos/convert.php` inserta touchpoint en `core_conversion_logs`
+- Explotación dashboard:
+  - `actions/dashboard/stats.php` agrega atribución por fuente + ingresos (`payment_orders` pagadas)
+  - `views/dashboard.php` muestra ROI base por fuente y total
+
+[✅] 4.2 Prediccion de churn / inactividad (cerrado 2026-05-01)
+Evidencia:
+- Runtime:
+  - `src/Insights/InactivityRiskService.php`
+  - scoring por inactividad sobre señales de `crm_interactions`, `tasks`, `client_notes` y `core_audit_log`
+  - emisión de eventos preventivos:
+    - `on_client_inactivity_risk`
+    - `on_prospect_inactivity_risk`
+- Cron unificado:
+  - `bin/cron_entry.php` ejecuta ciclo de inactividad y reporta bloque `inactivity` en salida JSON
+  - flag de entorno: `INACTIVITY_RISK_ENABLED` (`.env.example`)
+- Esquema + semillas:
+  - `db/migrations/mysql/20260501_000052_add_core_inactivity_risk_signals.sql`
+  - `db/migrations/sqlite/20260501_000052_add_core_inactivity_risk_signals.sql`
+  - tabla `core_inactivity_risk_signals`
+  - triggers de sistema base para alertas de inactividad (cliente/prospecto)
+
+[✅] 4.3 Snapshot/versionado con compare/revert por entidad (cerrado 2026-05-01)
+Evidencia:
+- Infraestructura snapshots:
+  - `src/Audit/entity_snapshots.php`
+  - tabla `core_entity_snapshots` (payload + diff + actor + operación)
+  - migraciones:
+    - `db/migrations/mysql/20260501_000051_add_core_entity_snapshots.sql`
+    - `db/migrations/sqlite/20260501_000051_add_core_entity_snapshots.sql`
+- Captura `before_update`:
+  - `actions/clients/update.php`
+  - `actions/prospectos/update.php`
+- Revert funcional:
+  - `actions/clients/revert_snapshot.php`
+  - `actions/prospectos/revert_snapshot.php`
+  - rutas/acciones habilitadas en `router.php` para `revert_snapshot`
+- UI de compare/revert (resumen por cambios + revertir):
+  - `views/clientes.php` (Cliente 360)
+  - `views/prospectos.php` (Prospecto 360)
+
+[✅] 4.4 GDPR operativo (consent enforcement en campañas/jobs) (cerrado 2026-05-01)
+Evidencia:
+- Migraciones:
+  - `db/migrations/mysql/20260501_000050_add_gdpr_marketing_consent_clients.sql`
+  - `db/migrations/sqlite/20260501_000050_add_gdpr_marketing_consent_clients.sql`
+- Runtime:
+  - `actions/mensajes/_dispatch_utils.php`
+    - destinatarios campañas limitados a `marketing_consent_status = granted`
+    - detección segura de soporte de columna por motor (MySQL/SQLite)
+  - `actions/mensajes/save_campaign.php`
+    - estimación de audiencia alineada con consentimiento GDPR
+
+[✅] 4.5 Rotacion automatica de API keys (cerrado 2026-05-01)
+Evidencia:
+- Runtime:
+  - `src/Api/ApiKeyRotationService.php`
+  - alertas preventivas por ventana (14/7/3/1 días) por clave activa
+  - revocación automática al vencer (`is_active=0`) + notificación in-app
+- Cron unificado:
+  - `bin/cron_entry.php` ejecuta ciclo `api_key_rotation` y lo expone en JSON
+  - flag de entorno: `API_KEY_ROTATION_ENABLED` (`.env.example`)
+- Esquema:
+  - `db/migrations/mysql/20260501_000053_add_api_key_rotation_policy.sql`
+  - `db/migrations/sqlite/20260501_000053_add_api_key_rotation_policy.sql`
+  - campos por clave: `rotation_interval_days`, `rotate_after_at`, `last_rotation_alert_days`, `last_rotation_alert_at`
+- UI/API keys:
+  - `views/configuracion_api.php` permite definir rotación programada al crear clave y muestra fecha de rotación en tabla
+
+========================================================================
+FASE 5 - ARQUITECTURA Y ESCALADO
+========================================================================
+
+[✅] 5.1 Storage Drivers (local + S3) con interfaz (cerrado 2026-05-01)
+Evidencia:
+- Nuevos drivers y manager:
+  - `src/Storage/StorageDriverInterface.php`
+  - `src/Storage/LocalStorageDriver.php`
+  - `src/Storage/S3StorageDriver.php`
+  - `src/Storage/StorageManager.php`
+- Integración en media core:
+  - `src/Media/MediaLibrary.php` usa driver activo para guardar/borrar/resolver lectura
+  - `actions/media/download.php` soporta path local o redirección URL firmada S3
+  - `actions/media/delete.php` borra archivo vía driver (local/S3)
+- Configuración por `settings`:
+  - `storage_driver` (`local`/`s3`)
+  - `storage_s3_bucket`, `storage_s3_region`, `storage_s3_access_key`, `storage_s3_secret_key`, `storage_s3_prefix`, `storage_s3_endpoint`
+
+[⬜] 5.2 i18n dinamica de core y herencia a modulos
+
+[✅] 5.3 Rendimiento HTMX en listas grandes (lazy/virtual) (cerrado 2026-05-01)
+Evidencia:
+- Optimización lista core de prospectos:
+  - `views/prospectos.php`
+  - paginación SQL real con `COUNT(*) + LIMIT/OFFSET`
+  - controles HTMX de navegación (`anterior/siguiente`) y tamaño de página (`per_page`)
+  - reducción de payload/render en vistas con volumen alto
+
+[✅] 5.4 Robustez de migraciones (rollback documentado + fail-safe) (cerrado 2026-05-01)
+Evidencia:
+- Core migrations fail-safe reforzado:
+  - `src/Database/MigrationRunner.php`
+  - estado por migración (`applied`/`failed`), checksum, error_message, last_attempted_at
+  - bloqueo de nuevas migraciones si existe fallo pendiente
+  - detección de drift por checksum en migraciones ya aplicadas
+- Módulos fail-safe homogéneo:
+  - `src/Modulos/GestorModulos.php`
+  - transacción por archivo de migración
+  - registro `failed/applied` por archivo en `module_schema_migrations`
+  - bloqueo de avance por módulo si hay fallo previo pendiente
+- Documentación operativa de rollback:
+  - `docs/migraciones_fail_safe_y_rollback.md`
+
+========================================================================
+ORDEN RECOMENDADO DE EJECUCION (SIGUIENTE CICLO)
+========================================================================
+
+1) Cerrar 5.2 i18n dinámica core + herencia a módulos
+2) Revisión funcional rápida post-i18n en módulos core visibles (clientes, prospectos, tareas, calendario)
+
+========================================================================
+NOTAS DE GOBIERNO
+========================================================================
+
+- Este archivo es la fuente de verdad de roadmap.
+- Cada entrega debe actualizar:
+  - estado (✅/🟡/⬜)
+  - evidencia tecnica (archivo/ruta/migracion)
+  - fecha de cierre
+
+Checkpoint de continuidad (2026-05-01):
+- Fases 1, 2, 3, 4 y 5 (excepto 5.2) cerradas con evidencia.
+- Último bloque implementado: 4.5 Rotación automática de API keys.
+- Próximo bloque a ejecutar: 5.2 i18n dinámica core + herencia a módulos.
