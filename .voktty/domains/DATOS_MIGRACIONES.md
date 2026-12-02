@@ -560,7 +560,7 @@ Registrar cambios estructurales de datos y reglas obligatorias de migracion.
 ## Actualizacion 2026-05-07 (politica runtime de migraciones + robustez de sesion)
 - No se agregan migraciones SQL nuevas en este hito.
 - Cambios de politica/consistencia de datos:
-  - `db.php` ajusta ejecucion automatica de migraciones por entorno con `MIGRATIONS_AUTO_RUN` (default operativo: `cli`).
+  - `db.php` ajusta ejecucion automatica de migraciones por entorno con `MIGRATIONS_AUTO_RUN` (default operativo: `cli`; durante `!CRM_INSTALLED` en `install.php` sí aplica migraciones en web para inicializar el esquema completo).
   - Se incorpora via de ejecucion manual desde admin para escenarios self-hosted sin pipeline CLI.
 - Cambios de integridad/concurrencia:
   - `active_sessions` pasa a escritura por upsert atomico en `SessionTracker` para eliminar colisiones de clave primaria bajo concurrencia.

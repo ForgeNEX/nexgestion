@@ -145,7 +145,14 @@ Abre en tu navegador:
 http://127.0.0.1:8080/install.php
 ```
 
-El asistente web comprobará las extensiones, te mostrará la licencia **AGPL-3.0**, ejecutará las migraciones iniciales y creará el usuario Administrador.
+El asistente web comprobará las extensiones, te mostrará la licencia **AGPL-3.0**, ejecutará todas las migraciones iniciales (`db/migrations/{mysql,sqlite}/`) y creará el usuario Administrador.
+
+#### Actualizaciones de esquema (al actualizar código)
+En producción `MIGRATIONS_AUTO_RUN=cli` evita ejecutar comprobaciones de esquema en cada petición web. Tras actualizar el código (`git pull`), aplica las migraciones pendientes del core y de los módulos instalados con:
+
+```bash
+php bin/migrate_core_and_modules.php
+```
 
 #### Tareas programadas (Cron)
 Para ejecutar colas de correo, recordatorios y automatizaciones en producción:

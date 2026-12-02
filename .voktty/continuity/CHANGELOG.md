@@ -6,6 +6,7 @@ El historial detallado previo a la liberación Open Source (hasta 2026-09-24) se
 
 ## 2026-12-02
 
+- **Instalador web (`install.php`) y bootstrap de migraciones (`db.php`)**: corregida la precedencia de `MIGRATIONS_AUTO_RUN=cli` en `db.php` para que durante `!CRM_INSTALLED` las migraciones encadenadas (`db/migrations/{mysql,sqlite}/`) se apliquen también en la instalación web, evitado `app_path()` indefinido en `install.php` y añadida generación automática de `APP_CRYPTO_KEY` cuando falta o conserva el placeholder.
 - **Continuidad con Voktty**: migrada la base de conocimiento canónica desde `PROMPTS/` (`arquitectura/`, `dominios/`, `planes/`, `continuidad/`, `archivo/`) hacia `.voktty/` (`architecture/`, `domains/`, `plans/`, `continuity/`, `archive/2026-09-pre-oss/`), vinculada desde `README.md`.
 - **Liberación Open Source (AGPL-3.0) y limpieza de repositorio**:
   - Migrada la licencia de `FCRM-OCL v1.0` a **GNU AGPL-3.0** (`LICENSE` + 522 cabeceras PHP `SPDX-License-Identifier: AGPL-3.0-or-later`, `composer.json`, `package.json`, `install.php`).

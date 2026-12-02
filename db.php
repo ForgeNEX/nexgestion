@@ -861,7 +861,9 @@ try {
     $shouldRunMigrations = PHP_SAPI === 'cli' || !CRM_INSTALLED;
     if ($shouldBootstrapSchema && in_array($autoMigrationsEnv, ['1', 'true', 'yes', 'on', 'web'], true)) {
         $shouldRunMigrations = true;
-    } elseif (in_array($autoMigrationsEnv, ['0', 'false', 'no', 'off', 'cli'], true)) {
+    } elseif ($autoMigrationsEnv === 'cli') {
+        $shouldRunMigrations = PHP_SAPI === 'cli' || !CRM_INSTALLED;
+    } elseif (in_array($autoMigrationsEnv, ['0', 'false', 'no', 'off'], true)) {
         $shouldRunMigrations = PHP_SAPI === 'cli';
     }
     $migrationEntrypointOwnsExecution = defined('NEXGESTION_MIGRATION_ENTRYPOINT')
