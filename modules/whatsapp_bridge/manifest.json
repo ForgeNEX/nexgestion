@@ -1,0 +1,76 @@
+{
+  "slug": "whatsapp_bridge",
+  "name": "WhatsApp Bridge",
+  "icon": "message-circle",
+  "description": "Conecta WhatsApp Web por QR, recibe inbound y responde desde CRM con apoyo IA.",
+    "version": "0.1.0",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+  "enabled_by_default": false,
+  "views": [
+    {
+      "id": "whatsapp_bridge",
+      "title": "WhatsApp",
+      "file": "panel.php",
+      "menu": true,
+      "order": 205,
+      "permissions": ["ver", "gestionar"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "save_settings",
+      "view": "whatsapp_bridge",
+      "file": "save_settings.php",
+      "permission": "whatsapp_bridge.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "forget_session",
+      "view": "whatsapp_bridge",
+      "file": "forget_session.php",
+      "permission": "whatsapp_bridge.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "status_partial",
+      "view": "whatsapp_bridge",
+      "file": "status_partial.php",
+      "permission": "whatsapp_bridge.ver",
+      "methods": ["GET"]
+    },
+    {
+      "id": "reply_ai",
+      "view": "whatsapp_bridge",
+      "file": "reply_ai.php",
+      "permission": "whatsapp_bridge.gestionar",
+      "methods": ["POST"]
+    }
+  ],
+  "public_endpoints": [
+    {
+      "id": "whatsapp_webhook",
+      "title": "WhatsApp Inbound Webhook",
+      "file": "public/webhook.php",
+      "methods": ["POST"],
+      "suggested_alias": "whatsapp/webhook",
+      "iframe_enabled": false,
+      "iframe_height": 0
+    }
+  ],
+  "mounts": [
+    {
+      "id": "whatsapp_client_panel",
+      "point": "client.profile.panels",
+      "tab_id": "whatsapp",
+      "title": "WhatsApp",
+      "file": "client_panel.php",
+      "order": 380,
+      "permission": "whatsapp_bridge.ver"
+    }
+  ],
+  "depends_on": ["crm_core"],
+  "suggests": [],
+  "conflicts_with": [],
+  "provides": ["whatsapp.bridge"],
+  "consumes": ["crm.clients.core", "crm.ai.core"]
+}

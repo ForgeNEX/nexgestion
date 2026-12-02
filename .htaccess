@@ -1,0 +1,23 @@
+# Los bloqueos de Apache (por ejemplo, rutas protegidas por [F]) deben
+# conservar el 403 y pasar por la experiencia común del CRM.
+ErrorDocument 403 error.php?code=403
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Nunca servir dotfiles (.env, .git, .claude, ...) salvo .well-known
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+    # Manifiestos de dependencias: no deben ser publicos
+    RewriteRule ^composer\.(json|lock)$ - [F,L]
+
+    # Los módulos sólo se ejecutan mediante router.php o sus alias públicos.
+    RewriteRule ^modules(?:/|$) - [F,L]
+
+    RewriteRule ^auth/forgenex/(login|callback)$ forgenex_auth.php [L,QSA]
+    
+    # Si la petición no es para un archivo existente ni un directorio, lo tratamos como 404
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ error.php?code=404 [L,QSA]
+</IfModule>

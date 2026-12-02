@@ -1,0 +1,22 @@
+<label
+<input data-reports-search= placeholder=Buscar por nombre, área o módulo type=search
+<label
+<input data-reports-slideover-search= placeholder=Buscar informe type=search
+<button data-reports-open-directory= type=button
+<input name=view type=hidden value=informes
+<input name=report type=hidden value=<?php echo s($reportDefinition->id()); ?>
+<button data-report-range=month type=button
+<button data-report-range=previous-month type=button
+<button data-report-range=quarter type=button
+<button data-report-range=year type=button
+<label
+<input name=from type=date value=<?php echo s($reportFrom); ?>
+<label
+<input name=to type=date value=<?php echo s($reportTo); ?>
+<button type=submit
+<label
+<select data-report-table-page-size= options=[10,25,50]
+<label
+<input data-report-table-search= placeholder=Buscar en este informe type=search
+<button data-report-table-page-prev= type=button
+<button data-report-table-page-next= type=button

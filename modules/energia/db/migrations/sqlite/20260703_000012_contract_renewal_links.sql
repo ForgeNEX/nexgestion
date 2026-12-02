@@ -1,0 +1,2 @@
+ALTER TABLE mod_energia_contratos ADD COLUMN renewed_from_contract_id INTEGER DEFAULT NULL;
+CREATE INDEX IF NOT EXISTS idx_mod_energia_contratos_renewed_from ON mod_energia_contratos(renewed_from_contract_id);

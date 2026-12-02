@@ -1,0 +1,38 @@
+<button id=it-new-post type=button
+<select data-core-select= data-core-select-placeholder=Layout data-core-select-search=false id=it-layout-mode options=[group,personal]
+<button aria-controls=it-filters-panel aria-expanded=false id=it-filters-toggle type=button
+<label
+<input id=it-filter-text placeholder=Buscar por título... type=text
+<label
+<input id=it-filter-tags placeholder=Filtrar por etiquetas... type=text
+<button id=it-page-prev type=button
+<button id=it-page-next type=button
+<button data-it-close= type=button
+<button id=it-view-edit type=button
+<button id=it-view-delete type=button
+<button data-it-close= type=button
+<button data-it-edit-close= type=button
+<input name=id type=hidden value=0
+<input name=content type=hidden value=
+<input name=content_json type=hidden value=
+<input name=tags_json type=hidden value=[]
+<label
+<input maxlength=190 name=title required= type=text
+<label
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=status options=[draft,published,archived]
+<label
+<input maxlength=7 name=bg_color placeholder=#fef3c7 type=text
+<label
+<textarea maxlength=400 name=excerpt
+<label
+<input id=it-tags-input placeholder=Ej: comercial, producto, roadmap type=text
+<label
+<input name=cover_url placeholder=https://... type=text
+<label
+<input name=link_url placeholder=https://... type=text
+<label
+<input name=publish_now type=checkbox value=1
+<button data-it-edit-close= type=button
+<button type=submit
+<label
+<input := checked= disabled= type=checkbox

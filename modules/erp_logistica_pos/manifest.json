@@ -1,0 +1,99 @@
+{
+    "slug": "erp_logistica_pos",
+    "name": "ERP Logistica · TPV/Kiosko",
+    "description": "Punto de venta y kiosko para operacion de mostrador conectada al ERP logistico.",
+    "version": "0.1.0",
+    "icon": "store",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "depends_on": [
+        "crm_core",
+        "erp_logistica_catalogo",
+        "erp_logistica_ventas",
+        "erp_logistica_almacenes"
+    ],
+    "suggests": [
+        "erp_logistica_ventas",
+        "erp_logistica_catalogo"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "erp.logistica.pos.core"
+    ],
+    "consumes": [
+        "erp.logistica.catalogo.core",
+        "erp.logistica.ventas.core",
+        "erp.logistica.almacen.core"
+    ],
+    "views": [
+        {
+            "id": "erp_log_pos_tpv",
+            "title": "TPV",
+            "file": "tpv.php",
+            "menu": true,
+            "order": 250,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_pos_caja",
+            "title": "Caja y Arqueo",
+            "file": "caja.php",
+            "menu": true,
+            "order": 251,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "erp_log_pos_kiosko",
+            "title": "Kiosko",
+            "file": "kiosko.php",
+            "menu": true,
+            "order": 252,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "erp_logistica_pos_open_cash",
+            "view": "erp_log_pos_caja",
+            "file": "open_cash.php",
+            "permission": "erp_log_pos_caja.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "erp_logistica_pos_close_cash",
+            "view": "erp_log_pos_caja",
+            "file": "close_cash.php",
+            "permission": "erp_log_pos_caja.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "erp_logistica_pos_create_sale",
+            "view": "erp_log_pos_tpv",
+            "file": "create_sale.php",
+            "permission": "erp_log_pos_tpv.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_pos_create_sale_kiosko",
+            "view": "erp_log_pos_kiosko",
+            "file": "create_sale.php",
+            "permission": "erp_log_pos_kiosko.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [],
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql"
+}

@@ -1,0 +1,162 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ tenant['slug'] }} · Tenant · NEXGestion{% endblock %}
+
+{% block content %}
+<section class="space-y-8">
+  <div class="flex items-start justify-between gap-4 flex-wrap">
+    <div>
+      <a href="{{ url_for('admin_dashboard', tab='tenants') }}" class="text-xs font-black uppercase text-slate-500 hover:underline">← Volver a tenants</a>
+      <div class="flex items-center gap-3 flex-wrap mt-4">
+        <h1 class="text-4xl font-extrabold uppercase tracking-tighter">{{ tenant['slug'] }}</h1>
+        <span class="badge badge-{{ tenant.get('runtime_status', tenant['status']) }}">{{ tenant.get('runtime_status', tenant['status']) }}</span>
+        <span class="badge badge-{{ 'approved' if tenant['billing_status'] == 'active' else 'pending' }}">{{ tenant['billing_status'] }}</span>
+      </div>
+      <a href="https://{{ tenant['domain'] }}" target="_blank" rel="noopener" class="text-sm font-bold text-slate-500 hover:underline">{{ tenant['domain'] }}</a>
+    </div>
+    <div class="flex gap-2 flex-wrap">
+      <a href="https://{{ tenant['domain'] }}" target="_blank" rel="noopener" class="btn-red w-auto">Abrir CRM</a>
+      <a href="{{ url_for('admin_dashboard', tab='support', slug=tenant['slug']) }}" class="btn-dark w-auto">Soporte técnico</a>
+    </div>
+  </div>
+
+  {% if admin_notice_payload and admin_notice_payload['message'] %}
+  <div class="brutalist-card p-4 bg-white font-bold">{{ admin_notice_payload['message'] }}</div>
+  {% endif %}
+
+  <div class="grid lg:grid-cols-3 gap-8">
+    <article class="brutalist-card p-6 bg-white lg:col-span-2">
+      <h2 class="text-2xl font-extrabold uppercase mb-6">Resumen</h2>
+      <dl class="grid sm:grid-cols-2 gap-4">
+        <div><dt class="text-[10px] font-black uppercase text-slate-400">Dominio</dt><dd class="font-bold break-words">{{ tenant['domain'] }}</dd></div>
+        <div><dt class="text-[10px] font-black uppercase text-slate-400">Solicitud</dt><dd class="font-bold">#{{ tenant['request_id'] if tenant['request_id'] else '-' }}</dd></div>
+        <div><dt class="text-[10px] font-black uppercase text-slate-400">Inicio de cobro</dt><dd class="font-bold">{{ tenant['billing_started_at'] if tenant['billing_started_at'] else '-' }}</dd></div>
+        <div><dt class="text-[10px] font-black uppercase text-slate-400">Próximo pago</dt><dd class="font-bold">{{ tenant['next_payment_due_at'] if tenant['next_payment_due_at'] else '-' }}</dd></div>
+        <div><dt class="text-[10px] font-black uppercase text-slate-400">Administrador inicial</dt><dd class="font-bold break-words">{{ tenant_request.get('admin_email') or '-' }}</dd></div>
+        <div><dt class="text-[10px] font-black uppercase text-slate-400">Alta</dt><dd class="font-bold">{{ tenant_request.get('signup_mode') or 'legacy' }}</dd></div>
+      </dl>
+      {% if tenant.get('detail') %}<p class="mt-6 text-xs text-slate-500 break-words">{{ tenant['detail'] }}</p>{% endif %}
+    </article>
+
+    <article class="brutalist-card p-6 bg-white">
+      <h2 class="text-2xl font-extrabold uppercase mb-6">Runtime</h2>
+      {% if tenant.get('runtime_missing') %}
+      <p class="text-sm font-bold text-red-700 mb-5">No existe runtime físico para este registro. No se puede iniciar ni reiniciar desde el panel.</p>
+      {% else %}
+      <div class="grid gap-3">
+        {% for action, label in [('start', 'Iniciar'), ('restart', 'Reiniciar'), ('stop', 'Detener')] %}
+        <form method="post" action="{{ url_for('tenant_admin_action', slug=tenant['slug'], action=action) }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+          <input type="hidden" name="_return" value="{{ request.path }}">
+          <button type="submit" class="{{ 'btn-red' if action == 'stop' else 'btn-dark' }} w-full">{{ label }}</button>
+        </form>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-8">
+    <article class="brutalist-card p-6 bg-white">
+      <h2 class="text-2xl font-extrabold uppercase mb-2">Cuenta propietaria</h2>
+      <p class="text-xs font-bold text-slate-500 mb-6">La propiedad es independiente del canal comercial. Regularizar un legacy no recrea el CRM ni inicia cobro.</p>
+      {% for owner in owners %}
+      <div class="border-t-2 border-slate-200 py-3">
+        <div class="font-black">{{ owner.get('display_name') or owner['email'] }}</div>
+        <div class="text-xs text-slate-500 break-words">{{ owner['email'] }} · {{ owner['membership_role'] }}</div>
+      </div>
+      {% else %}
+      <p class="text-sm font-bold text-slate-400">Tenant legacy sin membresía de cuenta registrada.</p>
+      {% endfor %}
+      {% if can_manage_owner %}
+      <form method="post" action="{{ url_for('admin_assign_tenant_owner', slug=tenant['slug']) }}" class="space-y-3 border-t-2 border-slate-200 mt-5 pt-5">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}">
+        <label class="block text-[10px] font-black uppercase" for="tenant-owner">Cuenta propietaria</label>
+        <select id="tenant-owner" name="owner_user_id" class="form-input" required>
+          <option value="">Selecciona cliente o Partner</option>
+          {% for candidate in owner_candidates %}<option value="{{ candidate['id'] }}">{{ candidate.get('display_name') or candidate.get('partner_name') or candidate['email'] }} · {{ candidate['email'] }} · {{ candidate['role'] }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="btn-dark w-full">Asignar propietario</button>
+      </form>
+      {% else %}<p class="text-xs font-bold text-slate-400 mt-5">Sólo Superadministración puede transferir la propiedad de cuenta.</p>{% endif %}
+    </article>
+
+    <article class="brutalist-card p-6 bg-white">
+      <h2 class="text-2xl font-extrabold uppercase mb-2">Atribución comercial</h2>
+      <p class="text-xs font-bold text-slate-500 mb-6">Afecta al canal vigente; no reescribe la solicitud ni las comisiones cerradas.</p>
+      <form method="post" action="{{ url_for('admin_assign_tenant_partner') }}" class="space-y-4">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="_return" value="{{ request.path }}">
+        <input type="hidden" name="slug" value="{{ tenant['slug'] }}">
+        <input type="hidden" name="domain" value="{{ tenant['domain'] }}">
+        <label class="block text-[10px] font-black uppercase" for="tenant-partner">Partner vigente</label>
+        <select id="tenant-partner" name="partner_id" class="form-input">
+          <option value="0" {% if not tenant['partner_id'] %}selected{% endif %}>Venta directa</option>
+          {% for partner in partners %}<option value="{{ partner['id'] }}" {% if tenant['partner_id'] == partner['id'] %}selected{% endif %}>#{{ partner['id'] }} · {{ partner['name'] }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="btn-dark w-full">Guardar atribución</button>
+      </form>
+    </article>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-8">
+    <article class="brutalist-card p-6 bg-white">
+      <div class="flex items-start justify-between gap-3 mb-6"><div><h2 class="text-2xl font-extrabold uppercase">Módulos concedidos</h2><p class="text-xs font-bold text-slate-500 mt-1">{{ entitlements|length }} activos</p></div></div>
+      <form method="post" action="{{ url_for('admin_grant_tenant_module', slug=tenant['slug']) }}" class="grid gap-3 mb-6">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}">
+        <select name="module_slug" class="form-input">{% for module in direct_modules %}<option value="{{ module['slug'] }}">{{ module['name'] }} · {{ module['slug'] }}</option>{% endfor %}</select>
+        <button type="submit" class="btn-dark w-full" {% if not direct_modules %}disabled{% endif %}>Conceder módulo</button>
+      </form>
+      <div class="space-y-4">
+        {% for entitlement in entitlements %}
+        <div class="border-t-2 border-slate-200 pt-4 flex items-start justify-between gap-3">
+          <div><div class="font-black uppercase">{{ entitlement['module_name'] }}</div><div class="text-[10px] text-slate-500">{{ entitlement['module_slug'] }} · {{ entitlement['acquisition_source'] }}</div></div>
+          <div class="flex gap-2 flex-wrap justify-end">
+            {% if entitlement.get('billing_account_id') %}<a href="{{ url_for('admin_tenant_module_billing_portal', slug=tenant['slug'], module_slug=entitlement['module_slug']) }}" class="copy-chip">Stripe</a>{% endif %}
+            <form method="post" action="{{ url_for('admin_revoke_tenant_module', slug=tenant['slug'], module_slug=entitlement['module_slug']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}"><button class="copy-chip text-red-700">Retirar</button></form>
+          </div>
+        </div>
+        {% else %}<p class="text-sm font-bold text-slate-400">Sin módulos concedidos manualmente.</p>{% endfor %}
+      </div>
+    </article>
+
+    <article class="brutalist-card p-6 bg-white">
+      <h2 class="text-2xl font-extrabold uppercase mb-6">Facturación</h2>
+      <div class="flex gap-2 flex-wrap mb-6"><a href="{{ url_for('admin_tenant_billing_portal', slug=tenant['slug']) }}" class="btn-dark w-auto">Abrir Stripe</a></div>
+      {% if tenant_request and tenant['billing_status'] not in ['active', 'cancelling', 'cancelled', 'purged', 'past_due', 'checkout_pending'] %}
+      <form method="post" action="{{ url_for('admin_start_tenant_billing', slug=tenant['slug']) }}" class="space-y-3 border-t-2 border-slate-200 pt-5">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}">
+        <h3 class="font-black uppercase">Comenzar proceso de pago</h3>
+        <p class="text-xs font-bold text-slate-500">No se carga nada automáticamente: al llegar la fecha, sólo el propietario podrá abrir su Checkout desde Cuenta.</p>
+        <label class="block text-[10px] font-black uppercase" for="billing-start-date">Fecha de inicio</label>
+        <input id="billing-start-date" name="billing_start_date" type="date" value="{{ (tenant_request.get('legacy_billing_starts_at') or '')[:10] }}" class="form-input" required>
+        <button type="submit" class="btn-red w-full">Programar comienzo del pago</button>
+        {% if tenant_request.get('legacy_billing_starts_at') %}<button type="submit" name="clear_schedule" value="1" formnovalidate class="btn-dark w-full">Dejar sin cobro programado</button>{% endif %}
+      </form>
+      {% endif %}
+      {% if tenant['billing_status'] == 'admin_courtesy' %}
+        {% if not private_contract or private_contract['status'] in ['failed', 'expired', 'replaced'] %}
+        <form method="post" action="{{ url_for('admin_create_private_billing_offer', slug=tenant['slug']) }}" class="space-y-3 border-t-2 border-slate-200 pt-5">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}">
+          <h3 class="font-black uppercase">Oferta privada de cortesía</h3>
+          <input name="recurring_amount_cents" type="number" min="0" step="1" placeholder="Mensual, céntimos" class="form-input" required>
+          <input name="one_time_amount_cents" type="number" min="0" step="1" placeholder="Pago único, céntimos" class="form-input" required>
+          <input name="contract_note" maxlength="500" placeholder="Nota del contrato" class="form-input">
+          <button type="submit" class="btn-red w-full">Enviar enlace de pago</button>
+        </form>
+        {% else %}
+        <div class="border-t-2 border-slate-200 pt-5 space-y-3"><div class="font-black uppercase">Oferta privada · {{ private_contract['status'] }}</div><div class="text-sm font-bold">{{ '%.2f'|format(private_contract['recurring_amount_cents'] / 100) }} € / mes · {{ '%.2f'|format(private_contract['one_time_amount_cents'] / 100) }} € único</div>{% if private_contract['status'] == 'link_sent' %}<form method="post" action="{{ url_for('admin_resend_private_billing_offer', slug=tenant['slug'], contract_id=private_contract['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}"><button class="btn-dark w-full">Reenviar recordatorio</button></form>{% endif %}</div>
+        {% endif %}
+      {% endif %}
+      {% if tenant['billing_status'] in ['trialing', 'active', 'past_due'] %}
+      <form method="post" action="{{ url_for('admin_cancel_tenant_billing', slug=tenant['slug']) }}" class="border-t-2 border-red-200 mt-6 pt-5"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}"><button type="submit" class="btn-red w-full">Programar cancelación</button></form>
+      {% endif %}
+    </article>
+  </div>
+
+  <article class="brutalist-card bg-white overflow-x-auto">
+    <div class="p-6 border-b-2 border-slate-200"><h2 class="text-2xl font-extrabold uppercase">Actividad administrativa</h2><p class="text-xs font-bold text-slate-500 mt-1">Últimos 40 eventos asociados al tenant.</p></div>
+    <table><thead><tr><th>Fecha</th><th>Actor</th><th>Acción</th><th>Detalle</th></tr></thead><tbody>{% for row in audit_rows %}<tr><td>{{ row['created_at'] }}</td><td>{{ row['actor_email'] or '-' }}</td><td class="font-black">{{ row['action'] }}</td><td><details><summary class="font-bold cursor-pointer">Ver detalle</summary><pre class="whitespace-pre-wrap break-words text-xs mt-2">{{ row['detail'] or '-' }}</pre></details></td></tr>{% else %}<tr><td colspan="4" class="text-center text-slate-500 font-bold uppercase">Sin actividad registrada</td></tr>{% endfor %}</tbody></table>
+  </article>
+</section>
+{% endblock %}

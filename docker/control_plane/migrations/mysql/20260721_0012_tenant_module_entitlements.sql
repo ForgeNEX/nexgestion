@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS tenant_module_entitlements (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    tenant_id BIGINT UNSIGNED NOT NULL,
+    module_slug VARCHAR(120) NOT NULL,
+    module_name VARCHAR(190) NOT NULL,
+    module_version VARCHAR(60) NOT NULL,
+    acquisition_channel VARCHAR(20) NOT NULL,
+    acquisition_source VARCHAR(30) NOT NULL,
+    amount_cents INT UNSIGNED NOT NULL DEFAULT 0,
+    currency CHAR(3) NOT NULL DEFAULT 'EUR',
+    billing_offer_id BIGINT UNSIGNED NULL,
+    stripe_checkout_session_id VARCHAR(190) NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'active',
+    acquired_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uniq_tenant_module_entitlements_tenant_slug (tenant_id, module_slug),
+    UNIQUE KEY uniq_tenant_module_entitlements_checkout (stripe_checkout_session_id),
+    KEY idx_tenant_module_entitlements_tenant_status (tenant_id, status),
+    KEY idx_tenant_module_entitlements_offer (billing_offer_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

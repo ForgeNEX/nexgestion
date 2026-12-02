@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS mod_gestdoc_custom_flows;
+DROP TABLE IF EXISTS mod_gestdoc_custom_values;
+DROP TABLE IF EXISTS mod_gestdoc_custom_fields;
+DROP TABLE IF EXISTS mod_gestdoc_sections;
+DROP TABLE IF EXISTS mod_gestdoc_settings;
+DROP TABLE IF EXISTS mod_gestdoc_notas;
+DROP TABLE IF EXISTS mod_gestdoc_firmas;
+DROP TABLE IF EXISTS mod_gestdoc_visitas;
+DROP TABLE IF EXISTS mod_gestdoc_item_media_links;
+DROP TABLE IF EXISTS mod_gestdoc_expediente_items;
+DROP TABLE IF EXISTS mod_gestdoc_templates;
+DROP TABLE IF EXISTS mod_gestdoc_phase_history;
+DROP TABLE IF EXISTS mod_gestdoc_phases;
+DROP TABLE IF EXISTS mod_gestdoc_expedientes;

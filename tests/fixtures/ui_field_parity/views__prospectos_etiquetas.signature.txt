@@ -1,0 +1,12 @@
+<button id=label-new-button type=button
+<button data-color=<?php echo s($color); ?> data-id=<?php echo (int) $label['id']; ?> data-label-action=edit data-name=<?php echo s((string) $label['name']); ?> type=button
+<input name=id type=hidden value=<?php echo (int) $label['id']; ?>
+<button type=submit
+<button aria-label=Cerrar diálogo data-core-pines-modal-close=1 id=label-modal-close type=button
+<input id=label-id name=id type=hidden
+<label for=label-name
+<input id=label-name name=name required= type=text
+<label for=label-color
+<input id=label-color name=color type=color value=#3B82F6
+<button data-core-pines-modal-close=1 id=label-modal-cancel type=button
+<button type=submit

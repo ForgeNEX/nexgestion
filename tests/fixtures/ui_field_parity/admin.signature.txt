@@ -1,0 +1,91 @@
+<button data-spotlight-open=1 title=Buscar
+<button @click=sidebarOpen = true id=mobile-sidebar-toggle
+<button :class=sidebarCollapsed ? 'justify-center' : 'justify-between' @click=toggleSidebarCollapse() type=button
+<button :aria-expanded=sidebarCollapsed ? 'false' : 'true' :title=sidebarCollapsed ? 'Expandir menú' : 'Colapsar menú' @click=toggleSidebarCollapse() aria-controls=sidebar-menu-container type=button
+<button :aria-expanded=cuentaMenuAbierto ? 'true' : 'false' @click=cuentaMenuAbierto = !cuentaMenuAbierto @click.outside=cuentaMenuAbierto = false title=<?php echo s($current_user_name . ' · ' . $current_group_name); ?> type=button
+<button @click=cuentaMenuAbierto = false; sidebarOpen = false data-accessibility-open=1 type=button
+<button hx-get=router.php?view=dashboard hx-push-url=admin.php?view=dashboard hx-target=#main-content id=crm-back-button type=button
+<button data-spotlight-open=1 title=Buscar (Ctrl+K) type=button
+<button data-launchpad-open=1 data-motion-pop=1 title=Launchpad de módulos type=button
+<button hx-get=router.php?view=configuracion&section=configuracion_triggers hx-push-url=admin.php?view=configuracion&section=configuracion_triggers hx-target=#main-content title=Automatizar
+<button aria-label=Abrir Modo oficina hx-get=router.php?view=configuracion&section=configuracion_auditoria&audit_mode=office hx-push-url=admin.php?view=configuracion&section=configuracion_auditoria&audit_mode=office hx-target=#main-content title=Modo oficina
+<button aria-controls=crm-help-widget data-crm-help-open= title=Ayuda del CRM type=button
+<button id=email-campaigns-top title=Campañas Email type=button
+<button aria-controls=internal-module-store aria-haspopup=dialog data-internal-store-open= title=Tienda de módulos type=button
+<input autocomplete=off hx-get=router.php?view=spotlight hx-target=#spotlight-results hx-trigger=keyup changed delay:180ms, search id=spotlight-input name=q placeholder=Buscar usuarios, clientes, leads... type=text
+<button id=spotlight-close type=button
+<button aria-label=Cerrar accesibilidad data-core-pines-modal-close=1 type=button
+<label
+<input data-a11y-high-contrast=1 type=checkbox
+<label
+<input data-a11y-focus-visible=1 type=checkbox
+<label
+<input data-a11y-underlined-links=1 type=checkbox
+<label
+<input data-a11y-reduce-motion=1 type=checkbox
+<label
+<select data-a11y-scale=1 data-core-select= data-core-select-engine=native options=[100,112,125,140]
+<label
+<select data-a11y-line-height=1 data-core-select= data-core-select-engine=native options=[0,1,2]
+<label
+<select data-a11y-word-spacing=1 data-core-select= data-core-select-engine=native options=[0,1,2]
+<button data-accessibility-reset=1 type=button
+<button data-core-pines-modal-close=1 type=button
+<input autocomplete=off id=launchpad-search placeholder=Buscar módulo... type=text
+<button aria-label=Cerrar launchpad data-launchpad-close=1 type=button
+<input id=first-setup-wizard-decision name=decision type=hidden value=finish
+<label
+<input name=business_name type=text value=<?php echo s((string) ($first_setup_wizard_settings['business_name'] ?? '')); ?>
+<label
+<input name=business_legal_name type=text value=<?php echo s((string) ($first_setup_wizard_settings['business_legal_name'] ?? '')); ?>
+<label
+<input name=business_tax_id type=text value=<?php echo s((string) ($first_setup_wizard_settings['business_tax_id'] ?? '')); ?>
+<label
+<input name=business_phone type=text value=<?php echo s((string) ($first_setup_wizard_settings['business_phone'] ?? '')); ?>
+<label
+<input name=business_email type=email value=<?php echo s((string) ($first_setup_wizard_settings['business_email'] ?? '')); ?>
+<label
+<input name=business_website type=url value=<?php echo s((string) ($first_setup_wizard_settings['business_website'] ?? '')); ?>
+<label
+<input name=business_privacy_policy_url type=url value=<?php echo s((string) ($first_setup_wizard_settings['business_privacy_policy_url'] ?? '')); ?>
+<label
+<input name=business_country type=text value=<?php echo s((string) ($first_setup_wizard_settings['business_country'] ?? 'España')); ?>
+<label
+<input name=business_address type=text value=<?php echo s((string) ($first_setup_wizard_settings['business_address'] ?? '')); ?>
+<label
+<input name=smtp_enabled type=checkbox value=1
+<label
+<input name=smtp_host type=text value=<?php echo s((string) ($first_setup_wizard_settings['smtp_host'] ?? '')); ?>
+<label
+<input max=65535 min=1 name=smtp_port type=number value=<?php echo s((string) ($first_setup_wizard_settings['smtp_port'] ?? '587')); ?>
+<label
+<select name=smtp_encryption options=[none*,ssl*,tls*]
+<label
+<input name=smtp_username type=text value=<?php echo s((string) ($first_setup_wizard_settings['smtp_username'] ?? '')); ?>
+<label
+<input name=smtp_password placeholder=Dejar vacío para conservar type=password value=
+<label
+<input name=smtp_from_name type=text value=<?php echo s((string) ($first_setup_wizard_settings['smtp_from_name'] ?? '')); ?>
+<label
+<input name=smtp_from_email type=email value=<?php echo s((string) ($first_setup_wizard_settings['smtp_from_email'] ?? '')); ?>
+<label
+<select name=captcha_provider options=[none*,turnstile*]
+<label
+<input name=captcha_site_key type=text value=<?php echo s((string) ($first_setup_wizard_settings['captcha_site_key'] ?? '')); ?>
+<label
+<input name=captcha_secret_key placeholder=Dejar vacío para conservar type=password value=
+<label
+<input name=captcha_enforced_staff type=checkbox value=1
+<label
+<input name=captcha_enforced_portal type=checkbox value=1
+<input name=public_rate_limit_read_per_min type=hidden value=180
+<input name=public_rate_limit_write_per_min type=hidden value=30
+<button id=first-setup-wizard-prev type=button
+<button id=first-setup-wizard-next type=button
+<button id=first-setup-wizard-dismiss type=button
+<button id=first-setup-wizard-finish type=button
+<button id=crm-guided-onboarding-dismiss type=button
+<button id=crm-guided-onboarding-next type=button
+<button id=crm-guided-onboarding-open type=button
+<button data-spotlight-command-fill=' + item.fill.replace(/ data-spotlight-go=1 data-spotlight-nav=\"1\" type=button
+<button aria-label=Cerrar type=button

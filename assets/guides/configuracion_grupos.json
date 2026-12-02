@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "title": "Grupos y permisos",
+  "steps": [
+    {
+      "target": "[data-admin-config-view=\"configuracion_grupos\"]",
+      "title": "Matriz de acceso",
+      "text": "Los grupos definen el acceso de cada usuario. Crear un grupo no concede permisos por sí solo: revisa siempre su alcance efectivo.",
+      "side": "right"
+    },
+    {
+      "target": "[data-admin-settings-layout=\"1\"]",
+      "title": "Roles del tenant",
+      "text": "Cada tarjeta representa un perfil reutilizable. Usa grupos específicos por función; evita compartir una cuenta administrativa.",
+      "side": "top"
+    },
+    {
+      "target": "[data-group-action=\"view\"]",
+      "title": "Revisar antes de asignar",
+      "text": "Comprueba qué puede consultar o gestionar el rol antes de asignarlo a una persona. Los menús del CRM se adaptan a esos permisos.",
+      "side": "top"
+    },
+    {
+      "target": "#group-new-button",
+      "title": "Crear un rol nuevo",
+      "text": "Crea roles nuevos solo para una responsabilidad concreta. Mantén el principio de mínimo privilegio y conserva la trazabilidad en Auditoría.",
+      "side": "left"
+    }
+  ]
+}

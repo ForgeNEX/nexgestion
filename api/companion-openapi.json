@@ -1,0 +1,52 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NEXGestion Companion API",
+    "version": "v1",
+    "description": "Contrato para companions de escritorio instalados en equipos gestionados por Informatica TI."
+  },
+  "paths": {
+    "/companion/modules/{slug}/{operation}": {
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {"type": "string", "example": "informatica_ti"}
+        },
+        {
+          "name": "operation",
+          "in": "path",
+          "required": true,
+          "schema": {"type": "string", "example": "heartbeat"}
+        },
+        {
+          "name": "X-Device-Token",
+          "in": "header",
+          "required": false,
+          "schema": {"type": "string"},
+          "description": "Token emitido una sola vez por enroll; no aplica al emparejamiento."
+        }
+      ],
+      "get": {
+        "tags": ["Companion"],
+        "summary": "Obtiene configuración del dispositivo",
+        "responses": {
+          "200": {"description": "Respuesta correcta"},
+          "401": {"description": "Token inválido"},
+          "404": {"description": "Operación no disponible"}
+        }
+      },
+      "post": {
+        "tags": ["Companion"],
+        "summary": "Ejecuta una operación del companion",
+        "responses": {
+          "200": {"description": "Respuesta correcta"},
+          "400": {"description": "Payload inválido"},
+          "401": {"description": "Token inválido"},
+          "404": {"description": "Operación no disponible"}
+        }
+      }
+    }
+  }
+}

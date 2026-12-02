@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "title": "Guía de clientes",
+  "steps": [
+    {"target":"[data-ds-component=\"module-hero\"]","title":"Gestión comercial","text":"Aquí centralizas la información y relación con tus clientes.","side":"bottom"},
+    {"target":"#client-open-create","title":"Alta de cliente","text":"Crea una ficha cuando necesites registrar un nuevo cliente.","side":"left"}
+  ]
+}

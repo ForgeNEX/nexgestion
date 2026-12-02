@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualización de Sistema - NEXGestión</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f9fafb; font-family: Arial, Helvetica, sans-serif; -webkit-text-size-adjust: 100%;">
+
+    <!-- Top Bar -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #0a1120;">
+        <tr>
+            <td style="padding: 10px 20px; color: #ffffff; font-size: 12px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                    <tr>
+                        <td>Sevilla, España | info@forgenex.com</td>
+                        <td align="right" style="font-weight: bold;">+34 624 816 969</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Header / Logo -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #ffffff; border-bottom: 1px solid #eeeeee;">
+        <tr>
+            <td style="padding: 20px; text-align: center;">
+                <img src="https://www.forgenex.com/storage/logos/logo-1.png" alt="ForgeNEX Logo" height="40" style="display: block; margin: 0 auto; border: 0;">
+            </td>
+        </tr>
+    </table>
+
+    <!-- Main Content -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="padding: 40px 20px;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <tr>
+                        <td style="padding: 40px;">
+                            <p style="color: #d13b3b; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin: 0; font-size: 14px;">
+                                Mantenimiento Completado
+                            </p>
+                            <h1 style="color: #0a1120; font-size: 28px; font-weight: 800; margin: 15px 0;">
+                                <span style="color: #d13b3b;">NEXGestión</span> Actualizado
+                            </h1>
+                            <div style="margin: 10px 0 24px 0; text-align: left;">
+                                <p style="margin: 0; font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Versión instalada</p>
+                                <p style="margin: 6px 0 0 0; font-size: 44px; line-height: 1; font-weight: 900; color: #d13b3b; letter-spacing: -1px;">{{APP_VERSION}}</p>
+                            </div>
+                            <p style="color: #4b5563; font-size: 16px; line-height: 1.6; margin-bottom: 30px;">
+                                Te informamos que hemos actualizado tu CRM a la última versión disponible hoy. El sistema ya está operativo con todas las mejoras de rendimiento y seguridad aplicadas.
+                            </p>
+
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                                <tr>
+                                    <td align="center" bgcolor="#d13b3b" style="border-radius: 8px;">
+                                        <a href="{{PUBLIC_URL}}" target="_blank" style="padding: 15px 30px; font-size: 16px; font-weight: bold; color: #ffffff; text-decoration: none; display: inline-block;">
+                                            Entrar al Panel
+                                        </a>
+                                    </td>
+                                    <td style="width: 10px;"></td>
+                                    <td align="center" bgcolor="#0a1120" style="border-radius: 8px;">
+                                        <a href="{{NOVEDADES_URL}}" target="_blank" style="padding: 15px 24px; font-size: 15px; font-weight: bold; color: #ffffff; text-decoration: none; display: inline-block;">
+                                            Leer novedades
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <div style="margin-top: 40px; padding: 25px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+                                <h2 style="font-size: 18px; color: #0a1120; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #d13b3b; display: inline-block; padding-bottom: 5px;">
+                                    Detalles de Acceso
+                                </h2>
+
+                                <p style="margin: 10px 0; font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase;">Usuario (Email)</p>
+                                <p style="margin: 0 0 15px 0; font-family: monospace; color: #334155; background: #ffffff; padding: 10px; border-radius: 4px; border: 1px solid #cbd5e1;">{{ADMIN_EMAIL}}</p>
+
+                                <p style="margin: 10px 0; font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase;">URL del Sistema</p>
+                                <p style="margin: 0 15px 0 0; font-family: monospace; color: #2563eb; background: #ffffff; padding: 10px; border-radius: 4px; border: 1px solid #cbd5e1; word-break: break-all;">
+                                    <a href="{{PUBLIC_URL}}" style="color: #2563eb; text-decoration: none;">{{PUBLIC_URL}}</a>
+                                </p>
+                                
+                                <p style="margin: 10px 0; font-size: 12px; color: #94a3b8; font-weight: bold; text-transform: uppercase;">Identificador de Tenant</p>
+                                <p style="margin: 0; font-family: monospace; color: #334155; background: #ffffff; padding: 10px; border-radius: 4px; border: 1px solid #cbd5e1;">{{TENANT_SLUG}}</p>
+                            </div>
+
+                            <p style="margin-top: 20px; font-size: 12px; color: #94a3b8; font-style: italic;">
+                                * La actualización se ha realizado de forma automática. Tus datos y configuraciones permanecen intactos.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Footer -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+        <tr>
+            <td align="center" style="padding: 20px; color: #94a3b8; font-size: 12px;">
+                <p style="margin: 0;">&copy; 2026 ForgeNEX Servicios Informáticos. Todos los derechos reservados.</p>
+                <p style="margin: 5px 0 0 0;">Sevilla, España</p>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

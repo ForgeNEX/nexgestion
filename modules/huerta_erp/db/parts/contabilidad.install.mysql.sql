@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS hue_gastos_generales (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  fecha DATE NOT NULL,
+  categoria VARCHAR(40) NOT NULL DEFAULT 'otros',
+  proveedor VARCHAR(191),
+  concepto VARCHAR(255) NOT NULL,
+  num_factura VARCHAR(80),
+  base_cents BIGINT NOT NULL DEFAULT 0,
+  iva_pct DECIMAL(6,2) NOT NULL DEFAULT 21,
+  iva_cents BIGINT NOT NULL DEFAULT 0,
+  total_cents BIGINT NOT NULL DEFAULT 0,
+  pagado TINYINT NOT NULL DEFAULT 0,
+  fecha_pago DATE,
+  notas TEXT,
+  created_by INT,
+  created_at DATETIME,
+  updated_at DATETIME,
+  KEY ix_hue_gg_fecha (fecha),
+  KEY ix_hue_gg_categoria (categoria, fecha)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

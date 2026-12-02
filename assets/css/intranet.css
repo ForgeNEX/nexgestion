@@ -1,0 +1,233 @@
+.it-shell { display:flex; flex-direction:column; gap:16px; }
+.it-head {
+    background: color-mix(in srgb, var(--color-surface) 94%, var(--color-tertiary) 6%);
+    border: 1px solid rgba(148,163,184,.16);
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+.it-head-copy { min-width: 0; display:flex; flex-direction:column; gap:6px; }
+.it-head-copy > p:last-child { max-width: 780px; }
+.it-head-summary {
+    min-width: 0;
+    display:flex;
+    flex-direction: column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap: 12px;
+}
+.it-kpis { display:flex; flex-wrap:wrap; gap:8px; margin-top:2px; }
+.it-kpi-chip {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    border:1px solid rgba(148,163,184,.16);
+    background: rgba(248,250,252,.96);
+    border-radius:999px;
+    padding:4px 10px;
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#64748b;
+    font-family: var(--font-label, monospace), monospace;
+}
+.it-head-toolbar {
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    max-width: 760px;
+}
+.it-control { min-width: 0; display:flex; flex-direction:column; gap:6px; }
+.it-control-inline { width: auto; min-width: 240px; }
+.it-control-label {
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #64748b;
+    font-family: var(--font-label, monospace), monospace;
+}
+.it-btn {
+    border: 1px solid rgba(148,163,184,.22);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 11px;
+    line-height: 1.1;
+    background: color-mix(in srgb, var(--color-surface) 92%, var(--color-neutral) 8%);
+    color: var(--color-primary);
+    font-family: var(--font-label, monospace), monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: border-color .15s ease, color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.it-btn:hover { border-color: color-mix(in srgb, var(--color-tertiary) 30%, rgba(148,163,184,.22)); color: var(--color-tertiary); background: #fff; }
+.it-btn-primary { background: var(--color-tertiary); border-color: var(--color-tertiary); color: #fff; }
+.it-btn-primary:hover { color:#fff; filter: brightness(1.05); border-color: var(--color-tertiary); background: var(--color-tertiary); }
+.it-grid-wrap { background:#fff; border:1px solid rgba(148,163,184,.16); border-radius:16px; padding:14px; min-height:420px; }
+.grid-stack-item-content {
+    border-radius:16px;
+    border:1px solid rgba(148,163,184,.16);
+    background:#f8fafc;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    cursor:pointer;
+    box-shadow: 0 10px 26px rgba(15,23,42,.06);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.grid-stack-item-content:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(15,23,42,.10);
+    border-color: color-mix(in srgb, var(--color-tertiary) 18%, rgba(148,163,184,.16));
+}
+.it-tile-cover { height:108px; background:#dbeafe; background-size:cover; background-position:center; border-bottom:1px solid rgba(148,163,184,.2); }
+.it-tile-cover img { width:100%; height:100%; object-fit:cover; display:block; }
+.it-tile-body { padding:16px; display:flex; flex-direction:column; gap:8px; min-height:0; height:calc(100% - 108px); }
+.it-tile-title { font-weight:700; color:#0f172a; font-size:15px; line-height:1.25; }
+.it-tile-excerpt { color:#475569; font-size:13px; line-height:1.45; overflow:hidden; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; }
+.it-tile-meta { margin-top:auto; padding-top:8px; font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.08em; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.it-status { padding:2px 6px; border-radius:999px; font-size:10px; border:1px solid rgba(100,116,139,.25); }
+.it-status-published { color:#166534; background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.25); }
+.it-status-draft { color:#92400e; background:rgba(251,191,36,.15); border-color:rgba(251,191,36,.35); }
+.it-modal { position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:20px; }
+.it-modal.open { display:flex; }
+.it-backdrop { position:absolute; inset:0; background:rgba(15,23,42,.45); backdrop-filter:blur(4px); }
+.it-panel { position:relative; width:min(1200px, calc(100vw - 40px)); max-height:calc(100vh - 40px); overflow:auto; background:#fff; border:1px solid rgba(148,163,184,.30); border-radius:14px; box-shadow:0 24px 48px rgba(2,6,23,.22); }
+.it-panel-body { padding:18px; }
+.it-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.it-form-grid .full { grid-column:1 / -1; }
+@media (max-width: 960px) { .it-form-grid { grid-template-columns:1fr; } }
+/* LA PIEL DEL CAMPO SE RETIRO, Y SE RETIRO EN VEZ DE ACOTARSE.
+   `.it-input,.it-select,.it-textarea` vestia los diez campos del panel de
+   filtros y del modal de edicion de esta vista, y NINGUNO MAS: medido con `rg`
+   sobre todo el arbol, esos tres nombres no aparecian en ningun otro fichero.
+   Al migrarlos la regla se quedaba SIN UN SOLO SUJETO, asi que acotarla con
+   `:not(.ui-field)` habria dejado una regla muerta. Es el criterio de
+   `whiteboards` y el de la tienda interna.
+
+   QUE DECIDIA DE VERDAD, MEDIDO EN CHROMIUM CON LA ASCENDENCIA REAL: solo el
+   RELLENO -10/12 px- y el ancho. La vista entra por HTMX en `#main-content` y
+   el modal no se mueve al `body`, asi que `theme-runtime-v2.css` ya le imponia
+   borde, radio, fondo y color con `!important`: `border-radius: 12px`,
+   `background: #eef2f6` y `color: #0f172a` NO LLEGABAN A APLICARSE. Lo unico
+   que esta hoja ponia y nadie mas era el grosor del borde -1 px, contra el
+   `border-width: 0` del preflight- y ese relleno.
+
+   Y CON ELLA CAEN TRES REGLAS QUE YA NO DECIDIAN NADA:
+     - `.it-input-compact` y `.it-select-compact`: CLASES MUERTAS. Ninguna de
+       las dos aparecia en el marcado de ningun fichero del arbol, solo aqui.
+     - `.it-tags-filter`: declaraba `max-width: none` para deshacer un
+       `max-width` que NADIE le ponia -`.it-input` no declaraba ninguno-. Era
+       INERTE.
+     - `.it-textarea { min-height:72px; resize:vertical; }`: el `min-height`
+       perdia contra el de la regla global -medido: el area salia con
+       `min-height: 38px`, no 72-, y `resize: vertical` es exactamente lo que
+       emite `ui_field_classes('textarea')` con `resize-y`. El suelo del area
+       pasa a `.ui-field--area`, que sin atributo `rows` lo pone en TRES FILAS:
+       medido, 70 px antes y 78 despues. Se probo escribir `rows="3"` en el
+       marcado y da el MISMO pixel, asi que no se escribe -habria movido la
+       firma del formulario sin mover la pantalla-. */
+.it-label { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#64748b; margin-bottom:4px; }
+.it-editor-wrap { border:1px solid rgba(148,163,184,.35); border-radius:12px; background:#fffbe8; padding:10px; min-height:220px; }
+.it-view-content { border:1px solid rgba(148,163,184,.28); border-radius:12px; background:#fff; padding:14px; min-height:260px; }
+.it-view-content p { margin: 0 0 12px; line-height: 1.55; }
+.it-view-content h1,.it-view-content h2,.it-view-content h3,.it-view-content h4 { margin: 8px 0 12px; font-weight: 700; color:#0f172a; }
+.it-view-content ul,.it-view-content ol { margin: 0 0 12px 20px; padding: 0; }
+.it-view-content li { margin: 0 0 6px; }
+.it-view-content blockquote { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid #94a3b8; background: rgba(148,163,184,.12); border-radius: 8px; }
+.it-view-content figure { margin: 0 0 14px; }
+.it-view-content figure img { max-width:100%; border-radius: 10px; border:1px solid rgba(148,163,184,.25); }
+.it-view-content figcaption { margin-top:6px; font-size:12px; color:#64748b; }
+.it-view-content .ce-checklist-readonly { list-style:none; margin-left:0; }
+.it-view-content .ce-checklist-readonly li { margin-bottom:8px; }
+.it-view-content .ce-checklist-readonly input[type="checkbox"] { transform: translateY(1px); }
+.it-color-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.it-color-dot { width:28px; height:28px; border-radius:999px; border:2px solid rgba(15,23,42,.15); cursor:pointer; }
+.it-color-dot.active { border-color:#0f172a; box-shadow:0 0 0 2px rgba(15,23,42,.08); }
+.it-foot { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; }
+#it-page-info {
+    padding: 0 2px;
+    font-family: var(--font-label, monospace), monospace;
+    letter-spacing: .04em;
+}
+#it-page-prev,
+#it-page-next {
+    min-width: 110px;
+    justify-content: center;
+}
+@media (max-width: 960px) {
+    .it-head-toolbar { justify-content: flex-start; }
+    .it-control-inline { min-width: 0; width: 100%; }
+    #it-page-prev,
+    #it-page-next { min-width: 0; }
+}
+
+/* Handle de resize solo cuando el usuario puede editar layout */
+#intranet-grid .grid-stack-item .ui-resizable-se,
+#intranet-grid .grid-stack-item .gs-resize-handle {
+    width: 18px;
+    height: 18px;
+    right: 6px;
+    bottom: 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity .15s ease;
+}
+
+#intranet-grid .grid-stack-item .ui-resizable-se::before,
+#intranet-grid .grid-stack-item .gs-resize-handle::before {
+    color: #fff;
+    font-size: 11px;
+}
+
+body.intranet-layout-editable #intranet-grid .grid-stack-item .ui-resizable-se,
+body.intranet-layout-editable #intranet-grid .grid-stack-item .gs-resize-handle {
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.intranet-layout-editable #intranet-grid .grid-stack-item:hover .ui-resizable-se,
+body.intranet-layout-editable #intranet-grid .grid-stack-item:hover .gs-resize-handle,
+body.intranet-layout-editable #intranet-grid .grid-stack-item:focus-within .ui-resizable-se,
+body.intranet-layout-editable #intranet-grid .grid-stack-item:focus-within .gs-resize-handle,
+body.intranet-layout-editable #intranet-grid .grid-stack-item.ui-resizable-resizing .ui-resizable-se,
+body.intranet-layout-editable #intranet-grid .grid-stack-item.ui-resizable-resizing .gs-resize-handle {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Cuando un modal de Intranet está abierto, los handles no deben superponerse */
+body.intranet-modal-open #intranet-grid .grid-stack-item .ui-resizable-se,
+body.intranet-modal-open #intranet-grid .grid-stack-item .gs-resize-handle {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Fallback columnas GridStack (nuestro build local no incluye gs-2/3/4) */
+.gs-2 > .grid-stack-item { width: 50%; }
+.gs-2 > .grid-stack-item[gs-x="1"] { left: 50%; }
+.gs-2 > .grid-stack-item[gs-w="2"] { width: 100%; }
+
+.gs-3 > .grid-stack-item { width: 33.3333%; }
+.gs-3 > .grid-stack-item[gs-x="1"] { left: 33.3333%; }
+.gs-3 > .grid-stack-item[gs-x="2"] { left: 66.6667%; }
+.gs-3 > .grid-stack-item[gs-w="2"] { width: 66.6667%; }
+.gs-3 > .grid-stack-item[gs-w="3"] { width: 100%; }
+
+.gs-4 > .grid-stack-item { width: 25%; }
+.gs-4 > .grid-stack-item[gs-x="1"] { left: 25%; }
+.gs-4 > .grid-stack-item[gs-x="2"] { left: 50%; }
+.gs-4 > .grid-stack-item[gs-x="3"] { left: 75%; }
+.gs-4 > .grid-stack-item[gs-w="2"] { width: 50%; }
+.gs-4 > .grid-stack-item[gs-w="3"] { width: 75%; }
+.gs-4 > .grid-stack-item[gs-w="4"] { width: 100%; }

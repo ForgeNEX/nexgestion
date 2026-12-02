@@ -1,0 +1,72 @@
+<button id=fc-today-btn type=button
+<button id=fc-refresh-btn type=button
+<button id=fc-sync-open-btn type=button
+<button id=fc-activity-toggle type=button
+<button data-fc-close= type=button
+<input name=entity_id type=hidden value=0
+<input name=context_scope type=hidden value=<?php echo s($scope); ?>
+<input name=context_scope_id type=hidden value=<?php echo (int) $scopeId; ?>
+<button aria-label=Mover antes id=fc-preview-prev type=button
+<button aria-label=Mover después id=fc-preview-next type=button
+<button id=fc-form-resizer-handle type=button
+<label
+<input name=title required= type=text
+<label
+<select data-core-select= data-core-select-placeholder=Tipo de evento name=event_type options=[meeting,event,task]
+<label id=fc-visibility-wrap
+<button aria-label=Ayuda sobre privacidad del evento data-no-pin= type=button
+<select name=visibility_scope options=[shared,private]
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y H:i data-core-datepicker-compact=true data-core-datepicker-enable-time=true data-core-datepicker-placeholder=Inicio data-core-datepicker-presets=now,+1h,+1d,clear data-core-datepicker-value-format=Y-m-d\TH:i name=start_at required= type=text
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y H:i data-core-datepicker-compact=true data-core-datepicker-enable-time=true data-core-datepicker-placeholder=Fin data-core-datepicker-presets=+1h,+1d,+7d,clear data-core-datepicker-value-format=Y-m-d\TH:i name=end_at required= type=text
+<label
+<input id=fc-client-search placeholder=Buscar cliente... type=text
+<select name=client_id options=[,<?php echo (int) ($client['id'] ?? 0); ?>]
+<label
+<input id=fc-prospect-search placeholder=Buscar prospecto... type=text
+<select name=prospect_id options=[,<?php echo (int) ($prospect['id'] ?? 0); ?>]
+<label
+<select data-core-select= data-core-select-placeholder=Canal name=meeting_channel options=[,presencial,online,telefono]
+<label
+<input name=meeting_link placeholder=https://... type=text
+<label id=fc-staff-wrap
+<input id=fc-staff-search placeholder=Buscar y añadir staff... type=text
+<select multiple= name=staff_user_ids[] size=5 options=[<?php echo (int) ($user['id'] ?? 0); ?>]
+<label id=fc-guest-wrap
+<textarea name=guest_emails placeholder=persona@dominio.com&#10;Nombre &lt;persona2@dominio.com&gt; rows=3
+<label
+<select data-core-select= data-core-select-placeholder=Prioridad name=task_priority options=[media,alta,baja]
+<label
+<select data-core-select= data-core-select-placeholder=Estado name=task_status options=[por_hacer,en_progreso,review,realizada]
+<input id=fc-description-hidden name=description type=hidden
+<input id=fc-description-json-hidden name=description_json type=hidden
+<label
+<input data-addr-country-codes=es data-addr-limit=6 data-address-autocomplete=1 name=location placeholder=Escribe dirección física... type=text
+<label id=fc-color-wrap
+<select name=color options=[indigo,emerald,blue,amber,rose,slate]
+<button aria-pressed=false data-fc-color=indigo title=Índigo type=button
+<button aria-pressed=false data-fc-color=emerald title=Verde type=button
+<button aria-pressed=false data-fc-color=blue title=Azul type=button
+<button aria-pressed=false data-fc-color=amber title=Ámbar type=button
+<button aria-pressed=false data-fc-color=rose title=Rosa type=button
+<button aria-pressed=false data-fc-color=slate title=Gris type=button
+<input name=icon type=hidden value=calendar-days
+<button aria-pressed=false data-fc-icon=<?php echo s($calendarIcon); ?> title=<?php echo s($calendarIcon); ?> type=button
+<label
+<input name=all_day type=checkbox value=1
+<button id=fc-send-invites-btn type=button
+<button id=fc-delete-btn type=button
+<button data-fc-close= type=button
+<button type=submit
+<button id=fc-preview-edit type=button
+<button id=fc-preview-open-full type=button
+<button id=fc-preview-close type=button
+<button data-fc-sync-close= type=button
+<button aria-pressed=true id=fc-sync-mode-link type=button
+<button aria-pressed=false id=fc-sync-mode-qr type=button
+<label
+<input id=fc-sync-feed-url readonly= type=text
+<button id=fc-sync-copy-btn type=button
+<button id=fc-sync-rotate-btn type=button
+<button id=fc-sync-qr-btn type=button

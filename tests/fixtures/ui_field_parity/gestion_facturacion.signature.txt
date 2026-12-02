@@ -1,0 +1,134 @@
+<button hx-get=router.php?view=gestion&section=facturacion hx-push-url=admin.php?view=gestion&section=facturacion hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=gestion&section=facturacion&mode=list hx-push-url=admin.php?view=gestion&section=facturacion&mode=list hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=gestion&section=facturacion&mode=composer hx-push-url=admin.php?view=gestion&section=facturacion&mode=composer hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=configuracion&section=configuracion_facturacion hx-push-url=admin.php?view=configuracion&section=configuracion_facturacion hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=gestion&section=facturacion&mode=traceability hx-push-url=admin.php?view=gestion&section=facturacion&mode=traceability hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=configuracion&section=configuracion_facturacion hx-push-url=admin.php?view=configuracion&section=configuracion_facturacion hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=gestion&section=facturacion&mode=list hx-push-url=admin.php?view=gestion&section=facturacion&mode=list hx-swap=innerHTML hx-target=#main-content type=button
+<button data-core-document-export-preview=1 data-core-document-export-preview-id=<?php echo (int) ($row['id'] ?? 0); ?> data-core-document-export-preview-modal=billing-list-quick-preview data-core-document-export-preview-type=billing title=Ver documento type=button
+<button data-billing-pdf=<?php echo s((string) json_encode($billingPdfPayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?> title=Descargar PDF type=button
+<button hx-get=router.php?view=gestion&section=facturacion&mode=composer&billing_id=<?php echo (int) ($row['id'] ?? 0); ?> hx-push-url=admin.php?view=gestion&section=facturacion&mode=composer&billing_id=<?php echo (int) ($row['id'] ?? 0); ?> hx-swap=innerHTML hx-target=#main-content title=Editar type=button
+<input name=_action type=hidden value=delete_billing_draft
+<input name=target_invoice_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<button title=Eliminar borrador type=submit
+<input name=_action type=hidden value=issue_billing_draft
+<input name=target_invoice_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<button title=<?php echo $billingIsTestEnvironment ? 'Crear simulación TST sin validez fiscal' : 'Emitir borrador'; ?> type=submit
+<input name=_action type=hidden value=submit_billing_invoice
+<input name=target_invoice_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<button title=Encolar envío a AEAT type=submit
+<input name=_action type=hidden value=create_billing_rectification
+<input name=target_invoice_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<button title=Crear factura rectificativa type=submit
+<input name=_action type=hidden value=cancel_billing_invoice
+<input name=target_invoice_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<button title=Generar registro de anulación type=submit
+<input name=_action type=hidden value=submit_billing_cancellation
+<input name=cancellation_id type=hidden value=<?php echo $cancellationId; ?>
+<button title=Encolar anulación a AEAT type=submit
+<input name=_action type=hidden value=delete_local_issued_billing_invoice
+<input name=target_invoice_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<button title=<?php echo $isTest ? 'Eliminar simulación TST local' : 'Revertir última factura local'; ?> type=submit
+<label
+<select data-core-select= data-core-select-search=false name=billing_status options=[<?php echo s($filterValue); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=billing_fiscal options=[<?php echo s($filterValue); ?>*]
+<input name=_action type=hidden value=save_billing_draft
+<input name=billing_id type=hidden value=<?php echo $billingId > 0 ? (int) $billingId : 0; ?>
+<input id=billing-lines-json name=lines_json type=hidden value=<?php echo s((string) $billingForm['lines_json']); ?>
+<input id=billing-series-code name=series_code type=hidden value=<?php echo s((string) $billingForm['series_code']); ?>
+<input id=billing-invoice-number name=invoice_number type=hidden value=<?php echo s((string) $billingForm['invoice_number']); ?>
+<input id=billing-currency name=currency type=hidden value=<?php echo s((string) $billingForm['currency']); ?>
+<input id=billing-template-key name=template_key type=hidden value=<?php echo s((string) $billingForm['template_key']); ?>
+<input id=billing-tax-rate name=tax_rate type=hidden value=<?php echo s((string) $billingForm['tax_rate']); ?>
+<input id=billing-irpf-rate name=irpf_rate type=hidden value=<?php echo s((string) $billingForm['irpf_rate']); ?>
+<button @click=optionsOpen=!optionsOpen type=button x-text=optionsOpen ? 'Cerrar opciones' : 'Opciones'
+<button data-billing-new-preview= type=button
+<label
+<select data-billing-new-field=customer_name data-core-select= data-core-select-options-count=12 data-core-select-placeholder=Buscar cliente (opcional) options=[,<?php echo s((string) ($clientRow['name'] ?? '')); ?>*]
+<label
+<select data-billing-new-field=doc_type options=[<?php echo s($docType); ?>*]
+<label
+<input data-billing-new-field=issue_date data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-clearable=false data-core-datepicker-presets=today,+1d data-core-datepicker-value-format=Y-m-d type=text value=<?php echo s((string) $billingForm['issue_date']); ?>
+<label
+<input data-billing-new-field=due_date data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-clearable=false data-core-datepicker-presets=+7d,+15d,+30d data-core-datepicker-value-format=Y-m-d placeholder=Opcional type=text value=<?php echo s((string) $billingForm['due_date']); ?>
+<label
+<input data-billing-new-field=customer_tax_id value=<?php echo s((string) $billingForm['customer_tax_id']); ?>
+<label
+<input data-billing-new-field=customer_country value=<?php echo s((string) $billingForm['customer_country']); ?>
+<label
+<select data-billing-new-field=payment_method options=[<?php echo s($paymentMethod); ?>*]
+<label
+<input data-billing-new-field=customer_address value=<?php echo s((string) $billingForm['customer_address']); ?>
+<label
+<input data-billing-new-field=customer_zip_code value=<?php echo s((string) $billingForm['customer_zip_code']); ?>
+<label
+<input data-billing-new-field=customer_city value=<?php echo s((string) $billingForm['customer_city']); ?>
+<label
+<input data-billing-new-field=customer_province value=<?php echo s((string) $billingForm['customer_province']); ?>
+<label
+<select data-billing-new-field=tax_key options=[<?php echo s((string) ($taxOption['key'] ?? '')); ?>*]
+<label
+<select data-billing-new-field=irpf_key options=[<?php echo s((string) ($taxOption['key'] ?? '')); ?>*]
+<label
+<textarea data-billing-new-field=notes rows=3
+<button data-billing-new-add-line= type=button
+<button data-billing-new-preview= type=button
+<button data-billing-new-save= type=submit
+<button aria-expanded=false data-billing-options-toggle= type=button
+<button aria-expanded=false data-billing-preview-toggle= type=button
+<label
+<input autocomplete=off data-billing-quick-sync=billing-customer-name list=billing-clients-list placeholder=Buscar cliente (opcional) type=text value=<?php echo s((string) $billingForm['customer_name']); ?>
+<label
+<select data-billing-quick-sync=billing-doc-type options=[<?php echo s($docType); ?>*]
+<label
+<input data-billing-quick-sync=billing-issue-date data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-value-format=Y-m-d type=text value=<?php echo s((string) $billingForm['issue_date']); ?>
+<label
+<input data-billing-quick-sync=billing-due-date data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-value-format=Y-m-d placeholder=Opcional type=text value=<?php echo s((string) $billingForm['due_date']); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Tipo de documento data-core-select-search=false id=billing-doc-type name=doc_type options=[<?php echo s($docType); ?>*]
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-placeholder=Selecciona fecha de emisión data-core-datepicker-presets=today,+1d,clear data-core-datepicker-value-format=Y-m-d id=billing-issue-date name=issue_date type=text value=<?php echo s((string) $billingForm['issue_date']); ?>
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-placeholder=Selecciona vencimiento data-core-datepicker-presets=+7d,+15d,+30d,clear data-core-datepicker-value-format=Y-m-d id=billing-due-date name=due_date type=text value=<?php echo s((string) $billingForm['due_date']); ?>
+<label
+<input autocomplete=off id=billing-customer-name list=billing-clients-list name=customer_name placeholder=Buscar cliente por nombre o razón social type=text value=<?php echo s((string) $billingForm['customer_name']); ?>
+<label
+<input data-core-mask=dni_nie id=billing-customer-tax-id name=customer_tax_id type=text value=<?php echo s((string) $billingForm['customer_tax_id']); ?>
+<label
+<input id=billing-customer-country name=customer_country type=text value=<?php echo s((string) $billingForm['customer_country']); ?>
+<label
+<input id=billing-customer-address name=customer_address placeholder=Calle, número, puerta... type=text value=<?php echo s((string) $billingForm['customer_address']); ?>
+<label
+<input data-core-mask=postal_es id=billing-customer-zip-code name=customer_zip_code type=text value=<?php echo s((string) $billingForm['customer_zip_code']); ?>
+<label
+<input id=billing-customer-city name=customer_city type=text value=<?php echo s((string) $billingForm['customer_city']); ?>
+<label
+<input id=billing-customer-province name=customer_province type=text value=<?php echo s((string) $billingForm['customer_province']); ?>
+<label
+<input id=billing-description name=description type=text value=<?php echo s((string) $billingForm['description']); ?>
+<label
+<textarea id=billing-line-description placeholder=Descripción del servicio, producto o alcance facturable rows=3
+<label
+<input id=billing-line-quantity min=0.01 step=0.01 type=number value=1
+<label
+<input id=billing-line-unit-price min=0 step=0.01 type=number value=0.00
+<button id=billing-line-save type=button
+<button id=billing-line-duplicate type=button
+<button id=billing-line-reset type=button
+<button id=billing-line-delete type=button
+<label
+<select data-core-select= data-core-select-placeholder=IVA data-core-select-search=false id=billing-tax-key name=tax_key options=[<?php echo s((string) ($taxOption['key'] ?? '')); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=IRPF data-core-select-search=false id=billing-irpf-key name=irpf_key options=[<?php echo s((string) ($taxOption['key'] ?? '')); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=Forma de pago data-core-select-search=false id=billing-payment-method name=payment_method options=[<?php echo s($paymentMethod); ?>*]
+<label
+<textarea id=billing-notes name=notes placeholder=Condiciones de pago, observaciones internas visibles en el documento, notas legales... rows=4
+<button hx-get=router.php?view=gestion&section=facturacion hx-push-url=admin.php?view=gestion&section=facturacion hx-swap=innerHTML hx-target=#main-content type=button
+<button type=submit
+<button aria-label=Cerrar vista previa data-billing-preview-close= type=button
+<input data-line-description= placeholder=Descripción del servicio, producto o alcance facturable
+<input data-line-quantity= min=0.01 step=0.01 type=number value=1
+<input data-line-price= min=0 step=0.01 type=number value=0
+<button aria-label=Eliminar línea data-billing-new-remove-line= type=button

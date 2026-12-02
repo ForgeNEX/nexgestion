@@ -1,0 +1,73 @@
+{
+  "slug": "zulip",
+  "name": "Zulip Notifications",
+  "description": "Envía al canal de Zulip un resumen asíncrono de cada ticket nuevo.",
+  "version": "0.1.0",
+  "icon": "bell",
+  "billing": {
+    "sale_enabled": false,
+    "type": "one_time",
+    "amount_cents": 0,
+    "currency": "EUR",
+    "channels": ["direct"],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": ["crm_core"],
+  "suggests": [],
+  "conflicts_with": [],
+  "provides": ["zulip.notifications.ticket_created"],
+  "consumes": [
+    "crm_core.tickets",
+    "crm_core.triggers",
+    "crm_core.webhooks",
+    "crm_core.integrations"
+  ],
+  "integration_points": [
+    {
+      "capability": "crm_core.webhooks",
+      "register_actions": []
+    }
+  ],
+  "views": [
+    {
+      "id": "zulip_panel",
+      "title": "Zulip",
+      "file": "panel.php",
+      "menu": true,
+      "order": 222,
+      "permissions": ["ver", "gestionar"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "save_settings",
+      "view": "zulip_panel",
+      "file": "save_settings.php",
+      "permission": "zulip_panel.gestionar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "test_connection",
+      "view": "zulip_panel",
+      "file": "test_connection.php",
+      "permission": "zulip_panel.gestionar",
+      "methods": ["POST"]
+    }
+  ],
+  "public_endpoints": [
+    {
+      "id": "zulip_ticket_created",
+      "title": "Zulip · Ticket creado",
+      "file": "public/webhook.php",
+      "methods": ["POST"],
+      "suggested_alias": "zulip/ticket-created",
+      "iframe_enabled": false,
+      "iframe_height": 0
+    }
+  ]
+}

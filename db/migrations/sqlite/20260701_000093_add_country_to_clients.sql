@@ -1,0 +1,2 @@
+ALTER TABLE clients ADD COLUMN country TEXT NOT NULL DEFAULT 'España';
+

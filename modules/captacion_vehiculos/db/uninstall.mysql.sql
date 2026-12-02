@@ -1,0 +1,21 @@
+-- CAPTACIÓN DE VEHÍCULOS · desinstalación (MySQL). Elimina todas las tablas cv_*.
+DROP TABLE IF EXISTS cv_seguimientos;
+DROP TABLE IF EXISTS cv_anuncio_eventos;
+DROP TABLE IF EXISTS cv_import_lotes;
+DROP TABLE IF EXISTS cv_config_log;
+DROP TABLE IF EXISTS cv_perfiles;
+DROP TABLE IF EXISTS cv_valores;
+DROP TABLE IF EXISTS cv_campos;
+DROP TABLE IF EXISTS cv_bloques;
+DROP TABLE IF EXISTS cv_pestanas;
+DROP TABLE IF EXISTS cv_opciones;
+DROP TABLE IF EXISTS cv_settings;
+DROP TABLE IF EXISTS cv_transferencias;
+DROP TABLE IF EXISTS cv_duplicados;
+DROP TABLE IF EXISTS cv_auditoria;
+DROP TABLE IF EXISTS cv_notas;
+DROP TABLE IF EXISTS cv_documentos;
+DROP TABLE IF EXISTS cv_doc_items;
+DROP TABLE IF EXISTS cv_fotos;
+DROP TABLE IF EXISTS cv_contactos;
+DROP TABLE IF EXISTS cv_captaciones;

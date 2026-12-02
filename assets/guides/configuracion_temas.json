@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "title": "Guía de Theme Studio",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Un tema cambia la interfaz, no la seguridad",
+      "text": "Los temas aplican colores, tipografía y formas al tenant. Primero elige una base legible y comprueba contraste; no uses el cambio visual para esconder acciones o sustituir la gestión de permisos.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-theme-section=\"catalog\"]",
+      "title": "Catálogo: aplicar un tema ya publicado",
+      "text": "Desde el catálogo puedes previsualizar y aplicar una versión existente. Aplicar afecta a la experiencia visual; no edita el tema fuente. Si quieres cambiarlo, abre una copia o un borrador en Studio.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-theme-section=\"studio\"]",
+      "title": "Studio trabaja con borradores",
+      "text": "Guardar conserva el borrador para seguir revisando. Publicar reemplaza la versión publicada del mismo tema y archiva el estado anterior: revisa preview, contraste y tamaños antes de dar ese paso.",
+      "side": "bottom"
+    }
+  ]
+}

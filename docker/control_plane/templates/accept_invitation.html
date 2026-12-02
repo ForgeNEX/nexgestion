@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block title %}Aceptar invitación - NEXGestion{% endblock %}
+
+{% block extra_head %}
+{% if turnstile_enabled %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-10">
+  <div class="mb-10">
+    <span class="bg-[var(--fgx-red)] text-white px-3 py-1 text-xs font-black uppercase tracking-widest">Invitación</span>
+    <h1 class="text-5xl font-extrabold uppercase mt-2 leading-none">Preparar tu tenant</h1>
+    <p class="mt-4 text-sm text-slate-500 font-bold uppercase">Datos previos para que tu partner complete el alta</p>
+  </div>
+
+  <div class="brutalist-card p-6 bg-white mb-8">
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div>
+        <div class="text-[10px] font-black uppercase text-slate-400">Correo</div>
+        <div class="font-bold mt-2 break-words">{{ invitation['recipient_email'] }}</div>
+      </div>
+      <div>
+        <div class="text-[10px] font-black uppercase text-slate-400">Estado</div>
+        <div class="mt-2"><span class="badge badge-{{ invitation['status'] }}">{{ invitation['status'] }}</span></div>
+      </div>
+      <div>
+        <div class="text-[10px] font-black uppercase text-slate-400">Validez</div>
+        <div class="font-bold mt-2">{{ invitation['remaining_label'] }}</div>
+      </div>
+    </div>
+  </div>
+
+  {% if success_message %}
+  <div class="brutalist-card p-6 bg-white mb-8">
+    <div class="text-green-600 font-black uppercase text-sm">{{ success_message }}</div>
+    {% if form_data['slug'] %}
+    <div class="mt-4 text-sm font-bold uppercase text-slate-500">Slug solicitado: {{ form_data['slug'] }}</div>
+    {% endif %}
+  </div>
+  {% elif invitation['status'] == 'accepted' %}
+  <div class="brutalist-card p-6 bg-white mb-8">
+    <div class="font-black uppercase text-sm">Esta invitación ya fue utilizada.</div>
+    {% if invitation['accepted_slug'] %}
+    <div class="mt-4 text-sm font-bold uppercase text-slate-500">Slug registrado: {{ invitation['accepted_slug'] }}</div>
+    {% endif %}
+  </div>
+  {% elif invitation['status'] in ['expired', 'revoked'] %}
+  <div class="brutalist-card p-6 bg-white mb-8">
+    <div class="text-red-700 font-black uppercase text-sm">
+      {% if invitation['status'] == 'expired' %}La invitación ha expirado.{% else %}La invitación ha sido revocada.{% endif %}
+    </div>
+  </div>
+  {% else %}
+  <div class="brutalist-card p-6 bg-white">
+    {% if error %}
+    <div class="mb-6 text-red-700 font-black uppercase text-sm">{{ error }}</div>
+    {% endif %}
+    <form method="post" class="space-y-4">
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Slug deseado</label>
+        <input name="slug" value="{{ form_data['slug'] }}" placeholder="miempresa" class="form-input" required>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Nombre administrador</label>
+        <input name="admin_name" value="{{ form_data['admin_name'] if form_data['admin_name'] else invitation['recipient_name'] }}" placeholder="Nombre completo" class="form-input" required>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Correo administrador</label>
+        <input name="admin_email" type="email" value="{{ form_data['admin_email'] if form_data['admin_email'] else invitation['recipient_email'] }}" class="form-input" required>
+      </div>
+      {% if turnstile_enabled %}
+      <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}"></div>
+      {% endif %}
+      <button type="submit" class="btn-red w-full">Enviar datos al partner</button>
+    </form>
+    <p class="mt-4 text-[10px] font-bold text-slate-400 uppercase leading-tight italic">
+      El partner revisará la oferta y los módulos, completará el Checkout y entonces el tenant se desplegará automáticamente.
+    </p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

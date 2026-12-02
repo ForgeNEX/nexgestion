@@ -1,0 +1,5 @@
+<button :aria-pressed=tab==='manual' @click=tab='manual' type=button
+<button :aria-pressed=tab==='changelog' @click=tab='changelog' type=button
+<input id=help-search placeholder=Buscar función o novedad... type=text
+<select id=help-module-filter options=[,<?php echo s(mb_strtolower($m, 'UTF-8')); ?>]
+<button id=help-clear-filters type=button

@@ -1,0 +1,37 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NEXGestion Agent API",
+    "version": "v1",
+    "description": "Contrato agentic. Hereda las operaciones agentic ya publicadas en openapi.json y añade el descubrimiento modular. La capacidad runtime se descubre en GET /api/v1/agent/capabilities."
+  },
+  "x-inherits": "openapi.json",
+  "paths": {
+    "/mcp": {
+      "get": {"tags": ["MCP"], "summary": "Canal SSE Streamable HTTP sin estado", "responses": {"200": {"description": "Canal text/event-stream"}, "401": {"description": "API key inválida"}, "406": {"description": "Accept no admite text/event-stream"}}},
+      "post": {"tags": ["MCP"], "summary": "Adaptador MCP HTTP para operaciones module_api", "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "description": "JSON-RPC 2.0: initialize, ping, tools/list y tools/call."}}}}, "responses": {"200": {"description": "Respuesta JSON-RPC MCP"}, "400": {"description": "Envelope o versión MCP no válidos"}, "401": {"description": "API key inválida"}, "403": {"description": "Origin no permitido"}, "413": {"description": "Cuerpo MCP demasiado grande"}, "415": {"description": "Content-Type no admitido"}}}
+    },
+    "/agent/modules": {
+      "get": {"tags": ["Agent modules"], "summary": "Listar módulos descubribles por agente", "responses": {"200": {"description": "Catálogo de módulos"}}}
+    },
+    "/agent/modules/{slug}": {
+      "get": {"tags": ["Agent modules"], "summary": "Leer contrato de un módulo", "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "Contrato y descubrimiento legacy"}, "404": {"description": "Módulo no disponible"}}}
+    },
+    "/agent/modules/{slug}/views/{view_id}": {
+      "get": {"tags": ["Agent modules"], "summary": "Leer una vista declarada de módulo", "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "view_id", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "Metadatos de vista"}, "404": {"description": "Vista no disponible"}}}
+    },
+    "/agent/modules/{slug}/records": {
+      "get": {"tags": ["Agent modules"], "summary": "Listar registros declarados por módulo", "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "model", "in": "query", "schema": {"type": "string"}}], "responses": {"200": {"description": "Registros del modelo declarado"}, "422": {"description": "Modelo no expuesto"}}}
+    },
+    "/agent/modules/{slug}/records/{id}": {
+      "get": {"tags": ["Agent modules"], "summary": "Leer registro declarado por módulo", "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "id", "in": "path", "required": true, "schema": {"type": "integer"}}, {"name": "model", "in": "query", "schema": {"type": "string"}}], "responses": {"200": {"description": "Registro del modelo declarado"}, "404": {"description": "Registro no disponible"}}}
+    },
+    "/agent/modules/{slug}/operations/{operation}": {
+      "get": {"tags": ["Module API"], "summary": "Ejecutar operación modular de lectura", "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "operation", "in": "path", "required": true, "schema": {"type": "string"}}], "responses": {"200": {"description": "Resultado normalizado del proveedor modular"}, "403": {"description": "Scope modular insuficiente"}, "404": {"description": "Operación no disponible"}}},
+      "post": {"tags": ["Module API"], "summary": "Ejecutar operación modular de escritura", "parameters": [{"name": "slug", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "operation", "in": "path", "required": true, "schema": {"type": "string"}}], "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "description": "Consultar el esquema de la operación en GET /agent/capabilities. Las operaciones de alto riesgo requieren confirmed: true."}}}}, "responses": {"200": {"description": "Resultado normalizado del proveedor modular"}, "403": {"description": "Scope modular insuficiente"}, "409": {"description": "Confirmación o idempotencia pendiente"}, "422": {"description": "Payload modular inválido"}}}
+    },
+    "/agent/protocols": {
+      "get": {"tags": ["Agent"], "summary": "Listar protocolos operativos agentic", "responses": {"200": {"description": "Protocolos y controles disponibles"}}}
+    }
+  }
+}

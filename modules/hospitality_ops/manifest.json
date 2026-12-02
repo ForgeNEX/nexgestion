@@ -1,0 +1,578 @@
+{
+    "slug": "hospitality_ops",
+    "name": "Hospedaje",
+    "description": "Gestor operativo de alojamiento por tenant con habitaciones, estancias y llaves TTLock.",
+    "version": "0.2.0",
+    "icon": "bed",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 5900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "hospitality_ops_dashboard",
+            "title": "Hospedaje",
+            "file": "dashboard.php",
+            "menu": false,
+            "order": 410,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "hospitality_ops_estancias",
+            "title": "Estancias",
+            "file": "estancias.php",
+            "menu": false,
+            "order": 411,
+            "permissions": [
+                "ver",
+                "gestionar",
+                "ver_codigo_acceso"
+            ]
+        },
+        {
+            "id": "hospitality_ops_calendario",
+            "title": "Calendario de reservas",
+            "file": "calendario.php",
+            "menu": false,
+            "order": 412,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "hospitality_ops_llegadas_salidas",
+            "title": "Llegadas y salidas",
+            "file": "llegadas_salidas.php",
+            "menu": false,
+            "order": 413,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "hospitality_ops_habitaciones",
+            "title": "Habitaciones",
+            "file": "habitaciones.php",
+            "menu": false,
+            "order": 414,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "hospitality_ops_bloqueos",
+            "title": "Bloqueos",
+            "file": "bloqueos.php",
+            "menu": false,
+            "order": 415,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "hospitality_ops_limpieza",
+            "title": "Limpieza",
+            "file": "limpieza.php",
+            "menu": false,
+            "order": 416,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "hospitality_ops_accesos",
+            "title": "Accesos",
+            "file": "accesos.php",
+            "menu": false,
+            "order": 417,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "hospitality_ops_comunicaciones",
+            "title": "Comunicaciones",
+            "file": "comunicaciones.php",
+            "menu": false,
+            "order": 418,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "hospitality_ops_cobros",
+            "title": "Cobros",
+            "file": "cobros.php",
+            "menu": false,
+            "order": 419,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "create_property",
+            "view": "hospitality_ops_habitaciones",
+            "file": "create_property.php",
+            "permission": "hospitality_ops_habitaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_property",
+            "view": "hospitality_ops_habitaciones",
+            "file": "update_property.php",
+            "permission": "hospitality_ops_habitaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_property_dashboard",
+            "view": "hospitality_ops_dashboard",
+            "file": "create_property.php",
+            "permission": "hospitality_ops_dashboard.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_property_dashboard",
+            "view": "hospitality_ops_dashboard",
+            "file": "update_property.php",
+            "permission": "hospitality_ops_dashboard.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_unit",
+            "view": "hospitality_ops_habitaciones",
+            "file": "create_unit.php",
+            "permission": "hospitality_ops_habitaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_unit",
+            "view": "hospitality_ops_habitaciones",
+            "file": "update_unit.php",
+            "permission": "hospitality_ops_habitaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_reservation",
+            "view": "hospitality_ops_estancias",
+            "file": "create_reservation.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_reservation",
+            "view": "hospitality_ops_estancias",
+            "file": "update_reservation.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cancel_reservation",
+            "view": "hospitality_ops_estancias",
+            "file": "cancel_reservation.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "complete_checkin",
+            "view": "hospitality_ops_estancias",
+            "file": "complete_checkin.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "complete_checkout",
+            "view": "hospitality_ops_estancias",
+            "file": "complete_checkout.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "complete_checkin",
+            "view": "hospitality_ops_llegadas_salidas",
+            "file": "complete_checkin.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "complete_checkout",
+            "view": "hospitality_ops_llegadas_salidas",
+            "file": "complete_checkout.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_payment_link",
+            "view": "hospitality_ops_estancias",
+            "file": "create_payment_link.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_payment_link_status",
+            "view": "hospitality_ops_estancias",
+            "file": "update_payment_link_status.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reconcile_payment_links",
+            "view": "hospitality_ops_cobros",
+            "file": "reconcile_payment_links.php",
+            "permission": "hospitality_ops_cobros.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_block",
+            "view": "hospitality_ops_bloqueos",
+            "file": "create_block.php",
+            "permission": "hospitality_ops_bloqueos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+    {
+      "id": "update_block",
+      "view": "hospitality_ops_bloqueos",
+      "file": "update_block.php",
+      "permission": "hospitality_ops_bloqueos.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "delete_block",
+      "view": "hospitality_ops_bloqueos",
+      "file": "delete_block.php",
+      "permission": "hospitality_ops_bloqueos.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+        {
+            "id": "calendar_feed",
+            "view": "hospitality_ops_calendario",
+            "file": "calendar_feed.php",
+            "permission": "hospitality_ops_calendario.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "reservation_calendar_feed",
+            "view": "hospitality_ops_estancias",
+            "file": "calendar_feed.php",
+            "permission": "hospitality_ops_estancias.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "reservation_payload",
+            "view": "hospitality_ops_estancias",
+            "file": "reservation_payload.php",
+            "permission": "hospitality_ops_estancias.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "update_clean_status",
+            "view": "hospitality_ops_limpieza",
+            "file": "update_clean_status.php",
+            "permission": "hospitality_ops_limpieza.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_access_device",
+            "view": "hospitality_ops_accesos",
+            "file": "create_access_device.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_access_device",
+            "view": "hospitality_ops_accesos",
+            "file": "update_access_device.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_access_device",
+            "view": "hospitality_ops_accesos",
+            "file": "delete_access_device.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_access_credential",
+            "view": "hospitality_ops_accesos",
+            "file": "create_access_credential.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "provision_access_bundle",
+            "view": "hospitality_ops_accesos",
+            "file": "provision_access_bundle.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "provision_access_bundle",
+            "view": "hospitality_ops_estancias",
+            "file": "provision_access_bundle.php",
+            "permission": "hospitality_ops_estancias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "send_reservation_access_message",
+            "view": "hospitality_ops_estancias",
+            "file": "send_reservation_access_message.php",
+            "permission": "hospitality_ops_estancias.ver_codigo_acceso",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "revoke_access_credential",
+            "view": "hospitality_ops_accesos",
+            "file": "revoke_access_credential.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "repair_ttlock_credential",
+            "view": "hospitality_ops_accesos",
+            "file": "repair_ttlock_credential.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_ttlock_settings",
+            "view": "hospitality_ops_accesos",
+            "file": "save_ttlock_settings.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "test_ttlock_connection",
+            "view": "hospitality_ops_accesos",
+            "file": "test_ttlock_connection.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sync_ttlock_device",
+            "view": "hospitality_ops_accesos",
+            "file": "sync_ttlock_device.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "import_ttlock_lock",
+            "view": "hospitality_ops_accesos",
+            "file": "import_ttlock_lock.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sync_ttlock_devices_bulk",
+            "view": "hospitality_ops_accesos",
+            "file": "sync_ttlock_devices_bulk.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reconcile_ttlock_device",
+            "view": "hospitality_ops_accesos",
+            "file": "reconcile_ttlock_device.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "repair_ttlock_device",
+            "view": "hospitality_ops_accesos",
+            "file": "repair_ttlock_device.php",
+            "permission": "hospitality_ops_accesos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_access_guide",
+            "view": "hospitality_ops_comunicaciones",
+            "file": "save_access_guide.php",
+            "permission": "hospitality_ops_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_message_template",
+            "view": "hospitality_ops_comunicaciones",
+            "file": "save_message_template.php",
+            "permission": "hospitality_ops_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "send_reservation_message",
+            "view": "hospitality_ops_comunicaciones",
+            "file": "send_reservation_message.php",
+            "permission": "hospitality_ops_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "resend_message_delivery",
+            "view": "hospitality_ops_comunicaciones",
+            "file": "resend_message_delivery.php",
+            "permission": "hospitality_ops_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "resend_message_delivery",
+            "view": "hospitality_ops_llegadas_salidas",
+            "file": "resend_message_delivery.php",
+            "permission": "hospitality_ops_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "resend_message_delivery",
+            "view": "hospitality_ops_dashboard",
+            "file": "resend_message_delivery.php",
+            "permission": "hospitality_ops_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "preview_reservation_message",
+            "view": "hospitality_ops_comunicaciones",
+            "file": "preview_reservation_message.php",
+            "permission": "hospitality_ops_comunicaciones.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "process_message_automation",
+            "view": "hospitality_ops_comunicaciones",
+            "file": "process_message_automation.php",
+            "permission": "hospitality_ops_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "hospitality_sidebar",
+            "point": "sidebar.main",
+            "title": "Hospedaje",
+            "file": "sidebar_link.php",
+            "order": 410,
+            "permission": "hospitality_ops_dashboard.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "booking",
+        "contracts",
+        "real_estate"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "hospitality.stays.core",
+        "hospitality.units.core",
+        "hospitality.access.future"
+    ],
+    "consumes": [
+        "core.ui.table_toolbar",
+        "core.geo.leaflet"
+    ]
+}

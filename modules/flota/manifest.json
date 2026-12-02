@@ -1,0 +1,143 @@
+{
+    "slug": "flota",
+    "name": "Flota · Compraventa de vehículos",
+    "description": "Gestión de compraventa de vehículos para concesionario: inventario con ciclo de vida configurable, ubicación física, fotos y documentación, reservas y ventas vinculadas a clientes del CRM y origen de adquisición.",
+    "version": "1.1.1",
+    "icon": "car",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 14900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": ["crm_core"],
+    "suggests": [],
+    "conflicts_with": [],
+    "provides": ["flota.inventario_vehiculos"],
+    "consumes": ["crm_core.clients", "crm_core.ai.context", "crm_core.notifications"],
+    "views": [
+        {
+            "id": "flota_panel",
+            "title": "Inventario de vehículos",
+            "file": "panel.php",
+            "menu": false,
+            "order": 230,
+            "permissions": ["ver", "crear", "editar", "eliminar", "gestionar"]
+        },
+        {
+            "id": "flota_vehiculo",
+            "title": "Ficha de vehículo",
+            "file": "vehiculo.php",
+            "menu": false,
+            "order": 231,
+            "permissions": ["ver", "crear", "editar", "eliminar"]
+        },
+        {
+            "id": "flota_vehiculo_form",
+            "title": "Vehículo · Formulario",
+            "file": "vehiculo_form.php",
+            "menu": false,
+            "order": 232,
+            "permissions": ["ver", "crear", "editar"]
+        },
+        {
+            "id": "flota_importar",
+            "title": "Importar vehículos",
+            "file": "importar.php",
+            "menu": false,
+            "order": 233,
+            "permissions": ["ver", "crear"]
+        },
+        {
+            "id": "flota_config",
+            "title": "Configuración de flota",
+            "file": "config.php",
+            "menu": false,
+            "order": 234,
+            "permissions": ["ver", "gestionar"]
+        }
+    ],
+    "actions": [
+        { "id": "vehiculo_save",      "view": "flota_vehiculo_form", "file": "vehiculo_save.php",      "permission": "flota_vehiculo_form.crear",  "methods": ["POST"] },
+        { "id": "matricula_check",    "view": "flota_vehiculo_form", "file": "matricula_check.php",    "permission": "flota_vehiculo_form.ver",    "methods": ["GET"] },
+        { "id": "vehiculo_delete",    "view": "flota_panel",         "file": "vehiculo_delete.php",    "permission": "flota_panel.eliminar",       "methods": ["POST"] },
+        { "id": "vehiculo_estado",    "view": "flota_panel",         "file": "vehiculo_estado.php",    "permission": "flota_panel.editar",         "methods": ["POST"] },
+        { "id": "vehiculo_ubicacion", "view": "flota_vehiculo",      "file": "vehiculo_ubicacion.php", "permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "vehiculo_export",    "view": "flota_panel",         "file": "vehiculo_export.php",    "permission": "flota_panel.ver",            "methods": ["POST"] },
+        { "id": "import_template",    "view": "flota_importar",      "file": "import_template.php",    "permission": "flota_importar.ver",         "methods": ["GET", "POST"] },
+        { "id": "import_preview",     "view": "flota_importar",      "file": "import_preview.php",     "permission": "flota_importar.crear",       "methods": ["POST"] },
+        { "id": "import_commit",      "view": "flota_importar",      "file": "import_commit.php",      "permission": "flota_importar.crear",       "methods": ["POST"] },
+        { "id": "foto_upload",        "view": "flota_vehiculo",      "file": "foto_upload.php",        "permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "foto_delete",        "view": "flota_vehiculo",      "file": "foto_delete.php",        "permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "foto_principal",     "view": "flota_vehiculo",      "file": "foto_principal.php",     "permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "foto_orden",         "view": "flota_vehiculo",      "file": "foto_orden.php",         "permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "foto_ver",           "view": "flota_panel",         "file": "foto_ver.php",           "permission": "flota_panel.ver",            "methods": ["GET"] },
+        { "id": "doc_upload",         "view": "flota_vehiculo",      "file": "doc_upload.php",         "permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "doc_delete",         "view": "flota_vehiculo",      "file": "doc_delete.php",         "permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "doc_descargar",      "view": "flota_vehiculo",      "file": "doc_descargar.php",      "permission": "flota_vehiculo.ver",         "methods": ["GET"] },
+        { "id": "operacion_save",     "view": "flota_vehiculo",      "file": "operacion_save.php",     "permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "operacion_cancelar", "view": "flota_vehiculo",      "file": "operacion_cancelar.php", "permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "operacion_convertir","view": "flota_vehiculo",      "file": "operacion_convertir.php","permission": "flota_vehiculo.editar",      "methods": ["POST"] },
+        { "id": "cliente_buscar",     "view": "flota_vehiculo",      "file": "cliente_buscar.php",     "permission": "flota_vehiculo.ver",         "methods": ["GET"] },
+        { "id": "cliente_crear",      "view": "flota_vehiculo",      "file": "cliente_crear.php",      "permission": "flota_vehiculo.crear",       "methods": ["POST"] },
+        { "id": "estado_save",        "view": "flota_config",        "file": "estado_save.php",        "permission": "flota_config.gestionar",     "methods": ["POST"] },
+        { "id": "estado_delete",      "view": "flota_config",        "file": "estado_delete.php",      "permission": "flota_config.gestionar",     "methods": ["POST"] },
+        { "id": "fuente_save",        "view": "flota_config",        "file": "fuente_save.php",        "permission": "flota_config.gestionar",     "methods": ["POST"] },
+        { "id": "fuente_delete",      "view": "flota_config",        "file": "fuente_delete.php",      "permission": "flota_config.gestionar",     "methods": ["POST"] },
+        { "id": "config_save",        "view": "flota_config",        "file": "config_save.php",        "permission": "flota_config.gestionar",     "methods": ["POST"] }
+    ],
+    "public_endpoints": [
+        {
+            "id": "status",
+            "title": "Estado del módulo Flota",
+            "file": "public/status.php",
+            "methods": ["GET"],
+            "suggested_alias": "flota/status",
+            "iframe_enabled": false
+        }
+    ],
+    "mounts": [
+        {
+            "id": "flota_sidebar",
+            "point": "sidebar.main",
+            "title": "Flota",
+            "file": "sidebar_link.php",
+            "order": 230,
+            "permission": "flota_panel.ver"
+        },
+        {
+            "id": "flota_dashboard_widget",
+            "point": "dashboard.widgets",
+            "widget_id": "flota_stock_widget",
+            "title": "Flota · Stock de vehículos",
+            "file": "dashboard_widget.php",
+            "size": "wide",
+            "order": 95,
+            "permission": "flota_panel.ver"
+        },
+        {
+            "id": "flota_client_panel",
+            "point": "client.profile.panels",
+            "title": "Vehículos del cliente",
+            "file": "client_panel.php",
+            "order": 60,
+            "permission": "flota_panel.ver"
+        },
+        {
+            "id": "flota_config_button",
+            "point": "admin.settings.modules",
+            "title": "Configuración de Flota",
+            "file": "config_button.php",
+            "order": 230,
+            "permission": "flota_config.gestionar"
+        }
+    ],
+    "hooks": [
+        {
+            "id": "flota_ai_customer",
+            "anchor": "ai.context.customer",
+            "file": "ai_customer_context.php",
+            "priority": 50
+        }
+    ]
+}

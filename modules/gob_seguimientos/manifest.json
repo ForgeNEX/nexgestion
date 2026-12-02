@@ -1,0 +1,82 @@
+{
+  "slug": "gob_seguimientos",
+  "name": "NEX Obras · Seguimientos comerciales",
+  "description": "Pipeline de ventas de la suite NEX Obras (construcción y reformas): captación y clasificación IA de leads (score, temperatura y probabilidad de cierre), kanban de oportunidades con etapas configurables, drag&drop entre etapas, alertas de cuello de botella (>21 días), conversión lead→oportunidad y flujo «ganada» que enlaza con Presupuestos IA y Reservas si están instalados.",
+  "version": "1.2.0",
+  "icon": "funnel",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 7900,
+    "currency": "EUR",
+    "channels": ["direct", "partner"],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": ["crm_core", "gob_base"],
+  "suggests": ["gob_presupuestos", "gob_clientes360", "gob_reservas"],
+  "conflicts_with": [],
+  "provides": ["gob.comercial.seguimientos"],
+  "consumes": ["gob.base.core", "crm_core.clients", "crm_core.tasks"],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": ["GET"],
+      "suggested_alias": "gobs/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_seguimientos_sidebar",
+      "point": "sidebar.main",
+      "title": "Seguimientos",
+      "file": "sidebar_link.php",
+      "order": 364,
+      "permission": "gobs_pipeline.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobs_pipeline",
+      "title": "Seguimientos",
+      "file": "pipeline.php",
+      "menu": false,
+      "order": 364,
+      "permissions": ["ver", "crear", "editar", "eliminar", "exportar", "bulk"]
+    }
+  ],
+  "actions": [
+    { "id": "gobs_lead_save", "view": "gobs_pipeline", "file": "gobs_lead_save.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_lead_delete", "view": "gobs_pipeline", "file": "gobs_lead_delete.php", "permission": "gobs_pipeline.eliminar", "methods": ["POST"] },
+    { "id": "gobs_lead_status", "view": "gobs_pipeline", "file": "gobs_lead_status.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_lead_descartar", "view": "gobs_pipeline", "file": "gobs_lead_descartar.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_lead_bulk", "view": "gobs_pipeline", "file": "gobs_lead_bulk.php", "permission": "gobs_pipeline.bulk", "methods": ["POST"] },
+    { "id": "gobs_lead_convertir", "view": "gobs_pipeline", "file": "gobs_lead_convertir.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_lead_export", "view": "gobs_pipeline", "file": "gobs_lead_export.php", "permission": "gobs_pipeline.exportar", "methods": ["GET", "POST"] },
+    { "id": "gobs_lead_interaccion_save", "view": "gobs_pipeline", "file": "gobs_lead_interaccion_save.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_lead_email_ia", "view": "gobs_pipeline", "file": "gobs_lead_email_ia.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_opp_save", "view": "gobs_pipeline", "file": "gobs_opp_save.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_opp_move", "view": "gobs_pipeline", "file": "gobs_opp_move.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_opp_estado", "view": "gobs_pipeline", "file": "gobs_opp_estado.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_opp_tarea", "view": "gobs_pipeline", "file": "gobs_opp_tarea.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_opp_presupuesto", "view": "gobs_pipeline", "file": "gobs_opp_presupuesto.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_opp_delete", "view": "gobs_pipeline", "file": "gobs_opp_delete.php", "permission": "gobs_pipeline.eliminar", "methods": ["POST"] },
+    { "id": "gobs_opp_export", "view": "gobs_pipeline", "file": "gobs_opp_export.php", "permission": "gobs_pipeline.exportar", "methods": ["GET", "POST"] },
+    { "id": "gobs_etapa_save", "view": "gobs_pipeline", "file": "gobs_etapa_save.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_etapa_delete", "view": "gobs_pipeline", "file": "gobs_etapa_delete.php", "permission": "gobs_pipeline.eliminar", "methods": ["POST"] },
+    { "id": "gobs_pipeline_estancadas", "view": "gobs_pipeline", "file": "gobs_pipeline_estancadas.php", "permission": "gobs_pipeline.ver", "methods": ["POST"] },
+    { "id": "gobs_pipeline_umbral_save", "view": "gobs_pipeline", "file": "gobs_pipeline_umbral_save.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_opp_tarea_list", "view": "gobs_pipeline", "file": "gobs_opp_tarea_list.php", "permission": "gobs_pipeline.ver", "methods": ["POST"] },
+    { "id": "gobs_opp_tarea_add", "view": "gobs_pipeline", "file": "gobs_opp_tarea_add.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_opp_tarea_toggle", "view": "gobs_pipeline", "file": "gobs_opp_tarea_toggle.php", "permission": "gobs_pipeline.editar", "methods": ["POST"] },
+    { "id": "gobs_opp_tarea_del", "view": "gobs_pipeline", "file": "gobs_opp_tarea_del.php", "permission": "gobs_pipeline.eliminar", "methods": ["POST"] }
+  ]
+}

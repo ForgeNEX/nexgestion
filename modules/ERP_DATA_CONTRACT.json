@@ -1,0 +1,83 @@
+{
+  "contract_version": 2,
+  "scope": "erp_logistica_family",
+  "isolation": "one Docker deployment and one database per customer; ERP tables do not carry tenant_id",
+  "family_modules": [
+    "erp_logistica_catalogo",
+    "erp_logistica_almacenes",
+    "erp_logistica_ventas",
+    "erp_logistica_envios",
+    "erp_logistica_compras",
+    "erp_logistica_recepcion",
+    "erp_logistica_pos"
+  ],
+  "table_ownership": {
+    "module_erp_logistica_catalogo_meta": {"owner": "erp_logistica_catalogo", "kind": "module_meta", "allowed_direct_writers": []},
+    "erp_product_categories": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+    "erp_product_brands": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+    "erp_product_types": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+    "erp_product_attributes": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+    "erp_product_tags": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+    "erp_units_of_measure": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+    "erp_products": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+    "erp_product_prices": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+    "erp_product_packs": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+    "erp_product_pack_items": {"owner": "erp_logistica_catalogo", "kind": "domain", "allowed_direct_writers": ["erp_logistica_catalogo"]},
+
+    "module_erp_logistica_almacenes_meta": {"owner": "erp_logistica_almacenes", "kind": "module_meta", "allowed_direct_writers": []},
+    "erp_warehouses": {"owner": "erp_logistica_almacenes", "kind": "domain", "allowed_direct_writers": ["erp_logistica_almacenes"]},
+    "erp_stock_balances": {"owner": "erp_logistica_almacenes", "kind": "domain", "allowed_direct_writers": ["erp_logistica_almacenes"]},
+    "erp_stock_movements": {"owner": "erp_logistica_almacenes", "kind": "domain", "allowed_direct_writers": ["erp_logistica_almacenes"]},
+    "erp_stock_transfers": {"owner": "erp_logistica_almacenes", "kind": "domain", "allowed_direct_writers": ["erp_logistica_almacenes"]},
+    "erp_warehouse_locations": {"owner": "erp_logistica_almacenes", "kind": "domain", "allowed_direct_writers": ["erp_logistica_almacenes"]},
+    "erp_stock_relocations": {"owner": "erp_logistica_almacenes", "kind": "domain", "allowed_direct_writers": ["erp_logistica_almacenes"]},
+    "erp_location_stock_balances": {"owner": "erp_logistica_almacenes", "kind": "domain", "allowed_direct_writers": ["erp_logistica_almacenes"]},
+
+    "module_erp_logistica_ventas_meta": {"owner": "erp_logistica_ventas", "kind": "module_meta", "allowed_direct_writers": []},
+    "erp_sales_orders": {"owner": "erp_logistica_ventas", "kind": "domain", "allowed_direct_writers": ["erp_logistica_ventas"]},
+    "erp_sales_order_lines": {"owner": "erp_logistica_ventas", "kind": "domain", "allowed_direct_writers": ["erp_logistica_ventas"]},
+    "erp_sales_commercial_links": {"owner": "erp_logistica_ventas", "kind": "domain", "allowed_direct_writers": ["erp_logistica_ventas"]},
+    "erp_sales_order_reservations": {"owner": "erp_logistica_ventas", "kind": "domain", "allowed_direct_writers": ["erp_logistica_ventas"]},
+    "erp_sales_returns": {"owner": "erp_logistica_ventas", "kind": "domain", "allowed_direct_writers": ["erp_logistica_ventas"]},
+    "erp_sales_return_lines": {"owner": "erp_logistica_ventas", "kind": "domain", "allowed_direct_writers": ["erp_logistica_ventas"]},
+    "erp_customer_loyalty_accounts": {"owner": "erp_logistica_ventas", "kind": "domain", "allowed_direct_writers": ["erp_logistica_ventas"]},
+    "erp_customer_loyalty_movements": {"owner": "erp_logistica_ventas", "kind": "domain", "allowed_direct_writers": ["erp_logistica_ventas"]},
+
+    "module_erp_logistica_envios_meta": {"owner": "erp_logistica_envios", "kind": "module_meta", "allowed_direct_writers": []},
+    "erp_shipments": {"owner": "erp_logistica_envios", "kind": "domain", "allowed_direct_writers": ["erp_logistica_envios"]},
+    "erp_shipment_lines": {"owner": "erp_logistica_envios", "kind": "domain", "allowed_direct_writers": ["erp_logistica_envios"]},
+    "erp_warranty_cases": {"owner": "erp_logistica_envios", "kind": "domain", "allowed_direct_writers": ["erp_logistica_envios"]},
+    "erp_sales_delivery_notes": {"owner": "erp_logistica_envios", "kind": "domain", "allowed_direct_writers": ["erp_logistica_envios"]},
+    "erp_sales_delivery_note_lines": {"owner": "erp_logistica_envios", "kind": "domain", "allowed_direct_writers": ["erp_logistica_envios"]},
+
+    "erp_suppliers": {"owner": "erp_logistica_compras", "kind": "domain", "allowed_direct_writers": ["erp_logistica_compras"]},
+    "erp_purchase_orders": {"owner": "erp_logistica_compras", "kind": "domain", "allowed_direct_writers": ["erp_logistica_compras"]},
+    "erp_purchase_order_lines": {"owner": "erp_logistica_compras", "kind": "domain", "allowed_direct_writers": ["erp_logistica_compras"]},
+    "erp_supplier_invoices": {"owner": "erp_logistica_compras", "kind": "domain", "allowed_direct_writers": ["erp_logistica_compras"]},
+
+    "erp_purchase_receipts": {"owner": "erp_logistica_recepcion", "kind": "domain", "allowed_direct_writers": ["erp_logistica_recepcion"]},
+    "erp_purchase_receipt_lines": {"owner": "erp_logistica_recepcion", "kind": "domain", "allowed_direct_writers": ["erp_logistica_recepcion"]},
+
+    "module_erp_logistica_pos_meta": {"owner": "erp_logistica_pos", "kind": "module_meta", "allowed_direct_writers": []},
+    "erp_pos_cash_sessions": {"owner": "erp_logistica_pos", "kind": "domain", "allowed_direct_writers": ["erp_logistica_pos"]},
+    "erp_pos_payments": {"owner": "erp_logistica_pos", "kind": "domain", "allowed_direct_writers": ["erp_logistica_pos"]}
+  },
+  "mutation_service_edges": [
+    {"caller": "erp_logistica_compras", "owner": "erp_logistica_almacenes", "functions": ["erp_warehouse_apply_entry"]},
+    {"caller": "erp_logistica_recepcion", "owner": "erp_logistica_compras", "functions": ["erp_purchases_receive_line"]},
+    {"caller": "erp_logistica_ventas", "owner": "erp_logistica_almacenes", "functions": ["erp_warehouse_apply_exit", "erp_warehouse_register_movement"]},
+    {"caller": "erp_logistica_envios", "owner": "erp_logistica_almacenes", "functions": ["erp_warehouse_allocate_exit_from_locations", "erp_warehouse_register_movement"]},
+    {"caller": "erp_logistica_envios", "owner": "erp_logistica_ventas", "functions": ["erp_sales_increment_shipped_quantity_for_order_line", "erp_sales_consume_reservation_for_line", "erp_sales_update_order_status"]},
+    {"caller": "erp_logistica_pos", "owner": "erp_logistica_ventas", "functions": ["erp_sales_create_order", "erp_sales_complete_counter_sale"]}
+  ],
+  "direct_cross_write_exceptions": [],
+  "schema_evolution": {
+    "erp_logistica_catalogo": {"ensure_function": "erp_catalog_ensure_schema", "current_upgrade_path": "versioned_module_migrations_with_runtime_fallback", "module_migrations_present": true},
+    "erp_logistica_almacenes": {"ensure_function": "erp_warehouse_ensure_schema", "current_upgrade_path": "versioned_module_migrations_with_runtime_fallback", "module_migrations_present": true},
+    "erp_logistica_ventas": {"ensure_function": "erp_sales_ensure_schema", "current_upgrade_path": "versioned_module_migrations_with_runtime_fallback", "module_migrations_present": true},
+    "erp_logistica_envios": {"ensure_function": "erp_shipping_ensure_schema", "current_upgrade_path": "versioned_module_migrations_with_runtime_fallback", "module_migrations_present": true},
+    "erp_logistica_compras": {"ensure_function": "erp_purchases_ensure_schema", "current_upgrade_path": "versioned_module_migrations_with_runtime_fallback", "module_migrations_present": true},
+    "erp_logistica_recepcion": {"ensure_function": "erp_receipts_ensure_schema", "current_upgrade_path": "versioned_module_migrations_with_runtime_fallback", "module_migrations_present": true},
+    "erp_logistica_pos": {"ensure_function": "erp_pos_ensure_schema", "current_upgrade_path": "versioned_module_migrations_with_runtime_fallback", "module_migrations_present": true}
+  }
+}

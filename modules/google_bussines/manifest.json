@@ -1,0 +1,801 @@
+{
+    "slug": "google_bussines",
+    "name": "Google Business · Fichas de Google",
+    "description": "Gestión centralizada de una o muchas fichas de Google Business Profile (Maps/Búsqueda) desde el CRM: datos, horarios, fotos, publicaciones, reseñas y preguntas, SEO local y radar de competencia con IA. Multi-cuenta (modo agencia) y conectividad flexible (API OAuth, agencia, manual).",
+    "version": "1.0.0",
+    "icon": "map-pin",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "email_studio"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "google_bussines.fichas_google",
+        "google_bussines.seo_local"
+    ],
+    "consumes": [
+        "crm_core.clients",
+        "crm_core.ai.context",
+        "crm_core.notifications",
+        "crm_core.tickets"
+    ],
+    "views": [
+        {
+            "id": "gb_dashboard",
+            "title": "Dashboard",
+            "file": "dashboard.php",
+            "menu": false,
+            "order": 250,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_cuentas",
+            "title": "Cuentas y conexiones",
+            "file": "cuentas.php",
+            "menu": true,
+            "order": 251,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_listings",
+            "title": "Fichas / ubicaciones",
+            "file": "listings.php",
+            "menu": true,
+            "order": 252,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_listing",
+            "title": "Ficha · Detalle",
+            "file": "listing.php",
+            "menu": false,
+            "order": 253,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_posts",
+            "title": "Publicaciones",
+            "file": "posts.php",
+            "menu": true,
+            "order": 254,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_fotos",
+            "title": "Fotos",
+            "file": "fotos.php",
+            "menu": true,
+            "order": 255,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_reviews",
+            "title": "Reseñas y preguntas",
+            "file": "reviews.php",
+            "menu": true,
+            "order": 256,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_seo",
+            "title": "SEO local",
+            "file": "seo.php",
+            "menu": true,
+            "order": 257,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_radar",
+            "title": "Radar SEO",
+            "file": "radar.php",
+            "menu": true,
+            "order": 258,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_tareas",
+            "title": "Tareas pendientes",
+            "file": "tareas.php",
+            "menu": true,
+            "order": 259,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gb_config",
+            "title": "Configuración",
+            "file": "config.php",
+            "menu": false,
+            "order": 260,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "cuenta_save",
+            "view": "gb_cuentas",
+            "file": "cuenta_save.php",
+            "permission": "gb_cuentas.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cuenta_delete",
+            "view": "gb_cuentas",
+            "file": "cuenta_delete.php",
+            "permission": "gb_cuentas.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cuenta_reconnect",
+            "view": "gb_cuentas",
+            "file": "cuenta_reconnect.php",
+            "permission": "gb_cuentas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cuenta_sync",
+            "view": "gb_cuentas",
+            "file": "cuenta_sync.php",
+            "permission": "gb_cuentas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cuenta_export",
+            "view": "gb_cuentas",
+            "file": "cuenta_export.php",
+            "permission": "gb_cuentas.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tarea_save",
+            "view": "gb_tareas",
+            "file": "tarea_save.php",
+            "permission": "gb_tareas.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tarea_toggle",
+            "view": "gb_tareas",
+            "file": "tarea_toggle.php",
+            "permission": "gb_tareas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tarea_delete",
+            "view": "gb_tareas",
+            "file": "tarea_delete.php",
+            "permission": "gb_tareas.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tareas_export",
+            "view": "gb_tareas",
+            "file": "tareas_export.php",
+            "permission": "gb_tareas.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "listing_save",
+            "view": "gb_listings",
+            "file": "listing_save.php",
+            "permission": "gb_listings.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "listing_delete",
+            "view": "gb_listings",
+            "file": "listing_delete.php",
+            "permission": "gb_listings.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "listing_export",
+            "view": "gb_listings",
+            "file": "listing_export.php",
+            "permission": "gb_listings.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "listing_import_template",
+            "view": "gb_listings",
+            "file": "listing_import_template.php",
+            "permission": "gb_listings.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "listing_import_preview",
+            "view": "gb_listings",
+            "file": "listing_import_preview.php",
+            "permission": "gb_listings.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "listing_import_commit",
+            "view": "gb_listings",
+            "file": "listing_import_commit.php",
+            "permission": "gb_listings.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "listing_activo",
+            "view": "gb_listings",
+            "file": "listing_activo.php",
+            "permission": "gb_listings.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "horario_save",
+            "view": "gb_listing",
+            "file": "horario_save.php",
+            "permission": "gb_listing.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "horario_especial_save",
+            "view": "gb_listing",
+            "file": "horario_especial_save.php",
+            "permission": "gb_listing.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "horario_especial_delete",
+            "view": "gb_listing",
+            "file": "horario_especial_delete.php",
+            "permission": "gb_listing.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "horario_especial_confirmar",
+            "view": "gb_listing",
+            "file": "horario_especial_confirmar.php",
+            "permission": "gb_listing.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "post_save",
+            "view": "gb_posts",
+            "file": "post_save.php",
+            "permission": "gb_posts.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "post_publicar",
+            "view": "gb_posts",
+            "file": "post_publicar.php",
+            "permission": "gb_posts.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "post_duplicar",
+            "view": "gb_posts",
+            "file": "post_duplicar.php",
+            "permission": "gb_posts.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "post_delete",
+            "view": "gb_posts",
+            "file": "post_delete.php",
+            "permission": "gb_posts.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "post_multi",
+            "view": "gb_posts",
+            "file": "post_multi.php",
+            "permission": "gb_posts.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "post_ia_texto",
+            "view": "gb_posts",
+            "file": "post_ia_texto.php",
+            "permission": "gb_posts.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "post_ia_imagen",
+            "view": "gb_posts",
+            "file": "post_ia_imagen.php",
+            "permission": "gb_posts.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "posts_export",
+            "view": "gb_posts",
+            "file": "posts_export.php",
+            "permission": "gb_posts.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "foto_upload",
+            "view": "gb_fotos",
+            "file": "foto_upload.php",
+            "permission": "gb_fotos.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "foto_delete",
+            "view": "gb_fotos",
+            "file": "foto_delete.php",
+            "permission": "gb_fotos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "foto_programar",
+            "view": "gb_fotos",
+            "file": "foto_programar.php",
+            "permission": "gb_fotos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "foto_categoria",
+            "view": "gb_fotos",
+            "file": "foto_categoria.php",
+            "permission": "gb_fotos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "foto_ver",
+            "view": "gb_fotos",
+            "file": "foto_ver.php",
+            "permission": "gb_fotos.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "foto_sugerencia",
+            "view": "gb_fotos",
+            "file": "foto_sugerencia.php",
+            "permission": "gb_fotos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "review_responder",
+            "view": "gb_reviews",
+            "file": "review_responder.php",
+            "permission": "gb_reviews.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "review_ia_borrador",
+            "view": "gb_reviews",
+            "file": "review_ia_borrador.php",
+            "permission": "gb_reviews.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "review_ticket",
+            "view": "gb_reviews",
+            "file": "review_ticket.php",
+            "permission": "gb_reviews.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reviews_export",
+            "view": "gb_reviews",
+            "file": "reviews_export.php",
+            "permission": "gb_reviews.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pregunta_save",
+            "view": "gb_reviews",
+            "file": "pregunta_save.php",
+            "permission": "gb_reviews.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pregunta_responder",
+            "view": "gb_reviews",
+            "file": "pregunta_responder.php",
+            "permission": "gb_reviews.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pregunta_ia_borrador",
+            "view": "gb_reviews",
+            "file": "pregunta_ia_borrador.php",
+            "permission": "gb_reviews.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pregunta_delete",
+            "view": "gb_reviews",
+            "file": "pregunta_delete.php",
+            "permission": "gb_reviews.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "keyword_save",
+            "view": "gb_seo",
+            "file": "keyword_save.php",
+            "permission": "gb_seo.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "keyword_delete",
+            "view": "gb_seo",
+            "file": "keyword_delete.php",
+            "permission": "gb_seo.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "keyword_track",
+            "view": "gb_seo",
+            "file": "keyword_track.php",
+            "permission": "gb_seo.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "seo_export",
+            "view": "gb_seo",
+            "file": "seo_export.php",
+            "permission": "gb_seo.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "competidor_save",
+            "view": "gb_seo",
+            "file": "competidor_save.php",
+            "permission": "gb_seo.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "competidor_delete",
+            "view": "gb_seo",
+            "file": "competidor_delete.php",
+            "permission": "gb_seo.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "competidor_toggle",
+            "view": "gb_seo",
+            "file": "competidor_toggle.php",
+            "permission": "gb_seo.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "radar_analyze",
+            "view": "gb_radar",
+            "file": "radar_analyze.php",
+            "permission": "gb_radar.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "radar_config_save",
+            "view": "gb_radar",
+            "file": "radar_config_save.php",
+            "permission": "gb_radar.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "radar_rec_tarea",
+            "view": "gb_radar",
+            "file": "radar_rec_tarea.php",
+            "permission": "gb_radar.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "radar_rec_post",
+            "view": "gb_radar",
+            "file": "radar_rec_post.php",
+            "permission": "gb_radar.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "radar_rec_descartar",
+            "view": "gb_radar",
+            "file": "radar_rec_descartar.php",
+            "permission": "gb_radar.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "radar_informe",
+            "view": "gb_radar",
+            "file": "radar_informe.php",
+            "permission": "gb_radar.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "radar_export",
+            "view": "gb_radar",
+            "file": "radar_export.php",
+            "permission": "gb_radar.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alerta_leida",
+            "view": "gb_radar",
+            "file": "alerta_leida.php",
+            "permission": "gb_radar.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alertas_leidas",
+            "view": "gb_radar",
+            "file": "alertas_leidas.php",
+            "permission": "gb_radar.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "dash_data",
+            "view": "gb_dashboard",
+            "file": "dash_data.php",
+            "permission": "gb_dashboard.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "config_save",
+            "view": "gb_config",
+            "file": "config_save.php",
+            "permission": "gb_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ia_config_save",
+            "view": "gb_config",
+            "file": "ia_config_save.php",
+            "permission": "gb_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ia_test",
+            "view": "gb_config",
+            "file": "ia_test.php",
+            "permission": "gb_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "gb_sidebar_link",
+            "point": "sidebar.main",
+            "title": "Google Business",
+            "file": "sidebar_link.php",
+            "order": 210,
+            "permission": "gb_dashboard.ver"
+        },
+        {
+            "id": "gb_dashboard_widget",
+            "point": "dashboard.widgets",
+            "title": "Google Business",
+            "file": "dashboard_widget.php",
+            "order": 210,
+            "permission": "gb_dashboard.ver",
+            "size": "wide",
+            "widget_id": "gb_dashboard_widget"
+        },
+        {
+            "id": "gb_client_panel",
+            "point": "client.profile.panels",
+            "title": "Google Business",
+            "file": "client_panel.php",
+            "order": 210,
+            "permission": "gb_listings.ver",
+            "tab_id": "google_bussines"
+        },
+        {
+            "id": "gb_config_button",
+            "point": "admin.settings.modules",
+            "title": "Google Business · Configuración",
+            "file": "config_button.php",
+            "order": 210,
+            "permission": "gb_config.ver"
+        }
+    ],
+    "hooks": [
+        {
+            "id": "gb_ai_customer_context",
+            "anchor": "ai.context.customer",
+            "file": "ai_customer_context.php",
+            "priority": 50
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "status",
+            "title": "Estado de Google Business",
+            "file": "public/status.php",
+            "methods": ["GET"],
+            "suggested_alias": "google-business/status",
+            "iframe_enabled": false
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+-- LA BAJA DE UN MODULO QUE CONSERVA DATOS APAGA SUS CAMPOS; LA REINSTALACION
+-- LOS VUELVE A ENCENDER. UNA COLUMNA, Y SOLO PARA DISTINGUIR DOS APAGADOS.
+--
+-- Hasta hoy `GestorModulos::desinstalarModulo()` llamaba a
+-- `CustomFieldService::deleteDefinitionsOwnedByModule()` FUERA del
+-- `if ($purgeData)`, asi que la baja borraba definiciones Y valores incluso
+-- cuando el usuario pedia conservar los datos. Ahora ese modo DESACTIVA
+-- (`is_active = 0`) en vez de borrar: es la unica lectura en la que reinstalar
+-- recupera los datos, porque conserva el `id` de `custom_field_definitions` del
+-- que cuelga `custom_field_values.field_id`.
+--
+-- POR QUE HACE FALTA UNA COLUMNA Y NO BASTA `is_active`
+-- ---------------------------------------------------------------------------
+-- Al reinstalar hay que reactivar lo que la baja apago, y SOLO eso. Chocan dos
+-- reglas legitimas:
+--
+--   Fase 4  «el modulo crea, nunca actualiza»: la sincronizacion no toca
+--           `is_active` de una definicion que ya existe, para no reencender en
+--           cada peticion un campo que el administrador apago a mano.
+--   Baja    «reinstalar recupera lo que la baja desactivo».
+--
+-- Con una sola columna los dos apagados son indistinguibles y una de las dos
+-- reglas tiene que ceder. Con `deactivated_by_uninstall` no cede ninguna: la
+-- baja marca lo que apaga, la reinstalacion reactiva SOLO lo marcado, y lo que
+-- apago una persona sigue apagado. La regla de la fase 4 no se relaja; se le da
+-- el dato que le faltaba.
+--
+-- QUIEN LA ESCRIBE Y QUIEN LA BORRA
+-- ---------------------------------------------------------------------------
+--   la pone   `CustomFieldService::deactivateDefinitionsOwnedByModule()`, y solo
+--             sobre filas que estaban ACTIVAS (una ya apagada a mano se queda
+--             como estaba, con la marca a 0).
+--   la quita  `reactivateDefinitionsOwnedByModule()` al reinstalar, y tambien
+--             `upsertDefinition()` en cualquier edicion manual: si una persona
+--             toca el campo, la decision pasa a ser suya.
+--
+-- No lleva indice propio. Se consulta siempre junto a `owner_module_slug`, que
+-- ya tiene el suyo (`idx_custom_field_owner`), y el numero de filas marcadas es
+-- por definicion el de un modulo dado de baja: decenas, no millones.
+ALTER TABLE custom_field_definitions
+    ADD COLUMN IF NOT EXISTS deactivated_by_uninstall TINYINT(1) NOT NULL DEFAULT 0 AFTER is_active;

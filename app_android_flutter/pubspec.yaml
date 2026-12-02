@@ -1,0 +1,59 @@
+name: forgenex_mobile
+description: Aplicacion movil NEXGestion para acceso operativo al CRM.
+publish_to: 'none'
+version: 27.0.0+27
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_secure_storage: ^10.3.1
+  crypto: ^3.0.6
+  http: ^1.2.2
+  package_info_plus: ^10.2.1
+  shared_preferences: ^2.3.2
+  path_provider: ^2.1.4
+  share_plus: ^13.2.1
+  flutter_svg: ^2.3.0
+  url_launcher: ^6.3.1
+  geolocator_android: ^4.6.2
+  geolocator_platform_interface: ^4.2.8
+  mobile_scanner: ^7.1.3
+  image_picker: ^1.2.3
+  file_picker: ^12.0.0-beta.7
+  flutter_map: ^8.3.1
+  latlong2: ^0.10.1
+  firebase_core: ^4.12.1
+  firebase_messaging: ^16.4.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.3
+  msix: ^3.18.0
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/nexgestion_logo.png
+  min_sdk_android: 21
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/nexgestion_logo.png
+
+msix_config:
+  display_name: NEXGestion CRM
+  publisher_display_name: ForgeNEX
+  identity_name: ForgeNEX.NEXGestionCRM
+  publisher: CN=EE43DD80-43D6-4B70-9247-5AFD79795820
+  msix_version: 28.0.0.0
+  logo_path: assets/nexgestion_logo.png
+  store: true
+  capabilities: internetClient

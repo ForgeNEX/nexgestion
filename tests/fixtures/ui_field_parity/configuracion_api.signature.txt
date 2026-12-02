@@ -1,0 +1,216 @@
+<button data-mcp-copy-value=<?php echo s($baseApiUrl); ?> type=button
+<button data-mcp-copy-value=<?php echo s($mcpDeveloperEndpoint); ?> type=button
+<button data-mcp-copy-value=<?php echo s($client['install']); ?> type=button
+<button data-mcp-copy-value=<?php echo s($client['config']); ?> type=button
+<button data-api-group=conexion type=button
+<button data-api-group=automatizacion type=button
+<button data-api-group=saliente type=button
+<button data-api-group=entrada type=button
+<button data-api-group=observabilidad type=button
+<button data-api-group=referencia type=button
+<input name=_action type=hidden value=save_api_settings
+<label
+<input name=cors_allow_origins placeholder=* o https://app.com,https://otra.com type=text value=<?php echo s((string) ($api_settings['cors_allow_origins'] ?? '*')); ?>
+<label
+<input max=5000 min=1 name=rate_limit_per_min type=number value=<?php echo (int) ($api_settings['rate_limit_per_min'] ?? 60); ?>
+<label
+<input max=3600 min=10 name=rate_limit_window_sec type=number value=<?php echo (int) ($api_settings['rate_limit_window_sec'] ?? 60); ?>
+<button type=submit
+<input name=_action type=hidden value=save_integration_rate_limit
+<label
+<input name=provider placeholder=apify, wordpress, woocommerce... required= type=text
+<label
+<input max=100000 min=1 name=max_requests_per_min type=number value=120
+<label
+<select name=is_active options=[1,0]
+<button type=submit
+<input name=_action type=hidden value=save_integration_rate_limit
+<input name=provider type=hidden value=<?php echo s((string) ($row['provider'] ?? '')); ?>
+<input max=100000 min=1 name=max_requests_per_min type=number value=<?php echo (int) ($row['max_requests_per_min'] ?? 120); ?>
+<select name=is_active options=[1*,0*]
+<button type=submit
+<input name=_action type=hidden value=save_extractions_integration
+<label
+<input name=ext_is_enabled type=checkbox value=1
+<label
+<input name=ext_allowed_ips placeholder=1.2.3.4, 5.6.7.8 type=text value=<?php echo s((string) ($extractions_integration['allowed_ips'] ?? '')); ?>
+<label
+<input name=ext_can_read_records type=checkbox value=1
+<label
+<input name=ext_can_mark_contacted type=checkbox value=1
+<label
+<input name=ext_can_update_contact_status type=checkbox value=1
+<label
+<input name=ext_can_append_note type=checkbox value=1
+<button type=submit
+<button id=push-health-request-permission type=button
+<button id=push-health-send-test type=button
+<input name=_action type=hidden value=create_inbound_mapping
+<label
+<input name=inb_name placeholder=Leads Facebook required= type=text
+<label
+<input name=inb_event_name placeholder=facebook.lead.created required= type=text
+<label
+<select name=inb_target_entity options=[prospect,client,task]
+<label
+<label
+<input checked= name=inb_is_active type=checkbox
+<label
+<textarea name=inb_field_map_json placeholder={&quot;full_name&quot;:&quot;name&quot;,&quot;mail&quot;:&quot;email&quot;,&quot;mobile&quot;:&quot;phone&quot;,&quot;utm_source&quot;:&quot;source&quot;} rows=3
+<label
+<textarea name=inb_rules_json placeholder={&quot;email&quot;:&quot;lower&quot;,&quot;phone&quot;:&quot;phone_digits&quot;} rows=2
+<label
+<label
+<input name=inb_require_signature type=checkbox value=1
+<label
+<input name=inb_signing_secret placeholder=si vacío y firma activa, se genera automático type=text
+<button type=submit
+<input name=_action type=hidden value=update_inbound_mapping
+<label
+<select id=inb-edit-select options=[,<?php echo (int) ($mapping['id'] ?? 0); ?>]
+<input id=inb_edit_mapping_id name=mapping_id type=hidden value=
+<label
+<input id=inb_edit_name name=inb_name type=text
+<label
+<input id=inb_edit_event name=inb_event_name type=text
+<label
+<select id=inb_edit_target name=inb_target_entity options=[prospect,client,task]
+<label
+<label
+<input id=inb_edit_active name=inb_is_active type=checkbox
+<label
+<textarea id=inb_edit_map name=inb_field_map_json rows=3
+<label
+<textarea id=inb_edit_rules name=inb_rules_json rows=2
+<label
+<label
+<input id=inb_edit_signature name=inb_require_signature type=checkbox
+<label
+<input id=inb_edit_secret name=inb_signing_secret type=text
+<button type=submit
+<input name=_action type=hidden value=test_inbound_mapping
+<label
+<select name=mapping_id options=[<?php echo (int) ($mapping['id'] ?? 0); ?>]
+<label
+<textarea name=inb_test_payload_json placeholder={&quot;full_name&quot;:&quot;Juan Pérez&quot;,&quot;mail&quot;:&quot;JUAN@MAIL.COM&quot;,&quot;mobile&quot;:&quot;+34 600 11 22 33&quot;} rows=4
+<label
+<input name=inb_test_ingest_real type=checkbox value=1
+<label
+<input checked= name=inb_test_sandbox type=checkbox value=1
+<button type=submit
+<input name=_action type=hidden value=cleanup_inbound_sandbox
+<button hx-confirm=¿Limpiar artefactos sandbox [TEST-INBOUND]? type=submit
+<input name=_action type=hidden value=delete_inbound_mapping
+<input name=mapping_id type=hidden value=<?php echo (int) ($mapping['id'] ?? 0); ?>
+<button hx-confirm=¿Eliminar mapping inbound? type=submit
+<input name=view type=hidden value=configuracion_api
+<label
+<select name=inb_log_status options=[,processed*,failed*,ignored*]
+<label
+<input name=inb_log_event placeholder=facebook.lead type=text value=<?php echo s($inboundLogFilters['event']); ?>
+<label
+<select name=inb_log_mapping_id options=[0,<?php echo (int) ($mapping['id'] ?? 0); ?>*]
+<button type=submit
+<input name=_action type=hidden value=purge_inbound_logs_range
+<label
+<input name=purge_from type=date
+<label
+<input name=purge_to type=date
+<button hx-confirm=¿Borrar el registro de entradas de ese rango? type=submit
+<input name=_action type=hidden value=purge_inbound_logs_keep_latest
+<label
+<input min=0 name=keep_latest type=number value=500
+<button hx-confirm=Se conservarán sólo las entradas más recientes que indicas y el resto se borrará. ¿Seguir? type=submit
+<button
+<button data-api-key-edit=1 data-key-active=<?php echo (int) ($key['is_active'] ?? 0); ?> data-key-expires=<?php echo s((string) ($key['expires_at'] ? substr((string) $key['expires_at'], 0, 10) : '')); ?> data-key-id=<?php echo (int) $key['id']; ?> data-key-name=<?php echo s((string) $key['name']); ?> data-key-rate-limit=<?php echo (int) ($key['rate_limit_per_min'] ?? 0); ?> data-key-rotation-days=<?php echo (int) ($key['rotation_interval_days'] ?? 0); ?> data-key-scopes=<?php echo s(json_encode($scopes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?> type=button
+<input name=_action type=hidden value=revoke_api_key
+<input name=key_id type=hidden value=<?php echo (int)$key['id']; ?>
+<button type=submit
+<input name=_action type=hidden value=delete_api_key
+<input name=key_id type=hidden value=<?php echo (int)$key['id']; ?>
+<button type=submit
+<button
+<button data-mcp-copy-value=<?php echo s($mcpDeveloperEndpoint); ?> type=button
+<button data-mcp-copy-value=<?php echo s($client['install']); ?> type=button
+<button data-mcp-copy-value=<?php echo s($client['config']); ?> type=button
+<button data-mcp-copy-value=<?php echo s($instructionFile['content']); ?> type=button
+<button
+<input name=_action type=hidden value=purge_webhook_deliveries_range
+<label
+<input name=purge_from type=date
+<label
+<input name=purge_to type=date
+<button hx-confirm=¿Borrar entregas webhook de este rango? type=submit
+<input name=_action type=hidden value=purge_webhook_deliveries_keep_latest
+<label
+<input min=0 name=keep_latest type=number value=500
+<button hx-confirm=Se conservarán sólo los envíos más recientes que indicas y el resto se borrará. ¿Seguir? type=submit
+<button data-webhook-edit=1 data-wh-active=<?php echo (int) ($wh['is_active'] ?? 0); ?> data-wh-events=<?php echo s(json_encode($events, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?> data-wh-id=<?php echo (int) $wh['id']; ?> data-wh-name=<?php echo s((string) ($wh['name'] ?? '')); ?> data-wh-url=<?php echo s((string) ($wh['url'] ?? '')); ?> type=button
+<input name=_action type=hidden value=test_webhook
+<input name=wh_id type=hidden value=<?php echo (int) $wh['id']; ?>
+<button type=submit
+<input name=_action type=hidden value=delete_webhook
+<input name=wh_id type=hidden value=<?php echo (int)$wh['id']; ?>
+<button type=submit
+<button type=button
+<button type=button
+<label for=extractions-n8n-workflow
+<textarea id=extractions-n8n-workflow readonly= rows=14 spellcheck=false
+<button aria-label=Cerrar nueva API Key data-core-pines-modal-close=1 type=button
+<input name=_action type=hidden value=create_api_key
+<label for=config-api-new-key-name
+<input id=config-api-new-key-name name=key_name placeholder=ej: WooCommerce producción required= type=text
+<label
+<label
+<input name=scopes[] type=checkbox value=<?php echo s($scope); ?>
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-placeholder=Sin expiración data-core-datepicker-value-format=Y-m-d name=expires_at type=text
+<label
+<input max=5000 min=0 name=rate_limit_per_min placeholder=0 = usar global type=number value=0
+<label
+<input max=3650 min=0 name=rotation_interval_days placeholder=0 = sin rotación automática type=number value=90
+<button data-core-pines-modal-close=1 type=button
+<button type=submit
+<button aria-label=Cerrar edición de API Key data-core-pines-modal-close=1 type=button
+<input name=_action type=hidden value=update_api_key
+<input name=key_id type=hidden value=
+<label for=config-api-edit-key-name
+<input id=config-api-edit-key-name name=key_name required= type=text
+<label
+<label
+<input name=scopes[] type=checkbox value=<?php echo s($scope); ?>
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-placeholder=Sin expiración data-core-datepicker-value-format=Y-m-d name=expires_at type=text
+<label
+<input max=5000 min=0 name=rate_limit_per_min placeholder=0 = usar global type=number value=0
+<label
+<input max=3650 min=0 name=rotation_interval_days placeholder=0 = sin rotación automática type=number value=0
+<label
+<input name=is_active type=checkbox value=1
+<button data-core-pines-modal-close=1 type=button
+<button type=submit
+<button aria-label=Cerrar nuevo webhook data-core-pines-modal-close=1 type=button
+<input name=_action type=hidden value=create_webhook
+<label for=config-api-new-webhook-name
+<input id=config-api-new-webhook-name name=wh_name placeholder=ej: WooCommerce pedidos required= type=text
+<label for=config-api-new-webhook-url
+<input id=config-api-new-webhook-url name=wh_url placeholder=https://tutienda.com/crm-webhook required= type=url
+<label
+<label
+<input name=wh_events[] type=checkbox value=<?php echo s($ev); ?>
+<button data-core-pines-modal-close=1 type=button
+<button type=submit
+<button aria-label=Cerrar edición de webhook data-core-pines-modal-close=1 type=button
+<input name=_action type=hidden value=update_webhook
+<input name=wh_id type=hidden value=
+<label for=config-api-edit-webhook-name
+<input id=config-api-edit-webhook-name name=wh_name required= type=text
+<label for=config-api-edit-webhook-url
+<input id=config-api-edit-webhook-url name=wh_url required= type=url
+<label
+<label
+<input name=wh_events[] type=checkbox value=<?php echo s($ev); ?>
+<label
+<input name=wh_is_active type=checkbox value=1
+<button data-core-pines-modal-close=1 type=button
+<button type=submit

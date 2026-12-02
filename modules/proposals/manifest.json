@@ -1,0 +1,131 @@
+{
+    "slug": "proposals",
+    "name": "Presupuestos y Propuestas",
+    "description": "Crea, envía y gestiona presupuestos comerciales con seguimiento de estado.",
+    "version": "1.0.0",
+    "icon": "calculator",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "proposals_list",
+            "title": "Propuestas",
+            "file": "admin.php",
+            "menu": true,
+            "order": 140,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "proposals_create",
+            "title": "Nueva Propuesta",
+            "file": "create.php",
+            "menu": false,
+            "order": 141,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "send_proposal",
+            "view": "proposals_create",
+            "file": "send.php",
+            "permission": "proposals_create.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "api_ai_generate",
+            "view": "proposals_create",
+            "file": "api_ai_generate.php",
+            "permission": "proposals_create.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "api_concepts",
+            "view": "proposals_create",
+            "file": "api_concepts.php",
+            "permission": "proposals_create.gestionar",
+            "methods": [
+                "GET",
+                "POST",
+                "DELETE"
+            ]
+        },
+        {
+            "id": "api_get_content",
+            "view": "proposals_list",
+            "file": "api_get_content.php",
+            "permission": "proposals_list.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "api_proposals_search",
+            "view": "proposals_list",
+            "file": "api_proposals_search.php",
+            "permission": "proposals_list.ver",
+            "methods": [
+                "GET"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "view_proposal",
+            "title": "Ver Propuesta",
+            "file": "public/view.php",
+            "methods": [
+                "GET",
+                "POST"
+            ],
+            "suggested_alias": "propuesta",
+            "iframe_enabled": false
+        }
+    ],
+    "mounts": [
+        {
+            "id": "client_proposals",
+            "point": "client.profile.panels",
+            "tab_id": "proposals",
+            "title": "Presupuestos",
+            "file": "client_panel.php",
+            "order": 200,
+            "permission": "proposals_list.ver"
+        },
+        {
+            "id": "prospect_proposals",
+            "point": "prospect.profile.panels",
+            "tab_id": "proposals",
+            "title": "Presupuestos",
+            "file": "prospect_panel.php",
+            "order": 200,
+            "permission": "proposals_list.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "contracts",
+        "real_estate",
+        "broker_hipotecario",
+        "energia"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

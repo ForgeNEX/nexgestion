@@ -1,0 +1,30 @@
+# Apache rewrite example for public module aliases.
+# Copy this file to `.htaccess` and adjust RewriteBase if needed.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If the app is deployed under a subfolder, uncomment and adjust:
+    # RewriteBase /crm_dehesa/
+
+    # Do not rewrite existing files/directories.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Keep explicit direct entries untouched.
+    RewriteRule ^(index|router|login|logout|install)\.php$ - [L,NC]
+
+    # Map clean aliases to router public resolver.
+    # Examples:
+    #   /cita
+    #   /menu
+    #   /inmuebles
+    #   /campana/verano
+    RewriteRule ^([a-zA-Z0-9][a-zA-Z0-9\-]*(?:/[a-zA-Z0-9][a-zA-Z0-9\-]*)*)/?$ router.php?public_alias=$1 [QSA,L]
+</IfModule>
+
+# MIME types for JS modules (avoid octet-stream in some hosts)
+<IfModule mod_mime.c>
+    AddType text/javascript .mjs
+</IfModule>

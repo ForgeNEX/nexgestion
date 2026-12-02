@@ -1,0 +1,21 @@
+{
+  "service": "module_lab",
+  "public_base_url": "https://labs.nexgestion.es",
+  "public_host": "labs.nexgestion.es",
+  "standalone_entry_url": "https://labs.nexgestion.es/",
+  "edge_domains": [
+    "labs.nexgestion.es"
+  ],
+  "host_port": "3210",
+  "network": "nexgestion_shared",
+  "tenants_root": "/workspace/tenants",
+  "sandbox_root": "/workspace/sandboxes",
+  "shell_command": "/usr/local/bin/forgenex-lab-shell",
+  "shell_args": "",
+  "blocked_commands": "curl,wget,sudo,su,apt,apt-get,apt-cache,apt-key,dpkg,rpm,apk,pip,pip3,python,python3,perl,ruby",
+  "promotion": {
+    "publish_endpoint_path": "/labs_publish.php",
+    "target_scope": "modules_custom",
+    "source_modes": ["tenant", "sandbox", "external_invite"]
+  }
+}

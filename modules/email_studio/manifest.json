@@ -1,0 +1,118 @@
+{
+  "slug": "email_studio",
+  "name": "Email Studio",
+  "icon": "mail",
+  "description": "Generador visual de plantillas de email HTML con IA y neuromarketing integrado. Crea campañas profesionales desde tu marca, una URL o clonando un diseño de referencia.",
+    "version": "1.1.1",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 4900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+  "enabled_by_default": false,
+  "depends_on": ["crm_core"],
+  "consumes": ["crm_core.clients", "crm_core.mail_runtime", "crm_core.ai.context"],
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "views": [
+    {
+      "id": "email_studio_panel",
+      "title": "Email Studio",
+      "file": "panel.php",
+      "menu": false,
+      "order": 215,
+      "permissions": ["ver", "crear", "editar", "eliminar", "gestionar"]
+    },
+    {
+      "id": "email_studio_templates",
+      "title": "Email Studio · Plantillas",
+      "file": "templates.php",
+      "menu": false,
+      "order": 216,
+      "permissions": ["ver", "crear", "editar", "eliminar"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "generate",
+      "view": "email_studio_panel",
+      "file": "generate.php",
+      "permission": "email_studio_panel.crear",
+      "methods": ["POST"]
+    },
+    {
+      "id": "save_template",
+      "view": "email_studio_panel",
+      "file": "save_template.php",
+      "permission": "email_studio_panel.crear",
+      "methods": ["POST"]
+    },
+    {
+      "id": "update_template",
+      "view": "email_studio_panel",
+      "file": "update_template.php",
+      "permission": "email_studio_panel.editar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "delete_template",
+      "view": "email_studio_templates",
+      "file": "delete_template.php",
+      "permission": "email_studio_templates.eliminar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "duplicate_template",
+      "view": "email_studio_templates",
+      "file": "duplicate_template.php",
+      "permission": "email_studio_templates.crear",
+      "methods": ["POST"]
+    },
+    {
+      "id": "get_template",
+      "view": "email_studio_panel",
+      "file": "get_template.php",
+      "permission": "email_studio_panel.ver",
+      "methods": ["GET"]
+    },
+    {
+      "id": "rewrite_block",
+      "view": "email_studio_panel",
+      "file": "rewrite_block.php",
+      "permission": "email_studio_panel.editar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "save_custom_format",
+      "view": "email_studio_panel",
+      "file": "save_custom_format.php",
+      "permission": "email_studio_panel.crear",
+      "methods": ["POST"]
+    },
+    {
+      "id": "delete_custom_format",
+      "view": "email_studio_panel",
+      "file": "delete_custom_format.php",
+      "permission": "email_studio_panel.eliminar",
+      "methods": ["POST"]
+    }
+  ],
+  "mounts": [
+    {
+      "id": "email_studio_sidebar",
+      "point": "sidebar.main",
+      "title": "Email Studio",
+      "file": "sidebar_link.php",
+      "order": 215,
+      "permission": "email_studio_panel.ver"
+    },
+    {
+      "id": "email_studio_dashboard",
+      "point": "dashboard.widgets",
+      "widget_id": "email_studio_widget",
+      "title": "Email Studio",
+      "file": "dashboard_widget.php",
+      "size": "small",
+      "order": 215,
+      "permission": "email_studio_panel.ver"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+<input name=id type=hidden value=<?php echo $rowBookId; ?>
+<label for=knowledge-book-status-<?php echo $rowBookId; ?>
+<select data-core-select= data-core-select-search=false id=knowledge-book-status-<?php echo $rowBookId; ?> name=status options=[<?php echo s($statusValue); ?>*]

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "date": "2026-09-08",
+      "title": "Lanzamiento de WhatsApp Cloud 1.0.0",
+      "summary": "Bandeja de WhatsApp Cloud API integrada en el CRM con interfaz tipo WhatsApp Business Web, contactos, etiquetas, dashboard, configuración e IA.",
+      "items": [
+        "Bandeja de 3 columnas en tiempo real: lista de chats, hilo con estados de entrega y ficha de contacto",
+        "Respuestas, notas internas, asignación, etiquetas, estados, archivado y ventana de 24 h",
+        "Acciones rápidas hacia clientes, prospectos, tareas, citas, notas y formularios",
+        "Contactos con vínculo CRM, opt-out, acciones masivas y exportación",
+        "Etiquetas de color con contadores de uso",
+        "Dashboard con KPIs, gráficas, rankings e informe IA del periodo",
+        "Configuración de conexión, agentes y roles, automatizaciones, notificaciones, IA y firma",
+        "Webhook de entrada con deduplicación por id de mensaje y verificación de firma"
+      ]
+    }
+  ]
+}

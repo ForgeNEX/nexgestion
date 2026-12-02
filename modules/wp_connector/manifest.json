@@ -1,0 +1,120 @@
+{
+    "slug": "wp_connector",
+    "name": "WordPress Connector",
+    "description": "Conector placeholder para sincronizar clientes, pedidos y productos entre WordPress/WooCommerce y el CRM.",
+    "version": "0.1.0",
+    "icon": "plug",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 4900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "wp_connector_panel",
+            "title": "WP Connector",
+            "file": "panel.php",
+            "menu": true,
+            "order": 240,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "wp_connector_admin",
+            "title": "WP Connector · Admin",
+            "file": "admin.php",
+            "menu": false,
+            "order": 241,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_site",
+            "view": "wp_connector_panel",
+            "file": "save_site.php",
+            "permission": "wp_connector_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "test_connection",
+            "view": "wp_connector_panel",
+            "file": "test_connection.php",
+            "permission": "wp_connector_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pull_now",
+            "view": "wp_connector_panel",
+            "file": "pull_now.php",
+            "permission": "wp_connector_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "receive_webhook",
+            "view": "wp_connector_panel",
+            "file": "receive_webhook.php",
+            "permission": "wp_connector_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "wp_connector_webhook",
+            "title": "WP Connector Webhook",
+            "file": "public/webhook.php",
+            "methods": [
+                "POST"
+            ],
+            "suggested_alias": "wp-webhook",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        }
+    ],
+    "mounts": [
+        {
+            "id": "wp_connector_config",
+            "point": "admin.settings.modules",
+            "title": "WordPress Connector",
+            "file": "config_button.php",
+            "order": 240,
+            "permission": "wp_connector_panel.ver"
+        },
+        {
+            "id": "wp_connector_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "wp_connector_dashboard",
+            "title": "WP Sync",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 240,
+            "permission": "wp_connector_panel.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "landing_builder",
+        "booking",
+        "hestiacp",
+        "tarjeta_presentacion"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

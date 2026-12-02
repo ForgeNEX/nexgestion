@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS mod_re_property_visits;
+DROP TABLE IF EXISTS mod_re_property_reservations;
+DROP TABLE IF EXISTS mod_re_property_offers;
+DROP TABLE IF EXISTS mod_re_property_matches;
+DROP TABLE IF EXISTS mod_re_demand_profiles;
+DROP TABLE IF EXISTS mod_re_property_documents;
+DROP TABLE IF EXISTS mod_re_property_activity;
+DROP TABLE IF EXISTS mod_re_images;
+DROP TABLE IF EXISTS mod_re_properties;

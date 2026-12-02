@@ -1,0 +1,822 @@
+{% extends "layout.html" %}
+
+{% block title %}Partner Dashboard - NEXGestion{% endblock %}
+
+{% block extra_head %}
+<script src="{{ url_for('static', filename='runtime/echarts.min.js', v=control_plane_asset_version) }}" defer></script>
+<style>
+  .tenant-wizard-backdrop { position: fixed; inset: 0; z-index: 50; display: none; padding: 1.5rem; background: rgba(0,19,46,.58); backdrop-filter: blur(6px); overflow-y: auto; }
+  .tenant-wizard-backdrop.is-open { display: flex; align-items: center; justify-content: center; }
+  .tenant-wizard { width: min(1080px, 100%); height: min(900px, calc(100vh - 3rem)); overflow: hidden; background: #fff; border: 2px solid var(--fgx-dark); box-shadow: 12px 12px 0 var(--fgx-dark); }
+  #tenant-wizard-form { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  .tenant-wizard-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .wizard-step { display: none; } .wizard-step.is-active { display: block; }
+  .wizard-option { cursor: pointer; border: 2px solid #cbd5e1; padding: 1rem; background: #fff; transition: .16s ease; }
+  .wizard-option:hover { border-color: var(--fgx-dark); transform: translateY(-2px); }
+  .wizard-option.is-selected { border-color: var(--fgx-red); background: #fff7f7; box-shadow: 4px 4px 0 var(--fgx-red); }
+  .wizard-option.is-unavailable { opacity: .5; cursor: not-allowed; }
+  .wizard-meter { height: .5rem; background: #e2e8f0; overflow: hidden; } .wizard-meter > span { display:block; height:100%; background:var(--fgx-red); transition:width .2s ease; }
+  @media (max-width: 640px) { .tenant-wizard-backdrop { padding: .5rem; } .tenant-wizard { height: calc(100vh - 1rem); box-shadow: 5px 5px 0 var(--fgx-dark); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+  <span class="bg-[var(--fgx-red)] text-white px-3 py-1 text-xs font-black uppercase tracking-widest">Portal de Partner</span>
+  <h1 class="text-5xl font-extrabold uppercase mt-2 leading-none">Mis Tenants</h1>
+  <a href="{{ url_for('partner_billing_portal') }}" class="btn-dark w-auto mt-4 inline-block">Facturación y pagos</a>
+  {% if not partner_courtesy %}
+  <a href="{{ url_for('partner_courtesy_onboarding') }}" class="btn-red w-auto mt-4 inline-block">Crear mi CRM de cortesía</a>
+  {% elif partner_courtesy['domain'] %}
+  <a href="https://{{ partner_courtesy['domain'] }}" class="btn-red w-auto mt-4 inline-block">Abrir mi CRM de cortesía</a>
+  {% endif %}
+</div>
+
+{% if partner_notice_payload and partner_notice_payload['message'] %}
+<div class="brutalist-card p-6 bg-white mb-10">
+  <div class="font-bold text-sm break-words">{{ partner_notice_payload['message'] }}</div>
+  {% if partner_notice_payload['meta'] and partner_notice_payload['meta']['public_url'] %}
+  <div class="mt-4 flex items-center gap-3 flex-wrap">
+    <code class="text-xs break-words">{{ partner_notice_payload['meta']['public_url'] }}</code>
+    <button type="button" class="copy-chip" data-copy-text="{{ partner_notice_payload['meta']['public_url'] }}">Copiar enlace</button>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if partner_profile %}
+<div class="grid lg:grid-cols-3 gap-8 mb-12">
+    <div class="brutalist-card p-6 bg-white lg:col-span-2">
+    <div class="text-[10px] font-black uppercase text-slate-400">Canal</div>
+    <h2 class="text-4xl font-extrabold uppercase mt-2">Eres Partner {{ partner_profile['tier'] }}</h2>
+    <div class="mt-4 flex gap-2 overflow-x-auto">
+      <span class="badge badge-{{ partner_profile['tier'] }}">{{ partner_profile['tier'] }}</span>
+      {% if partner_profile['is_channel_active'] %}
+      <span class="badge badge-active">canal activo</span>
+      {% else %}
+      <span class="badge badge-failed">canal pausado</span>
+      {% endif %}
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4 mt-6">
+      <div class="brutalist-card p-4 bg-slate-50">
+        <div class="text-[10px] font-black uppercase text-slate-400">Tenants directos</div>
+        <div class="text-3xl font-extrabold mt-2">{{ tenants|length }}</div>
+      </div>
+      <div class="brutalist-card p-4 bg-slate-50">
+        <div class="text-[10px] font-black uppercase text-slate-400">Partners a cargo</div>
+        <div class="text-3xl font-extrabold mt-2">{{ child_partners|length }}</div>
+      </div>
+      <div class="brutalist-card p-4 bg-slate-50">
+        <div class="text-[10px] font-black uppercase text-slate-400">Demos activas</div>
+        <div class="text-3xl font-extrabold mt-2">{{ active_demo_count }}</div>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4 mt-6">
+      <div class="brutalist-card p-4 bg-slate-50">
+        <div class="text-[10px] font-black uppercase text-slate-400">Comisión directa</div>
+        <div class="text-3xl font-extrabold mt-2">{{ partner_profile['commission']['estimated_direct_label'] }}</div>
+      </div>
+      <div class="brutalist-card p-4 bg-slate-50">
+        <div class="text-[10px] font-black uppercase text-slate-400">Comisión de red</div>
+        <div class="text-3xl font-extrabold mt-2">{{ partner_profile['commission']['estimated_indirect_label'] }}</div>
+      </div>
+      <div class="brutalist-card p-4 bg-slate-50">
+        <div class="text-[10px] font-black uppercase text-slate-400">Estimación total</div>
+        <div class="text-3xl font-extrabold mt-2">{{ partner_profile['commission']['estimated_total_label'] }}</div>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4 mt-6">
+      <div class="brutalist-card p-4 bg-slate-50">
+        <div class="text-[10px] font-black uppercase text-slate-400">Prueba bajo paraguas</div>
+        <div class="text-3xl font-extrabold mt-2">{{ tenant_stage_summary['trial'] + network_stage_summary['trial'] }}</div>
+      </div>
+      <div class="brutalist-card p-4 bg-slate-50">
+        <div class="text-[10px] font-black uppercase text-slate-400">Demos bajo paraguas</div>
+        <div class="text-3xl font-extrabold mt-2">{{ tenant_stage_summary['demo'] + network_stage_summary['demo'] }}</div>
+      </div>
+      <div class="brutalist-card p-4 bg-slate-50">
+        <div class="text-[10px] font-black uppercase text-slate-400">Producción bajo paraguas</div>
+        <div class="text-3xl font-extrabold mt-2">{{ tenant_stage_summary['production'] + network_stage_summary['production'] }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="brutalist-card p-6 bg-white">
+    <div class="text-[10px] font-black uppercase text-slate-400">Mi jefe</div>
+    {% if partner_profile['parent_partner_name'] %}
+    <div class="mt-3 font-extrabold text-2xl uppercase">{{ partner_profile['parent_partner_name'] }}</div>
+    <div class="mt-2"><span class="badge badge-{{ partner_profile['parent_partner_tier'] }}">{{ partner_profile['parent_partner_tier'] }}</span></div>
+    <div class="mt-4 text-sm">
+      <div class="font-black uppercase text-[10px] text-slate-400">Email</div>
+      <div class="font-bold mt-1 break-words">{{ partner_profile['parent_partner_email'] if partner_profile['parent_partner_email'] else '-' }}</div>
+    </div>
+    <div class="mt-4 text-sm">
+      <div class="font-black uppercase text-[10px] text-slate-400">Móvil</div>
+      <div class="font-bold mt-1">{{ partner_profile['parent_partner_phone'] if partner_profile['parent_partner_phone'] else '-' }}</div>
+    </div>
+    {% if partner_profile['boss_scope'] == 'admins' and partner_profile['admin_contacts'] %}
+    <div class="mt-4 text-sm">
+      <div class="font-black uppercase text-[10px] text-slate-400">Admins</div>
+      {% for admin in partner_profile['admin_contacts'][:3] %}
+      <div class="font-bold mt-1 break-words">{{ admin['email'] }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="mt-3 text-sm font-bold uppercase text-slate-400">Sin partner jefe asignado</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8 mb-12">
+  <div class="brutalist-card p-6 bg-white">
+    <div class="text-[10px] font-black uppercase text-slate-400">Red por Tier</div>
+    <div id="partner-child-tier-chart" style="height: 280px;" class="mt-4"></div>
+  </div>
+  <div class="brutalist-card p-6 bg-white">
+    <div class="text-[10px] font-black uppercase text-slate-400">Mix de Red</div>
+    <div id="partner-network-mix-chart" style="height: 280px;" class="mt-4"></div>
+  </div>
+  <div class="brutalist-card p-6 bg-white">
+    <div class="text-[10px] font-black uppercase text-slate-400">Estado de Demos</div>
+    <div id="partner-demo-status-chart" style="height: 280px;" class="mt-4"></div>
+  </div>
+</div>
+
+<div class="grid lg:grid-cols-1 gap-8 mb-12">
+  <div class="brutalist-card p-6 bg-white">
+    <div class="text-[10px] font-black uppercase text-slate-400">Embudo Comercial</div>
+    <div id="partner-commercial-funnel-chart" style="height: 320px;" class="mt-4"></div>
+  </div>
+</div>
+{% endif %}
+
+<section class="space-y-6 mb-12">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-dark)] pl-4">Facturación que asumes</h2>
+      <div class="text-xs font-bold uppercase text-slate-400 mt-2">Resumen por tenant del CRM base y módulos oficiales que pasan por tu contrato</div>
+    </div>
+    <a href="{{ url_for('partner_billing_portal') }}" class="btn-dark w-auto">Portal Stripe</a>
+  </div>
+  {% if partner_billing['load_error'] %}
+  <div class="brutalist-card p-4 bg-amber-50">
+    <div class="text-xs font-black uppercase text-amber-700">{{ partner_billing['load_error'] }}</div>
+  </div>
+  {% endif %}
+  <div class="grid sm:grid-cols-4 gap-4">
+    <div class="brutalist-card p-4 bg-white">
+      <div class="text-[10px] font-black uppercase text-slate-400">Tenants facturables</div>
+      <div class="text-3xl font-extrabold mt-2">{{ partner_billing['tenant_count'] }}</div>
+    </div>
+    <div class="brutalist-card p-4 bg-white">
+      <div class="text-[10px] font-black uppercase text-slate-400">Mensual actual</div>
+      <div class="text-3xl font-extrabold mt-2">{{ partner_billing['total_monthly_label'] }}</div>
+    </div>
+    <div class="brutalist-card p-4 bg-white">
+      <div class="text-[10px] font-black uppercase text-slate-400">One-time cobrado</div>
+      <div class="text-3xl font-extrabold mt-2">{{ partner_billing['total_one_time_charged_label'] }}</div>
+    </div>
+    <div class="brutalist-card p-4 bg-white">
+      <div class="text-[10px] font-black uppercase text-slate-400">Tenants past_due</div>
+      <div class="text-3xl font-extrabold mt-2">{{ partner_billing['past_due_tenants'] }}</div>
+    </div>
+  </div>
+  <div class="brutalist-card overflow-x-auto bg-white">
+    <table>
+      <thead>
+        <tr>
+          <th>Tenant</th>
+          <th>Cliente</th>
+          <th>Estado cobro</th>
+          <th>Mensual</th>
+          <th>One-time</th>
+          <th>Módulos</th>
+          <th>Próximo cobro</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in partner_billing['tenants'] %}
+        <tr>
+          <td>
+            <div class="font-black uppercase">{{ item['slug'] }}</div>
+            <div class="text-[10px] text-slate-400 mt-1">{{ item['domain'] }}</div>
+          </td>
+          <td>{{ item['admin_email'] if item['admin_email'] else item['billing_contact_email'] if item['billing_contact_email'] else '-' }}</td>
+          <td><span class="badge badge-{{ item['billing_status'] if item['billing_status'] else 'unknown' }}">{{ item['billing_status_label'] }}</span></td>
+          <td class="font-black">{{ item['monthly_total_label'] }}</td>
+          <td>{{ item['one_time_charged_label'] }}</td>
+          <td>{{ item['module_count'] }}</td>
+          <td>{{ item['next_payment_due_at'] if item['next_payment_due_at'] else '-' }}</td>
+        </tr>
+        {% endfor %}
+        {% if not partner_billing['tenants'] %}
+        <tr>
+          <td colspan="7" class="text-center py-8 text-slate-400 font-bold uppercase">Aún no tienes tenants con ciclo de cobro iniciado</td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="grid lg:grid-cols-3 gap-8 mb-12">
+  <!-- Nueva invitación comercial -->
+  <div class="lg:col-span-1">
+    <div class="brutalist-card p-6 bg-white sticky top-24 space-y-8">
+      <div>
+        <h3 class="text-2xl font-extrabold uppercase mb-6 flex items-center gap-2">
+          <i class="fa-solid fa-envelope-open-text text-[var(--fgx-red)]"></i> Invitar Cliente
+        </h3>
+        <form method="post" action="{{ url_for('partner_create_invitation') }}" class="space-y-4">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+          <div>
+            <label class="block text-[10px] font-black uppercase mb-1">Correo del cliente</label>
+            <input name="recipient_email" type="email" placeholder="cliente@empresa.com" class="form-input" required>
+          </div>
+          <div>
+            <label class="block text-[10px] font-black uppercase mb-1">Nombre contacto (opcional)</label>
+            <input name="recipient_name" placeholder="Nombre del responsable" class="form-input">
+          </div>
+          <div>
+            <label class="block text-[10px] font-black uppercase mb-1">Nota interna (opcional)</label>
+            <textarea name="notes" class="form-input min-h-[120px]" placeholder="Contexto comercial o seguimiento"></textarea>
+          </div>
+          <button type="submit" class="btn-red w-full">Enviar invitación</button>
+        </form>
+        <p class="mt-4 text-[10px] font-bold text-slate-400 uppercase leading-tight italic text-center">
+          El cliente recibe un enlace válido 72h, crea su propia cuenta y contrata su CRM directamente. Tú quedas registrado como referente.
+        </p>
+      </div>
+
+      <div class="pt-6 border-t-2 border-[var(--fgx-dark)]">
+        <div class="text-[10px] font-black uppercase text-slate-400">Compra propia</div>
+        <h3 class="text-2xl font-extrabold uppercase mt-2 flex items-center gap-2"><i class="fa-solid fa-user-check text-[var(--fgx-red)]"></i> ¿Otro CRM para ti?</h3>
+        <p class="mt-3 text-xs font-bold leading-relaxed text-slate-500">Los CRM adicionales del Partner se crean y pagan desde tu Cuenta, igual que cualquier cliente. No generan comisión.</p>
+        <a href="{{ url_for('customer_account') }}" class="btn-dark w-full mt-5 text-center">Ir a mi Cuenta</a>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100">
+        <h3 class="text-2xl font-extrabold uppercase mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-bolt text-[var(--fgx-red)]"></i> Crear Demo
+        </h3>
+        <div class="text-xs font-bold uppercase text-slate-400 mb-4">Activas: {{ active_demo_count }} / {{ demo_limit }}</div>
+        <form method="post" action="{{ url_for('partner_create_demo') }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+          <button type="submit" class="btn-dark w-full" {% if active_demo_count >= demo_limit %}disabled{% endif %}>Crear demo 48h</button>
+        </form>
+        <p class="mt-4 text-[10px] font-bold text-slate-400 uppercase leading-tight italic text-center">
+          No pide correo real. Genera acceso inmediato y se purga solo al expirar.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tablas -->
+  <div class="lg:col-span-2 space-y-12">
+  <!-- Invitaciones y altas comerciales -->
+    <section>
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-dark)] pl-4">Invitaciones</h2>
+        <div class="text-xs font-bold uppercase text-slate-400">{{ invitations|length }} registros</div>
+      </div>
+      <div class="brutalist-card overflow-x-auto mb-10 bg-white">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Destino</th>
+              <th>Estado</th>
+              <th>Expira</th>
+              <th>Resto</th>
+              <th>Slug</th>
+              <th>CRM del cliente</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for inv in invitations %}
+            <tr>
+              <td class="font-black">#{{ inv['id'] }}</td>
+              <td>
+                <div class="font-black">{{ inv['recipient_name'] if inv['recipient_name'] else 'Sin nombre' }}</div>
+                <div class="text-[11px] text-slate-400 mt-1">{{ inv['recipient_email'] }}</div>
+              </td>
+              <td><span class="badge badge-{{ inv['status'] }}">{{ inv['status'] }}</span></td>
+              <td>{{ inv['expires_at'] if inv['expires_at'] else '-' }}</td>
+              <td>{{ inv['remaining_label'] }}</td>
+              <td class="font-black uppercase">{{ inv['accepted_slug'] if inv['accepted_slug'] else '-' }}</td>
+              <td>
+                {% if inv['request_id'] %}
+                <div class="font-black">#{{ inv['request_id'] }}</div>
+                <div class="text-[11px] text-slate-400 mt-1">{{ inv['request_provision_status'] if inv['request_provision_status'] else '-' }}</div>
+              {% else %}
+                <span class="text-amber-700 text-xs font-bold uppercase">Pendiente de activación</span>
+              {% endif %}
+              </td>
+              <td class="space-x-4">
+                {% if inv['status'] == 'pending' and inv['public_url'] %}
+                <button type="button" class="copy-chip" data-copy-text="{{ inv['public_url'] }}">Copiar link</button>
+                {% endif %}
+                {% if inv['status'] != 'accepted' %}
+                <form method="post" action="{{ url_for('partner_resend_invitation', invitation_id=inv['id']) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs hover:text-[var(--fgx-red)]">REENVIAR</button></form>
+                <form method="post" action="{{ url_for('partner_revoke_invitation', invitation_id=inv['id']) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs text-red-700">REVOCAR</button></form>
+              {% elif not inv['request_id'] %}
+                <span class="text-slate-400 text-xs font-bold uppercase">Enlace histórico sin alta</span>
+                {% else %}
+                <span class="text-slate-400 text-xs font-bold uppercase">En ciclo comercial</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+            {% if not invitations %}
+            <tr>
+              <td colspan="8" class="text-center py-8 text-slate-400 font-bold uppercase">No hay invitaciones todavía</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
+        <div>
+          <h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-dark)] pl-4">Operaciones comerciales</h2>
+          <div class="text-xs font-bold uppercase text-slate-400 mt-2">Checkout, provisioning e incidencias en una sola zona de trabajo</div>
+        </div>
+        <div class="text-xs font-bold uppercase text-slate-400">{{ queue_pagination['total_items'] }} tareas</div>
+      </div>
+      <div class="flex gap-3 flex-wrap mb-6">
+        <a href="{{ url_for('partner_dashboard', demo_status=demo_status, ops='open') }}" class="{{ 'btn-dark' if operations_segment == 'open' else 'btn-red' }} w-auto">Abiertas · {{ request_operation_counts['open'] }}</a>
+        <a href="{{ url_for('partner_dashboard', demo_status=demo_status, ops='checkout') }}" class="{{ 'btn-dark' if operations_segment == 'checkout' else 'btn-red' }} w-auto">Checkout · {{ request_operation_counts['checkout'] }}</a>
+        <a href="{{ url_for('partner_dashboard', demo_status=demo_status, ops='provision') }}" class="{{ 'btn-dark' if operations_segment == 'provision' else 'btn-red' }} w-auto">Provision · {{ request_operation_counts['provision'] }}</a>
+        <a href="{{ url_for('partner_dashboard', demo_status=demo_status, ops='failed') }}" class="{{ 'btn-dark' if operations_segment == 'failed' else 'btn-red' }} w-auto">Fallidas · {{ request_operation_counts['failed'] }}</a>
+        <a href="{{ url_for('partner_dashboard', demo_status=demo_status, ops='live') }}" class="{{ 'btn-dark' if operations_segment == 'live' else 'btn-red' }} w-auto">Vivas · {{ request_operation_counts['live'] }}</a>
+        <a href="{{ url_for('partner_dashboard', demo_status=demo_status, ops='closed') }}" class="{{ 'btn-dark' if operations_segment == 'closed' else 'btn-red' }} w-auto">Cerradas · {{ request_operation_counts['closed'] }}</a>
+        <a href="{{ url_for('partner_dashboard', demo_status=demo_status, ops='all') }}" class="{{ 'btn-dark' if operations_segment == 'all' else 'btn-red' }} w-auto">Todas · {{ request_operation_counts['all'] }}</a>
+      </div>
+      <div class="brutalist-card overflow-x-auto mb-6">
+        <table>
+          <thead>
+            <tr>
+              <th>Slug</th>
+              <th>Dominio</th>
+              <th>Origen</th>
+              <th>Provision</th>
+              <th>Facturación</th>
+              <th>Cola</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in request_operations %}
+            <tr>
+              <td class="font-black uppercase tracking-tighter">{{ r['slug'] }}</td>
+              <td>{{ r['domain'] }}</td>
+              <td>
+                <span class="badge badge-unknown">{{ r['source_label'] if r['source_label'] else 'manual' }}</span>
+                {% if r['invitation_id'] %}
+                <div class="text-[9px] text-slate-400 mt-1">inv #{{ r['invitation_id'] }}</div>
+                {% endif %}
+              </td>
+              <td><span class="badge badge-{{ r['provision_status'] }}">{{ r['provision_status'] }}</span></td>
+              <td><span class="badge badge-{{ r['billing_status'] if r['billing_status'] else 'pending' }}">{{ r['billing_status'] if r['billing_status'] else 'pending' }}</span></td>
+              <td>
+                {% if r['queue_job_id'] %}
+                <div><span class="badge badge-{{ r['queue_status'] if r['queue_status'] else 'unknown' }}">{{ r['queue_status_label'] if r['queue_status_label'] else 'sin cola' }}</span></div>
+                <div class="text-[9px] text-slate-400 mt-1">#{{ r['queue_job_id'] }} · {{ r['queue_progress_label'] if r['queue_progress_label'] else '-' }}</div>
+                {% else %}
+                <span class="text-slate-400 text-xs font-bold uppercase">Sin tarea</span>
+                {% endif %}
+              </td>
+              <td>{% if r['provision_status'] == 'failed' or r['queue_status'] == 'failed' %}<span class="text-red-700 font-black text-xs">CONTACTAR SOPORTE</span>{% elif r['billing_status'] == 'checkout_pending' %}<span class="text-amber-700 font-black text-xs">CHECKOUT PENDIENTE</span>{% elif r['billing_status'] in ['trialing', 'active', 'past_due'] %}<form method="post" action="{{ url_for('partner_request_cancel', request_id=r['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs text-red-700">CANCELAR AL FIN DE PERIODO</button></form>{% elif r['queue_status'] in ['queued', 'running'] %}<span class="text-blue-700 font-black text-xs">SIGUIENDO COLA</span>{% else %}<span class="text-slate-400 font-black text-xs">HISTÓRICO</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+            {% if not request_operations %}
+            <tr>
+              <td colspan="7" class="text-center py-8 text-slate-400 font-bold uppercase">No hay operaciones para este filtro</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+      <div id="partner-queue-history" class="flex items-center justify-between gap-4 mb-6">
+        <h3 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-dark)] pl-4">Historial técnico</h3>
+        <div class="text-xs font-bold uppercase text-slate-400">{{ queue_pagination['total_items'] }} tareas</div>
+      </div>
+      <div class="brutalist-card overflow-x-auto bg-white mb-6">
+        <table data-cp-table-pager="off">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Slug</th>
+              <th>Estado</th>
+              <th>Progreso</th>
+              <th>Creada</th>
+              <th>Fin</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for job in queue_jobs %}
+            <tr>
+              <td class="font-black">#{{ job['id'] }}</td>
+              <td class="font-black uppercase tracking-tighter">{{ job['target_slug'] if job['target_slug'] else '-' }}</td>
+              <td><span class="badge badge-{{ job['status'] }}">{{ job['status_label'] }}</span></td>
+              <td>{{ job['progress_label'] if job['progress_label'] else '-' }}</td>
+              <td>{{ job['created_at'] if job['created_at'] else '-' }}</td>
+              <td>{{ job['finished_at'] if job['finished_at'] else '-' }}</td>
+              <td class="max-w-md">
+                {% if job['detail'] %}
+                <details>
+                  <summary class="font-black text-xs cursor-pointer">VER</summary>
+                  <div class="mt-2 whitespace-pre-wrap text-xs">{{ job['detail'] }}</div>
+                </details>
+                {% else %}
+                <span class="text-slate-400 text-xs font-bold uppercase">Sin detalle</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+            {% if not queue_jobs %}
+            <tr>
+              <td colspan="7" class="text-center py-8 text-slate-400 font-bold uppercase">No hay tareas todavía</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <div class="text-[10px] font-black uppercase text-slate-400">Página {{ queue_pagination['page'] }} / {{ queue_pagination['total_pages'] }}</div>
+        <div class="flex gap-4">
+          {% if queue_pagination['has_prev'] %}
+          <a href="{{ url_for('partner_dashboard', demo_status=demo_status, ops=operations_segment, queue_page=queue_pagination['page'] - 1) }}#partner-queue-history" class="btn-dark w-auto">Anterior</a>
+          {% endif %}
+          {% if queue_pagination['has_next'] %}
+          <a href="{{ url_for('partner_dashboard', demo_status=demo_status, ops=operations_segment, queue_page=queue_pagination['page'] + 1) }}#partner-queue-history" class="btn-red w-auto">Siguiente</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-3xl font-extrabold uppercase mb-6 border-l-8 border-[var(--fgx-dark)] pl-4">Mis Partners</h2>
+      <div class="brutalist-card overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Partner</th>
+              <th>Tier</th>
+              <th>Email</th>
+              <th>Móvil</th>
+              <th>Prueba</th>
+              <th>Demo</th>
+              <th>Producción</th>
+              <th>Tenants</th>
+              <th>Activos</th>
+              <th>Demos</th>
+              <th>Comisión est.</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for child in child_partners %}
+            <tr>
+              <td class="font-black">{{ child['name'] }}</td>
+              <td><span class="badge badge-{{ child['tier'] }}">{{ child['tier'] }}</span></td>
+              <td>{{ child['contact_email'] }}</td>
+              <td>{{ child['mobile_phone'] if child['mobile_phone'] else '-' }}</td>
+              <td>{{ child['tenants_trial'] }}</td>
+              <td>{{ child['tenants_demo'] }}</td>
+              <td>{{ child['tenants_production'] }}</td>
+              <td>{{ child['tenants_total'] }}</td>
+              <td>{{ child['tenants_active'] }}</td>
+              <td>{{ child['demos_active'] }}</td>
+              <td class="font-black">{{ child['commission_estimated_label'] }}</td>
+            </tr>
+            {% endfor %}
+            {% if not child_partners %}
+            <tr>
+              <td colspan="11" class="text-center py-8 text-slate-400 font-bold uppercase">No tienes partners asignados</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-dark)] pl-4">Liquidaciones</h2>
+        <a href="{{ url_for('partner_export_commissions') }}" class="btn-red w-auto">Exportar CSV</a>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-4 mb-6">
+        <div class="brutalist-card p-4 bg-white">
+          <div class="text-[10px] font-black uppercase text-slate-400">Pendiente</div>
+          <div class="text-3xl font-extrabold mt-2">{{ commission_ledger_totals['pending_label'] }}</div>
+        </div>
+        <div class="brutalist-card p-4 bg-white">
+          <div class="text-[10px] font-black uppercase text-slate-400">Liquidado</div>
+          <div class="text-3xl font-extrabold mt-2">{{ commission_ledger_totals['paid_label'] }}</div>
+        </div>
+        <div class="brutalist-card p-4 bg-white">
+          <div class="text-[10px] font-black uppercase text-slate-400">Histórico</div>
+          <div class="text-3xl font-extrabold mt-2">{{ commission_ledger_totals['total_label'] }}</div>
+        </div>
+      </div>
+      <div class="brutalist-card overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Periodo</th>
+              <th>Tier</th>
+              <th>Directos</th>
+              <th>Directa</th>
+              <th>Total</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in commission_ledger %}
+            <tr>
+              <td class="font-black">{{ item['period_month'] }}</td>
+              <td><span class="badge badge-{{ item['tier'] }}">{{ item['tier'] }}</span></td>
+              <td>{{ item['direct_billable_active'] }}</td>
+              <td>{{ item['amount_direct_label'] }}</td>
+              <td class="font-black">{{ item['amount_total_label'] }}</td>
+              <td><span class="badge badge-{{ 'approved' if item['status'] == 'paid' else 'pending' }}">{{ item['status'] }}</span></td>
+            </tr>
+            {% endfor %}
+            {% if not commission_ledger %}
+            <tr>
+              <td colspan="5" class="text-center py-8 text-slate-400 font-bold uppercase">Aún no hay liquidaciones generadas</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-3xl font-extrabold uppercase mb-6 border-l-8 border-[var(--fgx-dark)] pl-4">Mis Demos</h2>
+      <div class="brutalist-card p-2 bg-white mb-6">
+        <div class="flex gap-2 overflow-x-auto">
+          <a href="{{ url_for('partner_dashboard', demo_status='all') }}" class="{{ 'btn-dark' if demo_status == 'all' else 'btn-red' }} w-auto">Todos ({{ demo_counts['all'] }})</a>
+          <a href="{{ url_for('partner_dashboard', demo_status='creating') }}" class="{{ 'btn-dark' if demo_status == 'creating' else 'btn-red' }} w-auto">Creando ({{ demo_counts['creating'] }})</a>
+          <a href="{{ url_for('partner_dashboard', demo_status='active') }}" class="{{ 'btn-dark' if demo_status == 'active' else 'btn-red' }} w-auto">Activos ({{ demo_counts['active'] }})</a>
+          <a href="{{ url_for('partner_dashboard', demo_status='expired') }}" class="{{ 'btn-dark' if demo_status == 'expired' else 'btn-red' }} w-auto">Expirados ({{ demo_counts['expired'] }})</a>
+          <a href="{{ url_for('partner_dashboard', demo_status='failed') }}" class="{{ 'btn-dark' if demo_status == 'failed' else 'btn-red' }} w-auto">Fallidos ({{ demo_counts['failed'] }})</a>
+          <a href="{{ url_for('partner_dashboard', demo_status='purged') }}" class="{{ 'btn-dark' if demo_status == 'purged' else 'btn-red' }} w-auto">Purgados ({{ demo_counts['purged'] }})</a>
+        </div>
+      </div>
+      <div class="brutalist-card overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Slot</th>
+              <th>URL</th>
+              <th>Login</th>
+              <th>Password</th>
+              <th>Estado</th>
+              <th>Expira</th>
+              <th>Resta</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in demos %}
+            <tr>
+              <td class="font-black uppercase tracking-tighter">{{ item['slot_slug'] }}</td>
+              <td>
+                <div class="font-bold underline break-words"><a href="https://{{ item['tenant_domain'] }}" target="_blank">{{ item['tenant_domain'] }}</a></div>
+                <button type="button" class="copy-chip mt-1" data-copy-text="https://{{ item['tenant_domain'] }}">Copiar</button>
+              </td>
+              <td>
+                <div class="break-words">{{ item['admin_email'] }}</div>
+                <button type="button" class="copy-chip mt-1" data-copy-text="{{ item['admin_email'] }}">Copiar</button>
+              </td>
+              <td>
+                <span class="text-slate-500 text-xs font-bold uppercase">Enviada por correo</span>
+              </td>
+              <td><span class="badge badge-{{ item['display_status'] if item['display_status'] != 'active' else 'demo' }}">{{ item['display_status'] }}</span></td>
+              <td>{{ item['expires_at'] }}</td>
+              <td>{{ item['remaining_label'] }}</td>
+              <td>
+                {% if item['display_status'] in ['active', 'expired'] %}
+                <form method="post" action="{{ url_for('partner_purge_demo', demo_id=item['id']) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs text-red-700">PURGAR</button></form>
+                {% elif item['display_status'] == 'failed' %}
+                <form method="post" action="{{ url_for('partner_retry_demo_cleanup', demo_id=item['id']) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs text-red-700">REINTENTAR</button></form>
+                {% else %}
+                <span class="text-slate-400 text-xs font-bold uppercase">Sin acción</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+            {% if not demos %}
+            <tr>
+              <td colspan="8" class="text-center py-8 text-slate-400 font-bold uppercase">No tienes demos activos o históricos</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tenants gestionados -->
+    <section>
+      <h2 class="text-3xl font-extrabold uppercase mb-6 border-l-8 border-[var(--fgx-red)] pl-4">Mis Tenants</h2>
+      <div class="brutalist-card overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Slug</th>
+              <th>Dominio</th>
+              <th>Tipo</th>
+              <th>Estado</th>
+              <th>Facturación</th>
+              <th>Admin</th>
+              <th>Email</th>
+              <th>Móvil</th>
+              <th>Próximo pago</th>
+              <th>Módulos regalados</th>
+              <th>Customs privados</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in tenants %}
+            <tr>
+              <td class="font-black uppercase tracking-tighter text-lg text-[var(--fgx-red)]">{{ t['slug'] }}</td>
+              <td>
+                <div class="font-bold underline"><a href="{{ t['app_url'] if t['app_url'] else ('https://' ~ t['domain']) }}" target="_blank">{{ t['domain'] }}</a></div>
+                {% if t['app_url'] %}
+                <div class="text-[9px] text-slate-400 mt-1 break-words">{{ t['app_url'] }}</div>
+                {% endif %}
+              </td>
+              <td><span class="badge badge-{{ 'warm' if t['commercial_stage'] == 'trial' else 'demo' if t['commercial_stage'] == 'demo' else 'approved' }}">{{ t['commercial_stage'] }}</span></td>
+              <td>
+                <span class="badge badge-{{ t['status'] }}">{{ t['status'] }}</span>
+              </td>
+              <td>
+                <span class="badge badge-{{ 'approved' if t['billing_status'] == 'active' else 'pending' }}">{{ t['billing_status'] }}</span>
+              </td>
+              <td>{{ t['admin_name'] if t['admin_name'] else '-' }}</td>
+              <td class="break-words">{{ t['admin_email'] if t['admin_email'] else '-' }}</td>
+              <td>{{ t['admin_mobile'] if t['admin_mobile'] else '-' }}</td>
+              <td>{{ t['next_payment_due_at'] if t['next_payment_due_at'] else '-' }}</td>
+              <td class="min-w-[23rem] align-top">
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {% for entitlement in tenant_entitlement_map.get(t['slug'], []) %}
+                  {% if entitlement['acquisition_source'] not in ['partner_grant', 'admin_grant'] %}
+                  <span class="inline-flex items-center gap-2 border border-slate-300 px-2 py-1 bg-slate-50">
+                    <span class="text-[10px] font-black uppercase">{{ entitlement['module_name'] }}</span>
+                    <span class="text-[9px] text-slate-400">{{ entitlement['acquisition_source'] }}</span>
+                  </span>
+                  {% endif %}
+                  {% endfor %}
+                  {% if not tenant_entitlement_map.get(t['slug']) %}
+                  <span class="text-slate-400 text-xs font-bold uppercase">Sin módulos comerciales</span>
+                  {% endif %}
+                </div>
+              </td>
+              <td class="min-w-[22rem] align-top">
+                <form method="post" action="{{ url_for('partner_upload_custom_module', slug=t['slug']) }}" enctype="multipart/form-data" class="space-y-2">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                  <input type="file" name="module_zip" accept=".zip" class="form-input" required>
+                  <button type="submit" class="btn-dark w-full">Subir ZIP custom</button>
+                </form>
+                {% set custom_history = tenant_custom_module_activity.get(t['slug'], []) %}
+                {% if custom_history %}
+                <div class="mt-3 space-y-2">
+                  {% for custom_activity in custom_history %}
+                  <div class="border border-slate-300 px-3 py-2 bg-slate-50">
+                    <div class="text-[10px] font-black uppercase">{{ custom_activity['operation'] }} · {{ custom_activity['slug'] if custom_activity['slug'] else 'sin slug' }}</div>
+                    <div class="text-[10px] text-slate-500 font-bold mt-1">{{ custom_activity['created_at'] if custom_activity['created_at'] else '-' }}</div>
+                  </div>
+                  {% endfor %}
+                </div>
+                {% endif %}
+                <p class="mt-3 text-[10px] font-bold text-slate-400 uppercase leading-tight">
+                  Solo copia privada a <code>modules_custom</code>. No toca catálogo oficial ni instala automáticamente.
+                </p>
+              </td>
+            </tr>
+            {% endfor %}
+            {% if not tenants %}
+            <tr>
+              <td colspan="11" class="text-center py-8 text-slate-400 font-bold uppercase">Aún no tienes tenants</td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<div id="tenant-wizard-backdrop" class="tenant-wizard-backdrop" aria-hidden="true">
+  <section class="tenant-wizard" role="dialog" aria-modal="true" aria-labelledby="tenant-wizard-title">
+    <form id="tenant-wizard-form" method="post" action="{{ url_for('partner_tenant_order_checkout') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <header class="bg-[var(--fgx-dark)] text-white px-6 py-5 flex items-start justify-between gap-4"><div><div class="text-[10px] font-black uppercase tracking-[.18em] text-slate-300">Alta comercial · Partner {{ partner_checkout_catalog['tier'] }}</div><h2 id="tenant-wizard-title" class="text-3xl font-extrabold uppercase mt-1">Crear tenant con prueba</h2></div><button type="button" data-close-tenant-wizard class="text-2xl leading-none px-2" aria-label="Cerrar asistente">×</button></header>
+      <div class="px-6 py-4 border-b-2 border-[var(--fgx-dark)] bg-slate-50"><div class="flex justify-between text-[10px] font-black uppercase tracking-widest"><span id="wizard-step-label">Paso 1 de 4 · Tenant</span><span>Sin provisión previa</span></div><div class="wizard-meter mt-3"><span id="wizard-progress" style="width:25%"></span></div></div>
+      <div class="tenant-wizard-body p-6 bg-slate-100">
+        <div class="wizard-step is-active" data-wizard-step="1"><div class="grid lg:grid-cols-[1.2fr_.8fr] gap-6"><div class="brutalist-card p-6 bg-white"><div class="text-[10px] font-black uppercase text-[var(--fgx-red)]">1 · Identidad del tenant</div><h3 class="text-3xl font-extrabold uppercase mt-2">¿Para quién lo creas?</h3><p class="mt-3 text-sm text-slate-500 font-semibold">Se provisionará solo al volver de Stripe.</p><div class="grid sm:grid-cols-2 gap-4 mt-6"><div><label class="block text-[10px] font-black uppercase mb-1">Slug</label><input name="slug" required placeholder="ej: acme" class="form-input" data-required-step="1" data-partner-slug-input></div><div><label class="block text-[10px] font-black uppercase mb-1">URL asignada</label><div class="form-input bg-slate-50 text-slate-500 font-black" data-partner-domain-preview>acme.{{ tenant_domain_suffix }}</div></div><div><label class="block text-[10px] font-black uppercase mb-1">Administrador</label><input name="admin_name" required placeholder="Nombre completo" class="form-input" data-required-step="1"></div><div><label class="block text-[10px] font-black uppercase mb-1">Email administrador</label><input name="admin_email" required type="email" placeholder="admin@acme.com" class="form-input" data-required-step="1"></div><div class="sm:col-span-2"><label class="block text-[10px] font-black uppercase mb-1">Contraseña inicial</label><input name="admin_password" required type="password" minlength="10" placeholder="Mínimo 10 caracteres" class="form-input" data-required-step="1"></div></div></div><aside class="border-2 border-[var(--fgx-dark)] p-6 bg-[#fff7f7]"><i class="fa-solid fa-shield-halved text-3xl text-[var(--fgx-red)]"></i><h4 class="font-extrabold uppercase text-xl mt-4">Sin coste hoy</h4><p class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">Stripe valida una tarjeta para los 14 días de prueba. Si cancelas antes de terminar, no se factura CRM ni módulos.</p><div class="mt-5 text-xs font-black uppercase border-t-2 border-[var(--fgx-dark)] pt-4">No reservamos infraestructura antes de Stripe.</div></aside></div></div>
+        <div class="wizard-step" data-wizard-step="2"><div class="flex items-end justify-between gap-4 mb-5"><div><div class="text-[10px] font-black uppercase text-[var(--fgx-red)]">2 · Servicio recurrente</div><h3 class="text-3xl font-extrabold uppercase mt-2">Elige CRM base</h3></div><div class="text-right text-xs font-black uppercase text-slate-500">Descuento {{ partner_checkout_catalog['tier'] }} aplicado</div></div>{% if partner_checkout_catalog.get('base_offer_source') == 'direct_fallback' %}<p class="mb-5 border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-900">Se muestra la tarifa general mientras no exista una oferta específica para partners. El descuento de tu nivel se aplicará al contrato.</p>{% endif %}<div class="grid lg:grid-cols-2 gap-5" id="wizard-offers"></div></div>
+        <div class="wizard-step" data-wizard-step="3"><div class="flex items-end justify-between gap-4 mb-5"><div><div class="text-[10px] font-black uppercase text-[var(--fgx-red)]">3 · Catálogo del tenant</div><h3 class="text-3xl font-extrabold uppercase mt-2">Módulos para el cliente</h3><p class="text-sm text-slate-500 font-semibold mt-2">Los gratuitos también deben añadirse al contrato: así queda registrado que el tenant ya los adquirió.</p></div><span class="badge badge-{{ partner_checkout_catalog['tier'] }}">{{ partner_checkout_catalog['tier'] }}</span></div><div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4" id="wizard-modules"></div></div>
+        <div class="wizard-step" data-wizard-step="4"><div class="text-[10px] font-black uppercase text-[var(--fgx-red)]">4 · Contrato antes de Stripe</div><h3 class="text-3xl font-extrabold uppercase mt-2">Revisa el total y tu ahorro</h3><div class="grid lg:grid-cols-[1.25fr_.75fr] gap-6 mt-6"><div class="brutalist-card bg-white overflow-hidden"><div class="p-5 bg-[var(--fgx-dark)] text-white flex justify-between"><span class="font-black uppercase">Detalle congelado</span><span class="text-xs font-bold">Partner {{ partner_checkout_catalog['tier'] }}</span></div><div id="wizard-contract-lines" class="divide-y-2 divide-slate-100"></div></div><aside class="brutalist-card p-6 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Hoy en Stripe</div><div class="text-5xl font-extrabold mt-2">0,00 €</div><p class="text-sm font-semibold text-slate-500 mt-2">Solo se valida el método de pago.</p><div class="border-t-2 border-[var(--fgx-dark)] mt-5 pt-5"><div class="text-[10px] font-black uppercase text-slate-400">Desde el día 15</div><div id="wizard-monthly-total" class="text-2xl font-extrabold mt-1"></div><div class="text-xs font-bold text-slate-500">CRM mensual con el precio de este contrato.</div></div><div class="border-t-2 border-[var(--fgx-dark)] mt-5 pt-5"><div class="text-[10px] font-black uppercase text-slate-400">Una única vez, día 15</div><div id="wizard-modules-total" class="text-2xl font-extrabold mt-1"></div><div class="text-xs font-bold text-slate-500">Solo módulos de pago. Cancelar antes implica 0 €.</div></div></aside></div><label class="flex gap-3 mt-6 text-sm font-bold cursor-pointer"><input id="wizard-confirm" type="checkbox" class="mt-1" required><span>Entiendo que el contrato se congela al continuar: los cambios futuros del catálogo o de mi nivel partner no alterarán estos precios.</span></label></div>
+      </div>
+      <footer class="px-6 py-4 bg-white border-t-2 border-[var(--fgx-dark)] flex items-center justify-between gap-4"><button type="button" id="wizard-back" class="btn-dark" disabled>Anterior</button><div class="text-xs font-bold text-slate-500 hidden sm:block">Prueba de 14 días · cargo 0 € hoy</div><button type="button" id="wizard-next" class="btn-red">Continuar</button><button type="submit" id="wizard-submit" class="btn-red hidden">Ir a Stripe</button></footer>
+    </form>
+  </section>
+</div>
+<script>
+  (() => {
+    const catalog = {{ partner_checkout_catalog|tojson }}, suffix = {{ tenant_domain_suffix|tojson }}, backdrop = document.querySelector('#tenant-wizard-backdrop'), form = document.querySelector('#tenant-wizard-form'); if (!backdrop || !form) return;
+    const q = s => document.querySelector(s), money = (c, cur='EUR') => new Intl.NumberFormat('es-ES',{style:'currency',currency:String(cur).toUpperCase()}).format((Number(c)||0)/100), esc = v => String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), paintDomain=()=>{const input=form.querySelector('[data-partner-slug-input]'), preview=form.querySelector('[data-partner-domain-preview]');if(!input||!preview)return;const raw=String(input.value||'acme').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'')||'acme';preview.textContent=`${raw}.${suffix}`;};
+    let step=1, offer=catalog.offers[0]||null; const modules=new Set();
+    const renderOffers=()=>{q('#wizard-offers').innerHTML=catalog.offers.map(o=>`<button type="button" class="wizard-option text-left ${offer&&offer.id===o.id?'is-selected':''}" data-offer="${o.id}"><div class="flex justify-between gap-3"><b class="text-xl">${esc(o.name)}</b><span class="text-xs font-black uppercase text-[var(--fgx-red)]">14 días</span></div><div class="mt-5 flex items-end justify-between"><div>${o.discount_cents?`<div class="text-xs line-through text-slate-400">${money(o.amount_cents,o.currency)} / mes</div>`:''}<div class="text-3xl font-extrabold">${money(o.net_amount_cents,o.currency)}<span class="text-xs"> / mes</span></div></div><div class="text-right text-xs font-black ${o.discount_cents?'text-emerald-700':'text-slate-500'}">${o.discount_cents?'-'+money(o.discount_cents,o.currency):'Sin descuento'}<small class="block text-slate-400 font-bold">${esc(o.rule_label||'Precio partner actual')}</small></div></div></button>`).join('')||'<p class="text-sm font-bold">No hay ofertas partner publicadas.</p>';document.querySelectorAll('[data-offer]').forEach(b=>b.onclick=()=>{offer=catalog.offers.find(o=>o.id===Number(b.dataset.offer));renderOffers();});};
+    const renderModules=()=>{q('#wizard-modules').innerHTML=catalog.modules.map(m=>`<button type="button" class="wizard-option text-left ${modules.has(m.slug)?'is-selected':''} ${m.available?'':'is-unavailable'}" data-module="${esc(m.slug)}" ${m.available?'':'disabled'}><div class="flex justify-between gap-3"><i class="fa-solid ${esc(m.icon||'fa-cube')} text-xl text-[var(--fgx-red)]"></i><div class="text-right">${m.amount_cents?(m.discount_cents?`<div class="text-[10px] font-black uppercase text-slate-400 line-through">${money(m.amount_cents,m.currency)}</div>`:'')+`<div class="text-[10px] font-black uppercase ${m.discount_cents?'text-emerald-700':'text-[var(--fgx-red)]'}">${money(m.net_amount_cents,m.currency)} única vez</div>`:`<div class="text-[10px] font-black uppercase text-emerald-700">Gratis</div>`}</div></div><b class="block mt-4">${esc(m.name)}</b><p class="text-xs font-semibold text-slate-500 mt-2 leading-relaxed">${esc(m.description||'Módulo disponible para este tenant.')}</p>${m.discount_cents?`<div class="mt-3 text-xs font-black text-emerald-700">Ahorro partner: ${money(m.discount_cents,m.currency)} ${esc(m.rule_label)}</div>`:''}<div class="border-t mt-4 pt-3 flex justify-between text-[10px] font-black uppercase"><span>${esc(m.slug)}</span><span>${m.amount_cents?(m.discount_cents?'Descuento aplicado':'Sin descuento'):'Añadir'}</span></div></button>`).join('')||'<p class="text-sm font-bold">No hay módulos disponibles.</p>';document.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{modules.has(b.dataset.module)?modules.delete(b.dataset.module):modules.add(b.dataset.module);renderModules();});};
+    const renderSummary=()=>{const selected=catalog.modules.filter(m=>modules.has(m.slug)), lines=(offer?[{...offer,label:offer.name,detail:'CRM Base · mensual'}]:[]).concat(selected.map(m=>({...m,label:m.name,detail:m.amount_cents?'Módulo · pago único tras la prueba':'Módulo gratuito · derecho adquirido'})));q('#wizard-contract-lines').innerHTML=lines.map(l=>`<div class="p-5 flex justify-between gap-4"><div><b>${esc(l.label)}</b><div class="text-xs font-bold text-slate-500 mt-1">${esc(l.detail)}</div>${l.discount_cents?`<div class="text-xs font-black text-emerald-700 mt-2">Ahorro partner: ${money(l.discount_cents,l.currency)} ${esc(l.rule_label)}</div>`:l.amount_cents?`<div class="text-xs font-black text-slate-400 mt-2">Sin descuento partner en esta línea</div>`:''}</div><div class="text-right">${l.discount_cents?`<div class="text-xs line-through text-slate-400">${money(l.amount_cents,l.currency)}</div>`:''}<b>${money(l.net_amount_cents,l.currency)}</b></div></div>`).join('');q('#wizard-monthly-total').textContent=offer?money(offer.net_amount_cents,offer.currency)+' / mes':'-';q('#wizard-modules-total').textContent=money(selected.filter(m=>m.amount_cents>0).reduce((n,m)=>n+Number(m.net_amount_cents||0),0),offer?.currency||'EUR');};
+    const show=n=>{step=Math.max(1,Math.min(4,n));document.querySelectorAll('[data-wizard-step]').forEach(e=>e.classList.toggle('is-active',Number(e.dataset.wizardStep)===step));q('#wizard-step-label').textContent=`Paso ${step} de 4 · ${['Tenant','CRM Base','Módulos','Contrato'][step-1]}`;q('#wizard-progress').style.width=`${step*25}%`;q('#wizard-back').disabled=step===1;q('#wizard-next').classList.toggle('hidden',step===4);q('#wizard-submit').classList.toggle('hidden',step!==4);if(step===2)renderOffers();if(step===3)renderModules();if(step===4)renderSummary();};
+    form.querySelector('[data-partner-slug-input]')?.addEventListener('input',paintDomain);document.querySelectorAll('[data-open-tenant-wizard]').forEach(button=>button.onclick=()=>{form.reset();modules.clear();const d=button.dataset;form.querySelector('[name="slug"]').value=d.invitationSlug||'';form.querySelector('[name="admin_name"]').value=d.invitationName||'';form.querySelector('[name="admin_email"]').value=d.invitationEmail||'';form.querySelectorAll('[data-invitation-input]').forEach(i=>i.remove());if(d.invitationId){const i=document.createElement('input');i.type='hidden';i.name='invitation_id';i.value=d.invitationId;i.dataset.invitationInput='1';form.appendChild(i);}paintDomain();backdrop.classList.add('is-open');backdrop.setAttribute('aria-hidden','false');show(1);});document.querySelectorAll('[data-close-tenant-wizard]').forEach(b=>b.onclick=()=>{backdrop.classList.remove('is-open');backdrop.setAttribute('aria-hidden','true');});backdrop.onclick=e=>{if(e.target===backdrop){backdrop.classList.remove('is-open');backdrop.setAttribute('aria-hidden','true');}};q('#wizard-back').onclick=()=>show(step-1);q('#wizard-next').onclick=()=>{if(step===1&&!Array.from(document.querySelectorAll('[data-required-step="1"]')).every(i=>i.reportValidity()))return;if(step===2&&!offer)return;show(step+1);};form.onsubmit=e=>{if(!offer||!q('#wizard-confirm').checked){e.preventDefault();q('#wizard-confirm').reportValidity();return;}form.querySelectorAll('[data-contract-input]').forEach(i=>i.remove());[['offer_id',offer.id],...Array.from(modules).map(s=>['module_slugs',s])].forEach(([n,v])=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;i.dataset.contractInput='1';form.appendChild(i);});};paintDomain();renderOffers();renderModules();
+  })();
+</script>
+{% if partner_channel_charts %}
+<script>
+  (function initPartnerCharts() {
+    if (!window.echarts) {
+      document.addEventListener('DOMContentLoaded', initPartnerCharts, { once: true });
+      return;
+    }
+    const charts = {{ partner_channel_charts|tojson }};
+    const tierPalette = ['#C59B08', '#94A3B8', '#C7772C'];
+
+    const childTierEl = document.getElementById('partner-child-tier-chart');
+    if (childTierEl) {
+      const chart = echarts.init(childTierEl);
+      chart.setOption({
+        animation: false,
+        color: tierPalette,
+        tooltip: { trigger: 'item' },
+        series: [{
+          type: 'pie',
+          radius: ['45%', '70%'],
+          label: { fontWeight: 'bold' },
+          data: charts.child_tiers.labels.map((label, idx) => ({ name: label, value: charts.child_tiers.values[idx] }))
+        }]
+      });
+    }
+
+    const networkMixEl = document.getElementById('partner-network-mix-chart');
+    if (networkMixEl) {
+      const chart = echarts.init(networkMixEl);
+      chart.setOption({
+        animation: false,
+        color: ['#00132E', '#C52828', '#C7772C'],
+        tooltip: { trigger: 'axis' },
+        legend: { bottom: 0 },
+        xAxis: { type: 'category', data: charts.network_mix.labels },
+        yAxis: { type: 'value' },
+        series: [
+          { name: 'Tenants totales', type: 'bar', data: charts.network_mix.tenants_total },
+          { name: 'Tenants activos', type: 'bar', data: charts.network_mix.tenants_active },
+          { name: 'Demos activas', type: 'bar', data: charts.network_mix.demos_active }
+        ]
+      });
+    }
+
+    const demoStatusEl = document.getElementById('partner-demo-status-chart');
+    if (demoStatusEl) {
+      const chart = echarts.init(demoStatusEl);
+      chart.setOption({
+        animation: false,
+        color: ['#5B21B6', '#92400E', '#991B1B'],
+        tooltip: { trigger: 'item' },
+        series: [{
+          type: 'pie',
+          radius: '70%',
+          label: { fontWeight: 'bold' },
+          data: charts.demo_status.labels.map((label, idx) => ({ name: label, value: charts.demo_status.values[idx] }))
+        }]
+      });
+    }
+
+    const commercialFunnelEl = document.getElementById('partner-commercial-funnel-chart');
+    if (commercialFunnelEl) {
+      const chart = echarts.init(commercialFunnelEl);
+      chart.setOption({
+        animation: false,
+        color: ['#C7772C', '#5B21B6'],
+        tooltip: { trigger: 'axis' },
+        legend: { bottom: 0 },
+        xAxis: { type: 'category', data: charts.commercial_funnel.labels },
+        yAxis: { type: 'value' },
+        series: [
+          { name: 'Directos', type: 'bar', data: charts.commercial_funnel.direct },
+          { name: 'Red', type: 'bar', data: charts.commercial_funnel.network }
+        ]
+      });
+    }
+  })();
+</script>
+{% endif %}
+{% endblock %}

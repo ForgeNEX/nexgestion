@@ -1,0 +1,320 @@
+{
+    "slug": "gestion_prospectos_clientes",
+    "name": "Gestión de Prospectos y Clientes",
+    "description": "Captación de leads, importación con clasificación asistida por sector, gestión por Kanban con plantillas de contacto, seguimiento para campañas y promoción a cartera de clientes. Incluye capa IA opcional.",
+    "version": "0.1.0",
+    "icon": "account-add",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "email_campaigns",
+        "tasks",
+        "tickets"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "gestion_prospectos_clientes.capability.prospects",
+        "gestion_prospectos_clientes.capability.followup_segments"
+    ],
+    "consumes": [
+        "crm_core.ai.context",
+        "crm_core.notifications.bell"
+    ],
+    "views": [
+        {
+            "id": "gpc_dashboard",
+            "title": "Prospectos · Dashboard",
+            "file": "dashboard.php",
+            "menu": false,
+            "order": 210,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "gpc_prospects",
+            "title": "Prospectos",
+            "file": "prospects.php",
+            "menu": true,
+            "order": 211,
+            "permissions": ["ver", "crear", "editar", "eliminar", "importar", "exportar", "gestionar"]
+        },
+        {
+            "id": "gpc_kanban",
+            "title": "Prospectos · Kanban",
+            "file": "kanban.php",
+            "menu": true,
+            "order": 212,
+            "permissions": ["ver", "editar", "eliminar", "gestionar"]
+        },
+        {
+            "id": "gpc_followup",
+            "title": "Prospectos · Seguimiento",
+            "file": "followup.php",
+            "menu": true,
+            "order": 213,
+            "permissions": ["ver", "editar", "gestionar"]
+        },
+        {
+            "id": "gpc_clients",
+            "title": "Prospectos · Clientes",
+            "file": "clients.php",
+            "menu": true,
+            "order": 214,
+            "permissions": ["ver", "crear", "editar", "eliminar", "exportar", "gestionar"]
+        },
+        {
+            "id": "gpc_config",
+            "title": "Prospectos · Configuración",
+            "file": "config.php",
+            "menu": false,
+            "order": 215,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "gpc_campaigns",
+            "title": "Prospectos · Campañas",
+            "file": "campaigns.php",
+            "menu": true,
+            "order": 218,
+            "permissions": ["ver", "crear", "editar", "eliminar", "gestionar"]
+        },
+        {
+            "id": "gpc_forecast",
+            "title": "Prospectos · Forecast",
+            "file": "forecast.php",
+            "menu": true,
+            "order": 219,
+            "permissions": ["ver"]
+        },
+        {
+            "id": "gpc_team",
+            "title": "Prospectos · Mi equipo",
+            "file": "team.php",
+            "menu": true,
+            "order": 220,
+            "permissions": ["ver"]
+        }
+    ],
+    "actions": [
+        { "id": "prospect_create",        "view": "gpc_prospects", "file": "prospect_create.php",        "permission": "gpc_prospects.crear",    "methods": ["POST"] },
+        { "id": "prospect_update",        "view": "gpc_prospects", "file": "prospect_update.php",        "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "prospect_delete",        "view": "gpc_prospects", "file": "prospect_delete.php",        "permission": "gpc_prospects.eliminar", "methods": ["POST"] },
+        { "id": "prospect_move",          "view": "gpc_prospects", "file": "prospect_move.php",          "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "prospect_bulk",          "view": "gpc_prospects", "file": "prospect_bulk.php",          "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "prospect_history",       "view": "gpc_prospects", "file": "prospect_history.php",       "permission": "gpc_prospects.ver",      "methods": ["GET"] },
+        { "id": "prospect_import_preview","view": "gpc_prospects", "file": "prospect_import_preview.php","permission": "gpc_prospects.importar", "methods": ["POST"] },
+        { "id": "prospect_import_commit", "view": "gpc_prospects", "file": "prospect_import_commit.php", "permission": "gpc_prospects.importar", "methods": ["POST"] },
+        { "id": "prospect_import_cancel", "view": "gpc_prospects", "file": "prospect_import_cancel.php", "permission": "gpc_prospects.importar", "methods": ["POST"] },
+        { "id": "prospect_import_resume", "view": "gpc_prospects", "file": "prospect_import_resume.php", "permission": "gpc_prospects.importar", "methods": ["GET", "POST"] },
+        { "id": "prospect_export",        "view": "gpc_prospects", "file": "prospect_export.php",        "permission": "gpc_prospects.exportar", "methods": ["GET", "POST"] },
+        { "id": "prospect_template_csv",  "view": "gpc_prospects", "file": "prospect_template_csv.php",  "permission": "gpc_prospects.importar", "methods": ["GET"] },
+        { "id": "prospect_map_data",      "view": "gpc_prospects", "file": "prospect_map_data.php",      "permission": "gpc_prospects.ver",      "methods": ["GET"] },
+        { "id": "prospect_table_data",    "view": "gpc_prospects", "file": "prospect_table_data.php",    "permission": "gpc_prospects.ver",      "methods": ["GET"] },
+        { "id": "prospect_import_progress","view": "gpc_prospects","file": "prospect_import_progress.php","permission": "gpc_prospects.importar", "methods": ["GET"] },
+        { "id": "assignment_add",         "view": "gpc_prospects", "file": "assignment_add.php",         "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "assignment_remove",      "view": "gpc_prospects", "file": "assignment_remove.php",      "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "api_key_regenerate",     "view": "gpc_config",    "file": "api_key_regenerate.php",     "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "prospect_pdf",           "view": "gpc_prospects", "file": "prospect_pdf.php",           "permission": "gpc_prospects.exportar", "methods": ["GET"] },
+        { "id": "prospects_pdf",          "view": "gpc_prospects", "file": "prospects_pdf.php",          "permission": "gpc_prospects.exportar", "methods": ["GET"] },
+        { "id": "prospect_present",       "view": "gpc_prospects", "file": "prospect_present.php",       "permission": "gpc_prospects.ver",      "methods": ["GET"] },
+        { "id": "ticket_create",          "view": "gpc_prospects", "file": "ticket_create.php",          "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "ticket_update_status",   "view": "gpc_prospects", "file": "ticket_update_status.php",   "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "ticket_delete",          "view": "gpc_prospects", "file": "ticket_delete.php",          "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "global_search",          "view": "gpc_prospects", "file": "global_search.php",          "permission": "gpc_prospects.ver",      "methods": ["GET"] },
+        { "id": "webhook_save",           "view": "gpc_config",    "file": "webhook_save.php",           "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "webhook_delete",         "view": "gpc_config",    "file": "webhook_delete.php",         "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "webhook_test",           "view": "gpc_config",    "file": "webhook_test.php",           "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "dashboard_layout_save",  "view": "gpc_dashboard", "file": "dashboard_layout_save.php",  "permission": "gpc_dashboard.ver",      "methods": ["POST"] },
+        { "id": "prospect_recover_orphans", "view": "gpc_dashboard", "file": "prospect_recover_orphans.php", "permission": "gpc_dashboard.ver",  "methods": ["POST"] },
+        { "id": "prospect_restore_from_assignments", "view": "gpc_dashboard", "file": "prospect_restore_from_assignments.php", "permission": "gpc_dashboard.ver", "methods": ["POST"] },
+        { "id": "prospect_restore_assignments_config", "view": "gpc_config", "file": "prospect_restore_from_assignments.php", "permission": "gpc_config.gestionar", "methods": ["POST"] },
+        { "id": "prospect_recover_orphans_config", "view": "gpc_config", "file": "prospect_recover_orphans.php", "permission": "gpc_config.gestionar", "methods": ["POST"] },
+        { "id": "cleanup_orphans",        "view": "gpc_dashboard", "file": "cleanup_orphans.php",        "permission": "gpc_dashboard.ver",      "methods": ["POST"] },
+        { "id": "webhook_retry_queue",    "view": "gpc_config",    "file": "webhook_retry_queue.php",    "permission": "gpc_config.gestionar",   "methods": ["GET", "POST"] },
+        { "id": "crm_export",             "view": "gpc_prospects", "file": "crm_export.php",             "permission": "gpc_prospects.exportar", "methods": ["POST"] },
+        { "id": "score_rule_save",        "view": "gpc_config",    "file": "score_rule_save.php",        "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "score_rule_delete",      "view": "gpc_config",    "file": "score_rule_delete.php",      "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "score_recompute",        "view": "gpc_config",    "file": "score_recompute.php",        "permission": "gpc_config.gestionar",   "methods": ["GET", "POST"] },
+        { "id": "campaign_save",          "view": "gpc_campaigns", "file": "campaign_save.php",          "permission": "gpc_campaigns.crear",    "methods": ["POST"] },
+        { "id": "campaign_delete",        "view": "gpc_campaigns", "file": "campaign_delete.php",        "permission": "gpc_campaigns.eliminar", "methods": ["POST"] },
+        { "id": "campaign_status",        "view": "gpc_campaigns", "file": "campaign_status.php",        "permission": "gpc_campaigns.editar",   "methods": ["POST"] },
+        { "id": "campaign_step_save",     "view": "gpc_campaigns", "file": "campaign_step_save.php",     "permission": "gpc_campaigns.editar",   "methods": ["POST"] },
+        { "id": "campaign_step_delete",   "view": "gpc_campaigns", "file": "campaign_step_delete.php",   "permission": "gpc_campaigns.editar",   "methods": ["POST"] },
+        { "id": "campaign_dispatch",      "view": "gpc_campaigns", "file": "campaign_dispatch.php",      "permission": "gpc_campaigns.gestionar","methods": ["GET", "POST"] },
+        { "id": "sector_grant_save",      "view": "gpc_config",    "file": "sector_grant_save.php",      "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "sector_grant_delete",    "view": "gpc_config",    "file": "sector_grant_delete.php",    "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "template_variant_save",  "view": "gpc_config",    "file": "template_variant_save.php",  "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "template_variant_delete","view": "gpc_config",    "file": "template_variant_delete.php","permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "crm_pull",               "view": "gpc_config",    "file": "crm_pull.php",               "permission": "gpc_config.gestionar",   "methods": ["GET", "POST"] },
+        { "id": "sla_rule_save",          "view": "gpc_config",    "file": "sla_rule_save.php",          "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "sla_rule_delete",        "view": "gpc_config",    "file": "sla_rule_delete.php",        "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "sla_status",             "view": "gpc_prospects", "file": "sla_status.php",             "permission": "gpc_prospects.ver",      "methods": ["GET"] },
+        { "id": "template_update",        "view": "gpc_config",    "file": "template_update.php",        "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "template_restore",       "view": "gpc_config",    "file": "template_restore.php",       "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "note_reply_save",        "view": "gpc_prospects", "file": "note_reply_save.php",        "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "prospect_reply",         "view": "gpc_prospects", "file": "prospect_reply.php",         "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "prospect_services",       "view": "gpc_prospects", "file": "prospect_services.php",       "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "prospect_archive",       "view": "gpc_prospects", "file": "prospect_archive.php",       "permission": "gpc_prospects.eliminar", "methods": ["POST"] },
+        { "id": "prospect_unarchive",     "view": "gpc_prospects", "file": "prospect_unarchive.php",     "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "crm_oauth_start",        "view": "gpc_config",    "file": "crm_oauth_start.php",        "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "product_save",           "view": "gpc_config",    "file": "product_save.php",           "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "product_delete",         "view": "gpc_config",    "file": "product_delete.php",         "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "prospect_product_add",   "view": "gpc_prospects", "file": "prospect_product_add.php",   "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "prospect_product_remove","view": "gpc_prospects", "file": "prospect_product_remove.php","permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "quote_pdf",              "view": "gpc_prospects", "file": "quote_pdf.php",              "permission": "gpc_prospects.exportar", "methods": ["GET"] },
+        { "id": "pipeline_snapshot",      "view": "gpc_forecast",  "file": "pipeline_snapshot.php",      "permission": "gpc_forecast.ver",       "methods": ["GET", "POST"] },
+
+        { "id": "sector_save",            "view": "gpc_config",    "file": "sector_save.php",            "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "sector_delete",          "view": "gpc_config",    "file": "sector_delete.php",          "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "tag_save",               "view": "gpc_config",    "file": "tag_save.php",               "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "tag_delete",             "view": "gpc_config",    "file": "tag_delete.php",             "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "prospect_tag_save",      "view": "gpc_prospects", "file": "prospect_tag_save.php",      "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "prospect_tag_delete",    "view": "gpc_prospects", "file": "prospect_tag_delete.php",    "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+
+        { "id": "kanban_stage_save",      "view": "gpc_config",    "file": "kanban_stage_save.php",      "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "kanban_stage_delete",    "view": "gpc_config",    "file": "kanban_stage_delete.php",    "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "kanban_move",            "view": "gpc_kanban",    "file": "kanban_move.php",            "permission": "gpc_kanban.editar",      "methods": ["POST"] },
+        { "id": "kanban_delete_stageless", "view": "gpc_kanban",    "file": "kanban_delete_stageless.php", "permission": "gpc_kanban.eliminar", "methods": ["POST"] },
+        { "id": "kanban_note",            "view": "gpc_kanban",    "file": "kanban_note.php",            "permission": "gpc_kanban.editar",      "methods": ["POST"] },
+        { "id": "kanban_date",            "view": "gpc_kanban",    "file": "kanban_date.php",            "permission": "gpc_kanban.editar",      "methods": ["POST"] },
+        { "id": "kanban_send",            "view": "gpc_kanban",    "file": "kanban_send.php",            "permission": "gpc_kanban.editar",      "methods": ["POST"] },
+        { "id": "notification_read",      "view": "gpc_prospects", "file": "notification_read.php",      "permission": "gpc_prospects.ver",      "methods": ["POST"] },
+        { "id": "notification_read_all",  "view": "gpc_prospects", "file": "notification_read_all.php",  "permission": "gpc_prospects.ver",      "methods": ["POST"] },
+
+        { "id": "followup_stage_save",    "view": "gpc_config",    "file": "followup_stage_save.php",    "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "followup_stage_delete",  "view": "gpc_config",    "file": "followup_stage_delete.php",  "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "followup_move",          "view": "gpc_followup",  "file": "followup_move.php",          "permission": "gpc_followup.editar",    "methods": ["POST"] },
+        { "id": "segment_save",           "view": "gpc_followup",  "file": "segment_save.php",           "permission": "gpc_followup.gestionar", "methods": ["POST"] },
+        { "id": "segment_delete",         "view": "gpc_followup",  "file": "segment_delete.php",         "permission": "gpc_followup.gestionar", "methods": ["POST"] },
+
+        { "id": "client_create",          "view": "gpc_clients",   "file": "client_create.php",          "permission": "gpc_clients.crear",      "methods": ["POST"] },
+        { "id": "client_update",          "view": "gpc_clients",   "file": "client_update.php",          "permission": "gpc_clients.editar",     "methods": ["POST"] },
+        { "id": "client_delete",          "view": "gpc_clients",   "file": "client_delete.php",          "permission": "gpc_clients.eliminar",   "methods": ["POST"] },
+        { "id": "client_export",          "view": "gpc_clients",   "file": "client_export.php",          "permission": "gpc_clients.exportar",   "methods": ["GET", "POST"] },
+
+        { "id": "template_save",          "view": "gpc_config",    "file": "template_save.php",          "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "template_delete",        "view": "gpc_config",    "file": "template_delete.php",        "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "custom_field_save",      "view": "gpc_config",    "file": "custom_field_save.php",      "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "custom_field_delete",    "view": "gpc_config",    "file": "custom_field_delete.php",    "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "rule_save",              "view": "gpc_config",    "file": "rule_save.php",              "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "rule_delete",            "view": "gpc_config",    "file": "rule_delete.php",            "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "rules_run",              "view": "gpc_config",    "file": "rules_run.php",              "permission": "gpc_config.gestionar",   "methods": ["GET", "POST"] },
+        { "id": "whatsapp_test",          "view": "gpc_config",    "file": "whatsapp_test.php",          "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "settings_save",          "view": "gpc_config",    "file": "settings_save.php",          "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "nav_settings_save",      "view": "gpc_config",    "file": "nav_settings_save.php",      "permission": "gpc_config.gestionar",   "methods": ["POST"] },
+        { "id": "contact_save",           "view": "gpc_prospects", "file": "contact_save.php",           "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+        { "id": "contact_delete",         "view": "gpc_prospects", "file": "contact_delete.php",         "permission": "gpc_prospects.editar",   "methods": ["POST"] },
+
+        { "id": "ai_summary",             "view": "gpc_dashboard", "file": "ai_summary.php",             "permission": "gpc_dashboard.ver",      "methods": ["GET", "POST"] },
+        { "id": "ai_classify",            "view": "gpc_prospects", "file": "ai_classify.php",            "permission": "gpc_prospects.importar", "methods": ["POST"] },
+        { "id": "ai_draft_message",       "view": "gpc_kanban",    "file": "ai_draft_message.php",       "permission": "gpc_kanban.editar",      "methods": ["POST"] },
+        { "id": "ai_prospect_parse",      "view": "gpc_prospects", "file": "ai_prospect_parse.php",      "permission": "gpc_prospects.crear",    "methods": ["POST"] },
+
+        { "id": "ping",                   "view": "gpc_prospects", "file": "ping.php",                   "permission": "gpc_prospects.ver",      "methods": ["GET"] }
+    ],
+    "public_endpoints": [
+        {
+            "id": "capture",
+            "title": "Captura pública de lead",
+            "file": "public/capture.php",
+            "methods": ["GET", "POST"],
+            "suggested_alias": "leads/captura",
+            "iframe_enabled": true,
+            "iframe_height": 720
+        },
+        {
+            "id": "api_v1",
+            "title": "API REST v1",
+            "file": "public/api.php",
+            "methods": ["GET", "POST", "PATCH", "DELETE"],
+            "suggested_alias": "gpc/api/v1",
+            "iframe_enabled": false
+        },
+        {
+            "id": "crm_inbound",
+            "title": "Webhook CRM entrante (ETL bidireccional)",
+            "file": "public/crm_inbound.php",
+            "methods": ["POST"],
+            "suggested_alias": "crm/inbound",
+            "iframe_enabled": false
+        },
+        {
+            "id": "oauth_callback",
+            "title": "OAuth callback HubSpot/Pipedrive",
+            "file": "public/oauth_callback.php",
+            "methods": ["GET"],
+            "suggested_alias": "oauth/callback",
+            "iframe_enabled": false
+        }
+    ],
+    "mounts": [
+        {
+            "id": "gpc_sidebar",
+            "point": "sidebar.main",
+            "title": "Prospectos y Clientes",
+            "file": "sidebar_link.php",
+            "order": 210,
+            "permission": "gpc_prospects.ver"
+        },
+        {
+            "id": "gpc_dashboard_widget",
+            "point": "dashboard.widgets",
+            "widget_id": "gpc_pipeline_kpi",
+            "title": "Pipeline de prospectos",
+            "file": "dashboard_widget.php",
+            "size": "wide",
+            "order": 210,
+            "permission": "gpc_prospects.ver"
+        },
+        {
+            "id": "gpc_config_button",
+            "point": "admin.settings.modules",
+            "title": "Prospectos y Clientes",
+            "file": "config_button.php",
+            "order": 210,
+            "permission": "gpc_config.ver"
+        },
+        {
+            "id": "gpc_client_panel",
+            "point": "client.profile.panels",
+            "title": "Origen prospecto",
+            "file": "client_panel.php",
+            "order": 210,
+            "permission": "gpc_clients.ver"
+        }
+    ],
+    "hooks": [
+        {
+            "id": "gpc_ai_prospect_context",
+            "anchor": "ai.context.prospect",
+            "file": "ai_prospect_block.php",
+            "priority": 30
+        },
+        {
+            "id": "gpc_dashboard_kpi_hook",
+            "anchor": "dashboard_widgets",
+            "file": "dashboard_hook.php",
+            "priority": 40
+        }
+    ],
+    "integration_points": [
+        {
+            "capability": "gestion_prospectos_clientes.capability.followup_segments",
+            "register_actions": [
+                {
+                    "id": "segment_feed",
+                    "view": "gpc_followup",
+                    "file": "segment_feed.php",
+                    "permission": "gpc_followup.ver",
+                    "methods": ["GET"]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "title": "Guía de seguridad del tenant",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Seguridad no es solo una contraseña",
+      "text": "Esta sección sirve para revisar quién está conectado y el estado técnico del tenant. Los permisos se definen en Grupos; aquí confirmas que el acceso real y las migraciones no dejan una puerta abierta o un sistema a medias.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-security-sessions=\"1\"]",
+      "title": "Revisa y cierra sesiones desconocidas",
+      "text": "Una sesión puede permanecer activa en otro navegador o dispositivo. Si no reconoces usuario, IP o agente, ciérrala y revisa el grupo y las credenciales del usuario antes de volver a habilitarlo. No cierres tu sesión actual sin una alternativa de acceso.",
+      "side": "top"
+    },
+    {
+      "target": "[data-security-migrations=\"1\"]",
+      "title": "Una migración pendiente no es un detalle visual",
+      "text": "Las migraciones actualizan la estructura de datos de core y módulos. Haz copia y revisa el estado antes de ejecutarlas, especialmente tras actualizar el tenant o un módulo; un fallo debe investigarse antes de repetir la operación.",
+      "side": "top"
+    }
+  ]
+}

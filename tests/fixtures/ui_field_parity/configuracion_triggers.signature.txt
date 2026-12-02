@@ -1,0 +1,221 @@
+<button aria-selected=false data-trigger-tab-btn=resumen role=tab type=button
+<button aria-selected=false data-trigger-tab-btn=base role=tab type=button
+<button aria-selected=false data-trigger-tab-btn=personalizadas role=tab type=button
+<button aria-selected=false data-trigger-tab-btn=historial role=tab type=button
+<button aria-selected=false data-trigger-tab-btn=avanzado role=tab type=button
+<button data-trigger-start-empty= type=button
+<button data-trigger-tab-btn=base type=button
+<input name=_action type=hidden value=run_signals_now
+<button type=submit
+<input name=_action type=hidden value=run_inactivity_now
+<button type=submit
+<label
+<input id=triggers-cron-command readonly= type=text value=<?php echo s($cronCommand); ?>
+<button data-copy-input=triggers-cron-command type=button
+<label
+<input id=triggers-cron-5m readonly= type=text value=<?php echo s($cronScheduleEvery5); ?>
+<button data-copy-input=triggers-cron-5m type=button
+<button hx-get=router.php?view=configuracion_triggers&tab=personalizadas hx-swap=innerHTML hx-target=<?php echo s($triggersTarget); ?> type=button
+<button data-trigger-start-empty= type=button
+<button data-trigger-open-sim= type=button
+<button data-trigger-start-empty= type=button
+<button data-trigger-template=notify_client_create type=button
+<button data-trigger-template=client_followup_task type=button
+<button data-trigger-template=inactive_lead_alert type=button
+<input name=_action type=hidden value=save_visual_trigger
+<input name=tab type=hidden value=visual
+<input name=trigger_id type=hidden value=<?php echo (int) ($visualEditingTrigger['id'] ?? 0); ?>
+<input id=visual_graph_json name=visual_graph_json type=hidden value=
+<label for=trigger-simple-event
+<select data-core-select= data-core-select-placeholder=Disparador data-core-select-search=false id=trigger-simple-event options=[<?php echo s((string) $value); ?>]
+<label
+<input id=trigger-simple-condition-enabled type=checkbox
+<label for=trigger-simple-condition-field
+<select data-core-select= data-core-select-placeholder=Campo id=trigger-simple-condition-field options=[]
+<label for=trigger-simple-condition-operator
+<select data-core-select= data-core-select-placeholder=Comparación data-core-select-search=false id=trigger-simple-condition-operator options=[<?php echo s((string) $value); ?>]
+<label for=trigger-simple-action
+<select data-core-select= data-core-select-placeholder=Acción data-core-select-search=false id=trigger-simple-action options=[<?php echo s((string) $value); ?>]
+<label for=trigger-visual-name
+<input id=trigger-visual-name name=name placeholder=Ej. Aviso al crear cliente empresa required= type=text value=<?php echo s((string) ($visualEditingTrigger['name'] ?? '')); ?>
+<label for=trigger-visual-priority
+<input form=trigger-visual-form id=trigger-visual-priority max=999 min=1 name=priority type=number value=<?php echo (int) ($visualEditingTrigger['priority'] ?? 10); ?>
+<button type=submit
+<input name=_action type=hidden value=simulate_chain
+<input name=tab type=hidden value=visual
+<input id=trigger-visual-sim-event-hidden name=simulate_event type=hidden value=<?php echo s((string) $simulateEventDefault); ?>
+<input id=trigger-visual-sim-trigger-id name=trigger_id type=hidden value=<?php echo (int) ($visualEditingTrigger['id'] ?? 0); ?>
+<input id=trigger-visual-sim-name name=name type=hidden value=<?php echo s((string) ($visualEditingTrigger['name'] ?? '')); ?>
+<input id=trigger-visual-sim-priority name=priority type=hidden value=<?php echo (int) ($visualEditingTrigger['priority'] ?? 10); ?>
+<input id=trigger-visual-sim-graph name=visual_graph_json type=hidden value=
+<input id=trigger-visual-sim-depth-hidden name=simulate_depth type=hidden value=<?php echo $simulateDepthDefault; ?>
+<input id=trigger-visual-sim-context-hidden name=simulate_context_json type=hidden value=<?php echo s($simulateContextDefault); ?>
+<button data-trigger-sim-close= type=button
+<input name=_action type=hidden value=simulate_chain
+<input name=tab type=hidden value=visual
+<input name=simulate_event type=hidden value=<?php echo s((string) $simulateEventDefault); ?>
+<input name=trigger_id type=hidden value=<?php echo (int) ($visualEditingTrigger['id'] ?? 0); ?>
+<input name=name type=hidden value=<?php echo s((string) ($visualEditingTrigger['name'] ?? '')); ?>
+<input name=priority type=hidden value=<?php echo (int) ($visualEditingTrigger['priority'] ?? 10); ?>
+<input name=visual_graph_json type=hidden value=<?php echo s(json_encode($visualInitialGraph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?>
+<label
+<input readonly= type=text value=<?php echo s((string) ($eventOptions[$simulateEventDefault] ?? $simulateEventDefault)); ?>
+<label for=trigger-modal-sim-depth
+<input id=trigger-modal-sim-depth max=10 min=1 name=simulate_depth type=number value=<?php echo $simulateDepthDefault; ?>
+<label for=trigger-modal-sim-context
+<textarea id=trigger-modal-sim-context name=simulate_context_json placeholder={"client_type":"empresa","name":"Acme"} rows=3
+<button type=submit
+<input data-vb-node-search-modal= placeholder=Buscar nodos... type=text
+<button data-vb-close-modal= type=button
+<button data-trigger-open-visual= data-trigger-start-empty= type=button
+<input name=view type=hidden value=configuracion_triggers
+<input name=tab type=hidden value=avanzado
+<label
+<select name=graph_event options=[,<?php echo s($evt); ?>*]
+<label
+<select name=graph_state options=[all*,active*,paused*]
+<button type=submit
+<button hx-get=router.php?view=configuracion_triggers&tab=visual&visual_id=<?php echo (int) ($edge['trigger_id'] ?? 0); ?> hx-swap=innerHTML hx-target=<?php echo s($triggersTarget); ?>
+<input name=_action type=hidden value=toggle_trigger
+<input name=trigger_id type=hidden value=<?php echo $id; ?>
+<input name=tab type=hidden value=base
+<button type=submit
+<button hx-get=router.php?view=configuracion_triggers&tab=visual&visual_id=<?php echo $id; ?> hx-swap=innerHTML hx-target=<?php echo s($triggersTarget); ?>
+<input name=_action type=hidden value=delete_trigger
+<input name=trigger_id type=hidden value=<?php echo $id; ?>
+<input name=tab type=hidden value=base
+<button type=submit
+<button data-trigger-open-visual= data-trigger-start-empty= type=button
+<input name=_action type=hidden value=toggle_trigger
+<input name=trigger_id type=hidden value=<?php echo $id; ?>
+<input name=tab type=hidden value=personalizadas
+<button type=submit
+<button hx-get=router.php?view=configuracion_triggers&tab=visual&visual_id=<?php echo $id; ?> hx-swap=innerHTML hx-target=<?php echo s($triggersTarget); ?>
+<input name=_action type=hidden value=delete_trigger
+<input name=trigger_id type=hidden value=<?php echo $id; ?>
+<input name=tab type=hidden value=personalizadas
+<button type=submit
+<input name=view type=hidden value=configuracion_triggers
+<input name=tab type=hidden value=historial
+<input name=run_page type=hidden value=1
+<label
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=run_status options=[*,executed*,no_op*,failed*]
+<label
+<input name=run_event placeholder=ticket.created type=text value=<?php echo s($triggerRunsEvent); ?>
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Desde data-core-datepicker-value-format=Y-m-d name=run_date_from type=text value=<?php echo s($triggerRunsDateFrom); ?>
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Hasta data-core-datepicker-value-format=Y-m-d name=run_date_to type=text value=<?php echo s($triggerRunsDateTo); ?>
+<button type=submit
+<button hx-get=<?php echo s($buildTriggerHistoryRouterUrl([ 'run_status' => null, 'run_event' => null, 'run_date_from' => null, 'run_date_to' => null, 'run_limit' => 25, 'run_page' => 1, ])); ?> hx-swap=innerHTML hx-target=<?php echo s($triggersTarget); ?> type=button
+<input name=_action type=hidden value=purge_run_history_range
+<input name=tab type=hidden value=historial
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Desde data-core-datepicker-value-format=Y-m-d name=purge_run_date_from type=text
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Hasta data-core-datepicker-value-format=Y-m-d name=purge_run_date_to type=text
+<button hx-confirm=¿Eliminar ejecuciones del rango indicado? type=submit
+<input name=_action type=hidden value=purge_run_history_keep_latest
+<input name=tab type=hidden value=historial
+<label
+<input min=0 name=keep_latest_runs step=1 type=number value=1000
+<button hx-confirm=Se conservarán sólo las ejecuciones más recientes que indicas y el resto se borrará. ¿Seguir? type=submit
+<input name=_action type=hidden value=simulate_chain
+<label
+<select name=simulate_event options=[<?php echo s((string) $value); ?>*]
+<label
+<input max=10 min=1 name=simulate_depth type=number value=<?php echo $simulateDepthDefault; ?>
+<button type=submit
+<label
+<textarea name=simulate_context_json placeholder={"client_type":"empresa","name":"Acme"} rows=3
+<label
+<select options=[]
+<label for=trigger-simple-condition-value
+<select id=trigger-simple-condition-value options=[]
+<label for=trigger-simple-condition-value
+<input id=trigger-simple-condition-value placeholder=Ej. empresa type=text value=' + esc(value) + '
+<label
+<select options=[]
+<label
+<input placeholder=empresa type=text value=' + String(value).replace(/
+<label
+<input placeholder=Nuevo cliente: {name} type=text value=' + esc(params.message || '') + '
+<label
+<label
+<input placeholder=admin.php?view=... type=text value=' + esc(params.href || '') + '
+<label
+<input placeholder=123 o {assigned_user_id} type=text value=' + esc(params.user_id || '') + '
+<label
+<input placeholder=Seguimiento de {name} type=text value=' + esc(params.title || '') + '
+<label
+<textarea placeholder=Detalle de tarea...
+<label
+<label
+<label
+<input placeholder=2026-05-24 18:00:00 type=text value=' + esc(params.due_at || '') + '
+<label
+<input placeholder={task_id} type=text value=' + esc(params.task_id || '{task_id}') + '
+<label
+<label
+<input min=0 placeholder=120 type=number value=' + esc(params.escalation_due_minutes || '') + '
+<label
+<input placeholder=task.overdue.escalated type=text value=' + esc(params.event || '') + '
+<label
+<input placeholder=vip type=text value=' + esc(params.tag_name || '') + '
+<label
+<input placeholder=#3B82F6 type=text value=' + esc(params.tag_color || '#3B82F6') + '
+<label
+<label
+<label
+<label
+<textarea placeholder=Nota automática...
+<label
+<input placeholder=general type=text value=' + esc(params.category || 'general') + '
+<label
+<input placeholder=trigger.custom type=text value=' + esc(params.event || '') + '
+<label
+<input placeholder=https://example.com/webhook type=text value=' + esc(params.url || '') + '
+<label
+<input placeholder={email} type=text value=' + esc(params.to || '') + '
+<label
+<input placeholder=Seguimiento automático type=text value=' + esc(params.subject || '') + '
+<label
+<textarea placeholder=Contenido del correo...
+<label
+<label
+<input placeholder=Tarea vencida: {title} type=text value=' + esc(bellParams.message || '') + '
+<label
+<input placeholder={assigned_user_id} type=text value=' + esc(bellParams.user_id || '') + '
+<label
+<input placeholder=router.php?view=tareas&modo=lista type=text value=' + esc(bellParams.href || '') + '
+<label
+<input min=0 placeholder=15 type=number value=' + esc(push.delay_minutes ?? '') + '
+<label
+<input placeholder=Alerta CRM type=text value=' + esc(pushParams.title || '') + '
+<label
+<textarea placeholder=Seguimos sin respuesta sobre {title}
+<label
+<input placeholder={assigned_user_id} type=text value=' + esc(pushParams.user_id || '') + '
+<label
+<input min=0 placeholder=60 type=number value=' + esc(email.delay_minutes ?? '') + '
+<label
+<input placeholder={email} type=text value=' + esc(emailParams.to || '') + '
+<label
+<input placeholder=Seguimiento automático type=text value=' + esc(emailParams.subject || '') + '
+<label
+<textarea placeholder=Contenido del correo...
+<label
+<input min=0 placeholder=120 type=number value=' + esc(task.delay_minutes ?? '') + '
+<label
+<input placeholder=Escalar seguimiento de {title} type=text value=' + esc(taskParams.title || '') + '
+<label
+<textarea placeholder=Nadie actuó, revisar manualmente.
+<label
+<label
+<input min=0 placeholder=180 type=number value=' + esc(emit.delay_minutes ?? '') + '
+<label
+<input placeholder=lead.recovery.followup type=text value=' + esc(emitParams.event || '') + '
+<label
+<textarea placeholder=\'{"steps":[...]}\'
+<label
+<textarea placeholder=\'{"clave":"valor"}\'

@@ -1,0 +1,366 @@
+{
+    "slug": "inventario",
+    "name": "Inventario",
+    "description": "Gestión completa de inventario: control de stock en tiempo real, escáner de códigos de barras, alertas de reposición automáticas, historial inmutable de movimientos y sugerencias de compra con IA.",
+    "version": "1.2.0",
+    "icon": "barcode",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 5900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "migrate_sql_mysql": "db/migrate.mysql.sql",
+    "migrate_sql_sqlite": "db/migrate.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": [
+        "crm_core",
+        "proveedores"
+    ],
+    "suggests": [
+        "facturacion"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "inventario.capability.stock"
+    ],
+    "consumes": [
+        "crm_core.ai.context",
+        "proveedores.capability.gestion"
+    ],
+    "views": [
+        {
+            "id": "inventario_panel",
+            "title": "Panel de Inventario",
+            "file": "panel.php",
+            "menu": false,
+            "order": 70,
+            "permissions": [
+                "ver",
+                "editar",
+                "gestionar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "inventario_resumen",
+            "title": "Resumen de Inventario",
+            "file": "resumen.php",
+            "menu": true,
+            "order": 71,
+            "permissions": [
+                "ver",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "inventario_escanear",
+            "title": "Escáner de Stock",
+            "file": "escanear.php",
+            "menu": true,
+            "order": 72,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "inventario_alertas",
+            "title": "Alertas de Stock",
+            "file": "alertas.php",
+            "menu": true,
+            "order": 73,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "inventario_historial",
+            "title": "Historial de Movimientos",
+            "file": "historial.php",
+            "menu": true,
+            "order": 74,
+            "permissions": [
+                "ver",
+                "exportar"
+            ]
+        },
+        {
+            "id": "inventario_analisis",
+            "title": "Análisis de Inventario",
+            "file": "analisis.php",
+            "menu": true,
+            "order": 75,
+            "permissions": [
+                "ver",
+                "exportar"
+            ]
+        },
+        {
+            "id": "inventario_ajustes",
+            "title": "Ajustes de Inventario",
+            "file": "ajustes.php",
+            "menu": false,
+            "order": 76,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "inventario_admin",
+            "title": "Inventario · Admin",
+            "file": "admin.php",
+            "menu": false,
+            "order": 77,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "stock_entrada",
+            "view": "inventario_panel",
+            "file": "stock_entrada.php",
+            "permission": "inventario_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "stock_salida",
+            "view": "inventario_panel",
+            "file": "stock_salida.php",
+            "permission": "inventario_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "stock_ajuste",
+            "view": "inventario_panel",
+            "file": "stock_ajuste.php",
+            "permission": "inventario_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "stock_minimos_save",
+            "view": "inventario_panel",
+            "file": "stock_minimos_save.php",
+            "permission": "inventario_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "scan_lookup",
+            "view": "inventario_escanear",
+            "file": "scan_lookup.php",
+            "permission": "inventario_escanear.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "scan_movimiento",
+            "view": "inventario_escanear",
+            "file": "scan_movimiento.php",
+            "permission": "inventario_escanear.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "scan_producto_create",
+            "view": "inventario_escanear",
+            "file": "scan_producto_create.php",
+            "permission": "inventario_escanear.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alerta_crear_pedido",
+            "view": "inventario_alertas",
+            "file": "alerta_crear_pedido.php",
+            "permission": "inventario_alertas.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alerta_resolver",
+            "view": "inventario_alertas",
+            "file": "alerta_resolver.php",
+            "permission": "inventario_alertas.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ai_sugerencia_generar",
+            "view": "inventario_resumen",
+            "file": "ai_sugerencia_generar.php",
+            "permission": "inventario_resumen.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ai_sugerencia_ejecutar",
+            "view": "inventario_resumen",
+            "file": "ai_sugerencia_ejecutar.php",
+            "permission": "inventario_resumen.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ai_sugerencia_descartar",
+            "view": "inventario_resumen",
+            "file": "ai_sugerencia_descartar.php",
+            "permission": "inventario_resumen.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "historial_export",
+            "view": "inventario_historial",
+            "file": "historial_export.php",
+            "permission": "inventario_historial.exportar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "analisis_export",
+            "view": "inventario_analisis",
+            "file": "analisis_export.php",
+            "permission": "inventario_analisis.exportar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ajustes_save",
+            "view": "inventario_ajustes",
+            "file": "ajustes_save.php",
+            "permission": "inventario_ajustes.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ubicacion_save",
+            "view": "inventario_ajustes",
+            "file": "ubicacion_save.php",
+            "permission": "inventario_ajustes.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ubicacion_delete",
+            "view": "inventario_ajustes",
+            "file": "ubicacion_delete.php",
+            "permission": "inventario_ajustes.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ping",
+            "view": "inventario_panel",
+            "file": "ping.php",
+            "permission": "inventario_panel.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "stock_export",
+            "view": "inventario_panel",
+            "file": "stock_export.php",
+            "permission": "inventario_panel.exportar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "status",
+            "title": "Estado módulo Inventario",
+            "file": "public/status.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "inventario/status",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        }
+    ],
+    "mounts": [
+        {
+            "id": "inventario_sidebar",
+            "point": "sidebar.main",
+            "title": "Inventario",
+            "file": "sidebar_link.php",
+            "order": 70,
+            "permission": "inventario_panel.ver"
+        },
+        {
+            "id": "inventario_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "inventario_widget",
+            "title": "Inventario · KPI",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 70,
+            "permission": "inventario_panel.ver"
+        },
+        {
+            "id": "inventario_settings",
+            "point": "admin.settings.modules",
+            "title": "Inventario",
+            "file": "config_button.php",
+            "order": 70,
+            "permission": "inventario_admin.ver"
+        },
+        {
+            "id": "inventario_topbar_alerts",
+            "point": "topbar.icons",
+            "title": "Alertas de Inventario",
+            "file": "topbar_alerts.php",
+            "order": 70,
+            "permission": "inventario_panel.ver"
+        }
+    ],
+    "hooks": [
+        {
+            "id": "inv_stock_columna",
+            "anchor": "proveedores.productos.table.columns",
+            "file": "stock_columna.php",
+            "priority": 10
+        },
+        {
+            "id": "inv_stock_perfil_proveedor",
+            "anchor": "proveedores.perfil.tab.productos",
+            "file": "stock_perfil_proveedor.php",
+            "priority": 10
+        },
+        {
+            "id": "inv_historial_precios_impacto",
+            "anchor": "proveedores.productos.precio.detail",
+            "file": "historial_precios_impacto.php",
+            "priority": 10
+        }
+    ],
+    "integration_points": []
+}

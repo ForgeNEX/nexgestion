@@ -1,0 +1,791 @@
+{
+    "slug": "energia",
+    "name": "Energia",
+    "description": "Gestion de contratos de energia, gas y telecom con comisiones y seguimiento operativo en vivo.",
+    "version": "0.7.8",
+    "icon": "bolt",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 14900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "energia_contratos",
+            "title": "Energia · Contratos",
+            "file": "panel.php",
+            "menu": true,
+            "order": 125,
+            "icon": "briefcase",
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "exportar",
+                "live",
+                "ver_todos",
+                "ver_comisiones",
+                "editar_estado",
+                "reasignar_gerencia",
+                "ver_datos_sensibles",
+                "liquidar"
+            ]
+        },
+        {
+            "id": "energia_liquidaciones",
+            "title": "Energia · Liquidaciones",
+            "file": "liquidaciones.php",
+            "menu": true,
+            "order": 126,
+            "icon": "dashboard",
+            "permissions": [
+                "ver",
+                "crear",
+                "cerrar",
+                "aprobar",
+                "pagar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "energia_calendario",
+            "title": "Energia · Calendario",
+            "file": "calendar.php",
+            "menu": false,
+            "order": 125,
+            "icon": "calendar",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "energia_operaciones",
+            "title": "Energia · Operaciones",
+            "file": "operaciones.php",
+            "menu": true,
+            "order": 127,
+            "icon": "dashboard",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "energia_gerencias",
+            "title": "Energia · Gerencias",
+            "file": "gerencias.php",
+            "menu": true,
+            "order": 128,
+            "icon": "users",
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "energia_comercializadoras",
+            "title": "Energia · Comercializadoras",
+            "file": "comercializadoras.php",
+            "menu": true,
+            "order": 129,
+            "icon": "folder",
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "energia_tarifas",
+            "title": "Energia · Tarifas",
+            "file": "tarifas.php",
+            "menu": true,
+            "order": 130,
+            "icon": "dashboard",
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "energia_comisiones",
+            "title": "Energia · Comisiones",
+            "file": "comisiones.php",
+            "menu": true,
+            "order": 127,
+            "icon": "percent",
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "energia_estados",
+            "title": "Energia · Estados (Config)",
+            "file": "estados.php",
+            "menu": false,
+            "order": 130,
+            "icon": "settings",
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "energia_informes",
+            "title": "Energia · Informes",
+            "file": "informes.php",
+            "menu": true,
+            "order": 130,
+            "icon": "dashboard",
+            "permissions": [
+                "ver",
+                "exportar"
+            ]
+        },
+        {
+            "id": "energia_calculadora",
+            "title": "Energia · Calculadora",
+            "file": "calculadora.php",
+            "menu": true,
+            "presentation": {
+                "open": "floating_modal",
+                "modal_title": "Energía · Calculadora"
+            },
+            "order": 131,
+            "icon": "dashboard",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "energia_vencimientos",
+            "title": "Energia · Vencimientos",
+            "file": "vencimientos.php",
+            "menu": true,
+            "order": 132,
+            "icon": "warning",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "energia_renovaciones",
+            "title": "Energia · Renovaciones",
+            "file": "renovaciones.php",
+            "menu": true,
+            "order": 133,
+            "icon": "warning",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "energia_liquidacion_detalle",
+            "title": "Energia · Liquidacion detalle",
+            "file": "liquidacion_detalle.php",
+            "menu": false,
+            "order": 134,
+            "permissions": [
+                "ver",
+                "exportar",
+                "pagar",
+                "aprobar"
+            ]
+        },
+        {
+            "id": "energia_contrato_detalle",
+            "title": "Energia · Expediente de contrato",
+            "file": "contract_detail.php",
+            "menu": false,
+            "order": 135,
+            "permissions": [
+                "ver",
+                "editar",
+                "ver_comisiones",
+                "ver_datos_sensibles"
+            ]
+        },
+        {
+            "id": "energia_contrato_form",
+            "title": "Energia · Contrato",
+            "file": "form.php",
+            "menu": false,
+            "order": 136,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "editar_estado",
+                "ver_comisiones",
+                "ver_datos_sensibles",
+                "reasignar_gerencia"
+            ]
+        },
+        {
+            "id": "energia_admin",
+            "title": "Energia · Configuracion",
+            "file": "admin.php",
+            "menu": false,
+            "order": 136,
+            "permissions": [
+                "ver",
+                "gestionar",
+                "permisos"
+            ]
+        },
+        {
+            "id": "energia_contratos_table",
+            "title": "Energia · Tabla Live",
+            "file": "table.php",
+            "menu": false,
+            "order": 137,
+            "permissions": [
+                "ver",
+                "live",
+                "ver_todos",
+                "ver_comisiones",
+                "ver_datos_sensibles",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "energia_contratos_kanban",
+            "title": "Energia · Kanban",
+            "file": "kanban.php",
+            "menu": false,
+            "order": 138,
+            "permissions": [
+                "ver",
+                "editar_estado",
+                "live"
+            ]
+        },
+        {
+            "id": "energia_desbloqueos",
+            "title": "Energia · Desbloqueos",
+            "file": "desbloqueos.php",
+            "menu": true,
+            "order": 139,
+            "icon": "warning",
+            "permissions": [
+                "ver",
+                "eliminar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_contract",
+            "view": "energia_contratos",
+            "file": "save_contract.php",
+            "permission": "energia_contratos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_contract",
+            "view": "energia_contratos",
+            "file": "create_contract.php",
+            "permission": "energia_contratos.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_comision_config",
+            "view": "energia_comisiones",
+            "file": "save_comision_config.php",
+            "permission": "energia_comisiones.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_comision_objective",
+            "view": "energia_comisiones",
+            "file": "save_comision_objective.php",
+            "permission": "energia_comisiones.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_comision_rule",
+            "view": "energia_comisiones",
+            "file": "save_comision_rule.php",
+            "permission": "energia_comisiones.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_comision_catalog",
+            "view": "energia_comisiones",
+            "file": "delete_comision_catalog.php",
+            "permission": "energia_comisiones.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_contract",
+            "view": "energia_contratos",
+            "file": "delete_contract.php",
+            "permission": "energia_contratos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "restore_contract",
+            "view": "energia_contratos",
+            "file": "restore_contract.php",
+            "permission": "energia_contratos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "purge_contract",
+            "view": "energia_contratos",
+            "file": "purge_contract.php",
+            "permission": "energia_contratos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sync_contract_client",
+            "view": "energia_contratos",
+            "file": "sync_contract_client.php",
+            "permission": "energia_contratos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_contract_client",
+            "view": "energia_contratos",
+            "file": "create_contract_client.php",
+            "permission": "energia_contratos.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "upsert_catalog",
+            "view": "energia_admin",
+            "file": "upsert_catalog.php",
+            "permission": "energia_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_comercializadora",
+            "view": "energia_comercializadoras",
+            "file": "save_comercializadora.php",
+            "permission": "energia_comercializadoras.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_comercializadora",
+            "view": "energia_comercializadoras",
+            "file": "delete_comercializadora.php",
+            "permission": "energia_comercializadoras.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_tarifa",
+            "view": "energia_tarifas",
+            "file": "save_tarifa.php",
+            "permission": "energia_tarifas.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_gerencia",
+            "view": "energia_gerencias",
+            "file": "save_gerencia.php",
+            "permission": "energia_gerencias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_gerencia",
+            "view": "energia_gerencias",
+            "file": "delete_gerencia.php",
+            "permission": "energia_gerencias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "add_gerencia_miembro",
+            "view": "energia_gerencias",
+            "file": "add_gerencia_miembro.php",
+            "permission": "energia_gerencias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "remove_gerencia_miembro",
+            "view": "energia_gerencias",
+            "file": "remove_gerencia_miembro.php",
+            "permission": "energia_gerencias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_gerencia_config",
+            "view": "energia_gerencias",
+            "file": "save_gerencia_config.php",
+            "permission": "energia_gerencias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_gerencia_user",
+            "view": "energia_gerencias",
+            "file": "create_gerencia_user.php",
+            "permission": "energia_gerencias.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_settings",
+            "view": "energia_admin",
+            "file": "save_settings.php",
+            "permission": "energia_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "upsert_estado",
+            "view": "energia_estados",
+            "file": "upsert_estado.php",
+            "permission": "energia_estados.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_estado_layout",
+            "view": "energia_estados",
+            "file": "update_estado_layout.php",
+            "permission": "energia_estados.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_contract_status",
+            "view": "energia_contratos",
+            "file": "update_contract_status.php",
+            "permission": "energia_contratos.editar_estado",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "bulk_update_contracts",
+            "view": "energia_contratos",
+            "file": "bulk_update_contracts.php",
+            "permission": "energia_contratos.editar_estado",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_contract_incident",
+            "view": "energia_contratos",
+            "file": "save_contract_incident.php",
+            "permission": "energia_contratos.editar_estado",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_contract_tags",
+            "view": "energia_contratos",
+            "file": "save_contract_tags.php",
+            "permission": "energia_contratos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "calendar_feed",
+            "view": "energia_calendario",
+            "file": "calendar_feed.php",
+            "permission": "energia_contratos.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "create_liquidacion",
+            "view": "energia_liquidaciones",
+            "file": "create_liquidacion.php",
+            "permission": "energia_liquidaciones.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "close_liquidacion",
+            "view": "energia_liquidaciones",
+            "file": "close_liquidacion.php",
+            "permission": "energia_liquidaciones.cerrar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "approve_liquidacion",
+            "view": "energia_liquidaciones",
+            "file": "approve_liquidacion.php",
+            "permission": "energia_liquidaciones.aprobar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reopen_liquidacion",
+            "view": "energia_liquidaciones",
+            "file": "reopen_liquidacion.php",
+            "permission": "energia_liquidaciones.aprobar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pay_liquidacion",
+            "view": "energia_liquidaciones",
+            "file": "pay_liquidacion.php",
+            "permission": "energia_liquidaciones.pagar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "recalculate_liquidacion",
+            "view": "energia_liquidaciones",
+            "file": "recalculate_liquidacion.php",
+            "permission": "energia_liquidaciones.aprobar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "recalculate_liquidaciones_batch",
+            "view": "energia_liquidaciones",
+            "file": "recalculate_liquidaciones_batch.php",
+            "permission": "energia_liquidaciones.aprobar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "export_liquidacion_csv",
+            "view": "energia_liquidaciones",
+            "file": "export_liquidacion_csv.php",
+            "permission": "energia_liquidaciones.exportar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "export_liquidacion_asientos_csv",
+            "view": "energia_liquidaciones",
+            "file": "export_liquidacion_asientos_csv.php",
+            "permission": "energia_liquidaciones.exportar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "export_liquidacion_resumen_xls",
+            "view": "energia_liquidaciones",
+            "file": "export_liquidacion_resumen_xls.php",
+            "permission": "energia_liquidaciones.exportar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "export_liquidacion_resumen_xls",
+            "view": "energia_liquidacion_detalle",
+            "file": "export_liquidacion_resumen_xls.php",
+            "permission": "energia_liquidaciones.exportar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_recovery_status",
+            "view": "energia_liquidacion_detalle",
+            "file": "update_recovery_status.php",
+            "permission": "energia_liquidaciones.aprobar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_liquidacion_integrity_review",
+            "view": "energia_liquidacion_detalle",
+            "file": "save_liquidacion_integrity_review.php",
+            "permission": "energia_liquidaciones.aprobar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_liquidacion_issue_resolution",
+            "view": "energia_liquidacion_detalle",
+            "file": "save_liquidacion_issue_resolution.php",
+            "permission": "energia_liquidaciones.aprobar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reopen_liquidacion",
+            "view": "energia_liquidacion_detalle",
+            "file": "reopen_liquidacion.php",
+            "permission": "energia_liquidaciones.aprobar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "recalculate_liquidacion",
+            "view": "energia_liquidacion_detalle",
+            "file": "recalculate_liquidacion.php",
+            "permission": "energia_liquidaciones.aprobar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "review_duplicate_contract",
+            "view": "energia_desbloqueos",
+            "file": "review_duplicate_contract.php",
+            "permission": "energia_contratos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "energia_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "energia_dashboard",
+            "title": "Energia · Contratos",
+            "file": "dashboard_widget.php",
+            "size": "wide",
+            "order": 92,
+            "permission": "energia_contratos.ver"
+        },
+        {
+            "id": "energia_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "energia",
+            "title": "Energia y Contratos",
+            "file": "client_panel.php",
+            "order": 310,
+            "permission": "energia_contratos.ver"
+        },
+        {
+            "id": "energia_client_widget",
+            "point": "layout.widgets",
+            "title": "Energia y Contratos",
+            "scope": "client_profile",
+            "file": "client_panel.php",
+            "order": 315,
+            "permission": "energia_contratos.ver",
+            "defaults": {
+                "x": 0,
+                "y": 42,
+                "w": 8,
+                "h": 4,
+                "span_desktop": 2,
+                "span_tablet": 2,
+                "span_mobile": 1
+            }
+        },
+        {
+            "id": "energia_reports_catalog",
+            "point": "reports.catalog",
+            "title": "Informes de Energía",
+            "file": "reports_catalog.php",
+            "order": 240,
+            "permission": "energia_informes.ver"
+        }
+    ],
+    "hooks": [
+        {
+            "id": "energia_media_contract_access",
+            "anchor": "media.entity.access",
+            "file": "media_entity_access.php",
+            "priority": 20
+        }
+    ],
+    "integration_points": [
+        {
+            "capability": "crm.automation.actions",
+            "register_hooks": [
+                {
+                    "id": "energia_renewal_lifecycle_collect",
+                    "anchor": "module.lifecycle.collect",
+                    "file": "lifecycle_collect.php",
+                    "priority": 25
+                }
+            ]
+        }
+    ],
+    "portal_mobile": {
+        "version": 1,
+        "title": "Mis suministros",
+        "icon": "bolt",
+        "adapter": "api/portal_mobile.php",
+        "operations": [
+            {"id": "contracts", "methods": ["GET"]},
+            {"id": "contract", "methods": ["GET"]}
+        ]
+    },
+    "staff_mobile": {
+        "version": 1,
+        "title": "Energía",
+        "icon": "bolt",
+        "order": 145,
+        "permission": "energia_contratos.ver",
+        "screen_type": "energy_contracts_v1",
+        "adapter": "api/staff_mobile.php",
+        "capabilities": ["contracts", "board", "detail"],
+        "operations": [
+            {"id": "board", "permission": "energia_contratos.ver", "methods": ["GET"]},
+            {"id": "detail", "permission": "energia_contratos.ver", "methods": ["GET"]}
+        ]
+    },
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "contracts",
+        "proposals",
+        "servicios_recurrentes"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": [
+        "crm.automation.actions",
+        "crm_core.clients",
+        "crm_core.prospects"
+    ]
+}

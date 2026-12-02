@@ -1,0 +1,47 @@
+<button hx-get=router.php?view=formularios_manage hx-push-url=admin.php?view=formularios_manage hx-target=#main-content
+<button data-action=open-blocks type=button
+<button data-action=save-draft type=button
+<button data-action=save-publish type=button
+<label for=builder-name
+<input id=builder-name placeholder=Ej. Formulario de contacto type=text
+<label for=builder-description
+<textarea id=builder-description rows=3
+<label
+<input id=automation-link-client type=checkbox
+<label
+<input id=automation-link-prospect type=checkbox
+<label
+<input id=automation-create-prospect type=checkbox
+<label for=automation-default-assignee
+<select id=automation-default-assignee options=[0]
+<label for=automation-default-status
+<select id=automation-default-status options=[]
+<button data-action=open-blocks-inline type=button
+<button id=editor-page-prev type=button
+<button id=editor-page-next type=button
+<label for=editor-label
+<input id=editor-label type=text
+<label for=editor-name
+<input id=editor-name type=text
+<label for=editor-placeholder
+<input id=editor-placeholder type=text
+<label for=editor-content
+<textarea id=editor-content rows=5
+<label for=editor-help
+<textarea id=editor-help rows=3
+<label for=editor-options
+<textarea id=editor-options rows=5
+<label data-editor-group=required
+<input id=editor-required type=checkbox
+<button data-action=page-prev title=Mover a la página anterior type=button
+<button data-action=page-next title=Mover a la página siguiente type=button
+<button data-action=up title=Subir type=button
+<button data-action=down title=Bajar type=button
+<button data-action=duplicate title=Duplicar type=button
+<button data-action=remove title=Eliminar type=button
+<input disabled= placeholder=' + escapeHtml(field.placeholder || '') + ' type=' + escapeHtml(inputType) + '
+<textarea disabled= placeholder=' + escapeHtml(field.placeholder || '') + ' rows=3
+<select disabled= options=[]
+<label
+<input disabled= type=' + escapeHtml(field.type) + '
+<label

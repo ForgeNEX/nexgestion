@@ -1,0 +1,112 @@
+<?php
+/** Guía de esta sección · entrada del vehículo: panel, lista de espera, recepción, activas, agenda, historial y analítica (ver lib/guia.php). Mantener al día al tocar botones/secciones. */
+return [
+    'gt_panel' => [
+        ['sel' => '', 'titulo' => 'Panel del taller', 'texto' => 'Es el resumen del día: cuántas órdenes hay abiertas, qué compromisos vencen, qué piezas faltan y qué queda por cobrar. Úsalo al empezar la jornada para decidir por dónde empezar.'],
+        ['sel' => '[data-guia="panel-accesos"]', 'titulo' => 'Accesos rápidos', 'texto' => '«Nueva recepción» abre la ficha de entrada de un vehículo. «Abrir agenda» muestra entregas y cobros en calendario y «Órdenes activas» lleva al listado de todo lo que está en el taller.'],
+        ['sel' => '[data-guia="panel-tarjetas"]', 'titulo' => 'Cifras del taller', 'texto' => 'Órdenes activas, las que esperan aprobación del cliente, las que tienen piezas pendientes, los compromisos de entrega vencidos, lo entregado sin cobrar y lo entregado en los últimos 30 días.'],
+        ['sel' => '[data-guia="panel-hoy"]', 'titulo' => 'Hoy en taller', 'texto' => 'Reúne las órdenes que necesitan atención hoy: con entrega prometida para hoy o ya vencida, sin avance desde hace tiempo, sin responsable o con prioridad alta o urgente.'],
+        ['sel' => '[data-guia="panel-atencion"]', 'titulo' => 'Filtros de atención', 'texto' => 'Cada recuadro cuenta un tipo de aviso (sin avance, entrega hoy, sin responsable, alta o urgente). Púlsalo para abrir el tablero del flujo filtrado solo con esas órdenes.'],
+        ['sel' => '[data-guia="panel-lista"]', 'titulo' => 'Órdenes a revisar', 'texto' => 'Las más urgentes salen primero: retrasadas, urgentes, paradas y con entrega hoy. Cada fila muestra fase, tiempo en ella, responsable y fecha de entrega; «Abrir» lleva a la orden de trabajo.'],
+        ['sel' => '[data-guia="panel-tablero"]', 'titulo' => 'Abrir tablero', 'texto' => 'Lleva al Flujo operativo, el tablero donde se mueven las órdenes de una fase a la siguiente.'],
+        ['sel' => '[data-guia="panel-graficas"]', 'titulo' => 'Entradas y fases', 'texto' => 'La gráfica de la izquierda cuenta las órdenes recibidas cada día de las dos últimas semanas; la de la derecha reparte las órdenes abiertas por la fase (o estado) en la que están.'],
+        ['sel' => '[data-guia="panel-piezas"]', 'titulo' => 'Piezas en seguimiento', 'texto' => 'Cuántas piezas están pendientes de pedir, pedidas, recibidas o ya montadas. «Abrir pedidos» lleva a la pantalla de pedidos de piezas para reclamarlas o darlas por recibidas.'],
+        ['sel' => '[data-guia="panel-equipo"]', 'titulo' => 'Equipo y cobro', 'texto' => 'Reparto del cobro de las órdenes (pendiente, parcial, cobrado o sin cobro) y cuántas órdenes activas tiene asignadas cada mecánico, para repartir el trabajo.'],
+        ['sel' => '[data-guia="panel-avisos"]', 'titulo' => 'Clientes a contactar', 'texto' => 'Vehículos con ITV, seguro o mantenimiento en los próximos 30 días (en rojo si ya vencieron). Llama o escribe por WhatsApp al cliente y, si acepta, pulsa «Nueva recepción» para darle entrada.'],
+        ['sel' => '', 'titulo' => 'Siguiente paso', 'texto' => 'Desde aquí sueles ir a Recepción para dar entrada a un vehículo o al Flujo operativo para avanzar las órdenes. Vuelve al panel cuando quieras ver cómo va el día.'],
+    ],
+
+    'gtlev_lista' => [
+        ['sel' => '', 'titulo' => 'Lista de espera', 'texto' => 'Bandeja de los vehículos que todavía no han entrado en el taller: llamadas, visitas al mostrador o mensajes. Apunta aquí al posible cliente y su vehículo, con plazo y prioridad, hasta que lo recibas.'],
+        ['sel' => '[data-guia="levlista-nueva"]', 'titulo' => 'Nueva entrada', 'texto' => 'Abre el formulario para apuntar a una persona y su vehículo en la lista de espera.'],
+        ['sel' => '[data-guia="levlista-form-cliente"]', 'titulo' => 'Posible cliente', 'texto' => 'El nombre y el teléfono son obligatorios. El resto (apellidos, email, DNI, dirección) sirve luego para darlo de alta como cliente sin volver a teclear.'],
+        ['sel' => '[data-guia="levlista-form-vehiculo"]', 'titulo' => 'Vehículo', 'texto' => 'Elige el tipo y apunta matrícula, marca y modelo. La matrícula es obligatoria salvo en bicis, patinetes u «otro».'],
+        ['sel' => '[data-guia="levlista-form-seguimiento"]', 'titulo' => 'Motivo y seguimiento', 'texto' => 'Describe la avería a revisar (obligatorio), la prioridad y el plazo: el semáforo se pone en rojo el día antes del plazo o si ya venció. Puedes anotar cita, presupuesto estimado, a quién se asigna y si necesitará coche de sustitución.'],
+        ['sel' => '[data-guia="levlista-guardar"]', 'titulo' => 'Añadir a la lista', 'texto' => 'Guarda la entrada y cierra el formulario. Los estados «En recepción» y «En taller» no se eligen a mano: los pone el propio taller al enviarla y registrar su ingreso.'],
+        ['sel' => '[data-guia="levlista-filtros"]', 'titulo' => 'Buscar y filtrar', 'texto' => 'Busca por cliente, teléfono, matrícula o modelo y filtra por tipo de vehículo, prioridad o estado. Por defecto la lista sale ordenada por prioridad y plazo.'],
+        ['sel' => '', 'titulo' => 'El listado', 'texto' => 'Cada fila muestra el posible cliente, el vehículo, el tipo, la prioridad, el semáforo del plazo y el estado. Con «Abrir» ves la ficha completa y con «Editar» cambias sus datos.'],
+        ['sel' => '', 'titulo' => 'Siguiente paso', 'texto' => 'Cuando el cliente vaya a traer el vehículo, abre su ficha y pulsa «Enviar a Taller»: se abre la Recepción con sus datos ya rellenos.'],
+    ],
+
+    'gtlev_ficha' => [
+        ['sel' => '', 'titulo' => 'Ficha de la entrada', 'texto' => 'Todo lo apuntado sobre una persona de la lista de espera y los botones para convertirla en cliente, mandarla al taller o retirarla de la lista.'],
+        ['sel' => '[data-guia="levficha-editar"]', 'titulo' => 'Editar', 'texto' => 'Abre el formulario de la entrada para corregir datos, cambiar el plazo, la prioridad o el estado.'],
+        ['sel' => '[data-guia="levficha-cliente"]', 'titulo' => 'Convertir a cliente', 'texto' => 'Da de alta a la persona en los clientes del CRM con los datos de la entrada. Una vez hecho, el botón pasa a «Ver cliente en el CRM».'],
+        ['sel' => '[data-guia="levficha-taller"]', 'titulo' => 'Enviar a Taller', 'texto' => 'Saca la entrada de la lista y abre la Recepción con sus datos. Si sales sin registrar el ingreso, aquí verás «Continuar en Recepción»; cuando ya hay orden, «Ver orden» y «Ver vehículo».'],
+        ['sel' => '[data-guia="levficha-descartar"]', 'titulo' => 'Descartar', 'texto' => 'Para cuando el cliente no va a venir: pide un motivo (no localizable, se lo lleva a otro taller…) y lo guarda. No se puede descartar una entrada que ya está en el taller.'],
+        ['sel' => '[data-guia="levficha-eliminar"]', 'titulo' => 'Eliminar', 'texto' => 'Borra la entrada sin dejar rastro; úsalo solo para errores. Si ya está en recepción o en el taller no se puede eliminar.'],
+        ['sel' => '[data-guia="levficha-datos"]', 'titulo' => 'Cliente y vehículo', 'texto' => 'Datos de contacto del posible cliente y, al lado, los del vehículo: matrícula, marca, modelo, año, kilómetros, bastidor y color.'],
+        ['sel' => '[data-guia="levficha-seguimiento"]', 'titulo' => 'Seguimiento', 'texto' => 'Prioridad, estado y semáforo del plazo, junto con el origen del contacto, la cita, si necesita coche de sustitución, el presupuesto estimado y la fecha de alta.'],
+        ['sel' => '[data-guia="levficha-motivo"]', 'titulo' => 'Motivo y notas', 'texto' => 'La avería que contó el cliente y las notas internas del equipo. Pasarán a la orden al registrar la recepción.'],
+        ['sel' => '[data-guia="levficha-adjuntos"]', 'titulo' => 'Adjuntos', 'texto' => 'Sube fotos o documentos (por ejemplo, la foto de un golpe o un presupuesto anterior). Al registrar la recepción pasan a los documentos de la orden.'],
+        ['sel' => '[data-guia="levficha-volver"]', 'titulo' => 'Siguiente paso', 'texto' => '«Volver a la lista» regresa a la bandeja. Cuando el vehículo llegue, usa «Enviar a Taller» y termina el ingreso en Recepción.'],
+    ],
+
+    'gtlev_ajustes' => [
+        ['sel' => '[data-guia="levajustes-form"]', 'titulo' => 'Ajustes de la lista de espera', 'texto' => 'Valores por defecto que se rellenan solos al crear una entrada nueva, para escribir menos en el mostrador.'],
+        ['sel' => '[name="titulo_listado"]', 'titulo' => 'Título del listado', 'texto' => 'El nombre que se ve como cabecera de la bandeja de espera.'],
+        ['sel' => '[name="prioridad_por_defecto"]', 'titulo' => 'Prioridad por defecto', 'texto' => 'La prioridad con la que nace cada entrada nueva (alta, neutra o baja). Se puede cambiar en cada entrada.'],
+        ['sel' => '[name="origen_por_defecto"]', 'titulo' => 'Origen por defecto', 'texto' => 'Por dónde suele llegar el contacto: mostrador, llamada, web, WhatsApp, recomendación u otro.'],
+        ['sel' => '[name="plazo_dias_defecto"]', 'titulo' => 'Días de plazo sugeridos', 'texto' => 'Con este número de días se propone el plazo de cada entrada nueva. Déjalo en 0 si no quieres plazo sugerido.'],
+        ['sel' => '[data-guia="levajustes-guardar"]', 'titulo' => 'Guardar ajustes', 'texto' => 'Aplica los cambios a partir de las próximas entradas; las que ya existen no cambian.'],
+        ['sel' => '', 'titulo' => 'Siguiente paso', 'texto' => 'Vuelve a «Lista de espera» en la barra de arriba para seguir apuntando entradas.'],
+    ],
+
+    'gt_recepcion' => [
+        ['sel' => '', 'titulo' => 'Recepción del vehículo', 'texto' => 'Aquí se da entrada a un vehículo y se abre su orden de trabajo, con el resguardo de depósito que firma el cliente. Rellena los cuatro pasos de arriba abajo y pulsa «Registrar ingreso».'],
+        ['sel' => '[data-guia="recepcion-lev"]', 'titulo' => 'Viene de la lista de espera', 'texto' => 'Si llegas desde «Enviar a Taller», este aviso resume la entrada y los datos ya vienen rellenos. «Cancelar recepción» la devuelve a la lista tal y como estaba.'],
+        ['sel' => '[data-guia="recepcion-cliente"]', 'titulo' => 'Paso 1 · Cliente y vehículo', 'texto' => 'Elige el cliente y, si ya tiene vehículos, el suyo en «Vehículo existente»; si no, deja «Crear nuevo» y rellena los datos. Solo se listan los vehículos del cliente elegido.'],
+        ['sel' => '[data-guia="recepcion-vehiculo"]', 'titulo' => 'Tipo, matrícula y apellido', 'texto' => 'El tipo de vehículo adapta la ficha y el checklist. La matrícula es obligatoria; si no tiene, marca «Sin matrícula» y escribe el bastidor. El apellido de seguridad es obligatorio: el cliente lo usa con su código para consultar cómo va la reparación.'],
+        ['sel' => '[data-gt-coincidencia]', 'titulo' => 'Aviso de coincidencia', 'texto' => 'Si los datos coinciden con un cliente o vehículo ya registrado, sale un aviso en el centro de la pantalla que se queda hasta que lo cierras. Léelo antes de seguir para no duplicar fichas.'],
+        ['sel' => '[data-guia="recepcion-planificacion"]', 'titulo' => 'Paso 2 · Responsable y compromiso', 'texto' => 'Asigna el mecánico responsable, la prioridad, la fecha de entrega prometida al cliente, las horas previstas y el número de llaves que deja.'],
+        ['sel' => '[data-guia="recepcion-checklist"]', 'titulo' => 'Paso 3 · Checklist de entrada', 'texto' => 'Anota el combustible o la carga, los testigos encendidos, los accesorios que deja y los daños visibles, y marca las confirmaciones de recepción. Protege al taller ante reclamaciones. Justo debajo, en «Fotos del vehículo», haz o elige fotos de cómo entra (matrícula, daños, cuadro con los km).'],
+        ['sel' => '[data-guia="recepcion-averia"]', 'titulo' => 'Paso 4 · Motivo de avería', 'texto' => 'Escribe lo que cuenta el cliente: el síntoma, cuándo pasa y cualquier detalle útil. Es obligatorio. Debajo puedes dejar notas internas.'],
+        ['sel' => '[data-guia="recepcion-presupuesto"]', 'titulo' => 'Presupuesto, sustitución y autorizaciones', 'texto' => 'Indica si el cliente pide presupuesto previo, autoriza reparar hasta un importe o renuncia por escrito, qué hacer con las piezas cambiadas y si necesita coche de sustitución. Las autorizaciones (desmontaje, defectos ocultos, conducir fuera del taller, piezas usadas) empiezan en NO: márcalas en SÍ solo si el cliente lo acepta expresamente.'],
+        ['sel' => '[data-guia="recepcion-firma"]', 'titulo' => 'Firma del cliente', 'texto' => 'Obligatoria: el cliente firma con el dedo (tableta o móvil), con un lápiz de firma o con el ratón; «Limpiar» borra para repetir. Si no hay tableta, marca «El cliente firma en papel»: al registrar imprimes el resguardo, lo firma con bolígrafo y subes su foto. Debajo, la firma del taller es opcional.'],
+        ['sel' => '[data-guia="recepcion-registrar"]', 'titulo' => 'Registrar ingreso', 'texto' => 'Comprueba los cuatro pasos y, si falta algo, lo marca en rojo en su paso. Si todo está bien, crea la orden de trabajo, guarda las fotos en sus documentos y, si viene de la lista de espera, da de alta al cliente.'],
+        ['sel' => '[data-guia="recepcion-resguardo"]', 'titulo' => 'Después de registrar: el resguardo', 'texto' => 'Con el ingreso registrado y firmado aparece el resguardo de entrada para el cliente: «Imprimir», «Ver / descargar PDF» o «Enviar con el PDF» a su correo; «Imprimir para firmar en papel» y «PDF para firmar» sacan la copia con los huecos de firma. Los datos del taller se añaden solos al documento. Debajo, la etiqueta QR para el vehículo y el botón para abrir la orden.'],
+    ],
+
+    'gt_activos' => [
+        ['sel' => '', 'titulo' => 'Órdenes activas', 'texto' => 'Listado de todas las órdenes que siguen en el taller (las no entregadas), con sus compromisos de entrega y lo que las está frenando.'],
+        ['sel' => '[data-guia="activos-accesos"]', 'titulo' => 'Accesos', 'texto' => '«Nueva recepción» da entrada a otro vehículo y «Ver tablero» abre el Flujo operativo para mover las órdenes de fase.'],
+        ['sel' => '[data-guia="activos-tarjetas"]', 'titulo' => 'Contadores', 'texto' => 'Con el flujo operativo, las tarjetas llevan el nombre de su fase, por ejemplo «En Autorización» o «En Facturación», y además «Con piezas pendientes», «Piezas retrasadas», «Compromiso vencido» y «Entregadas sin cobrar». Pulsa una tarjeta para ver solo esas órdenes.'],
+        ['sel' => '[data-guia="activos-filtros"]', 'titulo' => 'Filtros', 'texto' => 'Filtra por fase (o estado), responsable, solo retrasadas, solo con piezas pendientes o solo con piezas fuera de fecha. Con el buscador encuentras por matrícula, cliente, código o responsable.'],
+        ['sel' => '[data-guia="activos-lista"]', 'titulo' => 'El listado', 'texto' => 'Cada orden muestra cliente y vehículo, fase, actividad (diagnósticos, piezas y mano de obra), responsable, fecha de entrada, cobro y la fecha comprometida, en rojo si ya pasó.'],
+        ['sel' => '[data-guia="activos-lista"]', 'titulo' => 'Ver ficha y Editar', 'texto' => 'El ojo abre la orden de trabajo completa. El lápiz abre una edición rápida para cambiar motivo, tipo de orden, prioridad, responsable o fecha de entrega sin salir del listado.'],
+        ['sel' => '[data-guia="activos-editar"]', 'titulo' => 'Edición rápida', 'texto' => 'Cambia los datos y pulsa «Guardar cambios»; el listado se actualiza al momento. «Cancelar» cierra sin tocar nada.'],
+        ['sel' => '', 'titulo' => 'Siguiente paso', 'texto' => 'Para trabajar una orden, ábrela con el ojo. Para pasarla a la fase siguiente usa el Flujo operativo; cuando se entrega, sale de aquí y pasa al Historial.'],
+    ],
+
+    'gt_agenda' => [
+        ['sel' => '', 'titulo' => 'Agenda del taller', 'texto' => 'Calendario con las recepciones, las entregas prometidas y los cobros pendientes, para planificar la semana y no olvidar ningún compromiso.'],
+        ['sel' => '[data-guia="agenda-tarjetas"]', 'titulo' => 'Resumen', 'texto' => 'Recepciones de hoy, entregas de los próximos 7 días, entregas ya vencidas y cobros próximos.'],
+        ['sel' => '[data-guia="agenda-filtros"]', 'titulo' => 'Filtrar', 'texto' => 'Elige un responsable para ver solo su trabajo o un tipo de evento (recepciones, entregas o cobros) y pulsa «Filtrar». «Reset» vuelve a mostrarlo todo.'],
+        ['sel' => '[data-guia="agenda-leyenda"]', 'titulo' => 'Colores', 'texto' => 'Cada color es un tipo de evento: recepción, entrega, cobro y entrega vencida, que sale en rojo para verla de un vistazo.'],
+        ['sel' => '[data-guia="agenda-calendario"]', 'titulo' => 'Calendario', 'texto' => 'Arriba cambias entre Mes, Semana y Lista; las flechas avanzan o retroceden y «Hoy» vuelve al día actual. Pulsa un evento para ver su resumen.'],
+        ['sel' => '[data-guia="agenda-abrir-orden"]', 'titulo' => 'Detalle del evento', 'texto' => 'Al pulsar un evento se abre una ficha rápida con orden, cliente, vehículo, fase, responsable y motivo. «Abrir orden» lleva a la orden de trabajo.'],
+        ['sel' => '[data-guia="agenda-accesos"]', 'titulo' => 'Siguiente paso', 'texto' => '«Nueva recepción» da entrada a un vehículo que llega y «Volver al panel» regresa al resumen del día.'],
+    ],
+
+    'gt_historial' => [
+        ['sel' => '', 'titulo' => 'Historial', 'texto' => 'Órdenes ya entregadas al cliente: para consultar trabajos pasados, comprobar cobros y localizar una factura.'],
+        ['sel' => '[data-guia="historial-accesos"]', 'titulo' => 'Accesos', 'texto' => '«Nueva recepción» da entrada a un vehículo, «Órdenes activas» vuelve a lo que sigue en el taller y «Analítica y exportación» abre las cifras del periodo.'],
+        ['sel' => '[data-guia="historial-filtro-cobro"]', 'titulo' => 'Filtro de cobro', 'texto' => 'Elige «Entregadas sin cobrar completo» para ver solo lo que falta por cobrar. También puedes ordenar por «Cobro pendiente primero».'],
+        ['sel' => '[data-guia="historial-filtro-activo"]', 'titulo' => 'Filtro activo', 'texto' => 'Este aviso indica que solo ves las entregadas sin cobro completo. Quita el filtro para ver todas.'],
+        ['sel' => '', 'titulo' => 'Buscar', 'texto' => 'Busca por matrícula, cliente, número de orden (OT-…), código de seguimiento o número de factura.'],
+        ['sel' => '', 'titulo' => 'El listado', 'texto' => 'Cada fila muestra el número de orden, el cliente, el vehículo, la fecha de entrega, la factura (o «Sin factura») y el cobro con el importe cobrado.'],
+        ['sel' => '', 'titulo' => 'Ver orden y Eliminar', 'texto' => 'El ojo abre la orden con todo su detalle. La papelera elimina la orden entregada para siempre y pide confirmación: no se puede deshacer.'],
+        ['sel' => '', 'titulo' => 'Siguiente paso', 'texto' => 'Para reclamar un cobro abre la orden. Para ver totales, márgenes o exportar a Excel, ve a «Analítica y exportación».'],
+    ],
+
+    'gt_analitica' => [
+        ['sel' => '', 'titulo' => 'Analítica del taller', 'texto' => 'Cifras de las órdenes entregadas en un periodo: facturación, ticket medio, margen, presupuestos aprobados, entregas en plazo y averías más repetidas.'],
+        ['sel' => '[data-guia="analitica-filtros"]', 'titulo' => 'Periodo y tipo', 'texto' => 'Elige las fechas desde y hasta (por defecto, los últimos 12 meses) y, si quieres, un tipo de vehículo. Pulsa «Calcular» para actualizar.'],
+        ['sel' => '[data-guia="analitica-kpis"]', 'titulo' => 'Indicadores', 'texto' => 'Órdenes entregadas, facturación sin IVA, ticket medio, margen (si tienes permiso para ver costes), porcentaje de presupuestos aprobados y de entregas en plazo, días medios en taller y pendiente de cobro.'],
+        ['sel' => '[data-guia="analitica-desglose"]', 'titulo' => 'Por tipo y por modelo', 'texto' => 'Órdenes, facturación, ticket medio y margen por tipo de vehículo y por las 15 marcas y modelos que más facturan.'],
+        ['sel' => '[data-guia="analitica-averias"]', 'titulo' => 'Ranking de averías', 'texto' => 'Las zonas del vehículo con más incidencias registradas en el diagnóstico durante el periodo.'],
+        ['sel' => '[data-guia="analitica-csv"]', 'titulo' => 'Exportar órdenes (CSV)', 'texto' => 'Descarga las órdenes del periodo en un archivo que se abre con Excel, con importes, cobro, días en taller y entrega en plazo.'],
+        ['sel' => '[data-guia="analitica-imprimir"]', 'titulo' => 'Imprimir / PDF', 'texto' => 'Imprime esta pantalla o guárdala como PDF desde la ventana de impresión.'],
+        ['sel' => '[data-guia="analitica-historial"]', 'titulo' => 'Siguiente paso', 'texto' => '«Historial» lleva a la lista de órdenes entregadas para revisar una en concreto o lo que queda por cobrar.'],
+    ],
+];

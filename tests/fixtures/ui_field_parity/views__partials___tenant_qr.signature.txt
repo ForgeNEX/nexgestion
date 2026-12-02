@@ -1,0 +1,8 @@
+<label for=<?php echo s($tenantQrId); ?>-url
+<input id=<?php echo s($tenantQrId); ?>-url readonly= type=text value=<?php echo s($tenantQrUrl); ?>
+<button id=<?php echo s($tenantQrCopyId); ?> type=button
+<button data-tenant-qr-open=<?php echo s($tenantQrDialogId); ?> type=button
+<button aria-label=Cerrar data-tenant-qr-close=<?php echo s($tenantQrDialogId); ?> type=button
+<label for=<?php echo s($tenantQrId); ?>-url
+<input id=<?php echo s($tenantQrId); ?>-url readonly= type=text value=<?php echo s($tenantQrUrl); ?>
+<button id=<?php echo s($tenantQrCopyId); ?> type=button

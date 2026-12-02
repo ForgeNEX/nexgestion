@@ -1,0 +1,223 @@
+{
+    "slug": "servicios_recurrentes",
+    "name": "Servicios Recurrentes",
+    "description": "Gestión de dominios, hosting y servicios recurrentes asociados a clientes.",
+    "version": "0.4.0",
+    "icon": "refresh",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 5900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "servicios_panel",
+            "title": "Servicios",
+            "file": "panel.php",
+            "menu": true,
+            "order": 230,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "servicios_admin",
+            "title": "Servicios · Admin",
+            "file": "admin.php",
+            "menu": false,
+            "order": 231,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "create_service",
+            "view": "servicios_panel",
+            "file": "create_service.php",
+            "permission": "servicios_panel.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "renew_service",
+            "view": "servicios_panel",
+            "file": "renew_service.php",
+            "permission": "servicios_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_service",
+            "view": "servicios_panel",
+            "file": "update_service.php",
+            "permission": "servicios_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "toggle_service_status",
+            "view": "servicios_panel",
+            "file": "toggle_service_status.php",
+            "permission": "servicios_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_settings",
+            "view": "servicios_admin",
+            "file": "save_settings.php",
+            "permission": "servicios_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_category",
+            "view": "servicios_admin",
+            "file": "save_category.php",
+            "permission": "servicios_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_category",
+            "view": "servicios_admin",
+            "file": "delete_category.php",
+            "permission": "servicios_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "servicios_config",
+            "point": "admin.settings.modules",
+            "title": "Servicios Recurrentes",
+            "file": "config_button.php",
+            "order": 230,
+            "permission": "servicios_admin.ver"
+        },
+        {
+            "id": "servicios_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "servicios_dashboard",
+            "title": "Servicios · Renovaciones",
+            "file": "dashboard_widget.php",
+            "size": "wide",
+            "order": 90,
+            "permission": "servicios_panel.ver"
+        },
+        {
+            "id": "servicios_cliente_panel",
+            "point": "client.profile.panels",
+            "tab_id": "servicios_recurrentes",
+            "title": "Servicios",
+            "file": "client_panel.php",
+            "order": 250,
+            "permission": "servicios_panel.ver"
+        }
+    ],
+    "integration_points": [
+        {
+            "capability": "crm.automation.actions",
+            "register_hooks": [
+                {
+                    "id": "srv_lifecycle_collect",
+                    "anchor": "module.lifecycle.collect",
+                    "file": "lifecycle_collect.php",
+                    "priority": 30
+                },
+                {
+                    "id": "srv_created_automation",
+                    "anchor": "servicios_recurrentes.service.created",
+                    "file": "service_created_automation.php",
+                    "priority": 20
+                },
+                {
+                    "id": "srv_renewed_automation",
+                    "anchor": "servicios_recurrentes.service.renewed",
+                    "file": "service_renewed_automation.php",
+                    "priority": 20
+                }
+            ]
+        }
+    ],
+    "agent_api": {
+        "version": 1,
+        "entities": [
+            "recurrent_service",
+            "recurrent_service_category"
+        ],
+        "events": [
+            "servicios_recurrentes.service.created",
+            "servicios_recurrentes.service.renewed",
+            "servicios_recurrentes.service.status_changed"
+        ],
+        "read_models": [
+            {
+                "id": "recurrent_service",
+                "title": "Servicio recurrente",
+                "primary_key": "id",
+                "supports_list": true,
+                "supports_detail": true
+            }
+        ],
+        "read_endpoints": [
+            {
+                "id": "list_recurrent_services",
+                "method": "GET",
+                "path": "/api/v1/agent/modules/servicios_recurrentes/records?model=recurrent_service",
+                "title": "Listar servicios recurrentes",
+                "filters": [
+                    "q",
+                    "status",
+                    "client_id",
+                    "category_id",
+                    "limit"
+                ]
+            },
+            {
+                "id": "read_recurrent_service",
+                "method": "GET",
+                "path": "/api/v1/agent/modules/servicios_recurrentes/records/{id}?model=recurrent_service",
+                "title": "Leer servicio recurrente"
+            }
+        ],
+        "search_fields": [
+            "service_name",
+            "client_name",
+            "category_name"
+        ],
+        "entity_labels": {
+            "recurrent_service": "Servicio recurrente",
+            "recurrent_service_category": "Categoria de servicio recurrente"
+        },
+        "ui": {
+            "entrypoint_view": "servicios_panel",
+            "admin_view": "servicios_admin"
+        }
+    },
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "contracts",
+        "gastos",
+        "energia"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

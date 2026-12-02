@@ -1,0 +1,104 @@
+{
+    "slug": "erp_logistica_compras",
+    "name": "ERP Logistica · Compras",
+    "description": "Compras ERP: proveedores, pedidos a proveedor y recepciones parciales vinculadas a stock.",
+    "version": "0.1.0",
+    "icon": "cart",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "depends_on": [
+        "erp_logistica_almacenes"
+    ],
+    "suggests": [
+        "erp_logistica_catalogo",
+        "erp_logistica_almacenes",
+        "erp_logistica_ventas",
+        "erp_logistica_recepcion"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "erp.logistica.compras.core"
+    ],
+    "consumes": [
+        "erp.logistica.catalogo.core",
+        "erp.logistica.almacen.core"
+    ],
+    "views": [
+        {
+            "id": "erp_log_compras_pedidos",
+            "title": "Compras",
+            "file": "pedidos.php",
+            "menu": true,
+            "order": 238,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_compras_proveedores",
+            "title": "Proveedores",
+            "file": "proveedores.php",
+            "menu": true,
+            "order": 239,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_compras_facturas_proveedor",
+            "title": "Facturas proveedor",
+            "file": "facturas_proveedor.php",
+            "menu": true,
+            "order": 240,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "erp_logistica_compras_save_supplier",
+            "view": "erp_log_compras_proveedores",
+            "file": "save_supplier.php",
+            "permission": "erp_log_compras_proveedores.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_compras_save_purchase_order",
+            "view": "erp_log_compras_pedidos",
+            "file": "save_purchase_order.php",
+            "permission": "erp_log_compras_pedidos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_compras_update_purchase_order_status",
+            "view": "erp_log_compras_pedidos",
+            "file": "update_purchase_order_status.php",
+            "permission": "erp_log_compras_pedidos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_compras_register_supplier_invoice",
+            "view": "erp_log_compras_facturas_proveedor",
+            "file": "register_supplier_invoice.php",
+            "permission": "erp_log_compras_facturas_proveedor.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [],
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql"
+}

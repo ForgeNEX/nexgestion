@@ -1,0 +1,17 @@
+<input name=view type=hidden value=configuracion_temas
+<input name=section type=hidden value=<?php echo s($requested_section); ?>
+<input name=page type=hidden value=1
+<label
+<input name=q placeholder=Ej: midnight type=text value=<?php echo s($requested_q); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Por página data-core-select-search=false name=per_page options=[6*,12*,24*,48*]
+<button type=submit
+<input name=slug type=hidden value=<?php echo s($stSlug); ?>
+<input name=version type=hidden value=<?php echo s($stVersion); ?>
+<button type=submit
+<button data-theme-font-body=<?php echo s($fontBody); ?> data-theme-font-display=<?php echo s($fontDisplay); ?> data-theme-font-label=<?php echo s($fontLabel); ?> data-theme-fonts-href=<?php echo s($themeFontHref); ?> data-theme-neutral=<?php echo s($neutral); ?> data-theme-primary=<?php echo s($primary); ?> data-theme-radius-lg=<?php echo s($radiusLg); ?> data-theme-radius-md=<?php echo s($radiusMd); ?> data-theme-radius-sm=<?php echo s($radiusSm); ?> data-theme-secondary=<?php echo s($secondary); ?> data-theme-slug=<?php echo s($slug); ?> data-theme-surface=<?php echo s($surface); ?> data-theme-tertiary=<?php echo s($tertiary); ?> type=button
+<button data-theme-font-body=<?php echo s($fontBody); ?> data-theme-font-display=<?php echo s($fontDisplay); ?> data-theme-font-label=<?php echo s($fontLabel); ?> data-theme-fonts-href=<?php echo s($themeFontHref); ?> data-theme-neutral=<?php echo s($neutral); ?> data-theme-preview=1 data-theme-primary=<?php echo s($primary); ?> data-theme-radius-lg=<?php echo s($radiusLg); ?> data-theme-radius-md=<?php echo s($radiusMd); ?> data-theme-radius-sm=<?php echo s($radiusSm); ?> data-theme-secondary=<?php echo s($secondary); ?> data-theme-slug=<?php echo s($slug); ?> data-theme-surface=<?php echo s($surface); ?> data-theme-tertiary=<?php echo s($tertiary); ?> type=button
+<input name=slug type=hidden value=<?php echo s($slug); ?>
+<button type=submit
+<button disabled= hx-get=<?php echo s($build_themes_query(['page' => $requested_page - 1])); ?> hx-swap=innerHTML hx-target=<?php echo s($temas_hx_target); ?> type=button
+<button disabled= hx-get=<?php echo s($build_themes_query(['page' => $requested_page + 1])); ?> hx-swap=innerHTML hx-target=<?php echo s($temas_hx_target); ?> type=button

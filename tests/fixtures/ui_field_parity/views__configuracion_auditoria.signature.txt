@@ -1,0 +1,42 @@
+<input name=view type=hidden value=configuracion_auditoria
+<input name=audit_scope type=hidden value=<?php echo s($auditScope); ?>
+<input name=audit_page type=hidden value=1
+<label
+<select data-core-select= data-core-select-placeholder=Actor data-core-select-search=false name=audit_actor options=[*,staff*,client*,system*,external*,api*]
+<label
+<input name=audit_event placeholder=Buscar por nombre del evento type=text value=<?php echo s($filterEvent); ?>
+<label
+<input name=audit_event_type placeholder=Acceso, cambios, avisos… type=text value=<?php echo s($filterEventType); ?>
+<label
+<input name=audit_resource_type placeholder=Usuarios, clientes, tareas… type=text value=<?php echo s($filterResourceType); ?>
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Desde data-core-datepicker-value-format=Y-m-d name=audit_date_from type=text value=<?php echo s($filterDateFrom); ?>
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Hasta data-core-datepicker-value-format=Y-m-d name=audit_date_to type=text value=<?php echo s($filterDateTo); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Límite data-core-select-search=false name=audit_limit options=[<?php echo $limitOption; ?>*]
+<button type=submit
+<input name=_action type=hidden value=purge_audit_range
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Desde data-core-datepicker-value-format=Y-m-d name=purge_date_from type=text
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Hasta data-core-datepicker-value-format=Y-m-d name=purge_date_to type=text
+<button hx-confirm=¿Eliminar eventos de auditoría en ese rango? type=submit
+<input name=_action type=hidden value=purge_audit_keep_latest
+<label
+<input min=0 name=keep_latest step=1 type=number value=5000
+<button hx-confirm=Se conservarán sólo los eventos más recientes que indicas y el resto se borrará. ¿Seguir? type=submit
+<select data-core-select= data-core-select-placeholder=Orden data-core-select-search=false id=audit-grid-sort options=[created_desc*,actor_asc*,event_asc*]
+<button id=audit-grid-columns type=button
+<label
+<input data-col-toggle=fecha type=checkbox
+<label
+<input data-col-toggle=actor type=checkbox
+<label
+<input data-col-toggle=evento type=checkbox
+<label
+<input data-col-toggle=recurso type=checkbox
+<label
+<input data-col-toggle=ip type=checkbox
+<label
+<input data-col-toggle=meta type=checkbox

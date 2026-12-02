@@ -1,0 +1,103 @@
+{
+  "guides": {
+    "dashboard": {
+      "file": "dashboard.json",
+      "title": "Guía de inicio",
+      "mount": "[data-context-guide-slot]",
+      "onboarding": true
+    },
+    "clientes": {
+      "file": "clientes.json",
+      "title": "Guía de clientes",
+      "mount": "[data-context-guide-slot], [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]",
+      "onboarding": true
+    },
+    "prospectos": {
+      "file": "prospectos.json",
+      "title": "Guía de prospectos",
+      "mount": "[data-context-guide-slot], [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]",
+      "onboarding": true
+    },
+    "tareas": {
+      "file": "tareas.json",
+      "title": "Guía de tareas",
+      "mount": "[data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]",
+      "onboarding": true
+    },
+    "configuracion_grupos": {
+      "file": "configuracion_grupos.json",
+      "title": "Guía de grupos y permisos",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "configuracion_api": {
+      "file": "configuracion_api.json",
+      "title": "Guía de API y Webhooks",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "configuracion_agentes": {
+      "file": "configuracion_agentes.json",
+      "title": "Guía de agentes IA",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "configuracion_modulos": {
+      "file": "configuracion_modulos.json",
+      "title": "Guía de módulos",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "configuracion_triggers": {
+      "file": "configuracion_triggers.json",
+      "title": "Guía de automatizaciones",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-context-guide-slot]"
+    },
+    "configuracion_pagos": {
+      "file": "configuracion_pagos.json",
+      "title": "Guía de pagos",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-context-guide-slot]"
+    },
+    "configuracion_facturacion": {
+      "file": "configuracion_facturacion.json",
+      "title": "Guía de facturación y VERI*FACTU",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-context-guide-slot]"
+    },
+    "facturacion": {
+      "file": "facturacion.json",
+      "title": "Guía de facturación y archivo fiscal",
+      "mount": "[data-ds-module=\"dashboard\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "configuracion_seguridad": {
+      "file": "configuracion_seguridad.json",
+      "title": "Guía de seguridad del tenant",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "configuracion_correo": {
+      "file": "configuracion_correo.json",
+      "title": "Guía del correo operativo",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "configuracion_portal_clientes": {
+      "file": "configuracion_portal_clientes.json",
+      "title": "Guía del portal de clientes",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "configuracion_auditoria": {
+      "file": "configuracion_auditoria.json",
+      "title": "Guía de auditoría",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "solicitudes_datos": {
+      "file": "solicitudes_datos.json",
+      "title": "Guía de solicitudes RGPD",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-context-guide-slot]"
+    },
+    "configuracion_temas": {
+      "file": "configuracion_temas.json",
+      "title": "Guía de Theme Studio",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    },
+    "configuracion_sidebar": {
+      "file": "configuracion_sidebar.json",
+      "title": "Guía de la barra lateral",
+      "mount": "#config-seccion [data-ds-component=\"module-hero\"] [data-ds-component=\"hero-actions\"]"
+    }
+  }
+}

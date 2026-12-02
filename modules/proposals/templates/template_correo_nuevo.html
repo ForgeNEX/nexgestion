@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: 'Inter', Helvetica, Arial, sans-serif;">
+
+    <div style="max-width: 650px; margin: 40px auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;">
+
+        <!-- Header: Fondo oscuro de ForgeNex -->
+        <div style="background-color: #0b1120; padding: 35px 20px; text-align: center; border-bottom: 4px solid #3b82f6;">
+            <img src="templates/assets/logo.png" alt="ForgeNex" style="height: 45px; width: auto; display: block; margin: 0 auto;">
+        </div>
+
+        <!-- Cuerpo del Correo -->
+        <div style="padding: 50px 40px; color: #334155; line-height: 1.8; font-size: 16px;">
+            
+            <!-- Saludo usando variable del cliente -->
+            <div style="margin-bottom: 25px; font-weight: 600; color: #0f172a; font-size: 18px;">
+                Hola, {PROPOSAL_TO_INFO}
+            </div>
+
+            <!-- Contenido Principal usando variable de descripción -->
+            <div style="margin-bottom: 30px;">
+                {PROPOSAL_DESCRIPTION}
+            </div>
+
+            <!-- Despedida y Firma -->
+            <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #f1f5f9;">
+                <p style="margin: 0; color: #64748b; font-size: 14px;">Atentamente,</p>
+                <div style="margin-top: 10px;">
+                    <span style="display: block; font-weight: 700; color: #0f172a; font-size: 16px;">El equipo de ForgeNex</span>
+                    <span style="display: block; color: #3b82f6; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Soluciones de Automatización</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer: Redes y Datos de Empresa -->
+        <div style="background-color: #f8fafc; padding: 25px; text-align: center; border-top: 1px solid #e2e8f0;">
+            <div style="margin-bottom: 15px;">
+                <a href="https://www.linkedin.com/company/forgenex/" style="color: #64748b; margin: 0 10px; text-decoration: none; font-size: 18px;"><i class="fab fa-linkedin"></i></a>
+                <a href="{COMPANY_WEBSITE}" style="color: #64748b; margin: 0 10px; text-decoration: none; font-size: 18px;"><i class="fas fa-globe"></i></a>
+            </div>
+            <div style="color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">
+                {COMPANY_INFO} | {COMPANY_WEBSITE} <br> 
+                <span style="color: #cbd5e1; margin-top: 5px; display: inline-block;">&copy; 2024 ForgeNex. Todos los derechos reservados.</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Espaciado inferior -->
+    <div style="height: 40px;"></div>
+
+</body>
+</html>

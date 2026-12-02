@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-[#f8fafc]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXGestión CRM - Doble Menú Interactivo</title>
+  
+  <!-- Fuente Google Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            nex: {
+              navy: '#081024',       /* Color del CRM actual (sidebar oscuro) */
+              navydark: '#050a17',
+              navylight: '#0d1938',
+              blue: '#2563eb',       /* Azul primario NEXGestión */
+              bluehover: '#1d4ed8',
+              subtle: '#eff6ff',
+              surface: '#ffffff',
+              border: '#e2e8f0',
+              text: '#0f172a',
+              muted: '#64748b'
+            }
+          },
+          boxShadow: {
+            'card': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
+            'card-hover': '0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Transición suave para el colapso del menú secundario */
+    #secondary-sidebar {
+      transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), 
+                  opacity 0.2s ease, 
+                  transform 0.28s ease;
+      will-change: width, opacity;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="h-full text-slate-800 antialiased flex overflow-hidden select-none bg-[#f8fafc]">
+
+  <!-- ================================================================= -->
+  <!-- 1. BARRA 1: RAIL PRIMARIO (COLORES OSCUROS DE NEXGESTIÓN)         -->
+  <!-- ================================================================= -->
+  <aside class="w-14 shrink-0 bg-[#081024] flex flex-col items-center justify-between py-3 border-r border-[#132042] z-40 relative">
+    <!-- Bloque Superior de Iconos -->
+    <div class="flex flex-col items-center gap-4 w-full">
+      
+      <!-- Logo / Aplicación Principal -->
+      <button onclick="toggleSecondaryMenu()" title="Expandir/Contraer menú secundario" 
+              class="w-10 h-10 rounded-xl bg-nex-blue text-white flex items-center justify-center hover:bg-blue-600 transition shadow-md shadow-blue-900/40">
+        <!-- Icono NEX Hexágono -->
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </button>
+
+      <!-- Divisor sutil -->
+      <div class="w-6 h-px bg-slate-800"></div>
+
+      <!-- Iconos del Rail (Estilo NEXGestión actual) -->
+      <nav class="flex flex-col items-center gap-1.5 w-full px-1.5">
+        <!-- Inicio / Dashboard -->
+        <button onclick="switchView('dashboard')" title="Dashboard" 
+                class="view-tab-dashboard w-10 h-10 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111e3f] transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+        </button>
+
+        <!-- Notas / Módulos (Activo por defecto con fondo azul) -->
+        <button onclick="switchView('notas')" title="Notas (CRM)" 
+                class="view-tab-notas w-10 h-10 rounded-lg flex items-center justify-center text-white bg-nex-blue/90 shadow-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </button>
+
+        <!-- Rayo / Acciones rápidas -->
+        <button title="Acciones Rápidas" class="w-10 h-10 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111e3f] transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </button>
+
+        <!-- Gráficos / Métricas -->
+        <button title="Analítica" class="w-10 h-10 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111e3f] transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </button>
+
+        <!-- Espacios / Apps -->
+        <button title="Espacios" class="w-10 h-10 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111e3f] transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+        </button>
+
+        <!-- Ayuda -->
+        <button title="Soporte y Documentación" class="w-10 h-10 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#111e3f] transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bloque Inferior: Toggle rápido de menú + Avatar Alien verde del CRM actual -->
+    <div class="flex flex-col items-center gap-3 w-full">
+      <!-- Botón flotante para expandir si está contraído -->
+      <button id="rail-expand-btn" onclick="toggleSecondaryMenu()" title="Expandir menú secundario" 
+              class="hidden w-9 h-9 rounded-lg bg-[#111f3f] text-slate-300 hover:text-white hover:bg-nex-blue flex items-center justify-center transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+      <!-- Botón de menú hamburguesa -->
+      <button onclick="toggleSecondaryMenu()" title="Menú" class="text-slate-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Avatar Alien Verde icónico de NEXGestión -->
+      <div class="w-8 h-8 rounded-full bg-[#4ade80] flex items-center justify-center text-black font-bold text-xs border-2 border-[#166534] shadow cursor-pointer hover:scale-105 transition" title="Usuario NEXGestión">
+        <svg class="w-5 h-5 text-black" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="8.5" cy="9.5" r="1.5"/>
+          <circle cx="15.5" cy="9.5" r="1.5"/>
+          <path d="M7 14.5c1.5 2 8.5 2 10 0" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================================================================= -->
+  <!-- 2. BARRA 2: SUBMENÚ SECUNDARIO (COLAPSABLE / EXPANDIBLE)          -->
+  <!-- ================================================================= -->
+  <aside id="secondary-sidebar" class="w-56 shrink-0 bg-white border-r border-slate-200 flex flex-col h-full overflow-hidden z-30">
+    <div class="w-56 h-full flex flex-col">
+      
+      <!-- Cabecera del submenú con título CRM y botón de colapso [<] -->
+      <div class="h-14 px-4 flex items-center justify-between border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-slate-900 text-lg tracking-tight">CRM</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-50 text-nex-blue">PRO</span>
+        </div>
+
+        <!-- BOTÓN CLAVE: CLICK PARA CONTRAER/EXPANDIR -->
+        <button id="collapse-btn" onclick="toggleSecondaryMenu()" 
+                title="Contraer menú lateral"
+                class="w-7 h-7 rounded-md border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center transition">
+          <!-- Icono panel colapsar [<|] exacto a la imagen -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Selector de Pestañas: Míos / Equipo -->
+      <div class="p-3">
+        <div class="bg-slate-100 p-0.5 rounded-lg flex text-xs font-medium">
+          <button id="tab-mios" onclick="setActiveFilter('mios')" class="flex-1 py-1.5 text-center bg-white text-slate-900 rounded-md shadow-xs transition">Míos</button>
+          <button id="tab-equipo" onclick="setActiveFilter('equipo')" class="flex-1 py-1.5 text-center text-slate-500 hover:text-slate-900 transition">Equipo</button>
+        </div>
+      </div>
+
+      <!-- Listado de Navegación con Scroll -->
+      <div class="flex-1 overflow-y-auto px-3 pb-4 space-y-5 scrollbar-thin text-sm">
+        
+        <!-- SECCIÓN: ESPACIOS -->
+        <div>
+          <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-1.5">Espacios</div>
+          <ul class="space-y-0.5">
+            <li>
+              <a href="#" onclick="switchView('dashboard')" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition font-normal">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+                <span>Inicio</span>
+              </a>
+            </li>
+            <li>
+              <!-- Ítem ACTIVO (Notas) con los colores de NEXGestión -->
+              <a href="#" onclick="switchView('notas')" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-900 font-semibold border-l-2 border-nex-blue transition">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-nex-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                  <span>Notas</span>
+                </div>
+                <span class="text-xs text-slate-500 font-normal">128</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                  </svg>
+                  <span>Tareas</span>
+                </div>
+                <span class="text-xs text-slate-500">24</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span>Calendario</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN: COMERCIAL -->
+        <div>
+          <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-1.5">Comercial</div>
+          <ul class="space-y-0.5">
+            <li>
+              <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                <span>Clientes</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                  </svg>
+                  <span>Prospectos</span>
+                </div>
+                <span class="text-xs text-slate-500">9</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <span>Presupuestos</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN: FINANZAS -->
+        <div>
+          <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-1.5">Finanzas</div>
+          <ul class="space-y-0.5">
+            <li>
+              <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>Facturación</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+                <span>Gastos</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- SECCIÓN: SOPORTE -->
+        <div>
+          <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-1.5">Soporte</div>
+          <ul class="space-y-0.5">
+            <li>
+              <a href="#" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+                  </svg>
+                  <span>Tickets</span>
+                </div>
+                <span class="text-xs text-slate-500">3</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                <span>Conocimiento</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ================================================================= -->
+  <!-- 3. ÁREA DE CONTENIDO PRINCIPAL + HEADER SUPERIOR                   -->
+  <!-- ================================================================= -->
+  <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#f8fafc]">
+    
+    <!-- TOPBAR SUPERIOR (Fusión de branding NEXGestión + Breadcrumb Imagen 1) -->
+    <header class="h-14 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0">
+      
+      <!-- Izquierda: Controles de navegación y Breadcrumb -->
+      <div class="flex items-center gap-4">
+        
+        <!-- Si el submenú está colapsado, mostramos el botón de desplegar aquí también -->
+        <button onclick="toggleSecondaryMenu()" title="Alternar menú lateral" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h8m-8 6h16"/>
+          </svg>
+        </button>
+
+        <!-- Flechas de navegación del browser del CRM -->
+        <div class="flex items-center gap-1 text-slate-400">
+          <button class="p-1 rounded hover:bg-slate-100 hover:text-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button class="p-1 rounded hover:bg-slate-100 hover:text-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Breadcrumb -->
+        <div class="flex items-center gap-2 text-sm">
+          <span class="text-slate-500 font-medium">Espacios</span>
+          <span class="text-slate-400">/</span>
+          <div class="flex items-center gap-1.5 text-slate-800 font-semibold">
+            <svg class="w-4 h-4 text-nex-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span id="current-view-title">Notas</span>
+          </div>
+        </div>
+
+        <!-- Switcher interactivo para comparar vistas con el doble menú -->
+        <div class="ml-4 hidden lg:flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/70 text-xs">
+          <button onclick="switchView('notas')" id="btn-view-notas" class="px-3 py-1 rounded-md font-medium bg-white text-slate-900 shadow-xs">Vista Notas (Img 1)</button>
+          <button onclick="switchView('dashboard')" id="btn-view-dashboard" class="px-3 py-1 rounded-md font-medium text-slate-500 hover:text-slate-900">Vista Dashboard (Img 2)</button>
+        </div>
+      </div>
+
+      <!-- Derecha: Buscador, Notificaciones y Perfil (Estilo NEXGestión) -->
+      <div class="flex items-center gap-3">
+        <!-- Buscador CTRL+K / ⌘K -->
+        <div class="relative w-64 hidden md:block">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+          <input type="text" placeholder="Buscar en el CRM..." 
+                 class="w-full pl-9 pr-12 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-1 focus:ring-nex-blue focus:bg-white transition">
+          <div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
+            <kbd class="px-1.5 py-0.5 text-[10px] font-medium text-slate-500 bg-white border border-slate-200 rounded shadow-2xs">⌘K</kbd>
+          </div>
+        </div>
+
+        <!-- Campana Notificaciones -->
+        <button class="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white"></span>
+        </button>
+
+        <!-- Perfil Usuario SV -->
+        <div class="flex items-center gap-2 pl-2 border-l border-slate-200 cursor-pointer">
+          <div class="w-8 h-8 rounded-full bg-[#081024] text-white flex items-center justify-center font-semibold text-xs shadow-xs">
+            SV
+          </div>
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- =============================================================== -->
+    <!-- 4. CONTENIDO: VISTA NOTAS (IMAGEN 1 REPLICADA EXACTA 1:1)       -->
+    <!-- =============================================================== -->
+    <main id="view-notas" class="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 scrollbar-thin">
+      
+      <!-- Cabecera de Página: Título, Descripción y Botones de Acción -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Notas</h1>
+          <p class="text-sm text-slate-500 mt-0.5">Repositorio operativo para seguimiento y contexto del CRM.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Botón Exportar -->
+          <button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 shadow-2xs transition">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            Exportar
+          </button>
+
+          <!-- Botón + Nueva nota (Color NEXGestión Navy) -->
+          <button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#081024] hover:bg-nex-navylight text-white text-xs font-semibold shadow-xs hover:shadow transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            Nueva nota
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Widgets: Widgets 4 de 4 | + Añadir widget -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-700">Widgets <span class="text-slate-400 font-normal">4 de 4</span></span>
+          <button class="text-slate-500 hover:text-nex-blue flex items-center gap-1 font-medium transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+            Añadir widget
+          </button>
+        </div>
+
+        <!-- Grid de 4 Cards de Métricas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          
+          <!-- Card 1: Notas Activas -->
+          <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-card hover:shadow-card-hover transition">
+            <div class="text-xs text-slate-500 font-medium">Notas activas</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-3xl font-bold text-slate-900 tracking-tight">128</span>
+              <!-- Sparkline Verde SVG -->
+              <svg class="w-20 h-8 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 100 40">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 30 Q 25 22, 40 28 T 75 14 T 95 8"/>
+              </svg>
+            </div>
+            <div class="text-[11px] mt-2 flex items-center gap-1 text-slate-500">
+              <span class="text-emerald-600 font-semibold flex items-center">+12,4%</span>
+              <span>vs. mes anterior</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Sin Categoría -->
+          <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-card hover:shadow-card-hover transition">
+            <div class="text-xs text-slate-500 font-medium">Sin categoría</div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-3xl font-bold text-slate-900 tracking-tight">17</span>
+              <!-- Sparkline Rojo SVG -->
+              <svg class="w-20 h-8 text-red-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 100 40">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10 Q 30 14, 50 25 T 75 22 T 95 34"/>
+              </svg>
+            </div>
+            <div class="text-[11px] mt-2 flex items-center gap-1 text-slate-500">
+              <span class="text-red-500 font-semibold">-3,1%</span>
+              <span>vs. mes anterior</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Notas por Categoría (Barras Horizontales) -->
+          <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-card hover:shadow-card-hover transition">
+            <div class="text-xs text-slate-500 font-medium mb-2.5">Notas por categoría</div>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 w-24 truncate">Comercial</span>
+                <div class="flex-1 mx-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-nex-blue rounded-full" style="width: 68%;"></div>
+                </div>
+                <span class="text-slate-500 font-medium w-5 text-right">42</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 w-24 truncate">Nuevo</span>
+                <div class="flex-1 mx-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-sky-400 rounded-full" style="width: 50%;"></div>
+                </div>
+                <span class="text-slate-500 font-medium w-5 text-right">31</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 w-24 truncate">Soporte</span>
+                <div class="flex-1 mx-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-400 rounded-full" style="width: 30%;"></div>
+                </div>
+                <span class="text-slate-500 font-medium w-5 text-right">18</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 w-24 truncate">Sin categoría</span>
+                <div class="flex-1 mx-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-slate-300 rounded-full" style="width: 28%;"></div>
+                </div>
+                <span class="text-slate-500 font-medium w-5 text-right">17</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Publicaciones Programadas -->
+          <div class="bg-white rounded-xl border border-slate-200/80 p-4 shadow-card hover:shadow-card-hover transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-500 font-medium truncate">Publicaciones progr...</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-medium">mód</span>
+            </div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-3xl font-bold text-slate-900 tracking-tight">6</span>
+              <svg class="w-20 h-8 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 100 40">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 28 Q 30 25, 55 18 T 80 14 T 95 6"/>
+              </svg>
+            </div>
+            <div class="text-[11px] mt-2 flex items-center gap-1 text-slate-500">
+              <span class="text-emerald-600 font-semibold">+2</span>
+              <span>vs. mes anterior</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Barra de Filtros y Búsqueda de Notas -->
+      <div class="bg-white rounded-xl border border-slate-200/80 p-2.5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+        <!-- Input búsqueda -->
+        <div class="relative w-full sm:w-72">
+          <input type="text" placeholder="Buscar notas..." 
+                 class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 text-slate-800 placeholder-slate-400 focus:outline-hidden focus:ring-1 focus:ring-nex-blue">
+        </div>
+
+        <!-- Botones de Filtrado y Ordenación -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 text-xs hover:bg-slate-50 font-medium transition">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+            </svg>
+            Filtros
+          </button>
+
+          <div class="relative">
+            <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 text-xs font-medium hover:bg-slate-50 transition">
+              <span>Orden: <strong class="text-slate-900">Recientes</strong></span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+          </div>
+
+          <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 text-xs hover:bg-slate-50 font-medium transition">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+            </svg>
+            Columnas
+          </button>
+
+          <button class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 text-xs hover:bg-slate-50 font-medium transition">
+            Restablecer
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabla Operativa de Notas -->
+      <div class="bg-white rounded-xl border border-slate-200/80 overflow-hidden shadow-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-400 uppercase tracking-wider text-[11px] bg-slate-50/50">
+                <th class="py-3 px-4 font-semibold w-32">Fecha</th>
+                <th class="py-3 px-4 font-semibold">Nota</th>
+                <th class="py-3 px-4 font-semibold">Asignados</th>
+                <th class="py-3 px-4 font-semibold">Categoría</th>
+                <th class="py-3 px-4 font-semibold">Vínculo</th>
+                <th class="py-3 px-4 font-semibold text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              
+              <!-- Fila 1 -->
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="font-bold text-slate-900">2026-08-12</div>
+                  <div class="text-[11px] text-slate-400">11:20</div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-semibold text-slate-900 text-sm">Seguimiento</div>
+                  <div class="text-slate-500 text-xs mt-0.5 max-w-xl">Quiere que le muestre cómo crear prospectos desde el panel comercial.</div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="w-7 h-7 rounded-full bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-[10px] flex items-center justify-center shadow-2xs">
+                    ES
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-nex-blue">
+                    Nuevo
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="flex items-center gap-1.5 text-xs text-slate-600">
+                    <span>Tarea · follow-up</span>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] border border-slate-200 font-medium">Cliente</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                  <button class="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="2"/>
+                      <circle cx="19" cy="12" r="2"/>
+                      <circle cx="5" cy="12" r="2"/>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Fila 2 -->
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="font-bold text-slate-900">2026-08-10</div>
+                  <div class="text-[11px] text-slate-400">12:28</div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-semibold text-slate-900 text-sm">Comprobaciones de la nueva integración</div>
+                  <div class="text-slate-500 text-xs mt-0.5 max-w-xl">Ya he comprobado las tareas y la sincronización con calendario.</div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <div class="flex -space-x-1.5">
+                    <div class="w-7 h-7 rounded-full bg-slate-100 border border-white text-slate-700 font-semibold text-[10px] flex items-center justify-center shadow-2xs">
+                      CR
+                    </div>
+                    <div class="w-7 h-7 rounded-full bg-slate-200 border border-white text-slate-700 font-semibold text-[10px] flex items-center justify-center shadow-2xs">
+                      ES
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-nex-blue">
+                    Nuevo
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap text-xs text-slate-400">
+                  Sin relación directa
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap text-right">
+                  <button class="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="2"/>
+                      <circle cx="19" cy="12" r="2"/>
+                      <circle cx="5" cy="12" r="2"/>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- =============================================================== -->
+    <!-- 5. VISTA ALTERNATIVA: DASHBOARD (IMAGEN 2 DEL CRM ACTUAL)        -->
+    <!-- =============================================================== -->
+    <main id="view-dashboard" class="hidden flex-1 overflow-y-auto p-6 md:p-8 space-y-6 scrollbar-thin">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <!-- Barra azul acento característica de NEXGestión -->
+          <div class="w-1.5 h-8 bg-nex-blue rounded-full"></div>
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Dashboard</h1>
+            <p class="text-sm text-slate-500">Seguimiento comercial y operativo en tiempo real.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 flex items-center justify-center font-bold text-sm shadow-2xs">?</button>
+          <button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 shadow-2xs uppercase tracking-wider">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            Personalizar
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Métricas de NEXGestión -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Usuarios -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <div class="text-xs text-slate-500 font-medium">Usuarios</div>
+          <div class="text-4xl font-extrabold text-slate-900 mt-2 font-serif">6</div>
+        </div>
+        <!-- Grupos -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <div class="text-xs text-slate-500 font-medium">Grupos</div>
+          <div class="text-4xl font-extrabold text-slate-900 mt-2 font-serif">4</div>
+        </div>
+        <!-- Clientes -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <div class="text-xs text-slate-500 font-medium">Clientes</div>
+          <div class="text-4xl font-extrabold text-slate-900 mt-2 font-serif">43</div>
+        </div>
+        <!-- Leads -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs text-slate-500 font-medium">Leads</div>
+              <div class="text-4xl font-extrabold text-slate-900 mt-2 font-serif">14</div>
+              <div class="text-[11px] text-slate-400 mt-1">Altas por semana</div>
+            </div>
+            <!-- Gráfico de barras mini -->
+            <div class="flex items-end gap-1 h-12">
+              <div class="w-1.5 bg-slate-800 h-8 rounded-xs"></div>
+              <div class="w-1.5 bg-slate-800 h-12 rounded-xs"></div>
+              <div class="w-1.5 bg-slate-800 h-6 rounded-xs"></div>
+              <div class="w-1.5 bg-slate-800 h-10 rounded-xs"></div>
+              <div class="w-1.5 bg-slate-800 h-7 rounded-xs"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Tareas pendientes -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <div class="text-xs text-slate-500 font-medium">Tareas pendientes</div>
+          <div class="text-4xl font-extrabold text-slate-900 mt-2 font-serif">25</div>
+        </div>
+        <!-- Tareas vencidas -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <div class="text-xs text-slate-500 font-medium">Tareas vencidas</div>
+          <div class="text-4xl font-extrabold text-slate-900 mt-2 font-serif">21</div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Botón Modo Noche / Toggle Luna Flotante (de la Imagen 1) -->
+  <button onclick="toggleDarkModeVisual()" title="Cambiar tema" 
+          class="fixed bottom-5 right-5 w-10 h-10 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center text-slate-700 hover:scale-110 hover:text-nex-blue transition z-50">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+    </svg>
+  </button>
+
+  <!-- ================================================================= -->
+  <!-- JAVASCRIPT: LÓGICA DE EXPANSIÓN, COLAPSO Y CAMBIO DE VISTAS      -->
+  <!-- ================================================================= -->
+  <script>
+    let isMenuExpanded = true;
+
+    // Función principal para contraer y expandir el menú secundario
+    function toggleSecondaryMenu() {
+      const secondarySidebar = document.getElementById('secondary-sidebar');
+      const railExpandBtn = document.getElementById('rail-expand-btn');
+      
+      if (isMenuExpanded) {
+        // CONTRAER MENÚ
+        secondarySidebar.style.width = '0px';
+        secondarySidebar.style.opacity = '0';
+        secondarySidebar.style.pointerEvents = 'none';
+        railExpandBtn.classList.remove('hidden');
+        isMenuExpanded = false;
+      } else {
+        // EXPANDIR MENÚ
+        secondarySidebar.style.width = '14rem'; // 224px (w-56)
+        secondarySidebar.style.opacity = '1';
+        secondarySidebar.style.pointerEvents = 'auto';
+        railExpandBtn.classList.add('hidden');
+        isMenuExpanded = true;
+      }
+    }
+
+    // Pestañas Míos / Equipo
+    function setActiveFilter(type) {
+      const tabMios = document.getElementById('tab-mios');
+      const tabEquipo = document.getElementById('tab-equipo');
+      
+      if (type === 'mios') {
+        tabMios.className = "flex-1 py-1.5 text-center bg-white text-slate-900 rounded-md shadow-xs transition font-medium";
+        tabEquipo.className = "flex-1 py-1.5 text-center text-slate-500 hover:text-slate-900 transition";
+      } else {
+        tabEquipo.className = "flex-1 py-1.5 text-center bg-white text-slate-900 rounded-md shadow-xs transition font-medium";
+        tabMios.className = "flex-1 py-1.5 text-center text-slate-500 hover:text-slate-900 transition";
+      }
+    }
+
+    // Alternar entre Vista Notas (Imagen 1) y Dashboard (Imagen 2)
+    function switchView(view) {
+      const viewNotas = document.getElementById('view-notas');
+      const viewDashboard = document.getElementById('view-dashboard');
+      const btnNotas = document.getElementById('btn-view-notas');
+      const btnDashboard = document.getElementById('btn-view-dashboard');
+      const currentTitle = document.getElementById('current-view-title');
+
+      if (view === 'notas') {
+        viewNotas.classList.remove('hidden');
+        viewDashboard.classList.add('hidden');
+        currentTitle.textContent = "Notas";
+        
+        btnNotas.className = "px-3 py-1 rounded-md font-medium bg-white text-slate-900 shadow-xs";
+        btnDashboard.className = "px-3 py-1 rounded-md font-medium text-slate-500 hover:text-slate-900";
+      } else {
+        viewDashboard.classList.remove('hidden');
+        viewNotas.classList.add('hidden');
+        currentTitle.textContent = "Dashboard";
+        
+        btnDashboard.className = "px-3 py-1 rounded-md font-medium bg-white text-slate-900 shadow-xs";
+        btnNotas.className = "px-3 py-1 rounded-md font-medium text-slate-500 hover:text-slate-900";
+      }
+    }
+
+    // Efecto sutil para el botón de modo noche
+    function toggleDarkModeVisual() {
+      alert("Botón de cambio de tema. Actualmente visualizando el tema corporativo de NEXGestión.");
+    }
+  </script>
+</body>
+</html>

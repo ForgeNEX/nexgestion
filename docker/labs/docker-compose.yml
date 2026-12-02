@@ -1,0 +1,54 @@
+services:
+  module_lab:
+    image: ${LABS_IMAGE}:${LABS_IMAGE_TAG}
+    container_name: ${LABS_CONTAINER_NAME:-nexgestion_module_lab}
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      AUTH_URL: ${AUTH_URL}
+      AUTH_TRUST_HOST: ${AUTH_TRUST_HOST:-true}
+      NEXTAUTH_URL: ${NEXTAUTH_URL}
+      DATABASE_URL: ${DATABASE_URL}
+      MODULES_LAB_PUBLIC_URL: ${MODULES_LAB_PUBLIC_URL}
+      NEXT_PUBLIC_MODULES_LAB_PUBLIC_URL: ${NEXT_PUBLIC_MODULES_LAB_PUBLIC_URL}
+      NEXT_PUBLIC_MODULES_LAB_PUBLIC_MODE: ${NEXT_PUBLIC_MODULES_LAB_PUBLIC_MODE:-0}
+      NEXT_PUBLIC_MODULES_LAB_ENABLE_SANDBOX_OAUTH: ${NEXT_PUBLIC_MODULES_LAB_ENABLE_SANDBOX_OAUTH:-0}
+      NEXT_PUBLIC_MODULES_LAB_TENANT_BASE_DOMAIN: ${NEXT_PUBLIC_MODULES_LAB_TENANT_BASE_DOMAIN:-nexgestion.es}
+      AUTH_SECRET: ${AUTH_SECRET}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      LABS_SHARED_SECRET: ${LABS_SHARED_SECRET}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      MODULES_LAB_WORKSPACE_ROOT: /workspace/tenants
+      MODULES_LAB_TENANTS_ROOT: /workspace/tenants
+      MODULES_LAB_SANDBOX_ROOT: /workspace/sandboxes
+      MODULES_LAB_LOCAL_MODE: ${MODULES_LAB_LOCAL_MODE:-0}
+      NEXT_PUBLIC_MODULES_LAB_LOCAL_MODE: ${NEXT_PUBLIC_MODULES_LAB_LOCAL_MODE:-0}
+      NEXT_PUBLIC_LAB_RUNTIME_MODE: ${NEXT_PUBLIC_LAB_RUNTIME_MODE:-remote}
+      MODULES_LAB_LOCAL_USER_ID: ${MODULES_LAB_LOCAL_USER_ID:-local-dev}
+      MODULES_LAB_LOCAL_USER_NAME: ${MODULES_LAB_LOCAL_USER_NAME:-Desarrollo local}
+      MODULES_LAB_LOCAL_USER_EMAIL: ${MODULES_LAB_LOCAL_USER_EMAIL:-local@forgenex.dev}
+      MODULES_LAB_SHELL_COMMAND: ${MODULES_LAB_SHELL_COMMAND:-/usr/local/bin/forgenex-lab-shell}
+      MODULES_LAB_SHELL_ARGS: ${MODULES_LAB_SHELL_ARGS:-}
+      MODULES_LAB_EXEC_UID: ${MODULES_LAB_EXEC_UID:-65534}
+      MODULES_LAB_EXEC_GID: ${MODULES_LAB_EXEC_GID:-65534}
+      MODULES_LAB_BLOCKED_COMMANDS: ${MODULES_LAB_BLOCKED_COMMANDS:-curl,wget,sudo,su,apt,apt-get,apt-cache,apt-key,dpkg,rpm,apk,pip,pip3,python,python3,perl,ruby}
+    ports:
+      - "127.0.0.1:${LABS_HOST_PORT:-3210}:3000"
+    volumes:
+      - ${LABS_DATA_PATH:-../module_labs/data}:/workspace
+      - ${LABS_TENANTS_HOST_PATH:-../../tenants}:${LABS_TENANTS_MOUNT_PATH:-/srv/nexgestion/tenants}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/v1/health >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    networks:
+      - shared
+
+networks:
+  shared:
+    name: ${LABS_NETWORK:-nexgestion_shared}
+    external: true

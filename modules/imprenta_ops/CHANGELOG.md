@@ -1,0 +1,34 @@
+# Changelog `imprenta_ops`
+
+## 2026-07-06
+- alta inicial del modulo externo `imprenta_ops`;
+- scaffold completo:
+  - manifest,
+  - SQL install/uninstall,
+  - guard comun,
+  - action `ping`,
+  - endpoint publico `status`,
+  - mounts de sidebar, dashboard y ajustes;
+- maquetacion mockup inicial para dashboard, trabajos, ordenes, maquinas, materiales y admin;
+- dominio propio inicial para:
+  - trabajos tecnicos,
+  - componentes,
+  - ordenes,
+  - maquinas,
+  - materiales,
+  - operaciones;
+- primera iteracion funcional real sobre el dominio:
+  - nueva view `trabajo_detalle.php`,
+  - nuevas actions `save_job`, `save_component`, `delete_component`,
+  - `trabajos.php` pasa a listar registros reales de `mod_print_jobs`;
+- segundo bloque funcional:
+  - nuevas actions `recalculate_job`, `save_machine`, `save_material`,
+  - `maquinas.php` y `materiales.php` pasan a permitir altas mínimas reales,
+  - `trabajo_detalle.php` genera ya un snapshot técnico simplificado por componente y total del trabajo;
+- tercer ajuste de usabilidad:
+  - `trabajo_detalle.php` pasa a ofrecer selectores reales para cliente, prospecto y propuesta,
+  - `save_component` soporta ya edición además de alta,
+  - los componentes pueden reconfigurarse y forzar nuevo cálculo sin recrearlos;
+- arquitectura fijada:
+  - CRM como plataforma transversal,
+  - `imprenta_ops` como dueño exclusivo de la operativa de imprenta.

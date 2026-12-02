@@ -1,0 +1,139 @@
+<button hx-get=router.php?view=gestion&section=<?php echo urlencode($sectionKey); ?> hx-push-url=admin.php?view=gestion&section=<?php echo urlencode($sectionKey); ?> hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=gestion&section=resumen&open_create=budget hx-push-url=admin.php?view=gestion&section=resumen&open_create=budget hx-swap=innerHTML hx-target=#main-content type=button
+<input placeholder=Concepto x-model=labels.concept
+<input placeholder=Cantidad x-model=labels.qty
+<input placeholder=Precio x-model=labels.price
+<input placeholder=Descuento x-model=labels.discount
+<input placeholder=Impuesto x-model=labels.tax
+<input placeholder=Subtotal x-model=labels.subtotal
+<input placeholder=Total x-model=labels.total
+<input name=columns_json type=hidden x-ref=columnsJson
+<button @click=colCfgOpen=false type=button
+<button type=submit
+<button @click=optionsOpen=!optionsOpen type=button
+<button @click=window.ppOpenBudgetQuickPreview($root) type=button
+<button hx-get=router.php?view=gestion&section=resumen hx-push-url=admin.php?view=gestion&section=resumen hx-swap=innerHTML hx-target=#main-content type=button
+<input name=client_id type=hidden value=0 x-ref=budgetClientId
+<input name=prospect_id type=hidden value=0 x-ref=budgetProspectId
+<label
+<select @change=window.ppSyncBudgetCounterparty($root, 'client', $event.target) data-budget-counterparty=client data-core-select= data-core-select-engine=pines data-core-select-placeholder=Buscar cliente (opcional) data-core-select-search=true x-ref=budgetClientSelect options=[,<?php echo (int) ($clientRow['id'] ?? 0); ?>]
+<label
+<select @change=window.ppSyncBudgetCounterparty($root, 'prospect', $event.target) data-budget-counterparty=prospect data-core-select= data-core-select-engine=pines data-core-select-placeholder=Buscar prospecto (opcional) data-core-select-search=true x-ref=budgetProspectSelect options=[,<?php echo (int) ($prospectRow['id'] ?? 0); ?>]
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-value-format=Y-m-d name=valid_until type=text value=<?php echo s($defaultValidUntil); ?>
+<label
+<input name=title placeholder=Se completa con el primer concepto si lo dejas vacío x-ref=budgetTitle
+<label
+<select data-core-select= data-core-select-search=false name=document_label options=[<?php echo s($documentLabelOption); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=status options=[draft,sent,accepted,rejected,cancelled]
+<label
+<input name=currency value=EUR
+<label
+<select data-core-select= data-core-select-placeholder=Descuento global data-core-select-search=false name=discount_type x-ref=discountType options=[none,percent,fixed]
+<input min=0 name=discount_value placeholder=0 step=0.01 type=number value=0 x-ref=discountValue
+<label
+<textarea id=pp-budget-description name=description placeholder=Opcional rows=3
+<label
+<textarea name=footer_terms rows=3
+<button @click=addRow() type=button
+<input @keydown.enter.prevent=addRow() type=text x-model=row.concept
+<input @keydown.enter.prevent=addRow() min=0 step=0.01 type=number x-model.number=row.qty
+<input @keydown.enter.prevent=addRow() min=0 step=0.01 type=number x-model.number=row.price
+<input @keydown.enter.prevent=addRow() max=100 min=0 step=0.01 type=number x-model.number=row.discount
+<input @keydown.enter.prevent=addRow() min=0 step=0.01 type=number x-model.number=row.tax
+<button :disabled=rows.length<=1 @click=removeRow(idx) type=button
+<input name=items_raw type=hidden x-ref=itemsRaw
+<button hx-get=router.php?view=gestion&section=resumen hx-push-url=admin.php?view=gestion&section=resumen hx-swap=innerHTML hx-target=#main-content type=button
+<button type=submit
+<input name=client_id type=hidden value=0 x-ref=clientId
+<input name=prospect_id type=hidden value=0 x-ref=prospectId
+<input name=title placeholder=Título de la propuesta required=
+<label
+<input placeholder=Cliente... type=text x-ref=clientTagify
+<label
+<input placeholder=Prospecto... type=text x-ref=prospectTagify
+<label
+<input name=valid_until type=hidden x-model=datePickerValue
+<button @click=datePickerOpen = !datePickerOpen type=button
+<button @click=prevMonth() type=button
+<button @click=nextMonth() type=button
+<button :aria-pressed=day.value === datePickerValue :class=day.inMonth ? '' : 'opacity-45' @click=selectDate(day.value) type=button
+<button @click=setQuickDate(7) type=button
+<button @click=setQuickDate(15) type=button
+<button @click=setQuickDate(30) type=button
+<textarea id=pp-proposal-description name=description placeholder=Resume la propuesta, alcance y puntos clave rows=4
+<label
+<textarea name=footer_terms placeholder=<?php echo s($defaultDocumentTerms); ?> rows=4
+<label
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=status options=[draft,sent,accepted,rejected,cancelled]
+<label
+<input name=currency value=EUR
+<label
+<select data-core-select= data-core-select-placeholder=Descuento global data-core-select-search=false name=discount_type options=[none,percent,fixed]
+<input min=0 name=discount_value placeholder=0 step=0.01 type=number value=0
+<input @keydown.enter.prevent=addRow() type=text x-model=row.concept
+<input @keydown.enter.prevent=addRow() min=0 step=0.01 type=number x-model.number=row.qty
+<input @keydown.enter.prevent=addRow() min=0 step=0.01 type=number x-model.number=row.price
+<input @keydown.enter.prevent=addRow() max=100 min=0 step=0.01 type=number x-model.number=row.discount
+<input @keydown.enter.prevent=addRow() min=0 step=0.01 type=number x-model.number=row.tax
+<button :disabled=rows.length<=1 @click=removeRow(idx) type=button
+<input name=items_raw type=hidden x-ref=itemsRaw
+<button @click=addRow() type=button
+<button @click=createOpen=false type=button
+<button type=submit
+<button data-core-document-export-preview=1 data-core-document-export-preview-id=<?php echo $bid; ?> data-core-document-export-preview-modal=budget-list-quick-preview data-core-document-export-preview-type=budget type=button
+<button data-core-hover-card=1 data-hover-entity-id=<?php echo $budgetClientId > 0 ? $budgetClientId : $budgetProspectId; ?> data-hover-entity-type=<?php echo $budgetClientId > 0 ? 'client' : 'prospect'; ?> hx-get=<?php echo s($budgetEntityUrl); ?> hx-push-url=<?php echo s(str_replace('router.php?', 'admin.php?', $budgetEntityUrl)); ?> hx-target=#main-content title=Abrir ficha relacionada type=button
+<select data-budget-id=<?php echo $bid; ?> data-status-select=1 options=[draft*,sent*,accepted*,rejected*,cancelled*]
+<button data-core-document-export-preview=1 data-core-document-export-preview-id=<?php echo $bid; ?> data-core-document-export-preview-modal=budget-list-quick-preview data-core-document-export-preview-type=budget title=Ver type=button
+<button @click=window.ppExportPreviewFromBtn($el) data-preview=<?php echo s((string) $budgetPreviewJson); ?> title=Exportar PDF type=button
+<button @click=window.dispatchEvent(new CustomEvent('pp-inline-edit-budget-toggle', { detail: { id: <?php echo $bid; ?> } })) title=Editar type=button
+<input name=id type=hidden value=<?php echo $bid; ?>
+<button title=Eliminar type=submit
+<input name=id type=hidden value=<?php echo $bid; ?>
+<input :value=clientId > 0 ? clientId : 0 name=client_id type=hidden
+<input :value=prospectId > 0 ? prospectId : 0 name=prospect_id type=hidden
+<input name=title required= value=<?php echo s((string) ($b['title'] ?? '')); ?>
+<select data-core-select= data-core-select-placeholder=Documento data-core-select-search=false name=document_label options=[<?php echo s($documentLabelOption); ?>*]
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=status options=[draft*,sent*,accepted*,rejected*,cancelled*]
+<input name=currency value=<?php echo s((string)($b['currency']??'EUR')); ?>
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-placeholder=Validez data-core-datepicker-value-format=Y-m-d name=valid_until type=text value=<?php echo s((string)($b['valid_until']??'')); ?>
+<select data-core-select= data-core-select-placeholder=Descuento global data-core-select-search=false name=discount_type options=[none*,percent*,fixed*]
+<input min=0 name=discount_value step=0.01 type=number value=<?php echo s((string)($b['discount_value']??'0')); ?>
+<select @change=setTargetType($event.target.value) x-model=targetType options=[none,client,prospect]
+<input @blur=syncLookup('client', $event.target.value) @change=syncLookup('client', $event.target.value) @input=syncLookup('client', $event.target.value) autocomplete=off list=pp-budget-client-suggestions placeholder=Buscar cliente... type=text x-model=clientSearch
+<input @blur=syncLookup('prospect', $event.target.value) @change=syncLookup('prospect', $event.target.value) @input=syncLookup('prospect', $event.target.value) autocomplete=off list=pp-budget-prospect-suggestions placeholder=Buscar prospecto... type=text x-model=prospectSearch
+<textarea name=description rows=2
+<textarea name=footer_terms placeholder=<?php echo s($defaultDocumentTerms); ?> rows=3
+<label
+<input @keydown.enter.prevent=addRow() type=text x-model=row.concept
+<label
+<input @keydown.enter.prevent=addRow() min=0 step=0.01 type=number x-model.number=row.qty
+<label
+<input @keydown.enter.prevent=addRow() min=0 step=0.01 type=number x-model.number=row.price
+<label
+<input @keydown.enter.prevent=addRow() max=100 min=0 step=0.01 type=number x-model.number=row.discount
+<label
+<input @keydown.enter.prevent=addRow() min=0 step=0.01 type=number x-model.number=row.tax
+<button :disabled=rows.length<=1 @click=removeRow(idx) aria-label=Eliminar línea type=button
+<input name=items_raw type=hidden x-ref=itemsRaw
+<button @click=addRow() type=button
+<button @click=open=false type=button
+<button type=submit
+<label
+<select data-core-select= data-core-select-search=false name=status options=[<?php echo s($statusValue); ?>*]
+<button @click=colCfgOpen = !colCfgOpen type=button
+<button @click=previewOpen=false type=button
+<textarea id=pp-budget-thread-message maxlength=1200 placeholder=Escribe una nota interna para el equipo... rows=2
+<button id=pp-budget-thread-send type=submit
+<button @click=window.ppExportProposalPdf(preview) type=button
+<button @click=sendOpen = !sendOpen; if (sendOpen) { window.ppPrimeSendDialog($data); } type=button
+<input :value=preview?.docType || 'proposal' name=doc_type type=hidden
+<input :value=preview?.id || 0 name=id type=hidden
+<label
+<input name=to_email placeholder=destinatario@empresa.com required= type=email x-model=sendEmail
+<label
+<input name=subject required= type=text x-model=sendSubject
+<label
+<textarea name=message required= rows=7 x-model=sendMessage
+<button type=submit

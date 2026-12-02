@@ -1,0 +1,192 @@
+{
+    "slug": "erp_logistica_almacenes",
+    "name": "ERP Logistica · Almacenes",
+    "description": "Operacion de almacenes: stock, inventario, ubicaciones y movimientos.",
+    "version": "0.1.0",
+    "icon": "warehouse",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "depends_on": [
+        "erp_logistica_catalogo"
+    ],
+    "suggests": [
+        "erp_logistica_envios",
+        "erp_logistica_catalogo"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "erp.logistica.almacen.core"
+    ],
+    "consumes": [
+        "erp.logistica.catalogo.core"
+    ],
+    "views": [
+        {
+            "id": "erp_log_alm_stock",
+            "title": "Stock",
+            "file": "stock.php",
+            "menu": true,
+            "order": 230,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_alm_inventario",
+            "title": "Inventario",
+            "file": "inventario.php",
+            "menu": true,
+            "order": 231,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_alm_ubicaciones",
+            "title": "Ubicaciones",
+            "file": "ubicaciones.php",
+            "menu": true,
+            "order": 232,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_alm_entradas",
+            "title": "Entradas",
+            "file": "entradas.php",
+            "menu": true,
+            "order": 233,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_alm_salidas",
+            "title": "Salidas",
+            "file": "salidas.php",
+            "menu": true,
+            "order": 234,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_alm_transferencias",
+            "title": "Transferencias",
+            "file": "transferencias.php",
+            "menu": true,
+            "order": 235,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_alm_movimientos",
+            "title": "Movimientos",
+            "file": "movimientos.php",
+            "menu": true,
+            "order": 236,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_alm_reubicaciones",
+            "title": "Reubicaciones",
+            "file": "reubicaciones.php",
+            "menu": true,
+            "order": 237,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "erp_logistica_almacenes_save_stock",
+            "view": "erp_log_alm_stock",
+            "file": "save_stock.php",
+            "permission": "erp_log_alm_stock.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_almacenes_save_entry",
+            "view": "erp_log_alm_entradas",
+            "file": "save_entry.php",
+            "permission": "erp_log_alm_entradas.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_almacenes_save_exit",
+            "view": "erp_log_alm_salidas",
+            "file": "save_exit.php",
+            "permission": "erp_log_alm_salidas.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_almacenes_save_transfer",
+            "view": "erp_log_alm_transferencias",
+            "file": "save_transfer.php",
+            "permission": "erp_log_alm_transferencias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_almacenes_save_inventory",
+            "view": "erp_log_alm_inventario",
+            "file": "save_inventory.php",
+            "permission": "erp_log_alm_inventario.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_almacenes_save_location",
+            "view": "erp_log_alm_ubicaciones",
+            "file": "save_location.php",
+            "permission": "erp_log_alm_ubicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_almacenes_save_putaway",
+            "view": "erp_log_alm_ubicaciones",
+            "file": "save_putaway.php",
+            "permission": "erp_log_alm_ubicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_almacenes_save_relocation",
+            "view": "erp_log_alm_reubicaciones",
+            "file": "save_relocation.php",
+            "permission": "erp_log_alm_reubicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [],
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql"
+}

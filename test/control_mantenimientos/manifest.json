@@ -1,0 +1,54 @@
+{
+    "slug": "control_mantenimientos",
+    "name": "Control de mantenimientos",
+    "description": "Gestión staff de mantenimientos de equipos con búsqueda, filtros, paginación, alta y edición.",
+    "version": "1.0.0",
+    "icon": "wrench",
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "mantenimientos",
+            "title": "Mantenimientos",
+            "file": "mantenimientos.php",
+            "menu": false,
+            "order": 120,
+            "icon": "wrench",
+            "permissions": ["ver", "gestionar"]
+        }
+    ],
+    "actions": [
+        {
+            "id": "create_mantenimiento",
+            "view": "mantenimientos",
+            "file": "create_mantenimiento.php",
+            "permission": "mantenimientos.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "update_mantenimiento",
+            "view": "mantenimientos",
+            "file": "update_mantenimiento.php",
+            "permission": "mantenimientos.gestionar",
+            "methods": ["POST"]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "mantenimientos_sidebar",
+            "point": "sidebar.main",
+            "title": "Control de mantenimientos",
+            "file": "sidebar_link.php",
+            "order": 120,
+            "permission": "mantenimientos.ver"
+        }
+    ],
+    "depends_on": ["crm_core"],
+    "suggests": [],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

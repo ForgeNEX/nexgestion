@@ -1,0 +1,29 @@
+# NEX OPS
+> Entrada única de operación y despliegue para el ecosistema docker de CRM, tenants, control plane, labs y store.
+
+## Core Files
+- [ops.py]: entrypoint único CLI.
+- [ops/cli.py]: parser principal y menú interactivo.
+- [ops/commands/]: definición de áreas, subcomandos y flags.
+- [ops/services/]: implementación real de la operativa.
+- [docs/OPERATIONS.md]: referencia completa de comandos.
+- [docs/ARCHITECTURE.md]: arquitectura, capas de configuración y convenciones.
+
+## Key Concepts
+- `infra`: MariaDB, Redis y NPMplus.
+- `control`: control plane y bootstrap.
+- `labs`: Module Labs, runtime manifest y bridges CRM -> Labs.
+- `store`: despliegue del Module Store y seeder.
+- `crm`: tenants CRM con DB y puerto propios.
+
+## Tenant Model
+- Base viva: `tenant/.env.crm`
+- Overrides compartidos: `tenant/.env.override`
+- Referencia saneada: `tenant/.env.crm.example`
+- Valores dinámicos: slug, dominio, URL, puerto, DB y secretos únicos se inyectan desde `ops/services/crm.py`.
+
+## Operational Rules
+- Toda automatización nueva debe invocar `python ops.py ...`.
+- `global update` no actualiza tenants.
+- Los tenants se actualizan con `python ops.py crm update ...`.
+- El árbol completo debe seguir siendo portable a otra ruta sin cambios de código.

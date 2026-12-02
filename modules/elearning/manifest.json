@@ -1,0 +1,98 @@
+{
+    "slug": "elearning",
+    "name": "E-Learning",
+    "description": "Módulo MVP para ofrecer cursos en línea por diferentes autores.",
+    "version": "1.0.0",
+    "icon": "graduation-cap",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 5900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "elearning_panel",
+            "title": "Cursos",
+            "file": "panel.php",
+            "menu": false,
+            "order": 250,
+            "permissions": [
+                "ver",
+                "crear",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "elearning_admin",
+            "title": "E-Learning · Admin",
+            "file": "admin.php",
+            "menu": false,
+            "order": 251,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "create_course",
+            "view": "elearning_panel",
+            "file": "create_course.php",
+            "permission": "elearning_panel.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_course",
+            "view": "elearning_panel",
+            "file": "delete_course.php",
+            "permission": "elearning_panel.eliminar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "elearning_sidebar",
+            "point": "sidebar.main",
+            "title": "Cursos E-Learning",
+            "file": "sidebar_link.php",
+            "order": 250,
+            "permission": "elearning_panel.ver"
+        },
+        {
+            "id": "elearning_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "elearning_widget",
+            "title": "Cursos Activos",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 250,
+            "permission": "elearning_panel.ver"
+        },
+        {
+            "id": "elearning_settings",
+            "point": "admin.settings.modules",
+            "title": "E-Learning Config",
+            "file": "config_button.php",
+            "order": 250,
+            "permission": "elearning_admin.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "booking",
+        "time_tracker",
+        "work_reports"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

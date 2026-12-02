@@ -1,0 +1,1 @@
+ALTER TABLE mod_energia_liquidacion_revisiones ADD COLUMN summary_snapshot_json TEXT DEFAULT NULL;

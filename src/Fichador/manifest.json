@@ -1,0 +1,255 @@
+{
+    "slug": "fichador",
+    "name": "Fichador",
+    "description": "Registro de jornada desde CRM y kiosco autorizado, con revisión laboral.",
+    "version": "0.3.2",
+    "icon": "clock",
+    "enabled_by_default": true,
+    "views": [
+        {
+            "id": "fichador_panel",
+            "title": "Fichar",
+            "file": "panel.php",
+            "menu": true,
+            "order": 205,
+            "icon": "clock",
+            "permissions": [
+                "ver",
+                "fichar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "fichador_turnos",
+            "title": "Mis turnos",
+            "file": "panel.php",
+            "menu": true,
+            "order": 206,
+            "icon": "calendar",
+            "permissions": ["ver"]
+        },
+        {
+            "id": "fichador_reportes",
+            "title": "Reportes",
+            "file": "panel.php",
+            "menu": true,
+            "order": 207,
+            "icon": "chart",
+            "permissions": ["ver", "solicitar"]
+        },
+        {
+            "id": "fichador_exportar",
+            "title": "Exportar",
+            "file": "panel.php",
+            "menu": true,
+            "order": 208,
+            "icon": "file",
+            "permissions": ["ver"]
+        },
+        {
+            "id": "fichador_admin",
+            "title": "Administrar",
+            "file": "admin.php",
+            "menu": true,
+            "order": 209,
+            "icon": "settings",
+            "permissions": [
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "clock",
+            "view": "fichador_panel",
+            "file": "clock.php",
+            "permission": "fichador_panel.fichar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "export_report",
+            "view": "fichador_panel",
+            "file": "export_report.php",
+            "permission": "fichador_exportar.ver",
+            "methods": [
+                "GET",
+                "POST"
+            ]
+        },
+        {
+            "id": "export_report_section",
+            "view": "fichador_exportar",
+            "file": "export_report.php",
+            "permission": "fichador_exportar.ver",
+            "methods": ["GET", "POST"]
+        },
+        {
+            "id": "export_report_admin",
+            "view": "fichador_admin",
+            "file": "export_report.php",
+            "permission": "fichador_admin.gestionar",
+            "methods": ["GET", "POST"]
+        },
+        {
+            "id": "create_absence",
+            "view": "fichador_panel",
+            "file": "create_absence.php",
+            "permission": "fichador_reportes.solicitar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_absence_report",
+            "view": "fichador_reportes",
+            "file": "create_absence.php",
+            "permission": "fichador_reportes.solicitar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_settings",
+            "view": "fichador_admin",
+            "file": "save_settings.php",
+            "permission": "fichador_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "review_absence",
+            "view": "fichador_admin",
+            "file": "review_absence.php",
+            "permission": "fichador_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "manage_staff",
+            "view": "fichador_admin",
+            "file": "manage_staff.php",
+            "permission": "fichador_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "manage_kiosk",
+            "view": "fichador_admin",
+            "file": "manage_kiosk.php",
+            "permission": "fichador_admin.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "correct_clock",
+            "view": "fichador_admin",
+            "file": "correct_clock.php",
+            "permission": "fichador_admin.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "monthly_ack",
+            "view": "fichador_panel",
+            "file": "monthly_statement.php",
+            "permission": "fichador_reportes.ver",
+            "methods": ["POST"]
+        },
+        {
+            "id": "monthly_ack_report",
+            "view": "fichador_reportes",
+            "file": "monthly_statement.php",
+            "permission": "fichador_reportes.ver",
+            "methods": ["POST"]
+        },
+        {
+            "id": "monthly_review",
+            "view": "fichador_admin",
+            "file": "monthly_statement.php",
+            "permission": "fichador_admin.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "close_day",
+            "view": "fichador_admin",
+            "file": "close_day.php",
+            "permission": "fichador_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "auto_close",
+            "view": "fichador_admin",
+            "file": "auto_close.php",
+            "permission": "fichador_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {"id": "kiosco", "title": "Kiosco de fichaje", "file": "public/kiosco.php", "methods": ["GET", "POST"], "suggested_alias": "fichador/kiosco", "iframe_enabled": false}
+    ],
+    "staff_mobile": {
+        "version": 1,
+        "title": "Fichador",
+        "icon": "schedule",
+        "order": 205,
+        "permission": "fichador_panel.ver",
+        "screen_type": "time_clock_v1",
+        "adapter": "api/staff_mobile.php",
+        "capabilities": [
+            "clock",
+            "own_absences",
+            "own_reports",
+            "own_immutable_records",
+            "clock_receipts",
+            "clock_incidents"
+        ],
+        "operations": [
+            {
+                "id": "dashboard",
+                "permission": "fichador_panel.ver",
+                "methods": ["GET"]
+            },
+            {
+                "id": "clock",
+                "permission": "fichador_panel.fichar",
+                "methods": ["POST"]
+            },
+            {
+                "id": "absence_create",
+                "permission": "fichador_panel.fichar",
+                "methods": ["POST"]
+            },
+            {
+                "id": "report",
+                "permission": "fichador_panel.ver",
+                "methods": ["GET"]
+            },
+            {
+                "id": "records",
+                "permission": "fichador_panel.ver",
+                "methods": ["POST"]
+            },
+            {
+                "id": "incident_create",
+                "permission": "fichador_panel.fichar",
+                "methods": ["POST"]
+            }
+        ]
+    },
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "time_tracker",
+        "work_reports",
+        "escuela_natacion"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

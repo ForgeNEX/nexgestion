@@ -1,0 +1,78 @@
+<button aria-selected=false data-fiscal-tab-trigger=resumen role=tab type=button
+<button aria-selected=false data-fiscal-tab-trigger=motor role=tab type=button
+<button aria-selected=false data-fiscal-tab-trigger=emisor role=tab type=button
+<button aria-selected=false data-fiscal-tab-trigger=certificado role=tab type=button
+<button aria-selected=false data-fiscal-tab-trigger=runtime role=tab type=button
+<button form=fiscal-configuration-form type=submit
+<button data-fiscal-tab-trigger=motor type=button
+<button data-fiscal-tab-trigger=motor type=button
+<button data-fiscal-tab-trigger=emisor type=button
+<button data-fiscal-tab-trigger=certificado type=button
+<input name=_action type=hidden value=save_billing_runtime_config
+<label
+<input maxlength=8 name=billing_default_currency type=text value=<?php echo s((string) $billingDocSettings['billing_default_currency']); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Plantilla por defecto data-core-select-search=false name=billing_default_template_key options=[<?php echo s((string) $template['key']); ?>*]
+<label
+<input name=billing_bank_iban placeholder=ES00 0000 0000 0000 0000 0000 type=text value=<?php echo s((string) $billingDocSettings['billing_bank_iban']); ?>
+<label
+<input name=billing_bank_holder placeholder=Nombre del titular type=text value=<?php echo s((string) $billingDocSettings['billing_bank_holder']); ?>
+<label
+<input name=billing_bank_bic placeholder=Opcional type=text value=<?php echo s((string) $billingDocSettings['billing_bank_bic']); ?>
+<label
+<textarea name=billing_footer_note placeholder=Condiciones de pago, agradecimiento, instrucciones de transferencia... rows=3
+<input id=billing-document-type-defaults-json name=billing_document_type_defaults_json type=hidden value=<?php echo s((string) json_encode($billingDocumentTypeDefaults, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?>
+<label
+<input data-doc-series-code=<?php echo s((string) $docTypeKey); ?> type=text value=<?php echo s((string) ($docTypeConfig['series_code'] ?? '')); ?>
+<label
+<input data-doc-start-number=<?php echo s((string) $docTypeKey); ?> type=text value=<?php echo s((string) ($docTypeConfig['start_number'] ?? '0001')); ?>
+<input id=billing-tax-catalog-json name=billing_tax_catalog_json type=hidden value=<?php echo s((string) json_encode($billingTaxCatalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?>
+<button data-add-tax-row=<?php echo s($taxTypeKey); ?> type=button
+<label
+<input data-tax-name= type=text value=<?php echo s((string) ($taxRow['name'] ?? '')); ?>
+<label
+<input data-tax-rate= min=0 step=0.01 type=number value=<?php echo s((string) ($taxRow['rate'] ?? '0')); ?>
+<label
+<input data-tax-default= name=billing-default-<?php echo s($taxTypeKey); ?> type=radio value=<?php echo s((string) ($taxRow['key'] ?? '')); ?>
+<button data-remove-tax-row= type=button
+<input data-tax-key= type=hidden value=<?php echo s((string) ($taxRow['key'] ?? '')); ?>
+<input data-tax-type= type=hidden value=<?php echo s($taxTypeKey); ?>
+<button type=submit
+<input name=_action type=hidden value=save_verifactu_config
+<label
+<select data-core-select= data-core-select-placeholder=Estado VERI*FACTU data-core-select-search=false name=enabled options=[0*,1*]
+<label
+<select data-core-select= data-core-select-placeholder=Pruebas AEAT data-core-select-search=false name=test_delivery_enabled options=[0*,1*]
+<label
+<select data-core-select= data-core-select-placeholder=Entorno data-core-select-search=false name=environment options=[test*,production*]
+<label
+<input name=fiscal_activation_date type=date value=<?php echo s((string) ($verifactuConfig['fiscal_activation_date'] ?? '')); ?>
+<label
+<input maxlength=120 minlength=2 name=taxpayer_name required= type=text value=<?php echo s((string) ($verifactuConfig['taxpayer_name'] ?? '')); ?>
+<label
+<input maxlength=9 name=taxpayer_nif pattern=[A-Za-z0-9]{9} placeholder=12345678Z / X1234567L / B12345674 required= type=text value=<?php echo s((string) ($verifactuConfig['taxpayer_nif'] ?? '')); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Selecciona tipo data-core-select-search=false name=taxpayer_business_type required= options=[,<?php echo s($businessType); ?>*]
+<label
+<input maxlength=180 minlength=4 name=taxpayer_address placeholder=Calle, número, piso... required= type=text value=<?php echo s((string) ($verifactuConfig['taxpayer_address'] ?? '')); ?>
+<label
+<input inputmode=numeric maxlength=5 name=taxpayer_postal_code pattern=[0-9]{5} placeholder=28001 required= type=text value=<?php echo s((string) ($verifactuConfig['taxpayer_postal_code'] ?? '')); ?>
+<label
+<input maxlength=80 minlength=2 name=taxpayer_city required= type=text value=<?php echo s((string) ($verifactuConfig['taxpayer_city'] ?? '')); ?>
+<label
+<input maxlength=80 minlength=2 name=taxpayer_province required= type=text value=<?php echo s((string) ($verifactuConfig['taxpayer_province'] ?? '')); ?>
+<label
+<input name=taxpayer_country readonly= required= type=text value=<?php echo s((string) ($verifactuConfig['taxpayer_country'] ?? 'España')); ?>
+<input accept=.p12,.pfx,application/x-pkcs12 data-core-filepond= data-core-filepond-accepted=.p12,.pfx,application/x-pkcs12 data-core-filepond-allow-image-preview=false data-core-filepond-expected-types=Admite certificados P12 o PFX data-core-filepond-label-idle=Arrastra el certificado o <span class='filepond--label-action'>explora tu equipo</span> data-core-filepond-max-file-size=5MB name=certificate_file type=file
+<label
+<input name=certificate_password placeholder=<?php echo trim((string) ($verifactuConfig['certificate_password'] ?? '')) !== '' ? '•••••••• (dejar vacío para conservar)' : 'Contraseña del P12/PFX'; ?> type=password value=
+<button name=validate_certificate type=submit value=1
+<label
+<input data-tax-name= type=text value=${seed?.name ?? ''}
+<label
+<input data-tax-rate= min=0 step=0.01 type=number value=${seed?.rate ?? '0'}
+<label
+<input := checked= data-tax-default= name=billing-default-${type} type=radio value=${seed?.key ?? key}
+<button data-remove-tax-row= type=button
+<input data-tax-key= type=hidden value=${seed?.key ?? key}
+<input data-tax-type= type=hidden value=${type}

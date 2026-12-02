@@ -1,0 +1,263 @@
+{
+    "slug": "real_estate",
+    "name": "Inmobiliaria",
+    "description": "Gestor de propiedades, cartera de inmuebles y portal público inmobiliario.",
+    "version": "0.9.0",
+    "icon": "building",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "re_panel",
+            "title": "Inmuebles",
+            "file": "panel.php",
+            "menu": true,
+            "order": 120,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "re_form",
+            "title": "Editar Inmueble",
+            "file": "form.php",
+            "menu": false,
+            "order": 121,
+            "permissions": [
+                "gestionar"
+            ]
+        },
+        {
+            "id": "re_map",
+            "title": "Mapa de Inmuebles",
+            "file": "map.php",
+            "menu": false,
+            "order": 122,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "re_followup",
+            "title": "Seguimiento de Inmuebles",
+            "file": "followup.php",
+            "menu": false,
+            "order": 123,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "re_demand",
+            "title": "Demanda y Matching",
+            "file": "demand.php",
+            "menu": true,
+            "order": 124,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_property",
+            "view": "re_form",
+            "file": "save.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_property",
+            "view": "re_panel",
+            "file": "delete.php",
+            "permission": "re_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "upload_image",
+            "view": "re_form",
+            "file": "upload_image.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_image",
+            "view": "re_form",
+            "file": "delete_image.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "search_address",
+            "view": "re_form",
+            "file": "search_address.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "update_followup_status",
+            "view": "re_followup",
+            "file": "update_followup_status.php",
+            "permission": "re_followup.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_followup_routes",
+            "view": "re_followup",
+            "file": "save_followup_routes.php",
+            "permission": "re_followup.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_activity",
+            "view": "re_form",
+            "file": "save_activity.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_document",
+            "view": "re_form",
+            "file": "save_document.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "download_document",
+            "view": "re_form",
+            "file": "download_document.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "save_visit",
+            "view": "re_form",
+            "file": "save_visit.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_demand_profile",
+            "view": "re_demand",
+            "file": "save_demand_profile.php",
+            "permission": "re_demand.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_match_status",
+            "view": "re_form",
+            "file": "update_match_status.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_offer",
+            "view": "re_form",
+            "file": "save_offer.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_offer_status",
+            "view": "re_form",
+            "file": "update_offer_status.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_reservation",
+            "view": "re_form",
+            "file": "save_reservation.php",
+            "permission": "re_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "real_estate_listing",
+            "title": "Listado público de inmuebles",
+            "file": "public/listing.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "inmuebles",
+            "iframe_enabled": true,
+            "iframe_height": 960
+        }
+    ],
+    "mounts": [
+        {
+            "id": "re_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "re_dashboard",
+            "title": "Cartera de Inmuebles",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 75,
+            "permission": "re_panel.ver"
+        },
+        {
+            "id": "re_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "real_estate",
+            "title": "Propiedades (Propietario)",
+            "file": "client_panel.php",
+            "order": 290,
+            "permission": "re_panel.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "proposals",
+        "contracts",
+        "broker_hipotecario"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": [
+        "core.geo.leaflet",
+        "core.ui.table_toolbar"
+    ]
+}

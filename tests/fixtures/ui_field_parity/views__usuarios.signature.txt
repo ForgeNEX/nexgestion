@@ -1,0 +1,44 @@
+<button id=user-new-button type=button
+<button id=user-invite-button type=button
+<button aria-label=Abrir perfil de <?php echo s((string) ($user['name'] ?? 'Usuario')); ?> data-id=<?php echo (int) $user['id']; ?> data-user-action=view title=Abrir perfil type=button
+<button data-address=<?php echo s($user['address'] ?? ''); ?> data-created-at=<?php echo s($user['created_at'] ?? ''); ?> data-department=<?php echo s($user['department'] ?? ''); ?> data-document-id=<?php echo s($user['document_id'] ?? ''); ?> data-email=<?php echo s($user['email']); ?> data-group-id=<?php echo $user['group_id'] !== null ? (int) $user['group_id'] : ''; ?> data-id=<?php echo (int) $user['id']; ?> data-name=<?php echo s($user['name']); ?> data-sex=<?php echo s($user['sex'] ?? ''); ?> data-status=<?php echo s($user['status'] ?? 'active'); ?> data-user-action=edit title=Editar type=button
+<button aria-label=Eliminación no disponible disabled= title=<?php echo $isCurrentUser ? 'No puedes eliminar tu propio usuario' : 'El administrador principal no se puede eliminar'; ?> type=button
+<button data-id=<?php echo (int) $user['id']; ?> data-name=<?php echo s($user['name']); ?> data-user-action=delete title=Transferir y eliminar type=button
+<button aria-label=Cerrar usuario data-core-pines-modal-close=1 id=user-modal-close type=button
+<input id=user-id name=id type=hidden
+<label for=user-name
+<input id=user-name name=name required= type=text
+<label for=user-email
+<input data-core-mask=email_sanitize id=user-email name=email required= type=email
+<label for=user-document-id
+<input data-core-mask=dni_nie id=user-document-id maxlength=9 name=document_id type=text
+<label for=user-address
+<input autocomplete=off id=user-address name=address type=text
+<label for=user-department
+<input autocomplete=organization-title id=user-department maxlength=120 name=department placeholder=Ej. Operaciones type=text
+<label for=user-sex
+<select data-core-select= data-core-select-placeholder=No especificado data-core-select-search=false id=user-sex name=sex options=[,female,male,other,unspecified]
+<label for=user-group-id
+<select data-core-select= data-core-select-placeholder=Grupo obligatorio id=user-group-id name=group_id required= options=[<?php echo (int) $group['id']; ?>*]
+<label for=user-status
+<select data-core-select= data-core-select-placeholder=Estado id=user-status name=status options=[active,inactive]
+<label for=user-password
+<input id=user-password name=password type=password
+<label for=user-created-at
+<input id=user-created-at readonly= type=text
+<button data-core-pines-modal-close=1 id=user-modal-cancel type=button
+<button id=user-submit-button type=submit
+<button aria-label=Cerrar invitación data-core-pines-modal-close=1 id=user-invite-close type=button
+<label for=user-invite-email
+<input data-core-mask=email_sanitize id=user-invite-email name=invite_email required= type=email
+<label for=user-invite-group-id
+<select data-core-select= data-core-select-placeholder=Grupo obligatorio id=user-invite-group-id name=invite_group_id required= options=[,<?php echo (int) $group['id']; ?>]
+<button data-core-pines-modal-close=1 id=user-invite-cancel type=button
+<button type=submit
+<button aria-label=Cerrar perfil de usuario data-core-pines-modal-close=1 id=user-profile-close type=button
+<button aria-label=Cerrar eliminación de usuario data-core-pines-modal-close=1 id=user-delete-close type=button
+<input id=user-delete-id name=id type=hidden value=
+<label
+<select data-core-select= data-core-select-placeholder=Selecciona un usuario data-core-select-search=true id=user-delete-transfer-id name=transfer_to_user_id required= options=[,<?php echo (int) $transferUser['id']; ?>]
+<button data-core-pines-modal-close=1 id=user-delete-cancel type=button
+<button type=submit

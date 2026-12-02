@@ -1,0 +1,309 @@
+{
+    "slug": "work_reports",
+    "name": "Partes de Trabajo",
+    "description": "Gestión de partes de trabajo dinámicos, control de tiempos y evidencias fotográficas.",
+    "version": "1.0.0",
+    "icon": "clipboard-check",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 2900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": true,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "work_reports_dashboard",
+            "title": "Partes de trabajo",
+            "file": "dashboard.php",
+            "menu": true,
+            "order": 150,
+            "permissions": [
+                "ver_propios",
+                "ver_todos"
+            ]
+        },
+        {
+            "id": "work_reports_my_tasks",
+            "title": "Mis tareas asignadas",
+            "file": "my_tasks.php",
+            "menu": false,
+            "order": 151,
+            "permissions": [
+                "ver_propios",
+                "ver_todos"
+            ]
+        },
+        {
+            "id": "work_reports_free_report",
+            "title": "Registrar parte libre",
+            "file": "free_report.php",
+            "menu": false,
+            "order": 152,
+            "permissions": [
+                "ver_propios",
+                "ver_todos"
+            ]
+        },
+        {
+            "id": "work_reports_admin",
+            "title": "Configurar Partes",
+            "file": "admin_templates.php",
+            "menu": false,
+            "order": 151,
+            "permissions": [
+                "gestionar_plantillas"
+            ]
+        },
+        {
+            "id": "work_reports_list",
+            "title": "Historial de Partes",
+            "file": "list.php",
+            "menu": false,
+            "order": 152,
+            "permissions": [
+                "ver_propios",
+                "ver_todos"
+            ]
+        },
+        {
+            "id": "work_reports_create",
+            "title": "Nuevo Parte",
+            "file": "create.php",
+            "menu": false,
+            "order": 153,
+            "permissions": [
+                "crear"
+            ]
+        },
+        {
+            "id": "work_reports_planner",
+            "title": "Planificador diario",
+            "file": "planner.php",
+            "menu": false,
+            "order": 154,
+            "permissions": [
+                "ver_todos",
+                "crear"
+            ]
+        },
+        {
+            "id": "work_reports_inbox",
+            "title": "Entregas de rutas",
+            "file": "inbox.php",
+            "menu": false,
+            "order": 155,
+            "permissions": [
+                "ver_todos"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_work_report_template",
+            "view": "work_reports_admin",
+            "file": "save_template.php",
+            "permission": "work_reports_admin.gestionar_plantillas",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_work_report",
+            "view": "work_reports_create",
+            "file": "save_report.php",
+            "permission": "work_reports_create.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "upload_report_photo",
+            "view": "work_reports_create",
+            "file": "upload_photo.php",
+            "permission": "work_reports_create.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_work_route_plan",
+            "view": "work_reports_planner",
+            "file": "save_route_plan.php",
+            "permission": "work_reports_planner.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_work_route_point",
+            "view": "work_reports_planner",
+            "file": "save_route_point.php",
+            "permission": "work_reports_planner.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "set_work_route_point_status",
+            "view": "work_reports_planner",
+            "file": "set_route_point_status.php",
+            "permission": "work_reports_planner.ver_todos",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reorder_work_route_points",
+            "view": "work_reports_planner",
+            "file": "reorder_route_points.php",
+            "permission": "work_reports_planner.ver_todos",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_work_route_point_position",
+            "view": "work_reports_planner",
+            "file": "update_route_point_position.php",
+            "permission": "work_reports_planner.ver_todos",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_work_route_point_meta",
+            "view": "work_reports_planner",
+            "file": "update_route_point_meta.php",
+            "permission": "work_reports_planner.ver_todos",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_work_route_members",
+            "view": "work_reports_planner",
+            "file": "save_route_members.php",
+            "permission": "work_reports_planner.crear",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_work_route_form_assignment",
+            "view": "work_reports_planner",
+            "file": "save_route_form_assignment.php",
+            "permission": "work_reports_planner.crear",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_work_route_form_assignment",
+            "view": "work_reports_planner",
+            "file": "delete_route_form_assignment.php",
+            "permission": "work_reports_planner.crear",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_work_route_point",
+            "view": "work_reports_planner",
+            "file": "delete_route_point.php",
+            "permission": "work_reports_planner.crear",
+            "methods": ["POST"]
+        },
+        {
+            "id": "publish_work_route_plan",
+            "view": "work_reports_planner",
+            "file": "publish_route_plan.php",
+            "permission": "work_reports_planner.crear",
+            "methods": ["POST"]
+        },
+        {
+            "id": "preview_route_plan_pdf",
+            "view": "work_reports_planner",
+            "file": "preview_route_plan_pdf.php",
+            "permission": "work_reports_planner.ver_todos",
+            "methods": ["GET"]
+        },
+        {
+            "id": "export_route_plan_pdf",
+            "view": "work_reports_planner",
+            "file": "export_route_plan_pdf.php",
+            "permission": "work_reports_planner.ver_todos",
+            "methods": ["GET"]
+        },
+        {
+            "id": "review_work_route_delivery",
+            "view": "work_reports_inbox",
+            "file": "review_route_delivery.php",
+            "permission": "work_reports_inbox.ver_todos",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_my_route_delivery",
+            "view": "work_reports_my_tasks",
+            "file": "save_my_route_delivery.php",
+            "permission": "work_reports_my_tasks.ver_propios",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_free_report",
+            "view": "work_reports_free_report",
+            "file": "save_free_report.php",
+            "permission": "work_reports_free_report.ver_propios",
+            "methods": ["POST"]
+        },
+        {
+            "id": "review_free_report",
+            "view": "work_reports_inbox",
+            "file": "review_free_report.php",
+            "permission": "work_reports_inbox.ver_todos",
+            "methods": ["POST"]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "client_work_reports",
+            "point": "client.profile.panels",
+            "tab_id": "work_reports",
+            "title": "Partes de Trabajo",
+            "file": "client_panel.php",
+            "order": 210,
+            "permission": "work_reports_list.ver_todos"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "time_tracker",
+        "fichador",
+        "taller_reparaciones"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "work_reports.routing_plan"
+    ],
+    "consumes": [
+        "core.geo.leaflet",
+        "crm_core.notifications",
+        "crm_core.mail_runtime"
+    ],
+    "staff_mobile": {
+        "version": 1,
+        "title": "Mis rutas",
+        "icon": "route",
+        "order": 206,
+        "permission": "work_reports_my_tasks.ver_propios",
+        "screen_type": "route_execution_v1",
+        "adapter": "api/staff_mobile.php",
+        "capabilities": ["assigned_routes", "route_progress", "form_drafts", "form_delivery", "free_reports"],
+        "operations": [
+            {"id": "dashboard", "permission": "work_reports_my_tasks.ver_propios", "methods": ["GET"]},
+            {"id": "free_templates", "permission": "work_reports_my_tasks.ver_propios", "methods": ["GET"]},
+            {"id": "free_reports", "permission": "work_reports_my_tasks.ver_propios", "methods": ["GET"]},
+            {"id": "task", "permission": "work_reports_my_tasks.ver_propios", "methods": ["POST"]},
+            {"id": "save_draft", "permission": "work_reports_my_tasks.ver_propios", "methods": ["POST"]},
+            {"id": "submit_delivery", "permission": "work_reports_my_tasks.ver_propios", "methods": ["POST"]},
+            {"id": "upload_attachment", "permission": "work_reports_my_tasks.ver_propios", "methods": ["POST"]},
+            {"id": "upload_free_attachment", "permission": "work_reports_my_tasks.ver_propios", "methods": ["POST"]},
+            {"id": "submit_free_report", "permission": "work_reports_my_tasks.ver_propios", "methods": ["POST"]}
+        ]
+    }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Propuesta Básica</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #1f2937; margin: 0; padding: 24px;">
+  <h1 style="margin: 0 0 8px 0;">Propuesta #{PROPOSAL_ID}</h1>
+  <p style="margin: 0 0 16px 0;">Para: <strong>{PROPOSAL_TO_INFO}</strong></p>
+  <p style="margin: 0 0 8px 0;">Fecha: {PROPOSAL_DATE}</p>
+  <p style="margin: 0 0 24px 0;">Válido hasta: {PROPOSAL_EXPIRY_DATE}</p>
+
+  <h2 style="margin: 0 0 8px 0;">Resumen</h2>
+  <div class="proposal-description" style="margin: 0 0 20px 0; line-height: 1.5;">
+    {PROPOSAL_DESCRIPTION}
+  </div>
+
+  <h2 style="margin: 0 0 8px 0;">Servicios</h2>
+  <div class="proposal-items">
+    {PROPOSAL_ITEMS}
+  </div>
+</body>
+</html>

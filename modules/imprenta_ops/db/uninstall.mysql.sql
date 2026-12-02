@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS mod_print_machine_consumables;
+DROP TABLE IF EXISTS mod_print_consumables;
+DROP TABLE IF EXISTS mod_print_work_orders;
+DROP TABLE IF EXISTS mod_print_job_components;
+DROP TABLE IF EXISTS mod_print_operations;
+DROP TABLE IF EXISTS mod_print_materials;
+DROP TABLE IF EXISTS mod_print_machine_inks;
+DROP TABLE IF EXISTS mod_print_inks;
+DROP TABLE IF EXISTS mod_print_machines;
+DROP TABLE IF EXISTS mod_print_jobs;

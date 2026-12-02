@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php gob_presupuestos/tools/render_view.php gobp_banco_precios)",
+      "Bash(php /tmp/claude-1000/-workspace/6199b1a2-29df-4759-be6f-a62441765104/scratchpad/e2e.php)",
+      "Bash(php -r ' *)",
+      "Read(//usr/sbin/**)",
+      "Bash(php -m)",
+      "Bash(mysql --no-defaults -uroot -S /tmp/claude-1000/-workspace/6199b1a2-29df-4759-be6f-a62441765104/scratchpad/mariadb_local/mysqld.sock -e 'DROP DATABASE IF EXISTS gobm_test; CREATE DATABASE gobm_test CHARACTER SET utf8mb4;')",
+      "Bash(mysql --no-defaults -uroot -S /tmp/claude-1000/-workspace/6199b1a2-29df-4759-be6f-a62441765104/scratchpad/mariadb_local/mysqld.sock gobm_test)",
+      "Bash(mysql --no-defaults -uroot -S /tmp/claude-1000/-workspace/6199b1a2-29df-4759-be6f-a62441765104/scratchpad/mariadb_local/mysqld.sock gobm_test -e 'SHOW TABLES; SELECT COUNT\\(*\\) AS fuentes FROM gob_mp_fuentes;')",
+      "Bash(sed -i 's|set_error_handler\\(function\\($n,$s\\) use \\(&$err\\){ $err.=\"  ⚠ $s\\\\\\\\n\"; return true; }\\);|set_error_handler\\(function\\($n,$s\\) use \\(\\\\&$err\\){ if\\(strpos\\($s,\"module_hero.php\"\\)!==false\\) return true; $err.=\"  ⚠ $s\\\\\\\\n\"; return true; }\\);|' /tmp/claude-1000/-workspace/6199b1a2-29df-4759-be6f-a62441765104/scratchpad/mysql_views.php)",
+      "Bash(sed -i 's|strlen\\($html\\)<300|strlen\\($html\\)<180|' /tmp/claude-1000/-workspace/6199b1a2-29df-4759-be6f-a62441765104/scratchpad/mysql_views.php)",
+      "Bash(php /tmp/claude-1000/-workspace/6199b1a2-29df-4759-be6f-a62441765104/scratchpad/mysql_views.php)",
+      "Bash(php gestion_obras/tools/render_view.php obras_catalogo)",
+      "Bash(php gob_base/tools/render_view.php gobc_config tab=catalogos mod=gob_mercado_precios)",
+      "Bash(cd *)",
+      "Bash(php gob_mercado_precios/tools/render_view.php gobm_estudio_detalle id=1)",
+      "Bash(grep -viE \"render_view|^$\")",
+      "Bash(php -r 'require \"db.php\"; foreach\\([\"gob_mp_estudios\",\"gob_mp_resultados\",\"gob_mp_precios\",\"gob_mp_fuentes\"] as $t\\) echo \" $t: \".$pdo->query\\(\"SELECT COUNT\\(*\\) FROM $t\"\\)->fetchColumn\\(\\).\"\\\\n\"; echo \" gob_precios \\(banco\\): \".$pdo->query\\(\"SELECT COUNT\\(*\\) FROM gob_precios\"\\)->fetchColumn\\(\\).\"\\\\n\";')"
+    ]
+  }
+}

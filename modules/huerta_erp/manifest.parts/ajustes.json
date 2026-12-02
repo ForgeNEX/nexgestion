@@ -1,0 +1,5 @@
+{"views": [], "actions": [
+  {"id": "comercializadora_guardar", "view": "tec_ajustes", "file": "comercializadora_guardar.php", "permission": "tec_ajustes.gestionar", "methods": ["POST"]},
+  {"id": "comercializadora_eliminar", "view": "tec_ajustes", "file": "comercializadora_eliminar.php", "permission": "tec_ajustes.gestionar", "methods": ["POST"]},
+  {"id": "token_regenerar", "view": "tec_ajustes", "file": "token_regenerar.php", "permission": "tec_ajustes.gestionar", "methods": ["POST"]}
+], "mounts": []}

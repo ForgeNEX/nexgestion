@@ -1,0 +1,66 @@
+<label
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=status options=[,pending_review*,reviewed*,discarded*]
+<label
+<select data-core-select= data-core-select-placeholder=Lote name=batch_id options=[,<?php echo (int) ($batchOption['id'] ?? 0); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=Curación data-core-select-search=false name=qualification options=[,<?php echo s($qualificationKey); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=Prioridad data-core-select-search=false name=priority options=[,<?php echo s($priorityKey); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=Contacto data-core-select-search=false name=contact_status options=[,<?php echo s($contactStatusKey); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=Correo data-core-select-search=false name=email_state options=[,has_email*,no_email*]
+<label
+<input name=tag placeholder=Etiqueta contiene... type=text value=<?php echo s($extractionTag); ?>
+<label
+<input id=extractions-select-all type=checkbox
+<button id=extractions-bulk-manage type=button
+<button id=extractions-bulk-create-leads type=button
+<button data-ex-bulk-status=reviewed type=button
+<button data-ex-bulk-status=discarded type=button
+<button hx-get=router.php?view=extracciones&modo=lista&scope=records&batch_id=<?php echo (int) ($selectedBatchSummary['id'] ?? 0); ?> hx-push-url=admin.php?view=extracciones&modo=lista&scope=records&batch_id=<?php echo (int) ($selectedBatchSummary['id'] ?? 0); ?> hx-target=#main-content type=button
+<input name=batch_id type=hidden value=<?php echo (int) ($selectedBatchSummary['id'] ?? 0); ?>
+<button name=status type=submit value=reviewing
+<button name=status type=submit value=reviewed
+<input data-ex-select-row=1 type=checkbox value=<?php echo (int) ($row['id'] ?? 0); ?>
+<button data-ex-action=detail type=button
+<button data-ex-action=manage type=button
+<button data-ex-filter-tag=<?php echo s($tagLabel); ?> type=button
+<button data-ex-action=menu type=button
+<button hx-get=<?php echo s($openLinkedUrl); ?> hx-push-url=<?php echo s(str_replace('router.php?', 'admin.php?', $openLinkedUrl)); ?> hx-target=#main-content type=button
+<button hx-get=<?php echo s($openLinkedUrl); ?> hx-push-url=<?php echo s(str_replace('router.php?', 'admin.php?', $openLinkedUrl)); ?> hx-target=#main-content type=button
+<button data-ex-action=create-lead type=button
+<button id=extractions-quick-modal-close type=button
+<input name=record_id type=hidden value=
+<label
+<select data-core-select= data-core-select-placeholder=Curación data-core-select-search=false name=qualification_status options=[<?php echo s($qualificationKey); ?>]
+<label
+<select data-core-select= data-core-select-placeholder=Prioridad data-core-select-search=false name=priority_level options=[<?php echo s($priorityKey); ?>]
+<label
+<select data-core-select= data-core-select-placeholder=Contacto data-core-select-search=false name=contact_status options=[<?php echo s($contactKey); ?>]
+<label
+<select data-core-select= data-core-select-placeholder=Canal data-core-select-search=false name=contact_channel options=[manual,email,whatsapp,n8n]
+<label
+<input maxlength=1000 name=last_contact_note placeholder=Primer email enviado, respondió, no contactar... type=text
+<label
+<textarea maxlength=1000 name=quick_note placeholder=Añadir observación operativa, siguientes pasos o contexto comercial... rows=5
+<label
+<input name=tags_text placeholder=premium, franquicia, sin email, visita física... type=text
+<button id=extractions-quick-form-cancel type=button
+<button type=submit
+<button id=extractions-bulk-modal-close type=button
+<label
+<select data-core-select= data-core-select-placeholder=Curación data-core-select-search=false name=qualification_status options=[,<?php echo s($qualificationKey); ?>]
+<label
+<select data-core-select= data-core-select-placeholder=Prioridad data-core-select-search=false name=priority_level options=[,<?php echo s($priorityKey); ?>]
+<label
+<select data-core-select= data-core-select-placeholder=Contacto data-core-select-search=false name=contact_status options=[,<?php echo s($contactKey); ?>]
+<label
+<select data-core-select= data-core-select-placeholder=Canal data-core-select-search=false name=contact_channel options=[manual,email,whatsapp,n8n]
+<label
+<input maxlength=1000 name=last_contact_note placeholder=Se aplicará a la selección si hay cambio de contacto type=text
+<label
+<input name=tags_text placeholder=premium, franquicia, revisar mapa... type=text
+<button id=extractions-bulk-form-cancel type=button
+<button type=submit
+<button data-ex-filter-tag=${tag.replace(/[<>& type=button

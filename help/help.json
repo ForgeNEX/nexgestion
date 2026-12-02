@@ -1,0 +1,93 @@
+{
+  "title": "Núcleo CRM",
+  "items": [
+    {
+      "title": "Buscar en todo el CRM",
+      "description": "Usa el buscador de la parte superior o Ctrl+K para abrir navegación rápida entre clientes, prospectos, tareas y módulos."
+    },
+    {
+      "title": "Alta rápida (+)",
+      "description": "Desde el botón + superior puedes crear registros rápidos (cliente, prospecto, tarea, nota y accesos de módulos habilitados)."
+    },
+    {
+      "title": "Notas y seguimiento",
+      "description": "Usa notas para registrar contexto operativo y mantener trazabilidad por cliente/prospecto sin salir de la vista actual."
+    },
+    {
+      "title": "Editor enriquecido global (Editor.js)",
+      "description": "Los formularios core compatibles usan edición enriquecida estructurada con JSON reutilizable para notas, tareas, calendario y próximos módulos."
+    },
+    {
+      "title": "Selectores inteligentes globales (Tagify)",
+      "description": "Los campos de relación (usuarios, clientes, prospectos, etiquetas) migran a búsqueda en vivo y selección moderna para mejorar escalabilidad."
+    },
+    {
+      "title": "Calendario único FullCalendar",
+      "description": "El calendario del CRM usa una única implementación FullCalendar con eventos integrados y vista previa modal para evitar flujos rotos."
+    },
+    {
+      "title": "Configuración: General",
+      "description": "Ajustes básicos del CRM como nombre, idioma, zona horaria, formatos de fecha/moneda y logotipos principales."
+    },
+    {
+      "title": "Configuración: Campos personalizados",
+      "description": "Extiende el modelo de datos añadiendo campos extra (texto, selectores, fechas) en las fichas de los clientes y registros."
+    },
+    {
+      "title": "Configuración: Temas",
+      "description": "Ajusta la identidad visual del CRM y sus áreas públicas mediante el Motor de Temas 2.0 (colores, estilos, modo oscuro)."
+    },
+    {
+      "title": "Configuración: Módulos",
+      "description": "Activa, desactiva o instala nuevas funcionalidades extendidas (tienda, taller, etc.) según las necesidades de tu negocio."
+    },
+    {
+      "title": "Configuración: Sidebar",
+      "description": "Controla y reorganiza la estructura del menú lateral de navegación para los usuarios."
+    },
+    {
+      "title": "Configuración: Seguridad",
+      "description": "Gestiona políticas de acceso, bloqueos por IP, reglas de contraseñas y doble factor de autenticación (2FA)."
+    },
+    {
+      "title": "Configuración: Papelera",
+      "description": "Visualiza, restaura o elimina definitivamente los registros borrados (sistema de retención Soft Delete)."
+    },
+    {
+      "title": "Configuración: Portal clientes",
+      "description": "Define los permisos de la extranet pública, autorregistros y accesos de los clientes."
+    },
+    {
+      "title": "Configuración: Auditoría",
+      "description": "Revisa el registro de actividad para saber quién modificó qué dato y cuándo."
+    },
+    {
+      "title": "Configuración: Usuarios",
+      "description": "Gestiona las cuentas de los empleados, dales de alta y asígnales sus credenciales de acceso."
+    },
+    {
+      "title": "Configuración: Grupos",
+      "description": "Define los roles y niveles de permiso (lectura/escritura) de los empleados sobre los módulos del CRM."
+    },
+    {
+      "title": "Configuración: API & Webhooks",
+      "description": "Genera tokens de integración para sistemas externos y configura alertas en tiempo real (Webhooks)."
+    },
+    {
+      "title": "Configuración: Agentes IA",
+      "description": "Conecta y configura los modelos de inteligencia artificial (LLMs) y ajusta sus respuestas."
+    },
+    {
+      "title": "Configuración: Pagos",
+      "description": "Conecta pasarelas como Stripe o PayPal y define las reglas y monedas para cobros en línea."
+    },
+    {
+      "title": "Configuración: Facturación",
+      "description": "Configura series numéricas, impuestos (IVA, IRPF) y el formato PDF de los documentos comerciales."
+    },
+    {
+      "title": "Configuración: Solicitudes RGPD",
+      "description": "Atiende las solicitudes de tus clientes para el derecho al olvido, exportación de datos y consentimientos."
+    }
+  ]
+}

@@ -1,0 +1,1301 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "NEXGestion Module Developer MCP",
+        "version": "v1",
+        "description": "Servidor MCP Streamable HTTP para desarrollar exclusivamente módulos del tenant. Requiere Bearer crm_ con scopes developer:*; nunca expone el código o rutas del core."
+    },
+    "paths": {
+        "/mcp/developer": {
+            "get": {
+                "tags": [
+                    "MCP developer"
+                ],
+                "summary": "Canal SSE opcional de MCP para desarrollo de módulos",
+                "responses": {
+                    "200": {
+                        "description": "Canal text/event-stream"
+                    },
+                    "401": {
+                        "description": "Bearer inválido"
+                    },
+                    "403": {
+                        "description": "Scope developer ausente"
+                    },
+                    "406": {
+                        "description": "Accept no admite text/event-stream"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "MCP developer"
+                ],
+                "summary": "JSON-RPC MCP: contratos, recursos y ciclo de módulos del tenant",
+                "parameters": [
+                    {
+                        "name": "MCP-Protocol-Version",
+                        "in": "header",
+                        "required": false,
+                        "description": "Tras initialize, usar la revisión negociada por el servidor; actualmente 2025-06-18.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": false,
+                        "description": "Recomendado para operaciones mutables; si falta, el id JSON-RPC genera una clave por petición.",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 190
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/McpJsonRpcRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Respuesta JSON-RPC MCP"
+                    },
+                    "202": {
+                        "description": "Notificación MCP aceptada sin cuerpo"
+                    },
+                    "400": {
+                        "description": "Envelope o versión MCP no válidos"
+                    },
+                    "401": {
+                        "description": "Bearer inválido"
+                    },
+                    "403": {
+                        "description": "Scope developer ausente"
+                    },
+                    "406": {
+                        "description": "Accept incompatible"
+                    },
+                    "413": {
+                        "description": "Cuerpo MCP demasiado grande"
+                    },
+                    "415": {
+                        "description": "Content-Type no admitido"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "McpJsonRpcRequest": {
+                "type": "object",
+                "required": [
+                    "jsonrpc",
+                    "method"
+                ],
+                "properties": {
+                    "jsonrpc": {
+                        "type": "string",
+                        "enum": [
+                            "2.0"
+                        ]
+                    },
+                    "id": {
+                        "oneOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    "method": {
+                        "type": "string",
+                        "enum": [
+                            "initialize",
+                            "ping",
+                            "tools/list",
+                            "tools/call",
+                            "resources/list",
+                            "resources/read",
+                            "notifications/initialized"
+                        ]
+                    },
+                    "params": {
+                        "type": "object"
+                    }
+                }
+            },
+            "ListContractsArguments": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "type": "string"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "GetContractDefinitionArguments": {
+                "type": "object",
+                "properties": {
+                    "contract_id": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "contract_id"
+                ],
+                "additionalProperties": false
+            },
+            "GetPackagePolicyArguments": {
+                "type": "object",
+                "properties": [],
+                "additionalProperties": false
+            },
+            "ResolveModuleRecipeArguments": {
+                "type": "object",
+                "properties": {
+                    "profile": {
+                        "type": "string",
+                        "enum": [
+                            "staff_crud",
+                            "dashboard_charts",
+                            "entity_profile_extension",
+                            "calendar_provider",
+                            "settings_module",
+                            "media_module",
+                            "module_api_provider",
+                            "hybrid_custom"
+                        ]
+                    },
+                    "capabilities": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "profile"
+                ],
+                "additionalProperties": false
+            },
+            "GetMcpAuthContextArguments": {
+                "type": "object",
+                "properties": [],
+                "additionalProperties": false
+            },
+            "GetPlatformContextArguments": {
+                "type": "object",
+                "properties": [],
+                "additionalProperties": false
+            },
+            "GetContractChangesArguments": {
+                "type": "object",
+                "properties": {
+                    "since_fingerprint": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "known_contracts": {
+                        "type": "array",
+                        "maxItems": 128,
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "version": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": [
+                                "id",
+                                "version"
+                            ],
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "required": [
+                    "since_fingerprint"
+                ],
+                "additionalProperties": false
+            },
+            "ListModulesArguments": {
+                "type": "object",
+                "properties": [],
+                "additionalProperties": false
+            },
+            "GetModuleArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    }
+                },
+                "required": [
+                    "slug"
+                ],
+                "additionalProperties": false
+            },
+            "ReadModuleFileArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    },
+                    "path": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "slug",
+                    "path"
+                ],
+                "additionalProperties": false
+            },
+            "ScaffoldModuleArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "profile": {
+                        "type": "string",
+                        "enum": [
+                            "staff_crud",
+                            "entity_profile_extension",
+                            "dashboard_charts"
+                        ]
+                    },
+                    "module_spec": {
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "slug",
+                    "name"
+                ],
+                "additionalProperties": false
+            },
+            "WriteModuleFileArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    },
+                    "path": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "content": {
+                        "type": "string",
+                        "maxLength": 524288
+                    },
+                    "expected_sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                    }
+                },
+                "required": [
+                    "slug",
+                    "path",
+                    "content"
+                ],
+                "additionalProperties": false
+            },
+            "ApplyModuleChangesArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    },
+                    "dry_run": {
+                        "type": "boolean"
+                    },
+                    "changes": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 64,
+                        "items": {
+                            "oneOf": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "op": {
+                                            "const": "create"
+                                        },
+                                        "path": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "content": {
+                                            "type": "string",
+                                            "maxLength": 524288
+                                        }
+                                    },
+                                    "required": [
+                                        "op",
+                                        "path",
+                                        "content"
+                                    ],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "op": {
+                                            "const": "update"
+                                        },
+                                        "path": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "content": {
+                                            "type": "string",
+                                            "maxLength": 524288
+                                        },
+                                        "expected_sha256": {
+                                            "type": "string",
+                                            "pattern": "^[a-f0-9]{64}$"
+                                        }
+                                    },
+                                    "required": [
+                                        "op",
+                                        "path",
+                                        "content",
+                                        "expected_sha256"
+                                    ],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "op": {
+                                            "const": "delete"
+                                        },
+                                        "path": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "expected_sha256": {
+                                            "type": "string",
+                                            "pattern": "^[a-f0-9]{64}$"
+                                        }
+                                    },
+                                    "required": [
+                                        "op",
+                                        "path",
+                                        "expected_sha256"
+                                    ],
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "op": {
+                                            "const": "move"
+                                        },
+                                        "from": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "path": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "expected_sha256": {
+                                            "type": "string",
+                                            "pattern": "^[a-f0-9]{64}$"
+                                        }
+                                    },
+                                    "required": [
+                                        "op",
+                                        "from",
+                                        "path",
+                                        "expected_sha256"
+                                    ],
+                                    "additionalProperties": false
+                                }
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "slug",
+                    "dry_run",
+                    "changes"
+                ],
+                "additionalProperties": false
+            },
+            "DeleteDraftModuleArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    }
+                },
+                "required": [
+                    "slug"
+                ],
+                "additionalProperties": false
+            },
+            "PreflightModuleInstallArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    }
+                },
+                "required": [
+                    "slug"
+                ],
+                "additionalProperties": false
+            },
+            "GetModuleStateArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    }
+                },
+                "required": [
+                    "slug"
+                ],
+                "additionalProperties": false
+            },
+            "GetModuleDiagnosticsArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    }
+                },
+                "required": [
+                    "slug"
+                ],
+                "additionalProperties": false
+            },
+            "ValidateModuleArguments": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]+$"
+                    }
+                },
+                "required": [
+                    "slug"
+                ],
+                "additionalProperties": false
+            },
+            "AttestModulePackageArguments": {
+                "type": "object",
+                "properties": {
+                    "package": {
+                        "type": "object",
+                        "properties": {
+                            "slug": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9_]+$"
+                            },
+                            "version": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "files": {
+                                "type": "array"
+                            },
+                            "package_sha256": {
+                                "type": "string",
+                                "pattern": "^[a-f0-9]{64}$"
+                            }
+                        },
+                        "required": [
+                            "slug",
+                            "version",
+                            "files",
+                            "package_sha256"
+                        ],
+                        "additionalProperties": false
+                    }
+                },
+                "required": [
+                    "package"
+                ],
+                "additionalProperties": false
+            },
+            "ListContractsResult": {
+                "type": "object",
+                "required": [
+                    "contracts"
+                ],
+                "properties": {
+                    "contracts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    }
+                }
+            },
+            "GetContractDefinitionResult": {
+                "type": "object",
+                "required": [
+                    "contract"
+                ],
+                "properties": {
+                    "contract": {
+                        "type": "object"
+                    }
+                }
+            },
+            "GetPackagePolicyResult": {
+                "type": "object",
+                "required": [
+                    "policy"
+                ],
+                "properties": {
+                    "policy": {
+                        "type": "object"
+                    }
+                }
+            },
+            "ResolveModuleRecipeResult": {
+                "type": "object",
+                "required": [
+                    "recipe"
+                ],
+                "properties": {
+                    "recipe": {
+                        "type": "object"
+                    }
+                }
+            },
+            "GetMcpAuthContextResult": {
+                "type": "object",
+                "required": [
+                    "auth_context"
+                ],
+                "properties": {
+                    "auth_context": {
+                        "type": "object",
+                        "required": [
+                            "scopes",
+                            "tools"
+                        ],
+                        "properties": {
+                            "scopes": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "tools": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "GetPlatformContextResult": {
+                "type": "object",
+                "required": [
+                    "platform_context"
+                ],
+                "properties": {
+                    "platform_context": {
+                        "type": "object"
+                    }
+                }
+            },
+            "GetContractChangesResult": {
+                "type": "object",
+                "required": [
+                    "contract_changes"
+                ],
+                "properties": {
+                    "contract_changes": {
+                        "type": "object"
+                    }
+                }
+            },
+            "ListModulesResult": {
+                "type": "object",
+                "required": [
+                    "modules"
+                ],
+                "properties": {
+                    "modules": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "GetModuleResult": {
+                "type": "object",
+                "required": [
+                    "module"
+                ],
+                "properties": {
+                    "module": {
+                        "type": "object"
+                    }
+                }
+            },
+            "ReadModuleFileResult": {
+                "type": "object",
+                "required": [
+                    "file"
+                ],
+                "properties": {
+                    "file": {
+                        "type": "object"
+                    }
+                }
+            },
+            "ScaffoldModuleResult": {
+                "type": "object",
+                "required": [
+                    "module"
+                ],
+                "properties": {
+                    "module": {
+                        "type": "object",
+                        "required": [
+                            "slug",
+                            "files"
+                        ],
+                        "properties": {
+                            "slug": {
+                                "type": "string"
+                            },
+                            "files": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "WriteModuleFileResult": {
+                "type": "object",
+                "required": [
+                    "file"
+                ],
+                "properties": {
+                    "file": {
+                        "type": "object",
+                        "required": [
+                            "path",
+                            "sha256",
+                            "bytes"
+                        ],
+                        "properties": {
+                            "path": {
+                                "type": "string"
+                            },
+                            "sha256": {
+                                "type": "string"
+                            },
+                            "bytes": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                }
+            },
+            "ApplyModuleChangesResult": {
+                "type": "object",
+                "required": [
+                    "workspace_changes"
+                ],
+                "properties": {
+                    "workspace_changes": {
+                        "type": "object",
+                        "required": [
+                            "slug",
+                            "dry_run",
+                            "changed",
+                            "operations",
+                            "files"
+                        ],
+                        "properties": {
+                            "slug": {
+                                "type": "string"
+                            },
+                            "dry_run": {
+                                "type": "boolean"
+                            },
+                            "changed": {
+                                "type": "boolean"
+                            },
+                            "operations": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object"
+                                }
+                            },
+                            "files": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "DeleteDraftModuleResult": {
+                "type": "object",
+                "required": [
+                    "module"
+                ],
+                "properties": {
+                    "module": {
+                        "type": "object",
+                        "required": [
+                            "slug",
+                            "deleted"
+                        ],
+                        "properties": {
+                            "slug": {
+                                "type": "string"
+                            },
+                            "deleted": {
+                                "type": "boolean"
+                            }
+                        }
+                    }
+                }
+            },
+            "PreflightModuleInstallResult": {
+                "type": "object",
+                "required": [
+                    "preflight",
+                    "contract_fingerprint",
+                    "next_actions"
+                ],
+                "properties": {
+                    "preflight": {
+                        "type": "object",
+                        "required": [
+                            "installable",
+                            "checks"
+                        ],
+                        "properties": {
+                            "installable": {
+                                "type": "boolean"
+                            },
+                            "checks": {
+                                "type": "object",
+                                "additionalProperties": {
+                                    "$ref": "#/components/schemas/ModulePreflightCheck"
+                                }
+                            }
+                        }
+                    },
+                    "contract_fingerprint": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "next_actions": {
+                        "type": "array"
+                    }
+                }
+            },
+            "GetModuleStateResult": {
+                "type": "object",
+                "required": [
+                    "module_state"
+                ],
+                "properties": {
+                    "module_state": {
+                        "type": "object"
+                    }
+                }
+            },
+            "GetModuleDiagnosticsResult": {
+                "type": "object",
+                "required": [
+                    "diagnostics"
+                ],
+                "properties": {
+                    "diagnostics": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    }
+                }
+            },
+            "ModulePreflightCheck": {
+                "type": "object",
+                "required": [
+                    "status",
+                    "diagnostics",
+                    "remediation"
+                ],
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "passed",
+                            "failed",
+                            "not_available"
+                        ]
+                    },
+                    "diagnostics": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "remediation": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "code",
+                                "action",
+                                "path"
+                            ],
+                            "properties": {
+                                "code": {
+                                    "type": "string"
+                                },
+                                "action": {
+                                    "type": "string"
+                                },
+                                "path": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "ValidateModuleResult": {
+                "type": "object",
+                "required": [
+                    "validation"
+                ],
+                "properties": {
+                    "validation": {
+                        "type": "object",
+                        "required": [
+                            "valid",
+                            "diagnostics",
+                            "checks",
+                            "issues",
+                            "levels"
+                        ],
+                        "properties": {
+                            "valid": {
+                                "type": "boolean"
+                            },
+                            "diagnostics": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "issues": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/ModuleValidationIssue"
+                                }
+                            },
+                            "checks": {
+                                "type": "object",
+                                "additionalProperties": {
+                                    "type": "object",
+                                    "required": [
+                                        "valid",
+                                        "status",
+                                        "diagnostics",
+                                        "issues"
+                                    ],
+                                    "properties": {
+                                        "valid": {
+                                            "type": "boolean"
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "passed",
+                                                "failed",
+                                                "not_run"
+                                            ]
+                                        },
+                                        "diagnostics": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "issues": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ModuleValidationIssue"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "levels": {
+                                "type": "object",
+                                "description": "Los trece niveles del contrato, siempre completos. Un nivel sin regla se declara not_run y nunca passed.",
+                                "additionalProperties": {
+                                    "type": "object",
+                                    "required": [
+                                        "status",
+                                        "checks",
+                                        "issues"
+                                    ],
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "enum": [
+                                                "passed",
+                                                "failed",
+                                                "not_run"
+                                            ]
+                                        },
+                                        "checks": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "issues": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ModuleValidationIssue"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "ModuleValidationIssue": {
+                "type": "object",
+                "required": [
+                    "code",
+                    "level",
+                    "severity",
+                    "message",
+                    "path",
+                    "line",
+                    "rule",
+                    "expected",
+                    "fix",
+                    "resource"
+                ],
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "severity": {
+                        "type": "string",
+                        "enum": [
+                            "error",
+                            "warning"
+                        ]
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "line": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "rule": {
+                        "type": "string"
+                    },
+                    "expected": {
+                        "type": "string"
+                    },
+                    "resource": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "level": {
+                        "type": "string",
+                        "enum": [
+                            "filesystem",
+                            "manifest",
+                            "php",
+                            "symbols",
+                            "sql",
+                            "data",
+                            "permissions",
+                            "actions",
+                            "ui",
+                            "extensions",
+                            "assets",
+                            "tests",
+                            "package"
+                        ]
+                    },
+                    "fix": {
+                        "type": "string"
+                    }
+                }
+            },
+            "AttestModulePackageResult": {
+                "type": "object",
+                "required": [
+                    "attestation"
+                ],
+                "properties": {
+                    "attestation": {
+                        "type": "object"
+                    }
+                }
+            }
+        }
+    },
+    "x-mcp-tools": [
+        {
+            "name": "get_mcp_auth_context",
+            "required_scope": "developer:contracts:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/GetMcpAuthContextArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/GetMcpAuthContextResult"
+            }
+        },
+        {
+            "name": "get_platform_context",
+            "required_scope": "developer:contracts:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/GetPlatformContextArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/GetPlatformContextResult"
+            }
+        },
+        {
+            "name": "get_contract_changes",
+            "required_scope": "developer:contracts:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/GetContractChangesArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/GetContractChangesResult"
+            }
+        },
+        {
+            "name": "list_contracts",
+            "required_scope": "developer:contracts:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/ListContractsArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/ListContractsResult"
+            }
+        },
+        {
+            "name": "get_package_policy",
+            "required_scope": "developer:contracts:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/GetPackagePolicyArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/GetPackagePolicyResult"
+            }
+        },
+        {
+            "name": "get_contract_definition",
+            "required_scope": "developer:contracts:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/GetContractDefinitionArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/GetContractDefinitionResult"
+            }
+        },
+        {
+            "name": "resolve_module_recipe",
+            "required_scope": "developer:contracts:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/ResolveModuleRecipeArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/ResolveModuleRecipeResult"
+            }
+        },
+        {
+            "name": "list_modules",
+            "required_scope": "developer:module:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/ListModulesArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/ListModulesResult"
+            }
+        },
+        {
+            "name": "get_module",
+            "required_scope": "developer:module:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/GetModuleArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/GetModuleResult"
+            }
+        },
+        {
+            "name": "read_module_file",
+            "required_scope": "developer:module:read",
+            "input_schema": {
+                "$ref": "#/components/schemas/ReadModuleFileArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/ReadModuleFileResult"
+            }
+        },
+        {
+            "name": "scaffold_module",
+            "required_scope": "developer:module:scaffold",
+            "input_schema": {
+                "$ref": "#/components/schemas/ScaffoldModuleArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/ScaffoldModuleResult"
+            }
+        },
+        {
+            "name": "write_module_file",
+            "required_scope": "developer:module:write",
+            "input_schema": {
+                "$ref": "#/components/schemas/WriteModuleFileArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/WriteModuleFileResult"
+            }
+        },
+        {
+            "name": "apply_module_changes",
+            "required_scope": "developer:module:batch",
+            "input_schema": {
+                "$ref": "#/components/schemas/ApplyModuleChangesArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/ApplyModuleChangesResult"
+            }
+        },
+        {
+            "name": "delete_draft_module",
+            "required_scope": "developer:module:delete-draft",
+            "input_schema": {
+                "$ref": "#/components/schemas/DeleteDraftModuleArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/DeleteDraftModuleResult"
+            }
+        },
+        {
+            "name": "preflight_module_install",
+            "required_scope": "developer:module:preflight",
+            "input_schema": {
+                "$ref": "#/components/schemas/PreflightModuleInstallArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/PreflightModuleInstallResult"
+            }
+        },
+        {
+            "name": "get_module_state",
+            "required_scope": "developer:module:state",
+            "input_schema": {
+                "$ref": "#/components/schemas/GetModuleStateArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/GetModuleStateResult"
+            }
+        },
+        {
+            "name": "get_module_diagnostics",
+            "required_scope": "developer:module:diagnostics",
+            "input_schema": {
+                "$ref": "#/components/schemas/GetModuleDiagnosticsArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/GetModuleDiagnosticsResult"
+            }
+        },
+        {
+            "name": "validate_module",
+            "required_scope": "developer:module:validate",
+            "input_schema": {
+                "$ref": "#/components/schemas/ValidateModuleArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/ValidateModuleResult"
+            }
+        },
+        {
+            "name": "attest_module_package",
+            "required_scope": "developer:module:package",
+            "input_schema": {
+                "$ref": "#/components/schemas/AttestModulePackageArguments"
+            },
+            "result_schema": {
+                "$ref": "#/components/schemas/AttestModulePackageResult"
+            }
+        }
+    ]
+}

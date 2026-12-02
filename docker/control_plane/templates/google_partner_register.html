@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}Solicitud Partner - NEXGestion{% endblock %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[60vh]">
+  <div class="brutalist-card p-8 bg-white max-w-md w-full">
+    {% if submitted %}
+      <span class="bg-[var(--fgx-red)] text-white px-2 py-1 text-xs font-black uppercase tracking-widest">Solicitud enviada</span>
+      <h1 class="text-4xl font-extrabold uppercase mt-2 leading-none">Pendiente de aprobación</h1>
+      <p class="mt-4 text-sm font-semibold text-slate-600">Un administrador revisará tu solicitud. No podrás acceder al panel hasta que active la cuenta.</p>
+      <a href="{{ url_for('login') }}" class="btn-dark w-full mt-6 text-center">VOLVER AL ACCESO</a>
+    {% else %}
+      <span class="bg-[var(--fgx-red)] text-white px-2 py-1 text-xs font-black uppercase tracking-widest">Registro Partner</span>
+      <h1 class="text-4xl font-extrabold uppercase mt-2 leading-none">Solicita acceso</h1>
+      <p class="mt-3 text-sm font-semibold text-slate-600">Google ha verificado <strong>{{ claim['email'] }}</strong>. La cuenta quedará pendiente hasta aprobación administrativa.</p>
+      {% if error %}<div class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{{ error }}</div>{% endif %}
+      <form method="post" class="space-y-4 mt-6">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="claim" value="{{ claim['claim_token'] }}">
+        <div><label class="block text-xs font-black uppercase mb-1">Empresa o nombre comercial</label><input name="name" class="form-input" required></div>
+        <div><label class="block text-xs font-black uppercase mb-1">Persona de contacto</label><input name="contact_name" value="{{ claim['display_name'] if claim['display_name'] else '' }}" class="form-input" required></div>
+        <div><label class="block text-xs font-black uppercase mb-1">Móvil (opcional)</label><input name="mobile_phone" class="form-input"></div>
+        <button type="submit" class="btn-red w-full">ENVIAR SOLICITUD</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

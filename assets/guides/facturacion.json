@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "title": "Guía de facturación y archivo fiscal",
+  "steps": [
+    {
+      "target": "[data-ds-module=\"dashboard\"]",
+      "title": "Documentos comerciales y emisión fiscal",
+      "text": "Un borrador se puede preparar y revisar. Al emitirlo, su número, contenido y evidencia fiscal quedan bloqueados: las correcciones se hacen con documentos nuevos, no editando el emitido.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-fiscal-traceability-entry]",
+      "title": "Trazabilidad e inspección",
+      "text": "La trazabilidad conserva la cadena de hashes, XML y estado de remisión. Es el lugar para revisar la evidencia técnica de lo emitido, no para cambiar facturas históricas.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-fiscal-continuity]",
+      "title": "Baja del servicio y custodia",
+      "text": "Antes de una baja, el titular del negocio debe descargar su expediente y custodiar sus facturas y justificantes. Nexgestion no sustituye sus obligaciones fiscales ni mantiene el CRM activo indefinidamente tras finalizar el servicio.",
+      "side": "top"
+    },
+    {
+      "target": "[data-fiscal-export]",
+      "title": "Exporta la evidencia disponible",
+      "text": "El ZIP incluye el manifiesto, registros XML encadenados y evidencia de remisión guardada por el SIF. Guárdalo de forma segura junto con las copias documentales que correspondan a tu actividad.",
+      "side": "top"
+    }
+  ]
+}

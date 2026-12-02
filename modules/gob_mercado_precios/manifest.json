@@ -1,0 +1,365 @@
+{
+  "slug": "gob_mercado_precios",
+  "name": "NEX Obras · Estudios de precios de mercado",
+  "description": "Repositorio de estudios de precios de construcción y reformas: busca en internet por concepto y ubicación (movimiento de tierras en Carmona, alicatado en Sevilla…), captura las páginas reales encontradas, estructura los precios con su fuente y fecha, y los promociona al Banco de precios que consume el motor de Presupuestos IA.",
+  "version": "1.0.0",
+  "icon": "search",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 4900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core",
+    "gob_base"
+  ],
+  "suggests": [
+    "gob_presupuestos",
+    "gob_compras",
+    "gob_ia"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.mercado_precios.core"
+  ],
+  "consumes": [
+    "gob.base.core",
+    "gob.presupuestos.core",
+    "crm_core.ai.context"
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gob/mercado-precios/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_mercado_precios_sidebar",
+      "point": "sidebar.main",
+      "title": "NEX Obras · Precios de mercado",
+      "file": "sidebar_link.php",
+      "order": 374,
+      "permission": "gobm_mercado.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobm_mercado",
+      "title": "Estudios de precios",
+      "file": "mercado.php",
+      "menu": false,
+      "order": 374,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk",
+        "buscar"
+      ]
+    },
+    {
+      "id": "gobm_estudio_detalle",
+      "title": "Estudio · Detalle",
+      "file": "estudio_detalle.php",
+      "menu": false,
+      "order": 374.1,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "buscar"
+      ]
+    },
+    {
+      "id": "gobm_precios",
+      "title": "Precios de mercado",
+      "file": "precios.php",
+      "menu": true,
+      "order": 374.2,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk",
+        "promover"
+      ]
+    },
+    {
+      "id": "gobm_fuentes",
+      "title": "Fuentes y ajustes de búsqueda",
+      "file": "fuentes.php",
+      "menu": true,
+      "order": 374.3,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobm_est_save",
+      "view": "gobm_mercado",
+      "file": "gobm_est_save.php",
+      "permission": "gobm_mercado.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_est_delete",
+      "view": "gobm_mercado",
+      "file": "gobm_est_delete.php",
+      "permission": "gobm_mercado.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_est_estado",
+      "view": "gobm_mercado",
+      "file": "gobm_est_estado.php",
+      "permission": "gobm_mercado.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_est_bulk",
+      "view": "gobm_mercado",
+      "file": "gobm_est_bulk.php",
+      "permission": "gobm_mercado.bulk",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_est_export",
+      "view": "gobm_mercado",
+      "file": "gobm_est_export.php",
+      "permission": "gobm_mercado.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_buscar",
+      "view": "gobm_mercado",
+      "file": "gobm_buscar.php",
+      "permission": "gobm_mercado.buscar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_buscar_detalle",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_buscar.php",
+      "permission": "gobm_estudio_detalle.buscar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_est_estado_detalle",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_est_estado.php",
+      "permission": "gobm_estudio_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_res_capturar",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_res_capturar.php",
+      "permission": "gobm_estudio_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_res_extraer",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_res_extraer.php",
+      "permission": "gobm_estudio_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_res_estado",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_res_estado.php",
+      "permission": "gobm_estudio_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_res_delete",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_res_delete.php",
+      "permission": "gobm_estudio_detalle.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_est_informe",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_est_informe.php",
+      "permission": "gobm_estudio_detalle.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_precio_save",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_precio_save.php",
+      "permission": "gobm_estudio_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_precio_save_lista",
+      "view": "gobm_precios",
+      "file": "gobm_precio_save.php",
+      "permission": "gobm_precios.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_precio_delete",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_precio_delete.php",
+      "permission": "gobm_estudio_detalle.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_precio_delete_lista",
+      "view": "gobm_precios",
+      "file": "gobm_precio_delete.php",
+      "permission": "gobm_precios.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_precio_promover",
+      "view": "gobm_estudio_detalle",
+      "file": "gobm_precio_promover.php",
+      "permission": "gobm_estudio_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_precio_promover_lista",
+      "view": "gobm_precios",
+      "file": "gobm_precio_promover.php",
+      "permission": "gobm_precios.promover",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_precio_bulk",
+      "view": "gobm_precios",
+      "file": "gobm_precio_bulk.php",
+      "permission": "gobm_precios.bulk",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_precio_import",
+      "view": "gobm_precios",
+      "file": "gobm_precio_import.php",
+      "permission": "gobm_precios.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_precio_export",
+      "view": "gobm_precios",
+      "file": "gobm_precio_export.php",
+      "permission": "gobm_precios.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_fuente_save",
+      "view": "gobm_fuentes",
+      "file": "gobm_fuente_save.php",
+      "permission": "gobm_fuentes.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_fuente_delete",
+      "view": "gobm_fuentes",
+      "file": "gobm_fuente_delete.php",
+      "permission": "gobm_fuentes.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_ajustes_save",
+      "view": "gobm_fuentes",
+      "file": "gobm_ajustes_save.php",
+      "permission": "gobm_fuentes.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobm_diagnostico",
+      "view": "gobm_fuentes",
+      "file": "gobm_diagnostico.php",
+      "permission": "gobm_fuentes.ver",
+      "methods": [
+        "POST"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Tienda Online (Store Builder)",
+  "items": [
+    {
+      "title": "¿Qué es la Tienda Online?",
+      "description": "Es el módulo que te permite tener tu propio escaparate comercial público, integrado al 100% con tu catálogo, tus clientes y la pasarela de pagos del CRM."
+    },
+    {
+      "title": "¿Cómo gestiono el catálogo?",
+      "description": "Desde la pestaña 'Productos' y 'Categorías' puedes dar de alta tu oferta, asignarle precios, imágenes y gestionar si son visibles en el escaparate o destacados en la portada."
+    },
+    {
+      "title": "¿Cómo veo los pedidos de la tienda?",
+      "description": "Los pedidos de la tienda online tienen su propia bandeja en 'Pedidos'. Desde allí puedes ver qué compró el cliente, datos de envío y el estado de pago de cada orden comercial."
+    },
+    {
+      "title": "Diseño y Apariencia",
+      "description": "La tienda usa el 'Motor de Temas 2.0', lo que significa que de base ya cuenta con un diseño profesional, claro y neutro (Glassmorphism). Puedes ajustar los colores y estilos avanzados desde 'Ajustes' abriendo el editor visual."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+<button @click=startCreateChannel() aria-label=Crear canal type=button x-show=canCreateChannel()
+<input @keydown.enter.prevent=submitNewChannel() @keydown.escape.prevent=cancelNewChannel() placeholder=Nombre del nuevo canal... type=text x-model=newChannelTitle x-ref=channelInput
+<button @click=submitNewChannel() type=button
+<button @click=cancelNewChannel() type=button
+<input @keydown.enter.prevent=submitRenameChannel(channel.id) @keydown.escape.prevent=cancelRenameChannel() type=text x-model=editingChannelTitle x-ref=channelRenameInput
+<button @click=submitRenameChannel(channel.id) type=button
+<button @click=cancelRenameChannel() type=button
+<button :class={ 'is-active': activeChannelId === channel.id } @click=selectChannel(channel.id) @contextmenu.stop.prevent=openChannelContextMenu($event, channel) @dblclick.prevent=startRenameChannel(channel) @dragover.prevent= @drop=onDropChannel($event, channel.id) type=button
+<button @pointerdown.prevent=startColumnResize('channels', $event) aria-label=Redimensionar columna de canales type=button
+<button @click=startCreateTopic() aria-label=Nuevo topic type=button x-show=canCreateTopic(getActiveChannel())
+<input @keydown.enter.prevent=submitNewTopic() @keydown.escape.prevent=cancelNewTopic() placeholder=Título de la publicación... type=text x-model=newTopicTitle x-ref=topicInput
+<select @change=onNewTopicAudienceScopeChange() data-core-select= x-model=newTopicAudienceScope options=[internal,client_shared]
+<button @click=submitNewTopic() type=button
+<button @click=cancelNewTopic() type=button
+<input @focus=lookupNewTopicClients() @input=lookupNewTopicClients() @keydown.escape.prevent=clearNewTopicClientSelection() placeholder=Buscar cliente para compartir... type=text x-model=newTopicClientQuery
+<button @click=clearNewTopicClientSelection() aria-label=Limpiar cliente type=button x-show=newTopicClientId > 0
+<button @click=selectNewTopicClient(option) type=button
+<input @keydown.enter.prevent=submitRenameTopic(topic.id) @keydown.escape.prevent=cancelRenameTopic() type=text x-model=editingTopicTitle x-ref=topicRenameInput
+<button @click=submitRenameTopic(topic.id) type=button
+<button @click=cancelRenameTopic() type=button
+<button :class={ 'is-active': activeTopicId === topic.id } @click=selectTopic(topic.id) @contextmenu.stop.prevent=openTopicContextMenu($event, topic) @dblclick.prevent=startRenameTopic(topic) @dragstart=onDragStartTopic($event, topic) type=button
+<button @pointerdown.prevent=startColumnResize('topics', $event) aria-label=Redimensionar columna de topics type=button
+<button @click=startPublication() aria-label=Redactar publicación title=Redactar publicación type=button x-show=feedMode && canCreateTopic(getActiveChannel())
+<button :class={ 'is-active': searchPanelOpen || (searchFilter && searchFilter.active) } @click=toggleSearchPanel() aria-label=Buscar mensajes title=Buscar publicaciones type=button x-show=activeTopicId > 0
+<button @click=setTopicFollowMode(activeTopicId, activeTopicMeta && activeTopicMeta.follow_mode === 'watching' ? 'muted' : 'watching') aria-label=Cambiar seguimiento type=button x-show=!feedMode && activeTopicId > 0
+<button @click=setTopicStatus(activeTopicId, activeTopicMeta && activeTopicMeta.status === 'resolved' ? 'open' : 'resolved') aria-label=Resolver topic type=button x-show=!feedMode && activeTopicId > 0 && canManageTopic(activeTopicMeta)
+<button @click=copyTopicLink() aria-label=Copiar enlace del topic type=button x-show=!feedMode && activeTopicId > 0
+<label aria-label=Buscar mensajes o hashtags
+<input @keydown.escape.prevent.stop=closeSearchPanel() placeholder=Buscar texto o #hashtag... type=search x-model.trim=searchInput x-ref=searchInput
+<button aria-label=Buscar title=Buscar type=submit
+<button @click=closeSearchPanel() aria-label=Cerrar buscador title=Cerrar buscador type=button
+<button :class={ 'is-active': tagFilter && tagFilter.slug === tag.slug } @click=setTagFilter(tag.slug, tag.label, 'topic') type=button
+<button :aria-pressed=getActiveFilterScope() === 'topic' ? 'true' : 'false' @click=tagFilter && tagFilter.active ? setTagFilterScope('topic') : setSearchFilterScope('topic') type=button
+<button :aria-pressed=getActiveFilterScope() === 'channel' ? 'true' : 'false' @click=tagFilter && tagFilter.active ? setTagFilterScope('channel') : setSearchFilterScope('channel') type=button
+<button :aria-pressed=getActiveFilterScope() === 'global' ? 'true' : 'false' @click=tagFilter && tagFilter.active ? setTagFilterScope('global') : setSearchFilterScope('global') type=button
+<button @click=clearActiveFilter() aria-label=Limpiar filtro type=button
+<button @click=selectTopic(item.id) type=button
+<button :class={ 'is-active': !(tagFilter && tagFilter.active) && !(searchFilter && searchFilter.active) } @click=clearActiveFilter() type=button
+<button :class={ 'is-active': tagFilter && tagFilter.slug === tag.slug } @click=setFeedTagFilter(tag.slug, tag.label) type=button
+<button @click=clearActiveFilter() type=button
+<button @pointerdown.prevent=startColumnResize('rail', $event) aria-label=Redimensionar panel de etiquetas type=button
+<button @click=startPublication() type=button x-show=canCreateTopic(getActiveChannel())
+<button @click=setTopicFollowMode(post.topic.id, post.topic.follow_mode === 'watching' ? 'muted' : 'watching') aria-label=Seguir publicación type=button
+<button @click=toggleSupport(post.publication.id) aria-label=Apoyar type=button
+<button @click.stop=toggleFavorite(post.publication.id) aria-label=Favorito type=button
+<button @click.stop=startFeedReply(post.topic.id, post.publication.id) aria-label=Responder type=button
+<button @click.stop=copyLink(post.publication.id) aria-label=Copiar link type=button
+<button @click=setFeedTagFilter(tag.slug, tag.label) type=button x-text=tag.label
+<button @click=toggleSupport(reply.id) aria-label=Apoyar type=button
+<button @click.stop=startFeedReply(post.topic.id, reply.id) aria-label=Responder type=button
+<button @click.stop=quoteMessage(reply.id) aria-label=Citar type=button
+<button @click=startFeedReply(post.topic.id) type=button
+<button :disabled=feedLoading @click=loadMoreFeed() type=button
+<button :disabled=!!loadingOlderMessages @click=loadOlderMessages() type=button
+<button @click=toggleSupport(message.id) aria-label=Apoyar type=button
+<button @click.stop=toggleFavorite(message.id) aria-label=Favorito type=button
+<button @click.stop=quoteMessage(message.id) aria-label=Citar type=button
+<button @click.stop=copyLink(message.id) aria-label=Copiar link type=button
+<button @click=deleteMessage(message.id) aria-label=Eliminar type=button
+<button :class={'is-supported': message.meta && message.meta.has_supported} @click=toggleSupport(message.id) type=button
+<button @click=closeComposer('close') aria-label=Cerrar redacción type=button
+<label x-show=composerMode === 'publication'
+<input list=corechat-feed-tags maxlength=180 placeholder=#noticia #urgente sobre el #jueves type=text x-model=publicationTitle
+<button :class={ 'is-active': isToolbarActive('bold') } @mousedown.prevent=toggleBold() aria-label=Negrita type=button
+<button :class={ 'is-active': isToolbarActive('italic') } @mousedown.prevent=toggleItalic() aria-label=Cursiva type=button
+<button @mousedown.prevent=insertMentionTrigger() aria-label=Mencionar type=button
+<button @click.prevent.stop=openMediaDialog('image') aria-label=Insertar imagen remota title=Insertar imagen remota type=button
+<button @click.prevent.stop=openMediaDialog('youtube') aria-label=Insertar video de YouTube title=Insertar video de YouTube type=button
+<button :class={ 'is-active': isToolbarActive('bulletList') } @mousedown.prevent=toggleBulletList() aria-label=Lista type=button
+<button :class={ 'is-active': isToolbarActive('codeBlock') } @mousedown.prevent=toggleCodeBlock() aria-label=Código type=button
+<button :disabled=sending || !editorReady @click=sendMessage() type=button
+<button @click=closeMediaDialog() aria-label=Cerrar type=button
+<label
+<input :placeholder=mediaDialogType === 'youtube' ? 'https://www.youtube.com/watch?v=...' : 'https://servidor.com/imagen.jpg' @keydown.enter.prevent=submitMediaDialog() type=url x-model.trim=mediaDialogUrl x-ref=mediaUrlInput
+<button @click=closeMediaDialog() type=button
+<button @click=submitMediaDialog() type=button

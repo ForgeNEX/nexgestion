@@ -1,0 +1,1 @@
+-- SQLite no requiere cambios: email_campaigns y email_campaign_deliveries usan columnas TEXT para status.

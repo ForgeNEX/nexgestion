@@ -1,0 +1,74 @@
+/* Offline font policy: do not fetch remote font providers. */
+/* Familias locales de Theme V2. Sin dependencias remotas para que la lectura
+   mantenga su métrica en aplicaciones de uso continuo y en tenants aislados. */
+@font-face {
+  font-family: "Assistant";
+  src: url("../js/assets/Assistant-Regular-PLF2XOGW.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Assistant";
+  src: url("../js/assets/Assistant-Medium-DZ25RZU3.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Assistant";
+  src: url("../js/assets/Assistant-SemiBold-CZ5MX6FK.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600 650;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Assistant";
+  src: url("../js/assets/Assistant-Bold-ZDZZ6JHA.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hero New";
+  src: url("../js/fonts/hero-new-cufonfonts/Hero New Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hero New";
+  src: url("../js/fonts/hero-new-cufonfonts/Hero New SemiBold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hero New";
+  src: url("../js/fonts/hero-new-cufonfonts/Hero New Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aachen Forgenex";
+  src: url("../js/fonts/AACHENN.TTF") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aachen Forgenex";
+  src: url("../js/fonts/AACHENB.TTF") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}

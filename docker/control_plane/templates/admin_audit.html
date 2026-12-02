@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}Auditoría global · NEXGestion{% endblock %}
+
+{% block content %}
+<section class="space-y-8">
+  <div>
+    <a href="{{ url_for('admin_dashboard', tab='activity') }}" class="text-xs font-black uppercase text-slate-500 hover:underline">← Volver a actividad</a>
+    <h1 class="text-4xl font-extrabold uppercase tracking-tighter mt-4">Auditoría global</h1>
+    <p class="text-sm font-bold text-slate-500 mt-2">Últimos {{ audit_rows|length }} eventos administrativos. El detalle permanece cerrado hasta solicitarlo.</p>
+  </div>
+
+  <div class="grid gap-4">
+    {% for row in audit_rows %}
+    <article class="brutalist-card bg-white p-5">
+      <details>
+        <summary class="cursor-pointer list-none">
+          <div class="grid md:grid-cols-[11rem_minmax(0,1fr)_minmax(12rem,0.7fr)] gap-3 items-center">
+            <time class="text-xs font-bold text-slate-500">{{ row['created_at'] }}</time>
+            <div class="min-w-0">
+              <div class="font-black break-words">{{ row['action'] }}</div>
+              <div class="text-[10px] font-bold uppercase text-slate-400 break-words">{{ row['target_type'] }} · {{ row['target_label'] or row['target_id'] or '-' }}</div>
+            </div>
+            <div class="text-xs font-bold text-slate-500 break-words md:text-right">{{ row['actor_email'] or 'sistema' }}</div>
+          </div>
+        </summary>
+        <pre class="whitespace-pre-wrap break-words text-xs mt-5 border-t-2 border-slate-200 pt-4">{{ row['detail'] or 'Sin detalle adicional.' }}</pre>
+      </details>
+    </article>
+    {% else %}
+    <div class="brutalist-card bg-white p-8 text-center text-slate-500 font-bold uppercase">No hay eventos registrados.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

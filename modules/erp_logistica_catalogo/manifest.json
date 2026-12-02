@@ -1,0 +1,193 @@
+{
+    "slug": "erp_logistica_catalogo",
+    "name": "ERP Logistica · Catalogo",
+    "description": "Catalogo maestro: productos, packs, precios, atributos y marcas.",
+    "version": "0.1.0",
+    "icon": "tag",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "erp_logistica_ventas",
+        "erp_logistica_almacenes",
+        "erp_logistica_pos"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "erp.logistica.catalogo.core"
+    ],
+    "consumes": [
+        "crm.clients.core"
+    ],
+    "views": [
+        {
+            "id": "erp_log_cat_productos",
+            "title": "Productos",
+            "file": "productos.php",
+            "menu": true,
+            "order": 220,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_cat_packs",
+            "title": "Packs",
+            "file": "packs.php",
+            "menu": true,
+            "order": 221,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_cat_precios",
+            "title": "Gestion Precios",
+            "file": "precios.php",
+            "menu": true,
+            "order": 222,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_cat_atributos",
+            "title": "Atributos",
+            "file": "atributos.php",
+            "menu": true,
+            "order": 223,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_cat_categorias",
+            "title": "Categorias",
+            "file": "categorias.php",
+            "menu": true,
+            "order": 224,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_cat_marcas",
+            "title": "Marcas",
+            "file": "marcas.php",
+            "menu": true,
+            "order": 225,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_cat_tipos",
+            "title": "Tipos de Producto",
+            "file": "tipos.php",
+            "menu": true,
+            "order": 226,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_cat_etiquetas",
+            "title": "Etiquetas",
+            "file": "etiquetas.php",
+            "menu": true,
+            "order": 227,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "erp_logistica_catalogo_save_product",
+            "view": "erp_log_cat_productos",
+            "file": "save_product.php",
+            "permission": "erp_log_cat_productos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_catalogo_save_category",
+            "view": "erp_log_cat_categorias",
+            "file": "save_category.php",
+            "permission": "erp_log_cat_categorias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_catalogo_save_brand",
+            "view": "erp_log_cat_marcas",
+            "file": "save_brand.php",
+            "permission": "erp_log_cat_marcas.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_catalogo_save_type",
+            "view": "erp_log_cat_tipos",
+            "file": "save_type.php",
+            "permission": "erp_log_cat_tipos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_catalogo_save_attribute",
+            "view": "erp_log_cat_atributos",
+            "file": "save_attribute.php",
+            "permission": "erp_log_cat_atributos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_catalogo_save_tag",
+            "view": "erp_log_cat_etiquetas",
+            "file": "save_tag.php",
+            "permission": "erp_log_cat_etiquetas.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_catalogo_save_price",
+            "view": "erp_log_cat_precios",
+            "file": "save_price.php",
+            "permission": "erp_log_cat_precios.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_catalogo_save_pack",
+            "view": "erp_log_cat_packs",
+            "file": "save_pack.php",
+            "permission": "erp_log_cat_packs.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [],
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql"
+}

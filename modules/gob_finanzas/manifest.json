@@ -1,0 +1,495 @@
+{
+  "slug": "gob_finanzas",
+  "name": "NEX Obras · Control financiero",
+  "description": "Control financiero de la suite NEX Obras: desviaciones por obra, certificaciones con facturación en un clic, facturación emitida y recibida (gob_facturas con columna direccion), tesorería con cobros/pagos previstos y avales.",
+  "version": "1.2.0",
+  "icon": "coins",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 7900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core",
+    "gob_base"
+  ],
+  "suggests": [
+    "gob_obras",
+    "gob_compras",
+    "gob_presupuestos"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.finanzas.core"
+  ],
+  "consumes": [
+    "gob.base.core",
+    "crm_core.clients"
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gob/finanzas/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_finanzas_sidebar",
+      "point": "sidebar.main",
+      "title": "NEX Obras · Finanzas",
+      "file": "sidebar_link.php",
+      "order": 371,
+      "permission": "gobf_finanzas.ver"
+    },
+    {
+      "id": "gob_finanzas_portal_invoices",
+      "point": "client.portal.invoices",
+      "title": "Facturas del cliente",
+      "file": "client_portal_invoices.php",
+      "order": 371,
+      "permission": "gobf_facturas.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobf_finanzas",
+      "title": "Control financiero",
+      "file": "finanzas.php",
+      "menu": false,
+      "order": 371,
+      "permissions": [
+        "ver",
+        "editar",
+        "exportar"
+      ]
+    },
+    {
+      "id": "gobf_certificaciones",
+      "title": "Certificaciones",
+      "file": "certificaciones.php",
+      "menu": true,
+      "order": 371.1,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    },
+    {
+      "id": "gobf_facturas",
+      "title": "Facturación",
+      "file": "facturas.php",
+      "menu": true,
+      "order": 371.2,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    },
+    {
+      "id": "gobf_factura_form",
+      "title": "Factura · Formulario",
+      "file": "factura_form.php",
+      "menu": false,
+      "order": 371.3,
+      "permissions": [
+        "crear",
+        "editar"
+      ]
+    },
+    {
+      "id": "gobf_tesoreria",
+      "title": "Tesorería",
+      "file": "tesoreria.php",
+      "menu": true,
+      "order": 371.4,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobf_fin_umbral_save",
+      "view": "gobf_finanzas",
+      "file": "gobf_fin_umbral_save.php",
+      "permission": "gobf_finanzas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fin_simular",
+      "view": "gobf_finanzas",
+      "file": "gobf_fin_simular.php",
+      "permission": "gobf_finanzas.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fin_export",
+      "view": "gobf_finanzas",
+      "file": "gobf_fin_export.php",
+      "permission": "gobf_finanzas.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fin_desviaciones",
+      "view": "gobf_finanzas",
+      "file": "gobf_fin_desviaciones.php",
+      "permission": "gobf_finanzas.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_cert_save",
+      "view": "gobf_certificaciones",
+      "file": "gobf_cert_save.php",
+      "permission": "gobf_certificaciones.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_cert_delete",
+      "view": "gobf_certificaciones",
+      "file": "gobf_cert_delete.php",
+      "permission": "gobf_certificaciones.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_cert_pdf",
+      "view": "gobf_certificaciones",
+      "file": "gobf_cert_pdf.php",
+      "permission": "gobf_certificaciones.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_cert_facturar",
+      "view": "gobf_certificaciones",
+      "file": "gobf_cert_facturar.php",
+      "permission": "gobf_certificaciones.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_cert_export",
+      "view": "gobf_certificaciones",
+      "file": "gobf_cert_export.php",
+      "permission": "gobf_certificaciones.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_cert_aprobar",
+      "view": "gobf_certificaciones",
+      "file": "gobf_cert_aprobar.php",
+      "permission": "gobf_certificaciones.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_certdoc_save",
+      "view": "gobf_certificaciones",
+      "file": "gobf_certdoc_save.php",
+      "permission": "gobf_certificaciones.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_certdoc_delete",
+      "view": "gobf_certificaciones",
+      "file": "gobf_certdoc_delete.php",
+      "permission": "gobf_certificaciones.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_certdoc_list",
+      "view": "gobf_certificaciones",
+      "file": "gobf_certdoc_list.php",
+      "permission": "gobf_certificaciones.ver",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fac_save",
+      "view": "gobf_facturas",
+      "file": "gobf_fac_save.php",
+      "permission": "gobf_facturas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fac_delete",
+      "view": "gobf_facturas",
+      "file": "gobf_fac_delete.php",
+      "permission": "gobf_facturas.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fac_estado",
+      "view": "gobf_facturas",
+      "file": "gobf_fac_estado.php",
+      "permission": "gobf_facturas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fac_rectificar",
+      "view": "gobf_facturas",
+      "file": "gobf_fac_rectificar.php",
+      "permission": "gobf_facturas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fac_pdf",
+      "view": "gobf_facturas",
+      "file": "gobf_fac_pdf.php",
+      "permission": "gobf_facturas.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fac_export",
+      "view": "gobf_facturas",
+      "file": "gobf_fac_export.php",
+      "permission": "gobf_facturas.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fac_export_contable",
+      "view": "gobf_facturas",
+      "file": "gobf_fac_export_contable.php",
+      "permission": "gobf_facturas.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fac_recordatorios",
+      "view": "gobf_facturas",
+      "file": "gobf_fac_recordatorios.php",
+      "permission": "gobf_facturas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_contrato_save",
+      "view": "gobf_facturas",
+      "file": "gobf_contrato_save.php",
+      "permission": "gobf_facturas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_contrato_delete",
+      "view": "gobf_facturas",
+      "file": "gobf_contrato_delete.php",
+      "permission": "gobf_facturas.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_contrato_generar",
+      "view": "gobf_facturas",
+      "file": "gobf_contrato_generar.php",
+      "permission": "gobf_facturas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_contrato_generar_pendientes",
+      "view": "gobf_facturas",
+      "file": "gobf_contrato_generar_pendientes.php",
+      "permission": "gobf_facturas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_facdoc_save",
+      "view": "gobf_facturas",
+      "file": "gobf_facdoc_save.php",
+      "permission": "gobf_facturas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_facdoc_delete",
+      "view": "gobf_facturas",
+      "file": "gobf_facdoc_delete.php",
+      "permission": "gobf_facturas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_facdoc_list",
+      "view": "gobf_facturas",
+      "file": "gobf_facdoc_list.php",
+      "permission": "gobf_facturas.ver",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_facdoc_file",
+      "view": "gobf_facturas",
+      "file": "gobf_facdoc_file.php",
+      "permission": "gobf_facturas.ver",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_tes_save",
+      "view": "gobf_tesoreria",
+      "file": "gobf_tes_save.php",
+      "permission": "gobf_tesoreria.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_tes_delete",
+      "view": "gobf_tesoreria",
+      "file": "gobf_tes_delete.php",
+      "permission": "gobf_tesoreria.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_tes_estado",
+      "view": "gobf_tesoreria",
+      "file": "gobf_tes_estado.php",
+      "permission": "gobf_tesoreria.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_aval_save",
+      "view": "gobf_tesoreria",
+      "file": "gobf_aval_save.php",
+      "permission": "gobf_tesoreria.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_aval_delete",
+      "view": "gobf_tesoreria",
+      "file": "gobf_aval_delete.php",
+      "permission": "gobf_tesoreria.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_tes_export",
+      "view": "gobf_tesoreria",
+      "file": "gobf_tes_export.php",
+      "permission": "gobf_tesoreria.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_tes_extracto_sugerir",
+      "view": "gobf_tesoreria",
+      "file": "gobf_tes_extracto_sugerir.php",
+      "permission": "gobf_tesoreria.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_tes_conciliar",
+      "view": "gobf_tesoreria",
+      "file": "gobf_tes_conciliar.php",
+      "permission": "gobf_tesoreria.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobf_fac_save",
+      "view": "gobf_factura_form",
+      "file": "gobf_fac_save.php",
+      "permission": "gobf_factura_form.editar",
+      "methods": [
+        "POST"
+      ]
+    }
+  ]
+}

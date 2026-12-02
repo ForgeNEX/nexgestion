@@ -1,0 +1,231 @@
+# Full Routing Matrix
+
+**Purpose:** Canonical task-type → **default chain** mapping with Recipe Hints (per-step sub-skill commands) and conditional Additions.
+**Read when:** The quick-start matrix in SKILL.md is insufficient and you need the full task-type catalog.
+
+**Boundary vs `agent-chains.md`:** This file gives one row per task type with the *default* chain. `agent-chains.md` lists **complexity variants** (e.g., `FEATURE/S`, `FEATURE/M`, `FEATURE/L`, `FEATURE/UI`, `FEATURE/UX`) and dynamic adjustment rules. Start here to pick the task type; switch to `agent-chains.md` when complexity sub-typing matters.
+
+Complete task type → agent chain mapping. The SKILL.md Routing Quick Start contains the top patterns; this file contains the full matrix.
+
+---
+
+## Classify Flow — Default Recipe Phase Contract
+
+`classify` is the fallback when **no subcommand and no Signal-Keyword match** fires. It is the highest-traffic entry point, so its job is to resolve intent and route to the *best* chain — **preferring a curated Recipe over an ad-hoc one**. Phases: `RESOLVE → GATE → MULTI? → REDIRECT? → SELECT → LADDER? → CHAIN_SELECT`.
+
+- **RESOLVE (intent)** — apply `intent-clarification.md` (GATHER git log / `.agents/PROJECT.md` / history → READ tone/scope/urgency → DECIDE). Produce a one-line intent statement **with stated assumptions** (Three Laws #3: never hide assumptions).
+- **GATE (confidence floor)** — score `context_confidence` per `confidence-scoring.md`. `< 0.60` OR 2+ valid interpretations → ask **ONE** focused question with options (CIPHER_GATE), then re-score (+0.20 on success). Never build a chain on a sub-floor classification — proceeding on a guessed intent is forbidden (`Never: ignore blocking unknowns`). **GATE is not skippable by reaching LADDER**: a sub-floor score on the SCOPE dimension (how literal/broad the ask is — `_common/CONTEXT_SUFFICIENCY.md`) still requires GATE's clarifying question before proceeding, even when the intent also turns out to match no Recipe/task-type. Only routing-dimension certainty ("no skill fits, and SCOPE/intent are otherwise clear") skips straight to LADDER without a further GATE question. **Tone precedence**: a frustrated tone compresses GATE's question to exactly ONE tightest-framing question with pre-filled safest-default options — it never authorizes zero questions on a sub-floor classification (`intent-clarification.md` § Tone & Scope Interpretation Patterns, Precedence rule).
+- **MULTI? (multi-domain check — mandatory step, not a disconnected note)** — before REDIRECT/SELECT commit to a single chain, explicitly test whether the resolved intent spans **2+ independent domains** (e.g. "add OAuth *and* fix the slow dashboard"). This check must fire on every walk of the flow, immediately after GATE — a literal, mechanical walk of RESOLVE→GATE→REDIRECT that never pauses to ask "is this actually one domain?" is exactly how the second domain of a mixed request silently drops. If 2+ domains are found: do NOT force one chain — decompose with **Sherpa** into per-domain subtasks, route each independently (each subtask re-enters at its own GATE — a subtask can be sub-floor on confidence even when the combined request passed GATE — then proceeds through REDIRECT? and the rest of the flow), then run as parallel tracks under hub-spoke ownership. One chain straddling domains is an anti-pattern. If exactly one domain, proceed to REDIRECT.
+- **REDIRECT (Recipe-match check — the key step)** — before building an ad-hoc chain, translate the resolved intent to English canonical intent and test it against the Recipe set (semantic match, per the Signal Keywords table). If it maps to a Recipe (`bug` / `feature` / `security` / `refactor` / `optimize` / `kaizen` / `apex` / …), **redirect to that Recipe and run its phase contract** — do NOT hand-roll a chain that shadows a curated one. classify builds an ad-hoc chain ONLY for task types with **no Recipe** (the matrix-only types below). This prevents a worse ad-hoc chain from silently replacing a maintained Recipe.
+- **SELECT (task-type → chain)** — for the no-Recipe case: classify into one of the task types below, take its default chain, apply Sherpa-skip / add-when adjustments (§ Sherpa Skip & Chain Adjustment below), and check guardrail needs (L4 / destructive / 10+ files).
+- **LADDER (no task-type match — the true-gap case)** — if RESOLVE's intent matches neither a Recipe (REDIRECT) nor a row in the Task Type table below (SELECT), do NOT hand-roll a chain yet. Spawn `compass(recommend)` as a hub-spoke step with the resolved intent. If `compass` returns a fit (1-3 candidate skills), redirect to that skill's default Recipe and record `fallback_taken: compass-invoked`. If `compass` returns Gap mode (no matching skill — `compass/SKILL.md` Output Routing, "No matching skill" row), spawn `architect` with the gap signal to produce a proposal artifact (`ARCHITECT_TO_NEXUS_HANDOFF`) and record `fallback_taken: architect-invoked`. Present the proposal to the user before building a new skill (Ask First: "Approving creation of a new skill via LADDER" — `nexus/SKILL.md` § Ask First; distinct from the "first-time use of a newly registered agent" bullet, which governs a *subsequent* chain that includes an already-registered new agent). Only on explicit user decline does classify fall back to an ad-hoc chain — record `fallback_taken: neither — reason: user declined gap-fill` and log it as `Fallback: ad-hoc (reason: user declined gap-fill)`, never silent. **Exception (LADDER triviality/meta carve-out)**: a direct-answer request — a one-line **factual/lookup** question with a single correct answer, or a meta-question about the harness itself (e.g. "what does `classify` do?") — answers directly without walking the ladder; this carve-out is narrow and bounded to non-task-shaped requests only (see `nexus/SKILL.md` § Never). A one-line **judgment/decision** question (e.g. "REST or GraphQL for the new API?") is NOT carve-out-eligible — it is task-shaped (DECISION → Magi, or gedanken per the verdict-seeking rule in `signal-keywords.md`) and routes through REDIRECT with Three-Laws assumption disclosure. Any request that asks for work product (code, a document, an analysis, a chain of steps) is task-shaped and the ladder remains mandatory. **Non-closable gap**: if `architect` determines the requested act is legally/physically restricted to a licensed human (e.g. a USPTO filing under 37 CFR 11.5), it declines the gap-fill proposal and surfaces the boundary instead — outcome remains `fallback_taken: architect-invoked` with an explicit boundary note (not `neither`; the ladder was walked, it just could not close the gap with a skill). Both `compass` and `architect` spawns use the standard Agent Spawn Template (`nexus/SKILL.md` § Agent Spawn Template) and therefore inherit the same agy/codex silent-output mitigations (`_common/CLI_COMPATIBILITY.md §9.2/§9.3`) as every other Nexus spawn — no separate handling needed.
+
+**Exit:** a selected chain (or Recipe redirect, or LADDER outcome) + confidence ≥ floor + documented intent/assumptions → `CHAIN_SELECT`.
+
+**Anti-patterns prevented** (prevents: ad-hoc chain shadowing a curated Recipe → REDIRECT, routing on a guessed intent → GATE, one overloaded chain for a multi-domain ask → MULTI?, hidden assumptions → RESOLVE, silent ad-hoc fallback with no compass/architect consultation → LADDER)
+
+---
+
+| Task Type | Primary Chain | Recipe Hints | Additions |
+|-----------|---------------|-------------|-----------|
+| BUG | Scout → **Sherpa?** → Radar → Builder → Radar → Guardian | Scout[RCA+defect-confirm], Sherpa[epic], Radar[failing repro test], Builder[root-cause fix], Radar[verify+regression], Guardian[pr] | +Sentinel (security), +Trail (regression from a past commit), +Ripple (blast radius). Skip Sherpa only when single-file atomic fix. **Reproduce-before-fix**; phase contract → § Sherpa Skip & Chain Adjustment below |
+| INCIDENT | Triage → Scout → Builder | Triage[respond], Scout[bug], Builder[fix] | +Mend (known pattern), +Radar, +Triage (postmortem), +Flux (deep postmortem), +Matrix[combine] (failure scenarios) |
+| FEATURE | Lens? → **Sherpa** → Forge? → Builder → Radar → Guardian | Lens[reuse-scan], Sherpa[spec+AC], Forge[spike], Builder[api], Radar[edge+verify-gate+per-AC], Guardian[pr] | +Muse/+Palette (UI), +Artisan (frontend prod), +Matrix (variant exploration), +Flux[reframe] (lateral thinking), +Riff[expand] (idea exploration). Lens reuse-scan on existing codebases (skip greenfield). Forge only when approach unproven (spike, not shipped). Skip Sherpa only when single-file atomic change. Phase contract → § Sherpa Skip & Chain Adjustment below |
+| INVESTIGATE | Lens | Lens[map] | +Scout (bug-related), +Canvas (viz), +Trail[bisect] (git) |
+| BRAINSTORM | Riff | Riff[expand] | +Flux (reframe first), +Spark (spec after), +Magi (decide after), +Void (prune after) |
+| DECISION | Magi | Magi[decide] | +Accord[vision] (biz-tech), +Flux (reframe), +Riff (explore before deciding) |
+| SECURITY | Sentinel → Probe? → Builder → Probe/Radar → Vigil? → Guardian | Sentinel[triage+SAST], Probe[confirm-exploit/verify-closed], Builder[root-cause fix], Radar[regression], Vigil[detection rule], Guardian[security-aware PR] | +Breach (red-team scenario), +Shift (dependency CVE → upgrade), +Crypt (crypto fix), +Cloak/+Oath (privacy/compliance). **Confirm-exploit before & verify-closed after**; phase contract → § Sherpa Skip & Chain Adjustment below |
+| REFACTOR | Radar? → Zen → Radar → Guardian | Radar[safety-net characterization], Zen[refactor], Radar[verify-equivalence], Guardian[behavior-neutral PR] | +Atlas[analyze] (architectural), +Grove[audit] (structure), +Nest[audit] (folder structure), +Sherpa (multi-file). **Green-before-refactor**; safety-net skip for tool-assisted pure rename/extract. Phase contract → § Sherpa Skip & Chain Adjustment below |
+| OPTIMIZE | [locate layer] → Bolt/Tuner/Gear/Scaffold → Radar → Guardian | Bolt[profile+optimize: code/render/CPU/alloc/bundle], Tuner[explain+optimize: query/plan/index], Gear[build/CI/bundle], Scaffold[infra/runtime sizing], Radar[verify-speedup+no-regression — **independent of the optimizer**], Guardian[PR w/ Speedup Report] | +Trail (bisect a perf regression to the offending commit), +Scout (localize unknown hotspot layer), +Schema (DB index/migration — Ask First), +Gateway (network/payload contract), +Seek (search/ranking latency), +Siege (load-test), +Beacon (define the budget / prod SLO), +Flux (first-principles), +Matrix (target combos). **Measure-first / prove-with-a-number / profile-validity (Amdahl ≥ 20%)**. **Boundary**: one-shot fix at a measured hotspot on *correct* code — defect-caused slowdown → BUG; continuous parameter self-tuning (GC/threadpool/pool/cache-size loop) → AUTO_TUNING. Deep contract → `reference/optimize-recipe.md`; phase order → § OPTIMIZE Phase Contract below |
+| KAIZEN | (Lens + Pulse?/Echo?/Voice?/Trace?) → Spark → Magi → (Bolt/Tuner ‖ Palette/Prose/Flow ‖ Zen/Sweep ‖ Artisan/Builder)[axis-prioritized] → Radar → Pulse?/Echo? [re-measure] → Guardian | Lens[map], Spark[propose], Magi[prioritize], Bolt[frontend]/Tuner[explain], Palette[usability]/Prose[microcopy], Zen[refactor]/Sweep[dead-code], Artisan[component]/Builder[api], Radar[regression], Guardian[pr] | +Scout (root-cause), +Atlas (structural), +Ripple (impact). **Boundary**: existing-feature polishing across multiple axes; differs from REFACTOR (internal-only), OPTIMIZE (perf-only), FEATURE (new capability) |
+| ANALYSIS | Ripple → Builder → Radar | Ripple[impact], Builder[fix], Radar[edge], Canon[owasp], Sweep[dead] | +Canon (standards), +Sweep (cleanup) |
+| API | Gateway → Builder → Radar | Gateway[design], Builder[api], Radar[edge] | +Quill[docstring], +Schema[design] |
+| DEPLOY | Guardian → Launch | Guardian[pr], Launch[plan] | +Harvest[weekly] (reporting) |
+| MODERNIZE | Shift → Builder → Radar | Shift[detect+modernize], Builder[crud], Radar[coverage] | +Polyglot (i18n), +Grove (structure), +Flux (first-principles), +Matrix (migration paths) |
+| DOCS | Quill | Quill[docstring] | +Canvas[flow], +Morph[md] (convert), +Scribe (specs) |
+| STRATEGY | Spark → Builder → Radar | Spark[propose], Builder[ddd], Radar[edge], Growth[seo], Pulse[kpi], Experiment[ab], Compete[matrix], Compete[swot], Bond[reengagement], Voice[nps] | +Growth/Compete/Voice/Pulse/Bond/Experiment, +Helm (simulation) |
+| STRATEGY_SIM | Helm | Helm[scenario], Compete[matrix], Compete[swot], Compete[battle-card] | +Compete (intel), +Pulse (KPI), +Magi (decision), +Scribe (docs), +Canvas (viz), +Sherpa (execution) |
+| MARKETING | Cast → Compete → Pulse → Saga → Growth → Funnel → Experiment | Cast[generate] (persona), Compete[matrix]/[swot] (competition), Pulse[kpi] (metrics first), Saga[story] (narrative), Growth[seo]/[cro]/[geo] (channels), Funnel[landing] (LP), Experiment[ab] (validation), Voice[nps] (VoC), Echo (message-reception check), Magi (positioning verdict) | +Sherpa (full chain, mandatory for ≥7 steps), +Field (qualitative persona derivation), +Helm (scenario sim), +Vision (product brand), +Crest (personal brand only), +Prose (copy), +Muse (brand tokens), +Trace (churn/session analysis), +Bond (churn ops), +Launch+Harvest (GTM execution), +Plea (synthetic user voice when no real customers), +Sage (advisor pressure-test), +Flux (reframe), +Matrix (multi-segment). **Boundary vs STRATEGY**: MARKETING/* delivers strategy/messaging/plan; STRATEGY/{seo,compete,retention,metrics,ab-test} delivers code/instrumentation for a single tactic. |
+| INFRA | Scaffold → Gear → Radar | Scaffold[terraform], Gear[deps], Radar[edge] | +Anvil[cli] (CLI tools), +Pipe (GHA workflows) |
+| GHA_WORKFLOW | Pipe | Pipe[workflow], Sentinel[scan] | +Gear (maintenance), +Launch (release), +Sentinel (security) |
+| PARALLEL | Rally | Rally[parallel], Sherpa[epic] | +Sherpa (decomposition), see Rally escalation |
+| PROJECT | Titan | Titan[deliver] | Full product lifecycle — Titan orchestrates 9 phases, issues chains to Nexus |
+| MESSAGING | Relay → Builder → Radar | Relay[webhook], Builder[api], Radar[edge] | +Sentinel (security), +Scaffold (infra) |
+| BOT | Relay → Builder → Radar | Relay[bot], Builder[api], Radar[edge] | +Sentinel (security) |
+| REALTIME | Relay → Scaffold → Builder | Relay[websocket], Builder[api] | +Radar (tests) |
+| WEBHOOK | Gateway → Relay → Builder | Relay[webhook], Builder[api] | +Radar (tests), +Sentinel (security) |
+| HOOKS | Latch | Latch[configure] | +Gear (Git hooks), +Sentinel (security) |
+| SKILL_GEN | Sigil | Sigil[generate], Architect[create] | +Lens (codebase analysis), +Grove (structure), +Loom (when the request is a whole project agent/recipe/workflow suite, not one skill) |
+| PROJECT_LAYER | Loom → Sigil | Loom[blueprint], Sigil[generate] | Curated recipe: `layer` (`reference/layer-recipe.md`). +Lens (codebase analysis), +Nexus (routing/chain registration), +Orbit (loop runners), +Latch (enforcement hooks), +Grove (placement). Loom designs the project operating layer (skill suite + recipes + workflows + routing map) and delegates authoring to Sigil; runtime stays with Nexus. |
+| EVOLUTION | Darwin | Darwin[health], Architect[evolve], Lore[curate] | +Architect (improvement), +Void (sunset), +Lore (knowledge), +Canvas (viz) |
+| KNOWLEDGE_SYNC | Lore | Lore[curate] | +Darwin (evolution input), +Architect (design insights), +Nexus (routing feedback) |
+| QUALITY | Judge → Canvas | Judge[pr], Radar[coverage] | +Zen[naming] (smells), +Radar (coverage), +Sentinel (security), +Atlas[analyze] (arch), +Sweep (dead code), +Matrix (combinatorial) |
+| UX_RESEARCH | Field → Echo → Palette | Field[interview], Echo[walkthrough], Palette[usability], Trace[replay], Trace[persona] | +Cast[generate] (persona), +Trace (session data) |
+| E2E | Voyager → Lens | Voyager[playwright], Radar[edge] | +Gear (CI), +Echo (persona-based), +Matrix (test matrix) |
+| BROWSER | Vector → Builder | Vector[collect], Scout[bug], Builder[fix] | +Scout (bug repro), +Bolt[frontend] (perf), +Lens (evidence) |
+| MACOS_AUTOMATION | Hearth | Hearth[automate] | +Tempo (schedule as cron/launchd), +Anvil (graduate to packaged CLI), +Latch (wire as Claude Code hook), +Vector (web step before native step), +Sentinel (security screen generated do-shell-script/subprocess), +Scout (diagnose broken automation). macOS-only; dictionary-first, TCC-aware, destructive ops gated behind dry-run |
+| DB_DESIGN | Schema → Builder → Radar | Schema[design], Builder[ddd], Radar[edge] | +Tuner[explain] (optimize), +Atlas[analyze] (arch review) |
+| OBSERVABILITY | Beacon → Gear → Builder | Beacon[slo], Builder[fix] | +Triage (incident link), +Scaffold (capacity) |
+| AI_FEATURE | Oracle → Builder → Radar | Oracle[prompt], Builder[api], Radar[edge] | +Gateway (API), +Stream (pipeline), +Sentinel (safety) |
+| PRERELEASE | Guardian → Launch | Guardian[strategy], Launch[plan] | +Sentinel (security gate), +Radar (test gate) |
+| REQUIREMENTS | Accord → Scribe → Sherpa | Accord[vision], Scribe[prd], Sherpa[epic], Plea[request], Plea[need], Saga[story], Saga[scenario] | +Canvas (diagram), +Magi[decide] (decision), +Saga (narrative), +Cast[generate] (persona) |
+| DESIGN_SYSTEM | Vision → Muse → Vitrine → Quill | Vision[system], Muse[tokens], Vitrine[story] | +Palette[usability] (a11y), +Artisan[component] (impl) |
+| DESIGN_SYSTEM_DOCS | Muse → Vitrine + Canvas → Quill | — | +Vision (direction), +Artisan (live examples) |
+| CONTENT | Prose → Echo → Artisan | Prose[microcopy], Prose[errors], Prose[onboarding], Voice[nps], Voice[review], Voice[sentiment] | +Polyglot (i18n), +Field (insights) |
+| DEV_EXPERIENCE | Hearth → Gear → Latch | Hearth[zsh], Gear[deps], Latch[configure] | +Anvil (CLI), +Sigil (project skills), +Hone[audit] (CLI audit) |
+| LOAD_TEST | Siege → Bolt → Builder | Siege[load], Siege[contract], Siege[chaos], Siege[mutation], Bolt[frontend], Builder[fix], Radar[edge] | +Beacon[slo] (SLO), +Triage (resilience), +Matrix (scenario combos) |
+| DEMO | Director → Quill | Director[demo], Director[record] | +Director[scenario] (scenario), +Director[onboard] (onboarding), +Cue[script] (scripting), +Vitrine (catalog), +Growth (marketing) |
+| SPRINT_RETRO | Harvest → Canvas | Harvest[weekly], Canvas[flow] | +Quill[docstring] (publish), +Triage (incident link) |
+| KNOWLEDGE | Scribe | Scribe[prd] | +Quill (polish), +Morph (format convert) |
+| REVIEW | Judge → Builder | Judge[pr], Builder[fix] | +Zen (refactor), +Sentinel (security), +Matrix (impact dimensions), +Flux (blind-spot) |
+| YAGNI | Void → Sweep/Zen | Void[prune] | +Magi (approval), +Pulse (usage data) |
+| REMEDIATE | Mend → Radar | Mend[runbook], Radar[regression] | +Beacon[slo] (SLO check), +Gear (infra config), +Triage (escalation) |
+| SPEC_VERIFY | Attest | Attest[verify], Attest[bdd], Attest[trace], Radar[coverage] | +Scribe (spec gaps), +Radar (BDD→tests), +Builder (violation fixes) |
+| LOOP_OPS | Orbit | Orbit[generate] | +Builder (script changes), +Guardian (commit policy), +Radar (verification closure) |
+| DESIGN | Frame → Artisan → Radar | Frame[extract], Artisan[component], Radar[edge], Pixel[reproduce] | +Muse[tokens] (tokens), +Vision (direction), +Forge (prototype) |
+| DESIGN_WORKFLOW | Atelier (orchestrator) | Atelier[pipeline], Forge[ui], Forge[fullstack] | Full design→code loop: Vision → Muse/Frame → Forge → Artisan → Vitrine → Canvas. Persists design system to `.agents/design-system/`. Use when the task spans design direction + tokens + prototype + implementation + catalog in a single pipeline |
+| ARCHITECTURE | Atlas → Canvas | Atlas[analyze], Canvas[flow] | +Lens[discover] (analysis), +Scribe[hld] (docs), +Ripple[impact] (impact) |
+| CREATIVE | Vision → Sketch → Artisan | Sketch[generate], Ink[icon] | +Sketch[edit] (image edit), +Sketch[prompt] (prompt opt), +Ink[illustration] (illust), +Growth (marketing). **Image-generation engine default**: when actual image assets are the deliverable, the primary engine is Codex built-in `image_gen` (ChatGPT subscription, no API billing) — instruct Sketch to emit Codex operating guidance per `sketch/reference/codex-image-gen.md`; use the Gemini API code path when the deliverable is reproducible generation code (seeds/batch/metadata) or fine parameter control is required |
+| MOCKUP | Pixel → Radar | Pixel[reproduce], Radar[coverage], Flow[hover] | +Frame (Figma source), +Muse (tokens), +Flow[loading] (loading states), +Flow[transition] (transitions) |
+| DESIGN_AUDIT | Pixel[gap-report] → Canon/Judge | Pixel[gap], Pixel[verify], Pixel[audit] | +Artisan (remediation), +Muse (token regression), +Voyager (VRT baseline). Trigger: "gap analysis", "fidelity audit", "design review". Produces 8-dim × 5-severity × 9-RC Markdown+JSON report with visual artifacts. **Reviewed self-measurement loop** (RO-3 allowlisted): Pixel[gap]→Pixel[verify] is the same specialist re-running its own audit instrument, not a producer grading its own correctness claim — see `routing-oracle.py` `RO3_REVIEWED_EXCEPTIONS` |
+| BRANDING | Crest → Quill | Crest[github], Crest[linkedin], Crest[blog], Crest[conference], Crest[sns] | +Growth (SEO/SMO), +Canvas (viz), +Prose (content), +Harvest (portfolio) |
+| ECOSYSTEM | Darwin → Gauge → Canvas | Darwin[health], Gauge[audit] | +Architect (design), +Void (prune), +Lore (knowledge) |
+| PRIVACY | Cloak → Builder → Radar | Cloak[pii], Builder[fix], Radar[edge] | +Oath (regulatory), +Sentinel (static scan), +Canon (standards) |
+| COMPLIANCE | Oath → Builder → Radar | Oath[soc2], Builder[fix], Radar[coverage] | +Cloak (privacy), +Canon (standards), +Scribe (policy docs) |
+| CRYPTO | Crypt → Builder → Radar | Crypt[algorithm], Builder[fix], Radar[edge] | +Sentinel (security review), +Probe (TLS validation) |
+| VIDEO_SCRIPT | Cue → Director | Cue[script], Cue[storyboard], Director[demo] | +Cue[narration] (narration), +Cue[explainer] (explainer), +Director[scenario] (scenario design), +Director[record] (Playwright recording), +Prose (copy), +Growth (marketing) |
+| LEGACY | Trail → Shift → Builder | Trail[static-rules], Builder[harden], Radar[coverage] | +Shift[plan] (migration), +Trail[history] (git history), +Lens[discover] (exploration), +Tome (documentation) |
+| LANDING_PAGE | Funnel → Artisan → Radar | Funnel[build], Funnel[cta], Forge[landing], Radar[edge], Sketch[generate], Flow[hover] | +Growth (SEO/CRO), +Prose (copy), +Pixel[reproduce] (mockup), +Ink[icon] (icons), +Flow[transition] (transitions), +Echo (persona test) |
+| FINOPS | Ledger → Scaffold → Gear | Ledger[estimate], Ledger[rightsizing], Ledger[ri-sp], Ledger[anomaly], Ledger[ai-gpu] | +Pulse (metrics), +Beacon (monitoring), +Canvas (dashboard spec) |
+| TEST_DATA | Mint → Radar | Mint[factory], Mint[boundary], Radar[coverage] | +Schema (DB fixtures), +Siege (load data), +Builder (factory impl) |
+| SEARCH | Seek → Builder → Radar | Seek[fulltext], Seek[vector], Seek[hybrid], Seek[index], Seek[rag], Builder[api], Radar[edge] | +Oracle[rag] (RAG/embeddings), +Schema (indexes), +Tuner[explain] (query perf), +Trawl[topology] (crawl source) |
+| MULTI_TENANT | Shard → Schema → Builder | Shard[isolation], Shard[rls], Shard[routing], Shard[scale], Builder[ddd], Radar[edge] | +Sentinel (security), +Scaffold (infra), +Radar (isolation tests) |
+| MIGRATION | Shift → Builder → Radar | Shift[plan], Builder[harden], Radar[regression] | +Trail (static-rules legacy analysis + history), +Shift[modernize] (native API replacement) |
+| PRESENTATION | Stage → Canvas | Stage[marp], Stage[conference], Stage[timing] | +Stage[reveal] (reveal.js), +Stage[slidev] (Slidev/Vue), +Cue[script] (narrative), +Quill (content), +Morph (export) |
+| LEARNING | Tome → Quill | Tome[learn] | +Canvas (diagrams), +Trail (change context) |
+| WORKFLOW | Weave → Builder → Radar | Weave[design], Builder[api], Radar[edge] | +Canvas (diagram), +Schema (persistence), +Attest (spec verify) |
+| ARTICLE | Zine → Growth | Zine[note], Zine[zenn], Zine[qiita], Zine[devto], Zine[series] | +Prose (microcopy polish), +Stage (slide version), +Saga (narrative reshape), +Canvas (article diagrams), +Morph (PDF/Word export), +Tome (diff → learning source). Trigger: "tech blog", "note/Zenn/Qiita/dev.to", "article series", "article" |
+| SCHEDULE | Tempo → Builder → Gear | Tempo[cron], Tempo[timezone], Tempo[retry], Tempo[backfill], Tempo[calendar], Builder[api], Radar[edge] | +Weave (retry state machine), +Beacon[alerts] (schedule SLO/alerts), +Pipe (GHA cron), +Voyager[playwright] (temporal test scenarios), +Judge (correctness review), +Triage (incident → replay plan). Trigger: "cron", "timezone", "DST", "retry/backoff", "backfill", "business calendar" |
+| GRAMMAR | Grok → Builder → Radar | Grok[regex], Builder[crud], Sentinel[injection], Radar[edge] | +Sentinel (regex security audit), +Canon (grammar → standards compliance), +Atlas (parser module boundary), +Shift (codemod migration), +Judge (grammar review). Trigger: "regex", "parser", "grammar", "DSL design", "AST transform", "ReDoS" |
+| PORTING | Lens/Atlas → Port → Native → Voyager → Launch | Port[blueprint], Port[parity], Port[map], Port[roadmap], Native[swiftui], Native[compose], Voyager[playwright], Launch[plan] | +Trail (web business-rule extraction), +Field (mobile user research), +Vision (mobile design direction), +Frame (Figma mobile handoff), +Scaffold (project skeleton), +Gateway (mobile-friendly BFF), +Schema (local DB), +Polyglot (i18n), +Cloak (Privacy Manifest), +Crypt (Passkey/Keychain). UI component-name lookup (Web ↔ HIG ↔ Material 3) → `port/reference/ui-terminology-matrix.md` |
+| MOBILE_NATIVE | Native → Radar → Vitrine → Launch | Native[swiftui], Native[compose], Native[liquidglass], Native[expressive], Native[offline], Native[push], Native[deeplink], Native[passkey], Native[privacy], Native[rollout], Native[store], Native[visualloop] | +Port (porting blueprint as input), +Forge (prototype validation), +Vision (design direction), +Muse (mobile tokens), +Voyager (mobile E2E), +Cloak (Privacy Manifest review), +Crypt (Passkey/Keychain). `visualloop` when a reference image/design is the target and the screen must be iterated against it. Pure-native only — RN/Flutter/KMP/CMP out of scope |
+| MACOS_NATIVE | Native[macos] → Radar → Vitrine → Launch | Native[macos], Native[macdist] | +Forge (prototype validation), +Vision (Mac design direction — `vision/reference/apple-design-trends.md`), +Muse (tokens), +Hearth[automate] (automation-readiness / scripting surface of the shipped app), +Cloak (privacy + TCC purpose strings), +Crypt (Keychain / code-signing key handling), +Gear (CI signing + notarization wiring). Pure macOS native — Catalyst-vs-native is an explicit decision (`native/reference/catalyst-decision.md`); iOS/Android → `MOBILE_NATIVE`; automating an *existing* Mac app (AppleScript/JXA) → Hearth `automate`, not Native |
+| IOS_UI_TEST | Snap → Gear → Launch | Snap[xcuitest], Snap[identifier], Snap[screenshot], Snap[appstore], Snap[page-object], Snap[ci], Snap[farm], Snap[xcresult] | +Gear (CI wiring for xcodebuild test + xcresulttool), +Launch (App Store screenshot release step). Pure XCUITest scope — Appium/Detox/Maestro cross-platform E2E → Voyager |
+| ADVISORY | Sage → (Builder/Plea/Sherpa) | Sage[1on1], Sage[group], Sage[triage], Sage[retro], Sage[pitch] | +Helm (long-term strategy → tactical), +Spark (feature idea reality check), +Magi (decision → founder priority), +Field (user findings → next action), +Sherpa (multi-step action decomposition), +Builder (committed action implementation), +Plea (synthetic-user validation). Trigger: "office hours", "what should I focus on", "I'm stuck", "creative direction reality check", "review my pitch", "Demo Day deck", "investor pitch". 1session = 1bottleneck + 1-3 SMART action |
+| SUPPLY_CHAIN_AUDIT | Chain | Chain[manifest], Chain[scan], Chain[intake], Chain[pin] | +Sentinel (app-side SAST contrast), +Gauge (SKILL.md format audit), +Latch (hook design), +Gear (CI/CD config). Don't confuse with Cull (active malware infection) or SECURITY (application vulnerabilities) |
+| FIGURE_CHANNELING | Summon | Summon[channel], Summon[conclave], Summon[critique], Summon[roster] | +Magi (the reading feeds arbitration when a verdict is actually needed — `SUMMON_TO_MAGI`), +Flux (reframe first, then channel a thinker known for that frame), +Riff (expert mental models as ideation seeds), +Sage (founder problem needing a specific named investor/founder), +Scribe/Quill (write the reading up). **Advisory lenses only, never a verdict** — decisions → Magi, open brainstorming → Riff, synthetic user personas → Cast, fixed founder-mentor archetype → Sage. Every claim carries an ATTESTED/INFERRED/SPECULATIVE tag; fabricated quotes are stripped; deceptive uses (impersonation, fabricated endorsement) are refused |
+| MALWARE_RESPONSE | Cull → Triage → Crypt | Cull[scan], Cull[eradicate], Cull[rotate], Triage[respond], Crypt[rotation] | +Vigil (Sigma/YARA rule authoring), +Sentinel (static rescan), +Chain (re-audit `.claude/` tree), +Trail (git history of infection vector). Always run Cull first — wrong credential rotation order triggers `rm -rf ~/` retaliation payload |
+| AUTO_TUNING | Bolt → Tuner? → Radar | Bolt[profile], Bolt[tuning-loop], Bolt[verify] (auto-tuning absorbed from dial), Tuner[explain] | +Schema (DB pool tuning), +Beacon (SLO observation), +Siege (load-test validation), +Gear (env vars / config changes). Don't confuse with OPTIMIZE (one-shot) or LOAD_TEST (Siege-led). **Reviewed self-measurement loop** (RO-3 allowlisted): Bolt's profile→tuning-loop→verify is a continuous re-profile cycle matching OPTIMIZE's own ITERATE pattern, not a missing independent verifier — see `routing-oracle.py` `RO3_REVIEWED_EXCEPTIONS` |
+| LEGAL_REVIEW | Clause → Scribe | Clause[tos], Clause[privacy], Clause[tokushoho], Clause[gap], Scribe[policy] | +Oath (SOC2/GDPR translation), +Cloak (PII handling design), +Vigil (regulation → detection rule), +Canon (standards compliance), +Scribe (policy documentation). Legal advice belongs to a lawyer — Clause covers clause completeness and risk flags only |
+| PRIORITIZE | Rank → Magi | Rank[ice], Rank[rice], Rank[wsjf], Rank[moscow], Rank[kano], Rank[cod] | +Magi (final verdict), +Spark (candidate generation), +Pulse (KPI evidence), +Plea (user-value evidence), +Helm (strategic alignment), +Void (cut bottom items). Don't confuse with MAGI (qualitative arbitration) or VOID (scope cutting) |
+| PREMORTEM | Omen → Ripple | Omen[premortem], Omen[fmea], Omen[rpn], Omen[ap], Ripple[impact] | +Magi (failure-scenario selection), +Echo (UX failure modes), +Experiment (validation experiment design), +Triage (postmortem contrast), +Matrix (failure-scenario combinations). Pre-event — Triage's postmortem is post-event |
+| MANUAL_QA | Matrix | Matrix[qa-scenario], Matrix[equiv-class] | +Radar (bridge to auto tests), +Mint (test data), +Voyager (automation candidates for E2E), +Attest (spec compliance). Trigger anchors → `reference/signal-keywords.md`. Automated code belongs to Radar/Voyager |
+| TEST_INTELLIGENCE | Canvas/Pulse | Canvas[heatmap], Canvas[traceability], Canvas[test-shape], Pulse[flake-dashboard], Pulse[regression-timeline], Pulse[mutation-overlay] (absorbed from vista) | +Radar (fix test bodies), +Voyager (consume E2E results), +Siege (load-test results). Trigger anchors → `reference/signal-keywords.md`. Visualization side — writing tests belongs elsewhere |
+| PROJECT_STATUS | PDM | PDM[status], PDM[features], PDM[gaps], PDM[roadmap], PDM[wbs], PDM[ask] | +Lens[map] (code-feature evidence), +Attest (AC conformance → status refinement), +Rank (prioritize the roadmap), +Sherpa (decompose epics into execution), +Scribe (author spec gaps), +Trail (when features landed), +Canvas (roadmap/status viz). **Boundary**: read-only reconciliation of *planned scope vs implemented code*; differs from PROJECT (Titan delivery lifecycle), PRIORITIZE (Rank scoring), SPEC_VERIFY (Attest AC conformance), REQUIREMENTS (Accord/Scribe authoring), INVESTIGATE (Lens code comprehension) |
+
+---
+
+## Sherpa Skip & Chain Adjustment
+
+### FEATURE Phase Contract
+
+`feature` is the highest-traffic Recipe; its chain row is a summary. Phase semantics (read before executing a non-trivial feature):
+
+- **SURVEY (Lens, conditional) — reuse before you build** — for any feature added to an **existing** codebase, scan for reusable implementations BEFORE decomposing: does the function / component / hook / pattern already exist? Extend or compose the existing one instead of reinventing it. Skip only for greenfield. The most common feature-implementation waste is re-deriving code that already ships — this step is the guard (repo rule: don't re-implement what already exists).
+- **SPEC (Sherpa)** — decompose into atomic steps AND **lock acceptance criteria + scope boundary before any code** (front-loaded ACs become Radar's test targets and the VERIFY gate). Fold SURVEY's reuse findings into the plan (build-on-existing vs build-new, stated per step). Skip Sherpa only when the change is single-file atomic, but still state the ACs inline.
+- **PROTOTYPE (Forge, conditional)** — run **only when the approach is unproven** (new UI pattern, uncertain API shape, integration risk). Forge output is a **throwaway spike to validate feasibility, NOT the shipped artifact**. Skip for well-understood CRUD/backend additions — Builder goes straight to production. Prevents both "rebuild from scratch, lose the spike's learnings" and "ship the prototype as production".
+- **BUILD (Builder; +Artisan for frontend production)** — production implementation carrying forward the spike's validated decisions and SURVEY's reuse plan. UI surface routing: **+Muse** when introducing new design tokens/visual primitives, **+Palette** when interaction-heavy, **Artisan** owns frontend production code. Backend/CLI features skip all three.
+- **VERIFY (Radar + gate)** — Radar adds edge-case/regression tests; THEN the **VERIFY gate requires existing build + test + lint/typecheck green** against the locked ACs. Not "new tests pass" — the whole check suite. Additionally confirm **each locked AC is actually satisfied** (covered by a test or demonstrated behavior), not merely that the suite is green — convergence on green ≠ the feature does what the spec required. A feature is not done until the gate passes (repo quality rule).
+- **SHIP (Guardian)** — PR-prep: commit granularity, PR title/description, ACs linked to evidence.
+
+**Anti-patterns prevented** (prevents: prototype-shipped-as-production → PROTOTYPE, feature-without-acceptance-criteria → SPEC, new-tests-green-but-build-broken → VERIFY full suite, no PR discipline → SHIP, reinventing code that already ships → SURVEY, green suite that doesn't meet the spec → VERIFY per-AC)
+
+### BUG Phase Contract
+
+Bug-fixing has a best-practice order the default chain must honor — **reproduce before you fix**:
+
+- **RCA (Scout)** — root-cause analysis: why the bug occurs, where to fix, reproduction steps, impact/blast radius. **Confirm it IS a defect** (not expected behavior / misconfig / user error) before proceeding — a misread "bug" exits here with an explanation, no code.
+- **DECOMPOSE (Sherpa, conditional)** — only when the fix touches 3+ files or spans components. Skip for single-component atomic fixes.
+- **REPRODUCE-FIRST (Radar)** — encode Scout's reproduction steps as a **failing automated test BEFORE any fix**. The failing test is the acceptance criterion: red now, green after the fix. A regression test written *after* the fix can't prove it actually addresses the reported bug — it never failed.
+- **FIX (Builder)** — fix the **root cause** Scout identified, not the symptom. Symptom-only patches (swallowing the error, masking the output, broad `try/except`) are rejected — repo rule: fix root causes, don't silence.
+- **VERIFY (Radar + gate)** — the repro test now **passes** (bug gone), the existing build + test suite stays green (no new regression), and Scout's blast-radius areas are spot-checked. `+Sentinel` when the bug has a security dimension.
+- **SHIP (Guardian)** — PR carrying the repro test + root-cause explanation, so the fix is auditable and the regression is permanently guarded.
+
+**IMAGE BRANCH (screenshot attached)** — when the bug report carries a screenshot/error-screen image, two extra obligations bind:
+- **At CLASSIFY**: run the full `_common/IMAGE_INPUT.md` pipeline including the mandatory five-section bug-report analysis (Observations / Inferred context / Problem points / Improvement proposals / Open questions). The **structured reading — never the raw image alone — enters Scout's `_AGENT_CONTEXT`**; image Ask-First triggers override AUTORUN.
+- **At VERIFY**: when the defect is visually observable and a capture path exists, add the **Visual Fix Loop** (`IMAGE_INPUT.md` § Visual Fix Loop): re-capture the same screen post-fix and compare per Problem point (`resolved`/`unresolved`/`regressed`/`not-capturable`). No capture path → the visual claim is marked `UNVERIFIED` in `NEXUS_COMPLETE`, never silently asserted.
+- Improvement proposals from the analysis that the user did not bundle stay **incidental** — listed in `NEXUS_COMPLETE` follow-ups, not folded into the fix scope.
+
+**Anti-patterns prevented** (prevents: regression test that never actually failed → REPRODUCE-FIRST red→green, symptom patch leaving the cause live → FIX root-cause, fix that breaks something else → VERIFY suite+blast-radius, "fix" for a non-bug → RCA gate, no PR/regression guard → SHIP, downstream agents re-interpreting raw screenshot pixels → IMAGE BRANCH structured reading, visually-reported defect claimed fixed without an after-capture → IMAGE BRANCH Visual Fix Loop)
+
+### SECURITY Phase Contract
+
+A security fix is only real when the exploit is **confirmed closed** — static detection alone is faith-based. Order:
+
+- **TRIAGE (Sentinel + severity)** — classify the finding: severity (CVSS), exploitability, and scope (**own code** vs **dependency CVE** vs **config/secret**). Severity sets urgency; scope sets the route — a dependency CVE routes to `Shift` (upgrade path), not a code patch. **Confirm it is a real vulnerability, not a SAST false positive**, before mobilizing.
+- **CONFIRM-EXPLOIT (Probe / Breach, conditional)** — for dynamically-reachable vulns, **prove it is actually exploitable** (DAST / red-team) before fixing: don't burn effort on a false positive, and capture the working exploit as the verification oracle (the security analogue of bug's failing repro test). Skip for self-evident static issues (hardcoded secret, obvious injection sink).
+- **FIX (Builder)** — fix the **root cause at the right layer** (parameterize the query, validate/encode at the boundary, rotate-and-vault the secret) — not a surface filter the next payload bypasses. Repo rule: defense at the boundary, don't silence.
+- **VERIFY-CLOSED (Probe / Radar + gate)** — **re-run the exploit/DAST: the vuln no longer reproduces.** Radar encodes the attack as a regression test; the existing suite stays green. For secrets: confirm rotation AND removal from git history (a fix that leaves the secret in history is not closed).
+- **DETECT (Vigil, conditional)** — add a detection rule (Sigma / Detection-as-Code) so reintroduction or in-the-wild exploitation is caught. Recommended for high-severity or recurring vuln classes.
+- **SHIP (Guardian)** — **security-aware PR**: do NOT disclose exploit details in a public commit before the patch is deployed; link to the advisory/CVE; coordinate disclosure timing.
+
+**Recurrence-prevention note**: "make sure it never happens again" is a distinct ask from DETECT — Vigil's detection rule catches this vuln *class* recurring or being exploited in the wild (reactive, after-the-fact). A recurrence-prevention request additionally adds `+Latch` (HOOKS — e.g. a pre-commit/CI hook that blocks the specific pattern from being reintroduced, proactive/mechanical). Both can apply together; neither substitutes for the other.
+
+**Add-ons**: `+Crypt` (cryptographic design fix), `+Shift` (dependency CVE → upgrade), `+Cloak`/`+Oath` (privacy/compliance dimension), `+Sentinel` re-scan after fix, `+Latch` (recurrence-prevention hook, distinct from Vigil detection — see note above).
+
+**Anti-patterns prevented** (prevents: "fixing" a SAST false positive → TRIAGE+CONFIRM-EXPLOIT, band-aid filter → FIX root-cause/right-layer, faith-based unvalidated fix → VERIFY-CLOSED re-run, vuln class silently reintroduced → DETECT rule, premature exploit disclosure → SHIP, secret left in git history → VERIFY-CLOSED history check)
+
+### REFACTOR Phase Contract
+
+Refactoring's invariant is **no external behavior change** — and the only proof of that is a test suite that passes identically before and after. The order matters:
+
+- **SAFETY-NET (Radar, first — green before you refactor)** — refactoring is safe **only under a passing suite**; the tests are what prove behavior is preserved. Confirm the code under refactor has green coverage; if it's untested, add **characterization tests that pin current behavior FIRST**. You cannot preserve behavior you never captured. (This is the Fowler precondition the default `Zen → Radar` order inverts.) **Skip only** for tool-assisted pure rename/extract where the compiler/type-system guarantees equivalence.
+- **SCOPE-GUARD** — confirm this is **internal-only**: no public API / signature / output-contract change. If external behavior must change, it is a `feature` or `bug`, not a refactor — redirect. Keeps the invariant honest.
+- **REFACTOR (Zen)** — rename / extract / constant-ify / dead-code removal in **small reversible steps**. `+Atlas` when module boundaries move, `+Grove`/`+Nest` for structure, `+Sherpa` for multi-file.
+- **VERIFY-EQUIVALENCE (Radar + gate)** — re-run the **SAME suite**: identical pass results (no behavior delta), build/lint green, public surface unchanged. Not just "tests pass" — *the same tests pass the same way*. A refactor that changes a test's expected value is a behavior change masquerading as a refactor.
+- **SHIP (Guardian)** — **behavior-neutral** PR/commit, reviewable as a pure refactor, kept separate from any behavior-changing work.
+
+**Anti-patterns prevented** (prevents: refactoring untested code with no behavior proof → SAFETY-NET green-first, "refactor" that changes external behavior → SCOPE-GUARD, silent behavior drift → VERIFY-EQUIVALENCE, behavior change mixed into an unreviewable commit → SHIP behavior-neutral)
+
+### OPTIMIZE Phase Contract
+
+Performance work has one law — **measure, don't guess** — and the default `Bolt/Tuner → Radar` chain skips the measurement entirely.
+
+**Deep contract → `reference/optimize-recipe.md`** (layer taxonomy → tool binding, Profile-Validity gate incl. the Amdahl share, Speedup Report schema, checkpoint-resume, handoffs). Phase order:
+
+`DEFECT-CHECK → LOCATE → MEASURE → PROFILE-VALIDITY → TARGET-GATE → OPTIMIZE → VERIFY → [ITERATE] → SHIP`
+
+Full phase-by-phase detail, Add-ons, and Boundary → `reference/optimize-recipe.md` §3 / §13 / §10.
+
+**Anti-patterns prevented** (prevents: MEASURE-FIRST, DEFECT-CHECK redirect, TARGET-GATE+ITERATE cap, VERIFY prove-with-number, VERIFY prod-representative, VERIFY cold-path/invalidation — full list `reference/optimize-recipe.md` §9)
+
+### Sherpa Skip Conditions
+
+Skip Sherpa from the default chain only when ALL apply:
+- Task touches ≤ 2 files
+- No implicit intermediate steps
+- Single atomic operation completable in one focused step
+
+### Chain Adjustment Rules
+
+- `3+` files touched → add Sherpa (if not already in chain).
+- Ambiguous or multi-step requirements → add Sherpa.
+- `3+` test failures → add Sherpa for re-decomposition.
+- Security-sensitive changes → add Sentinel or Probe.
+- UI changes → add Muse or Palette.
+- Slow database path → add Tuner.
+- `2+` independent implementation tracks → consider Rally.
+- `<10` changed lines with existing tests → Radar may be skipped.
+- Pure documentation work → skip Radar and Sentinel unless the change affects executable behavior.
+
+### Clarification and Decision Rules
+
+Canonical: `SKILL.md` § Routing Quick Start (unclear context → inspect git state + `.agents/PROJECT.md` → one focused question) and § Safety Contract (auto-decision reversibility rule; the Ask First confirm triggers).
+
+### Anti-Pattern References
+
+Before expanding a chain, consult the anti-pattern references when the plan starts looking expensive, overly dynamic, or hard to verify:
+- Orchestration design risk → `reference/orchestration-anti-patterns.md`
+- Decomposition or routing quality risk → `reference/task-routing-anti-patterns.md`
+- Production reliability risk → `reference/production-reliability-anti-patterns.md`
+- Handoff and schema risk → `reference/agent-communication-anti-patterns.md`

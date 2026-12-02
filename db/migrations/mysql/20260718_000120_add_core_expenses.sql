@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS core_expenses (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    group_id INT UNSIGNED NOT NULL,
+    title VARCHAR(190) NOT NULL,
+    description TEXT NULL,
+    category VARCHAR(80) NOT NULL DEFAULT 'General',
+    tags_json LONGTEXT NULL,
+    amount DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+    currency VARCHAR(12) NOT NULL DEFAULT 'EUR',
+    expense_date DATE NOT NULL,
+    client_id INT UNSIGNED NULL,
+    prospect_id INT UNSIGNED NULL,
+    created_by_user_id INT UNSIGNED NULL,
+    updated_by_user_id INT UNSIGNED NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_core_expenses_group_date (group_id, expense_date),
+    INDEX idx_core_expenses_group_category (group_id, category),
+    INDEX idx_core_expenses_client (client_id),
+    INDEX idx_core_expenses_prospect (prospect_id),
+    INDEX idx_core_expenses_created_by (created_by_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

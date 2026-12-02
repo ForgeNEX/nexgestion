@@ -1,0 +1,12 @@
+DROP TABLE IF EXISTS mod_tr_settings;
+DROP TABLE IF EXISTS mod_tr_work_order_findings;
+DROP TABLE IF EXISTS mod_tr_work_order_media;
+DROP TABLE IF EXISTS mod_tr_estimates;
+DROP TABLE IF EXISTS mod_tr_labor_entries;
+DROP TABLE IF EXISTS mod_tr_supplier_order_items;
+DROP TABLE IF EXISTS mod_tr_supplier_orders;
+DROP TABLE IF EXISTS mod_tr_suppliers;
+DROP TABLE IF EXISTS mod_tr_parts_used;
+DROP TABLE IF EXISTS mod_tr_work_order_events;
+DROP TABLE IF EXISTS mod_tr_work_orders;
+DROP TABLE IF EXISTS mod_tr_vehicles;

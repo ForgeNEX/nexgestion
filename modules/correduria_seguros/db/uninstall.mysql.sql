@@ -1,0 +1,34 @@
+-- CORREDURÍA DE SEGUROS · desinstalación. Solo se ejecuta si el usuario
+-- elige NO conservar los datos al desinstalar el módulo.
+DROP TABLE IF EXISTS cs_import_logs;
+DROP TABLE IF EXISTS cs_portal_users;
+DROP TABLE IF EXISTS cs_campaign_recipients;
+DROP TABLE IF EXISTS cs_campaigns;
+DROP TABLE IF EXISTS cs_ticket_responses;
+DROP TABLE IF EXISTS cs_tickets;
+DROP TABLE IF EXISTS cs_compliance_docs;
+DROP TABLE IF EXISTS cs_factura_pagos;
+DROP TABLE IF EXISTS cs_facturas;
+DROP TABLE IF EXISTS cs_tasks;
+DROP TABLE IF EXISTS cs_automation_log;
+DROP TABLE IF EXISTS cs_automation_rules;
+DROP TABLE IF EXISTS cs_communication_templates;
+DROP TABLE IF EXISTS cs_communications;
+DROP TABLE IF EXISTS cs_documents;
+DROP TABLE IF EXISTS cs_prospectos;
+DROP TABLE IF EXISTS cs_comisiones;
+DROP TABLE IF EXISTS cs_commission_structures;
+DROP TABLE IF EXISTS cs_siniestro_gestiones;
+DROP TABLE IF EXISTS cs_siniestros;
+DROP TABLE IF EXISTS cs_cotizacion_opciones;
+DROP TABLE IF EXISTS cs_cotizaciones;
+DROP TABLE IF EXISTS cs_renovaciones;
+DROP TABLE IF EXISTS cs_polizas;
+DROP TABLE IF EXISTS cs_clients;
+DROP TABLE IF EXISTS cs_agents;
+DROP TABLE IF EXISTS cs_companies;
+DROP TABLE IF EXISTS cs_files;
+DROP TABLE IF EXISTS cs_modules;
+DROP TABLE IF EXISTS cs_audit_log;
+DROP TABLE IF EXISTS cs_notifications;
+DROP TABLE IF EXISTS cs_settings;

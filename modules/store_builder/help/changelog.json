@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "date": "2026-07-06",
+      "title": "Nuevo Diseño Premium (Motor 2.0)",
+      "summary": "Se ha implementado el nuevo Motor de Temas 2.0 con un diseño claro, neutro y ultra-profesional.",
+      "items": [
+        "Fondo claro y paleta gris/pizarra (Slate) adecuada para todos los sectores.",
+        "Componentes translúcidos (Glassmorphism) en cabecera y modales.",
+        "Efectos de sombras ultra-suaves al pasar el ratón.",
+        "Mejora estética radical sin perder funcionalidad de búsqueda o carrito."
+      ]
+    },
+    {
+      "date": "2026-07-05",
+      "title": "Tienda Comercial Completa",
+      "summary": "El módulo dejó de ser una demo y ahora es una tienda 100% comercial conectada a tu pasarela de pagos.",
+      "items": [
+        "Catálogo completo en el entorno de administrador.",
+        "Checkout real en la web pública.",
+        "Bandeja de pedidos interna para tu equipo.",
+        "Vinculación automática de compradores con su ficha en el CRM."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "views": [],
+  "actions": [
+    {"id": "pre_pdf", "view": "hue_presupuesto_detalle", "file": "pre_pdf.php", "permission": "hue_presupuesto_detalle.exportar", "methods": ["GET", "POST"]},
+    {"id": "obra_estado", "view": "hue_proyecto_detalle", "file": "obra_estado.php", "permission": "hue_proyecto_detalle.editar", "methods": ["POST"]},
+    {"id": "obra_cerrar", "view": "hue_proyecto_detalle", "file": "obra_cerrar.php", "permission": "hue_proyecto_detalle.editar", "methods": ["POST"]}
+  ],
+  "mounts": []
+}

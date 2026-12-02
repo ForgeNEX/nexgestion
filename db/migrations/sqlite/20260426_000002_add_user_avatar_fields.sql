@@ -1,0 +1,2 @@
+ALTER TABLE users ADD COLUMN avatar_style TEXT NULL;
+ALTER TABLE users ADD COLUMN avatar_seed TEXT NULL;

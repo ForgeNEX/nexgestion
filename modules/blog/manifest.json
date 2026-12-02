@@ -1,0 +1,189 @@
+{
+    "slug": "blog",
+    "name": "Blogs",
+    "description": "Creacion y gestion de blogs embebibles desde el CRM: posts, categorias, diseno heredado de la web destino, likes/compartir y estadisticas.",
+    "version": "1.7.1",
+    "icon": "rss",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 4900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [],
+    "conflicts_with": [],
+    "provides": [
+        "blog.capability.embed"
+    ],
+    "consumes": [
+        "crm_core.notifications"
+    ],
+    "views": [
+        {
+            "id": "blog_panel",
+            "title": "Blogs",
+            "file": "panel.php",
+            "menu": false,
+            "order": 260,
+            "permissions": ["ver", "crear", "editar", "eliminar", "gestionar"]
+        },
+        {
+            "id": "blog_posts",
+            "title": "Posts",
+            "file": "posts.php",
+            "menu": false,
+            "order": 261,
+            "permissions": ["ver", "crear", "editar", "eliminar"]
+        },
+        {
+            "id": "blog_post_form",
+            "title": "Editar post",
+            "file": "post_form.php",
+            "menu": false,
+            "order": 262,
+            "permissions": ["ver", "crear", "editar"]
+        },
+        {
+            "id": "blog_post_detail",
+            "title": "Detalle post",
+            "file": "post_detail.php",
+            "menu": false,
+            "order": 263,
+            "permissions": ["ver", "editar"]
+        },
+        {
+            "id": "blog_taxonomia",
+            "title": "Categorias y tags",
+            "file": "taxonomia.php",
+            "menu": false,
+            "order": 264,
+            "permissions": ["ver", "crear", "editar", "eliminar"]
+        },
+        {
+            "id": "blog_plantillas",
+            "title": "Plantillas",
+            "file": "plantillas.php",
+            "menu": false,
+            "order": 265,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "blog_design",
+            "title": "Diseno y estructura",
+            "file": "design.php",
+            "menu": false,
+            "order": 266,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "blog_stats",
+            "title": "Estadisticas",
+            "file": "stats.php",
+            "menu": false,
+            "order": 267,
+            "permissions": ["ver"]
+        }
+    ],
+    "actions": [
+        { "id": "blog_save",            "view": "blog_panel",      "file": "blog_save.php",            "permission": "blog_panel.crear",      "methods": ["POST"] },
+        { "id": "blog_delete",          "view": "blog_panel",      "file": "blog_delete.php",          "permission": "blog_panel.eliminar",   "methods": ["POST"] },
+        { "id": "blog_duplicate",       "view": "blog_panel",      "file": "blog_duplicate.php",       "permission": "blog_panel.crear",      "methods": ["POST"] },
+        { "id": "blog_fetch_theme",     "view": "blog_panel",      "file": "blog_fetch_theme.php",     "permission": "blog_panel.gestionar",  "methods": ["POST"] },
+        { "id": "blog_design_save",     "view": "blog_design",     "file": "blog_design_save.php",     "permission": "blog_panel.gestionar",  "methods": ["POST"] },
+        { "id": "blog_apply_template",  "view": "blog_plantillas", "file": "blog_apply_template.php",  "permission": "blog_panel.gestionar",  "methods": ["POST"] },
+        { "id": "blog_post_save",       "view": "blog_posts",      "file": "blog_post_save.php",       "permission": "blog_posts.crear",      "methods": ["POST"] },
+        { "id": "blog_post_delete",     "view": "blog_posts",      "file": "blog_post_delete.php",     "permission": "blog_posts.eliminar",   "methods": ["POST"] },
+        { "id": "blog_post_duplicate",  "view": "blog_posts",      "file": "blog_post_duplicate.php",  "permission": "blog_posts.crear",      "methods": ["POST"] },
+        { "id": "blog_post_status",     "view": "blog_posts",      "file": "blog_post_status.php",     "permission": "blog_posts.editar",     "methods": ["POST"] },
+        { "id": "blog_category_save",   "view": "blog_taxonomia",  "file": "blog_category_save.php",   "permission": "blog_taxonomia.crear",  "methods": ["POST"] },
+        { "id": "blog_category_delete", "view": "blog_taxonomia",  "file": "blog_category_delete.php", "permission": "blog_taxonomia.eliminar","methods": ["POST"] },
+        { "id": "blog_tag_save",        "view": "blog_taxonomia",  "file": "blog_tag_save.php",        "permission": "blog_taxonomia.crear",  "methods": ["POST"] },
+        { "id": "blog_tag_delete",      "view": "blog_taxonomia",  "file": "blog_tag_delete.php",      "permission": "blog_taxonomia.eliminar","methods": ["POST"] },
+        { "id": "blog_export",          "view": "blog_panel",      "file": "blog_export.php",          "permission": "blog_panel.ver",        "methods": ["GET", "POST"] },
+        { "id": "blog_ai_write",        "view": "blog_post_form",  "file": "blog_ai_write.php",        "permission": "blog_posts.crear",      "methods": ["POST"] },
+        { "id": "blog_ai_seo",          "view": "blog_post_form",  "file": "blog_ai_seo.php",          "permission": "blog_posts.crear",      "methods": ["POST"] },
+        { "id": "blog_ai_excerpt",      "view": "blog_post_form",  "file": "blog_ai_excerpt.php",      "permission": "blog_posts.crear",      "methods": ["POST"] },
+        { "id": "blog_post_analyze",    "view": "blog_post_form",  "file": "blog_post_analyze.php",    "permission": "blog_posts.crear",      "methods": ["POST"] },
+        { "id": "blog_upload_image",    "view": "blog_post_form",  "file": "blog_upload_image.php",    "permission": "blog_posts.crear",      "methods": ["POST"] }
+    ],
+    "public_endpoints": [
+        {
+            "id": "embed",
+            "title": "Script embebible del blog",
+            "file": "public/embed.php",
+            "methods": ["GET"],
+            "suggested_alias": "blog/embed",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        },
+        {
+            "id": "view",
+            "title": "Pagina publica del blog",
+            "file": "public/view.php",
+            "methods": ["GET"],
+            "suggested_alias": "blog/view",
+            "iframe_enabled": true,
+            "iframe_height": 1200
+        },
+        {
+            "id": "api",
+            "title": "API publica del blog (portada, posts, likes, shares)",
+            "file": "public/api.php",
+            "methods": ["GET", "POST"],
+            "suggested_alias": "blog/api",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        },
+        {
+            "id": "media",
+            "title": "Imagenes publicas del blog",
+            "file": "public/media.php",
+            "methods": ["GET"],
+            "suggested_alias": "blog/media",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        },
+        {
+            "id": "status",
+            "title": "Estado publico del modulo",
+            "file": "public/status.php",
+            "methods": ["GET"],
+            "suggested_alias": "blog/status",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        }
+    ],
+    "mounts": [
+        {
+            "id": "blog_sidebar",
+            "point": "sidebar.main",
+            "title": "Blogs",
+            "file": "sidebar_link.php",
+            "order": 260,
+            "permission": "blog_panel.ver"
+        },
+        {
+            "id": "blog_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "blog_widget",
+            "title": "Blogs · Actividad",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 260,
+            "permission": "blog_panel.ver"
+        },
+        {
+            "id": "blog_settings",
+            "point": "admin.settings.modules",
+            "title": "Blogs",
+            "file": "config_button.php",
+            "order": 260,
+            "permission": "blog_panel.gestionar"
+        }
+    ],
+    "hooks": [],
+    "integration_points": []
+}

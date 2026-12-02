@@ -1,0 +1,8 @@
+<label
+<select data-core-select= data-core-select-search=true name=book_id options=[<?php echo s($value); ?>*]
+<label
+<select data-core-select= name=article_id options=[<?php echo s($value); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=status options=[<?php echo s($value); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=visibility options=[<?php echo s($value); ?>*]

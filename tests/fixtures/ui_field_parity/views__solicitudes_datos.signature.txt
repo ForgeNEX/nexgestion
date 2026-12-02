@@ -1,0 +1,14 @@
+<input name=view type=hidden value=solicitudes_datos
+<select name=status options=[*,pending*,approved*,partial*,rejected*]
+<button type=submit
+<input name=id type=hidden value=<?php echo $id; ?>
+<textarea name=resolution_summary placeholder=Resumen para aprobación rows=2
+<button type=submit
+<input name=id type=hidden value=<?php echo $id; ?>
+<textarea name=resolution_summary placeholder=Motivo de resolución parcial rows=2
+<button type=submit
+<input name=id type=hidden value=<?php echo $id; ?>
+<textarea name=resolution_summary placeholder=Motivo de rechazo rows=2
+<button type=submit
+<input name=id type=hidden value=<?php echo $id; ?>
+<button type=submit

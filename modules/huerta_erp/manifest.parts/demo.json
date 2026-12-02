@@ -1,0 +1,4 @@
+{"views": [], "actions": [
+  {"id": "demo_cargar", "view": "tec_ajustes", "file": "demo_cargar.php", "permission": "tec_ajustes.gestionar", "methods": ["POST"]},
+  {"id": "demo_borrar", "view": "tec_ajustes", "file": "demo_borrar.php", "permission": "tec_ajustes.gestionar", "methods": ["POST"]}
+], "mounts": []}

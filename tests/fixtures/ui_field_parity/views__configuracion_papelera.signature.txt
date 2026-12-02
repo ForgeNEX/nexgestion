@@ -1,0 +1,21 @@
+<input name=view type=hidden value=configuracion_papelera
+<input name=trash_page type=hidden value=1
+<label
+<select data-core-select= data-core-select-placeholder=Filtrar módulo data-core-select-search=false name=trash_entity options=[all*,client*,prospect*,task*,note*,ticket*,calendar_event*]
+<label
+<input name=trash_date_from type=date value=<?php echo s($dateFrom); ?>
+<label
+<input name=trash_date_to type=date value=<?php echo s($dateTo); ?>
+<button type=submit
+<input name=entity_type type=hidden value=<?php echo s($entityFilter); ?>
+<label
+<input name=date_from type=date value=<?php echo s($dateFrom); ?>
+<label
+<input name=date_to type=date value=<?php echo s($dateTo); ?>
+<button type=submit
+<input name=entity_type type=hidden value=<?php echo s($entityFilter); ?>
+<button type=submit
+<input name=trash_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<button type=submit
+<input name=trash_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<button type=submit

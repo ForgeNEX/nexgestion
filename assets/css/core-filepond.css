@@ -1,0 +1,90 @@
+.filepond--root {
+    --filepond-bg: var(--core-filepond-background, linear-gradient(180deg, rgba(247, 252, 251, 0.98), rgba(237, 248, 246, 0.98)));
+    --filepond-line: var(--core-filepond-border, rgba(72, 110, 112, 0.16));
+    --filepond-accent: var(--core-filepond-accent, #14b8a6);
+    --filepond-accent-strong: var(--core-filepond-accent-strong, #0f766e);
+    --filepond-text: var(--core-filepond-content, #163336);
+    --filepond-soft: var(--core-filepond-soft, rgba(20, 184, 166, 0.08));
+    --filepond-inverse: var(--core-filepond-inverse, #f7fffe);
+    margin: 0;
+    font-family: inherit;
+}
+
+.filepond--panel-root {
+    background: var(--filepond-bg);
+    border: 1px solid var(--filepond-line);
+    border-radius: var(--core-filepond-radius, 1.25rem);
+    box-shadow: var(--core-filepond-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.6));
+}
+
+.filepond--drop-label {
+    color: var(--filepond-text);
+    min-height: 11rem;
+}
+
+.filepond--drop-label label {
+    color: var(--filepond-text);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.filepond--label-action {
+    color: var(--filepond-accent-strong);
+    text-decoration-color: color-mix(in srgb, var(--filepond-accent-strong) 35%, transparent);
+}
+
+.filepond--drip-blob {
+    background: color-mix(in srgb, var(--filepond-accent) 16%, transparent);
+}
+
+.filepond--item {
+    width: calc(50% - 0.5rem);
+}
+
+.filepond--item-panel {
+    background: var(--filepond-accent);
+}
+
+.filepond--file {
+    color: var(--filepond-inverse);
+}
+
+.filepond--image-preview-wrapper {
+    border-radius: var(--core-filepond-radius, 1rem);
+}
+
+.filepond--credits {
+    display: none !important;
+}
+
+.filepond--file-action-button {
+    cursor: pointer;
+}
+
+.filepond--hopper[data-hopper-state="drag-over"] .filepond--panel-root {
+    border-color: var(--filepond-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--filepond-accent) 12%, transparent);
+}
+
+.core-filepond-compact .filepond--drop-label {
+    min-height: 8rem;
+}
+
+/* Los formularios modales pueden tener columnas estrechas: el texto de la
+   acción debe ocupar su propia línea, no ampliar el viewport del diálogo. */
+.core-pines-modal__field .filepond--root {
+    width: 100%;
+    min-width: 0;
+}
+
+.core-pines-modal__field .filepond--drop-label label {
+    display: block;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .filepond--item {
+        width: 100%;
+    }
+}

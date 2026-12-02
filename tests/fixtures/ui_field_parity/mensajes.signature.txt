@@ -1,0 +1,65 @@
+<button id=campaign-configure-delivery-open type=button
+<input id=dispatch-now-input name=dispatch_now type=hidden value=0
+<input name=modo type=hidden value=crear
+<input name=template_id type=hidden value=<?php echo $posted_template_id > 0 ? $posted_template_id : 0; ?>
+<input name=delivery_provider type=hidden value=<?php echo s($posted_delivery_provider); ?>
+<button @click=showFilters=!showFilters type=button
+<label
+<select data-core-select= data-core-select-placeholder=Provincia name=filter_province options=[,<?php echo s($province); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=Ciudad name=filter_city options=[,<?php echo s($city); ?>*]
+<label
+<label
+<input name=tags[] type=checkbox value=tienda
+<label
+<input name=tags[] type=checkbox value=particulares
+<button @click=showFilters=false hx-get=router.php?view=mensajes&modo=crear hx-include=#campaign-filters hx-target=#main-content type=button
+<button :aria-pressed=editorTab==='compose' @click=editorTab='compose' type=button
+<button :aria-pressed=editorTab==='templates' @click=editorTab='templates' type=button
+<input id=template-key-input name=template_key type=hidden value=<?php echo s($posted_template); ?>
+<select data-core-select= data-core-select-placeholder=Usar plantilla id=use-template-select name=use_template_id options=[0,<?php echo $tid; ?>]
+<button hx-get=router.php?view=mensajes&modo=crear hx-include=#use-template-select hx-target=#main-content type=button
+<input name=template_id type=hidden value=<?php echo $posted_template_id > 0 ? $posted_template_id : 0; ?>
+<input name=subject type=hidden value=<?php echo s($posted_subject); ?>
+<input name=content type=hidden value=<?php echo s($posted_content); ?>
+<input name=template_name placeholder=Nombre plantilla type=text
+<select data-core-select= data-core-select-placeholder=Tipo de plantilla data-core-select-search=false name=template_kind options=[html,text]
+<button hx-include=#campaign-template-tools hx-post=router.php?view=mensajes&action=save_template hx-target=#main-content type=button
+<button hx-confirm=¿Eliminar plantilla? hx-post=router.php?view=mensajes&action=delete_template hx-target=#main-content hx-vals={"template_id":"<?php echo $tid; ?>"} type=button
+<label
+<input id=campaign-subject-input name=subject placeholder=Escriba el asunto... type=text value=<?php echo s($posted_subject); ?>
+<label
+<button id=campaign-preview-open type=button
+<textarea id=campaign-content-input name=content placeholder=<html>...</html> rows=10
+<label
+<input accept=.pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.zip,.doc,.docx,.xls,.xlsx data-core-filepond= data-core-filepond-accepted=.pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.zip,.doc,.docx,.xls,.xlsx id=campaign-attachments multiple= name=attachments[] type=file
+<button id=campaign-history-open type=button
+<button hx-post=router.php?view=mensajes&action=dispatch_campaign hx-target=#main-content hx-vals={"campaign_id":"<?php echo (int) $campaign_id; ?>"} type=button
+<label
+<input id=campaign-drip-rate max=60 min=1 name=drip_rate type=range value=<?php echo $posted_drip_rate; ?>
+<label
+<label
+<input name=schedule_mode type=radio value=now
+<label
+<input name=schedule_mode type=radio value=schedule
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y H:i data-core-datepicker-compact=true data-core-datepicker-enable-time=true data-core-datepicker-placeholder=Programar envío data-core-datepicker-presets=now,+1h,+1d,clear data-core-datepicker-value-format=Y-m-d\TH:i id=campaign-scheduled-at name=scheduled_at type=text value=<?php echo s($posted_scheduled_at); ?>
+<button data-dispatch-now=1 type=submit
+<button data-dispatch-now=0 type=submit
+<button id=campaign-configure-delivery-close type=button
+<input name=modo type=hidden value=crear
+<select id=campaign-create-mode-select name=campaign_delivery_mode options=[custom_brevo*,disabled*]
+<label
+<input name=campaign_brevo_enabled type=checkbox value=1
+<label
+<input name=campaign_brevo_api_key placeholder=<?php echo $brevoApiKeyMasked ? 'Guardada (dejar vacío para mantener)' : 'Pega tu API key'; ?> type=password value=
+<label
+<input name=campaign_brevo_sender_name type=text value=<?php echo s($brevoSenderName); ?>
+<label
+<input name=campaign_brevo_sender_email type=email value=<?php echo s($brevoSenderEmail); ?>
+<input readonly= type=text value=<?php echo s((string) ($campaignWebhookBrevo['url'] ?? '')); ?>
+<input readonly= type=text value=<?php echo s((string) ($campaignWebhookBrevo['header_name'] ?? 'X-Crm-Webhook-Secret')); ?>
+<input readonly= type=text value=<?php echo s((string) ($campaignWebhookBrevo['header_value'] ?? '')); ?>
+<button id=campaign-configure-delivery-cancel type=button
+<button type=submit
+<button id=campaign-preview-close type=button
+<button id=campaign-history-close type=button

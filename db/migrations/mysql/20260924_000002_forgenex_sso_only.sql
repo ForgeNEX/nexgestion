@@ -1,0 +1,2 @@
+ALTER TABLE users
+    ADD COLUMN IF NOT EXISTS forgenex_sso_only TINYINT(1) NOT NULL DEFAULT 0;

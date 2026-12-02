@@ -1,0 +1,180 @@
+{
+  "slug": "nexo-focus",
+  "name": "Nexo Focus",
+  "description": "Superficies neutras y jerarquía compacta para el trabajo diario del CRM.",
+  "schemaVersion": "2.0",
+  "extends": "enterprise",
+  "meta": {
+    "author": "ForgeNEX",
+    "purpose": "focus",
+    "appearance": "light",
+    "counterpart": "nexo-focus-dark",
+    "density": "comfortable",
+    "contrastTarget": "WCAG-AA",
+    "supportsReducedMotion": true
+  },
+  "tokens": {
+    "primitive": {
+      "colors": {
+        "primary": "#252D36",
+        "secondary": "#566370",
+        "tertiary": "#365FA8",
+        "neutral": "#F5F7F9",
+        "surface": "#FFFFFF",
+        "border": "#D9E0E7",
+        "on_primary": "#FFFFFF",
+        "canvas": "#F5F7F9",
+        "surface_soft": "#EEF2F5",
+        "surface_strong": "#DCE3E9",
+        "ink": "#252D36",
+        "ink_subtle": "#566370",
+        "ink_muted": "#5D6975",
+        "blue_700": "#284D8E",
+        "blue_600": "#365FA8",
+        "blue_100": "#CEDDF3",
+        "blue_50": "#EAF1FC",
+        "green_700": "#277951",
+        "green_100": "#C9E8D7",
+        "green_50": "#EAF6EF",
+        "amber_700": "#916014",
+        "amber_100": "#F0DBB0",
+        "amber_50": "#FBF4E7",
+        "red_700": "#B54848",
+        "red_100": "#F2CECE",
+        "red_50": "#FBEDED",
+        "violet_700": "#7257A7",
+        "violet_100": "#E1D5F2",
+        "violet_50": "#F5F0FC",
+        "navy_950": "#202832",
+        "navy_900": "#313C48",
+        "navy_700": "#566575",
+        "white": "#FFFFFF"
+      },
+      "typography": {
+        "display": { "fontFamily": "Hero New", "fontSize": "1.875rem", "fontWeight": 700, "lineHeight": 1.16, "letterSpacing": "-0.025em" },
+        "h1": { "fontFamily": "Hero New", "fontSize": "1.5rem", "fontWeight": 600, "lineHeight": 1.2, "letterSpacing": "-0.02em" },
+        "h2": { "fontFamily": "Hero New", "fontSize": "1.125rem", "fontWeight": 600, "lineHeight": 1.3 },
+        "h3": { "fontFamily": "Hero New", "fontSize": "1rem", "fontWeight": 600, "lineHeight": 1.35 },
+        "body": { "fontFamily": "Hero New", "fontSize": "1rem", "fontWeight": 400, "lineHeight": 1.5 },
+        "body_sm": { "fontFamily": "Hero New", "fontSize": "0.875rem", "fontWeight": 400, "lineHeight": 1.45 },
+        "label": { "fontFamily": "Hero New", "fontSize": "0.75rem", "fontWeight": 600, "lineHeight": 1.3, "letterSpacing": "0.015em" },
+        "button": { "fontFamily": "Hero New", "fontSize": "0.875rem", "fontWeight": 600, "lineHeight": 1.2 },
+        "metric": { "fontFamily": "Hero New", "fontSize": "1.75rem", "fontWeight": 700, "lineHeight": 1, "letterSpacing": "-0.03em" }
+      },
+      "rounded": { "xs": "4px", "sm": "7px", "md": "10px", "lg": "14px", "xl": "18px" },
+      "spacing": { "md": "16px", "lg": "24px", "xl": "32px" },
+      "shadow": {
+        "none": "none",
+        "xs": "0 1px 2px rgb(24 38 52 / 0.035)",
+        "sm": "0 4px 14px rgb(24 38 52 / 0.055)",
+        "md": "0 16px 36px rgb(24 38 52 / 0.11)",
+        "lg": "0 28px 64px rgb(24 38 52 / 0.15)",
+        "focus": "0 0 0 3px rgb(54 95 168 / 0.22)"
+      }
+    },
+    "semantic": {
+      "surface": {
+        "canvas": "{primitive.colors.canvas}",
+        "card": "{primitive.colors.surface}",
+        "elevated": "{primitive.colors.white}",
+        "sunken": "{primitive.colors.surface_soft}",
+        "selected": "{primitive.colors.blue_50}",
+        "overlay": "{primitive.colors.navy_950}"
+      },
+      "content": {
+        "primary": "{primitive.colors.ink}",
+        "secondary": "{primitive.colors.ink_subtle}",
+        "tertiary": "{primitive.colors.ink_muted}",
+        "muted": "{primitive.colors.ink_muted}",
+        "inverse": "{primitive.colors.white}",
+        "disabled": "{primitive.colors.ink_muted}",
+        "link": "{primitive.colors.blue_700}"
+      },
+      "action": {
+        "primary": "{primitive.colors.blue_600}",
+        "primary_hover": "{primitive.colors.blue_700}",
+        "secondary": "{primitive.colors.surface}",
+        "secondary_hover": "{primitive.colors.surface_soft}",
+        "destructive": "{primitive.colors.red_700}",
+        "focus": "{primitive.colors.blue_600}",
+        "disabled": "{primitive.colors.surface_strong}"
+      },
+      "border": {
+        "subtle": "{primitive.colors.surface_strong}",
+        "default": "{primitive.colors.border}",
+        "strong": "{primitive.colors.ink_muted}",
+        "interactive": "{primitive.colors.blue_600}",
+        "danger": "{primitive.colors.red_700}"
+      },
+      "status": {
+        "success": "{primitive.colors.green_700}", "success_surface": "{primitive.colors.green_50}", "success_border": "{primitive.colors.green_100}",
+        "warning": "{primitive.colors.amber_700}", "warning_surface": "{primitive.colors.amber_50}", "warning_border": "{primitive.colors.amber_100}",
+        "danger": "{primitive.colors.red_700}", "danger_surface": "{primitive.colors.red_50}", "danger_border": "{primitive.colors.red_100}",
+        "info": "{primitive.colors.blue_700}", "info_surface": "{primitive.colors.blue_50}", "info_border": "{primitive.colors.blue_100}",
+        "special": "{primitive.colors.violet_700}", "special_surface": "{primitive.colors.violet_50}", "special_border": "{primitive.colors.violet_100}"
+      },
+      "navigation": {
+        "background": "#EDF1F4",
+        "content": "#2A333D",
+        "muted": "#5B6977",
+        "active": "#DFE9F9",
+        "active_content": "#284D8E",
+        "divider": "#D5DDE4"
+      },
+      "data": {
+        "series_1": "{primitive.colors.blue_600}", "series_2": "{primitive.colors.violet_700}",
+        "series_3": "{primitive.colors.green_700}", "series_4": "{primitive.colors.amber_700}",
+        "series_5": "{primitive.colors.red_700}", "grid": "{primitive.colors.surface_strong}", "axis": "{primitive.colors.ink_muted}"
+      }
+    },
+    "component": {
+      "card": {
+        "background": "{semantic.surface.card}", "content": "{semantic.content.primary}",
+        "border": "{semantic.border.default}", "radius": "{primitive.rounded.lg}",
+        "padding": "{primitive.spacing.md}", "shadow": "{primitive.shadow.xs}"
+      },
+      "dashboardGrid": {
+        "gap": "12px",
+        "widget": { "background": "{semantic.surface.card}", "content": "{semantic.content.primary}", "border": "{semantic.border.default}", "radius": "{primitive.rounded.lg}", "shadow": "{primitive.shadow.xs}" },
+        "kpi": { "background": "{semantic.surface.card}", "content": "{semantic.content.primary}", "border": "{semantic.border.default}", "radius": "{primitive.rounded.lg}", "shadow": "{primitive.shadow.xs}", "label": "{semantic.content.secondary}", "value": "{semantic.content.primary}" },
+        "panel": { "background": "{semantic.surface.card}", "content": "{semantic.content.primary}", "border": "{semantic.border.default}", "radius": "{primitive.rounded.lg}", "shadow": "{primitive.shadow.xs}" }
+      },
+      "table": {
+        "background": "{semantic.surface.card}", "headerBackground": "{semantic.surface.sunken}",
+        "headerContent": "{semantic.content.secondary}", "rowContent": "{semantic.content.primary}",
+        "rowHover": "{semantic.surface.selected}", "divider": "{semantic.border.subtle}", "rowHeight": "48px"
+      },
+      "input": {
+        "background": "{semantic.surface.card}", "content": "{semantic.content.primary}",
+        "placeholder": "{semantic.content.secondary}", "border": "{semantic.border.strong}",
+        "borderFocus": "{semantic.border.interactive}", "radius": "{primitive.rounded.sm}",
+        "height": "40px", "focusShadow": "{primitive.shadow.focus}"
+      },
+      "topbar": { "background": "{semantic.navigation.background}", "content": "{semantic.navigation.content}", "border": "{semantic.navigation.divider}", "shadow": "{primitive.shadow.none}" },
+      "sidebar": {
+        "background": "{semantic.navigation.background}", "content": "{semantic.navigation.content}",
+        "iconColorMode": "monochrome", "iconColor": "{semantic.navigation.muted}",
+        "animatedIconBackground": "transparent", "activeBackground": "{semantic.navigation.active}",
+        "activeContent": "{semantic.navigation.active_content}", "buttonBackground": "transparent",
+        "buttonContent": "{semantic.navigation.content}", "buttonHoverBackground": "#E2E9EF",
+        "buttonHoverContent": "{semantic.navigation.content}", "buttonActiveBackground": "#DCE8F8",
+        "buttonActiveContent": "{semantic.navigation.active_content}", "divider": "{semantic.navigation.divider}"
+      }
+    },
+    "recipes": {
+      "button": { "variant": "solid", "shape": "rounded", "elevation": "none" },
+      "card": { "variant": "outlined", "padding": "comfortable" },
+      "dashboard": { "surface": "framed", "kpi": "accented", "panels": "quiet" },
+      "table": { "variant": "contained", "density": "comfortable" },
+      "list": { "variant": "contained", "toolbar": "standard" },
+      "detail": { "variant": "quiet", "header": "standard" },
+      "form": { "variant": "quiet-sections", "progress": "standard" },
+      "overlay": { "variant": "quiet", "backdrop": "standard" },
+      "density": "comfortable"
+    },
+    "layout": {
+      "shell": "framed-workspace", "dashboard": "open-grid", "form": "sectioned",
+      "table": "contained", "list": "contained", "detail": { "mode": "split" }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "views": [],
+  "actions": [
+    {"id": "produccion_importar", "view": "tec_produccion", "file": "produccion_importar.php", "permission": "tec_produccion.registrar", "methods": ["POST"]}
+  ],
+  "mounts": []
+}

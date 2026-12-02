@@ -1,0 +1,52 @@
+services:
+  module_store:
+    build:
+      context: ../module_store
+      dockerfile: Dockerfile
+    container_name: nexgestion_module_store
+    restart: unless-stopped
+    environment:
+      STORE_SHARED_SECRET: ${STORE_SHARED_SECRET:-}
+      STORE_ADMIN_TOKEN: ${STORE_ADMIN_TOKEN:-}
+      STORE_DOWNLOAD_TOKEN_TTL: ${STORE_DOWNLOAD_TOKEN_TTL:-300}
+      STORE_PACKAGES_DIR: /data/packages
+      STORE_PUBLIC_DIR: /data/public
+      STORE_DB_HOST: ${STORE_DB_DOCKER_HOST:-mariadb}
+      STORE_DB_PORT: ${STORE_DB_DOCKER_PORT:-3306}
+      STORE_DB_NAME: ${STORE_DB_NAME:-nexgestion_module_store}
+      STORE_DB_USER: ${STORE_DB_USER:-module_store_app}
+      STORE_DB_PASS: ${STORE_DB_PASS:-}
+      STORE_HOST: ${STORE_HOST:-store.nexgestion.es}
+      PLUGINS_HOST: ${PLUGINS_HOST:-plugins.nexgestion.es}
+      THEMES_HOST: ${THEMES_HOST:-themes.nexgestion.es}
+      STORE_ADMIN_EMAIL: ${STORE_ADMIN_EMAIL:-admin@nexgestion.es}
+      STORE_ADMIN_PASSWORD: ${STORE_ADMIN_PASSWORD:-change_me_store_admin_password}
+      STORE_SESSION_SECRET: ${STORE_SESSION_SECRET:-change_me_store_session_secret}
+      STORE_TURNSTILE_SITE_KEY: ${STORE_TURNSTILE_SITE_KEY:-}
+      STORE_TURNSTILE_SECRET_KEY: ${STORE_TURNSTILE_SECRET_KEY:-}
+      STORE_REGISTER_MIN_SECONDS: ${STORE_REGISTER_MIN_SECONDS:-3}
+      STORE_VERIFY_CODE_TTL: ${STORE_VERIFY_CODE_TTL:-1800}
+      STORE_BACKUP_DIR: /data/catalog/_backups
+      STORE_SMTP_HOST: ${STORE_SMTP_HOST:-}
+      STORE_SMTP_PORT: ${STORE_SMTP_PORT:-587}
+      STORE_SMTP_ENCRYPTION: ${STORE_SMTP_ENCRYPTION:-tls}
+      STORE_SMTP_USER: ${STORE_SMTP_USER:-}
+      STORE_SMTP_PASS: ${STORE_SMTP_PASS:-}
+      STORE_SMTP_FROM_EMAIL: ${STORE_SMTP_FROM_EMAIL:-}
+      STORE_SMTP_FROM_NAME: ${STORE_SMTP_FROM_NAME:-NEX Store}
+    ports:
+      - "127.0.0.1:${MODULE_STORE_HOST_PORT:-8091}:8091"
+    volumes:
+      - ${STORE_DATA_PATH:-../module_store/data}:/data
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/api/v1/health', timeout=3).read()\" >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 15
+    networks:
+      - shared
+
+networks:
+  shared:
+    name: nexgestion_shared
+    external: true

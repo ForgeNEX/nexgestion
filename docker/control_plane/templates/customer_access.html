@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}Acceso Cliente - NEXGestion{% endblock %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[60vh]">
+  <div class="brutalist-card p-8 bg-white max-w-md w-full">
+    <div class="mb-6">
+      <span class="bg-[var(--fgx-red)] text-white px-2 py-1 text-xs font-black uppercase tracking-widest">Área Cliente</span>
+      <h1 class="text-4xl font-extrabold uppercase mt-2 leading-none">Historial y Facturación</h1>
+      <p class="mt-4 text-sm text-slate-500 font-semibold">Solicita un enlace temporal para revisar tu plan, tus módulos y los eventos de cobro del tenant.</p>
+    </div>
+
+    {% if notice and notice.get('message') %}
+    <div class="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700">
+      {{ notice['message'] }}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    {% if sent %}
+    <div class="mb-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-600">
+      Si el tenant y el correo coinciden, te hemos enviado un enlace temporal.
+    </div>
+    {% endif %}
+
+    <form method="post" class="space-y-4">
+      <div>
+        <label for="slug" class="block text-xs font-black uppercase mb-1">Tenant</label>
+        <input id="slug" name="slug" value="{{ form_data['slug'] }}" placeholder="miempresa" class="form-input" required>
+      </div>
+      <div>
+        <label for="email" class="block text-xs font-black uppercase mb-1">Correo administrador</label>
+        <input id="email" name="email" type="email" value="{{ form_data['email'] }}" placeholder="admin@dominio.com" class="form-input" required>
+      </div>
+      {% if turnstile_enabled %}
+      <div>
+        <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}"></div>
+      </div>
+      {% endif %}
+      <button type="submit" class="w-full btn-red mt-4">ENVIAR ENLACE</button>
+    </form>
+  </div>
+</div>
+{% if turnstile_enabled %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
+{% endblock %}

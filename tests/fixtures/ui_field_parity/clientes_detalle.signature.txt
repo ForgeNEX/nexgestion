@@ -1,0 +1,119 @@
+<button data-client-interaction-open=1 id=client-open-interaction-modal type=button
+<button id=client-open-media type=button
+<button hx-get=router.php?view=clientes&modo=lista hx-target=#main-content
+<button data-activity-id=<?php echo (int) $client_id; ?> data-activity-key=client data-activity-title=Actividad rápida · <?php echo s((string) ($client['name'] ?? 'Cliente')); ?> data-activity-url=router.php?view=clientes&action=activity_quick&client_id=<?php echo (int) $client_id; ?> id=client-open-activity-slideover type=button
+<button aria-controls=client-history-content aria-expanded=true id=client-history-toggle type=button
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<input name=snapshot_id type=hidden value=<?php echo (int) ($snapshot['id'] ?? 0); ?>
+<button type=submit
+<button hx-get=router.php?view=cliente_ficha&id=<?php echo (int) $client_id; ?>&tab=<?php echo urlencode($tab_id); ?>&month=<?php echo urlencode($detalle_month_input); ?> hx-push-url=admin.php?view=cliente_ficha&id=<?php echo (int) $client_id; ?>&tab=<?php echo urlencode($tab_id); ?>&month=<?php echo urlencode($detalle_month_input); ?> hx-swap=innerHTML hx-target=#main-content
+<button aria-label=Gestionar etiquetas data-client-open-dialog=tags title=Gestionar etiquetas type=button
+<button aria-label=Asignar equipo data-client-open-dialog=staff title=Asignar equipo type=button
+<button aria-label=Archivos y medios id=client-sidebar-media title=Archivos y medios type=button
+<button data-star-value=<?php echo $i; ?> title=Valoración <?php echo $i; ?> type=button
+<input name=assignment_id type=hidden value=<?php echo (int) ($tag_row['assignment_id'] ?? 0); ?>
+<button title=Quitar etiqueta type=submit
+<input name=assignment_id type=hidden value=<?php echo (int) ($staff_row['id'] ?? 0); ?>
+<button aria-label=Quitar responsable title=Quitar responsable type=submit
+<button data-star-value=<?php echo $i; ?> title=Valoración <?php echo $i; ?> type=button
+<button hx-get=router.php?view=notas&modo=lista&client_id=<?php echo (int) $client_id; ?>&crear=1 hx-target=#main-content
+<button hx-get=router.php?view=notas&modo=lista&client_id=<?php echo (int) $client_id; ?> hx-target=#main-content
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<input name=snapshot_id type=hidden value=<?php echo (int) ($snapshot['id'] ?? 0); ?>
+<button type=submit
+<input name=id type=hidden value=<?php echo (int) ($task['id'] ?? 0); ?>
+<input name=checked type=hidden value=0
+<input name=checked title=Marcar completada type=checkbox value=1
+<input name=assignment_id type=hidden value=<?php echo (int) ($tag_row['assignment_id'] ?? 0); ?>
+<button type=submit
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<input id=client-tag-id name=tag_id type=hidden value=0
+<input id=client-new-tag-name list=client-tags-suggestions name=new_tag_name placeholder=Buscar o crear etiqueta (Enter) type=text
+<input id=client-new-tag-color name=new_tag_color type=hidden value=#3B82F6
+<input name=assignment_id type=hidden value=<?php echo (int) ($staff_row['id'] ?? 0); ?>
+<button type=submit
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<select data-core-select= data-core-select-placeholder=Seleccionar usuario name=user_id required= options=[,<?php echo (int) ($user_option['id'] ?? 0); ?>]
+<input name=role_label placeholder=Rol del usuario para este cliente type=text
+<input name=note_id type=hidden value=<?php echo (int) ($note_row['id'] ?? 0); ?>
+<button type=submit
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<textarea name=note placeholder=Añadir nota privada de seguimiento... required= rows=4
+<button type=submit
+<button hx-get=router.php?view=notas&modo=lista&client_id=<?php echo (int) $client_id; ?>&crear=1 hx-target=#main-content
+<button hx-get=router.php?view=notas&modo=lista&client_id=<?php echo (int) $client_id; ?> hx-target=#main-content
+<select data-core-select= data-core-select-placeholder=Tipo data-core-select-search=false data-filter=type options=[,llamada,email,reunion,visita,chat,otro]
+<select data-core-select= data-core-select-placeholder=Resultado data-core-select-search=false data-filter=outcome options=[,contactado,sin_respuesta,positivo,neutral,negativo,pendiente]
+<input data-filter=search placeholder=Buscar en resumen... type=text
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Desde data-core-datepicker-value-format=Y-m-d data-filter=from type=text
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Hasta data-core-datepicker-value-format=Y-m-d data-filter=to type=text
+<label
+<input data-filter=pending type=checkbox
+<input name=interaction_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<button type=submit
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<label
+<select data-core-select= data-core-select-placeholder=Tipo data-core-select-search=false name=interaction_type options=[llamada,email,reunion,visita,chat,otro]
+<label
+<select data-core-select= data-core-select-placeholder=Resultado data-core-select-search=false name=outcome options=[contactado,sin_respuesta,positivo,neutral,negativo,pendiente]
+<label
+<textarea name=summary placeholder=Detalle de la conversación... required= rows=3
+<label
+<input name=next_step placeholder=Ej: enviar propuesta, llamar de nuevo... type=text
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y H:i data-core-datepicker-compact=true data-core-datepicker-enable-time=true data-core-datepicker-placeholder=Próximo paso data-core-datepicker-presets=now,+1h,+1d,clear data-core-datepicker-value-format=Y-m-d\TH:i name=next_step_at type=text
+<label
+<select data-core-select= data-core-select-placeholder=Origen data-core-select-search=false name=source options=[manual,ai,sistema]
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($fu['id'] ?? 0); ?>
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($fu['id'] ?? 0); ?>
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<input name=days type=hidden value=1
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($fu['id'] ?? 0); ?>
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<input name=days type=hidden value=3
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($fu['id'] ?? 0); ?>
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<button type=submit
+<button aria-controls=client-context-rail-content aria-expanded=false id=client-context-rail-toggle type=button
+<button id=client-context-rail-refresh type=button
+<input name=id type=hidden value=<?php echo (int) ($task['id'] ?? 0); ?>
+<input name=checked type=hidden value=0
+<input name=checked title=Marcar completada type=checkbox value=1
+<button data-client-interaction-close=1 type=button
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<label
+<select name=interaction_type options=[llamada,email,reunion,visita,chat,otro]
+<label
+<select name=outcome options=[contactado,sin_respuesta,positivo,neutral,negativo,pendiente]
+<label
+<textarea autofocus= name=summary placeholder=Qué ha ocurrido y qué se ha acordado… required= rows=4
+<label
+<input name=next_step placeholder=Ej.: enviar propuesta type=text
+<input name=source type=hidden value=manual
+<button data-client-interaction-close=1 type=button
+<button type=submit
+<button data-client-dialog-close=1 type=button
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<input name=tag_id type=hidden value=0
+<input name=new_tag_color type=hidden value=#3B82F6
+<label
+<input list=client-tags-modal-suggestions name=new_tag_name placeholder=Ej.: cliente prioritario required= type=text
+<button data-client-dialog-close=1 type=button
+<button type=submit
+<button data-client-dialog-close=1 type=button
+<input name=client_id type=hidden value=<?php echo (int) $client_id; ?>
+<label
+<select name=user_id required= options=[,<?php echo (int) ($user_option['id'] ?? 0); ?>]
+<label
+<input name=role_label placeholder=Ej.: cuenta principal type=text
+<button data-client-dialog-close=1 type=button
+<button type=submit

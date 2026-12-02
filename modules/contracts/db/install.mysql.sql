@@ -1,0 +1,35 @@
+CREATE TABLE IF NOT EXISTS mod_contracts (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    client_id INT UNSIGNED NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    content LONGTEXT NULL COMMENT 'Para contratos redactados en el panel',
+    content_json LONGTEXT NULL COMMENT 'EditorJS JSON del contrato',
+    template_key VARCHAR(80) NOT NULL DEFAULT 'marco_colaboracion_v1',
+    attachment_path VARCHAR(500) NULL COMMENT 'Para contratos adjuntos (PDF/DOCX)',
+    type ENUM('one_time', 'recurring') DEFAULT 'one_time',
+    amount DECIMAL(10, 2) DEFAULT 0.00,
+    valid_until DATE NULL,
+    status ENUM('draft', 'sent', 'signed', 'cancelled') DEFAULT 'draft',
+    signer_name VARCHAR(255) NULL,
+    signer_email VARCHAR(190) NULL,
+    signer_ip VARCHAR(45) NULL,
+    signature_data TEXT NULL,
+    html_template LONGTEXT NULL COMMENT 'HTML/CSS contrato editable',
+    signed_html_snapshot LONGTEXT NULL COMMENT 'Snapshot al firmar',
+    signature_token_hash CHAR(64) NULL,
+    signature_token_expires_at DATETIME NULL,
+    signature_token_created_at DATETIME NULL,
+    signature_failed_attempts INT UNSIGNED NOT NULL DEFAULT 0,
+    signature_last_attempt_at DATETIME NULL,
+    signed_at DATETIME NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    KEY idx_mod_contracts_client (client_id),
+    KEY idx_mod_contracts_status (status),
+    KEY idx_mod_contracts_sign_token (signature_token_hash),
+    CONSTRAINT fk_mod_contracts_client FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE mod_contracts
+    ENGINE=InnoDB,
+    CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

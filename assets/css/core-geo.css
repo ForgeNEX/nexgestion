@@ -1,0 +1,76 @@
+.core-geo-pin {
+  background: transparent;
+  border: none;
+}
+
+.core-geo-pin__dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.18);
+  background: var(--pin-color, #64748b);
+  color: #ffffff;
+  position: relative;
+}
+.core-geo-pin__icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.2;
+  pointer-events: none;
+}
+
+.core-geo-pin__label {
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  transform: translateX(-50%);
+  min-width: 18px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.core-geo-pin--pending .core-geo-pin__dot { background: var(--pin-color, #64748b); }
+.core-geo-pin--in_progress .core-geo-pin__dot { background: var(--pin-color, #2563eb); }
+.core-geo-pin--blocked .core-geo-pin__dot { background: var(--pin-color, #dc2626); }
+.core-geo-pin--completed .core-geo-pin__dot { background: var(--pin-color, #16a34a); }
+
+.core-geo-pin--p-low .core-geo-pin__dot { transform: scale(0.92); }
+.core-geo-pin--p-medium .core-geo-pin__dot { transform: scale(1); }
+.core-geo-pin--p-high .core-geo-pin__dot { transform: scale(1.08); }
+.core-geo-pin--p-critical .core-geo-pin__dot {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.18), 0 0 0 5px rgba(220, 38, 38, 0.2);
+}
+
+.core-geo-tooltip-sub {
+  font-size: 11px;
+  opacity: 0.82;
+}
+
+/* Keep Leaflet stack below CRM overlays/flyouts/modals. */
+.leaflet-container { z-index: 1 !important; }
+.leaflet-pane { z-index: 10 !important; }
+.leaflet-tile-pane { z-index: 11 !important; }
+.leaflet-overlay-pane { z-index: 12 !important; }
+.leaflet-shadow-pane { z-index: 13 !important; }
+.leaflet-marker-pane { z-index: 14 !important; }
+.leaflet-tooltip-pane { z-index: 15 !important; }
+.leaflet-popup-pane { z-index: 16 !important; }
+.leaflet-top,
+.leaflet-bottom,
+.leaflet-control { z-index: 17 !important; }

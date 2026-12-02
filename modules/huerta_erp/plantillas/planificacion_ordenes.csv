@@ -1,0 +1,5 @@
+﻿Fecha;Hora;Franja inicio;Franja fin;ID orden;Comercializadora;Tipo;Estado;Cliente;Dirección;CP;Población;Provincia;Teléfono;Email;Técnico;Operadora
+22/09/2026;09:00;09:00;12:00;PP80062623231;PEPEPHONE;Alta Solo Datos;Realizado;Cliente de ejemplo 1;Calle Ejemplo 1;43007;Tarragona;Tarragona;600000001;cliente1@example.com;;OBREMO
+22/09/2026;11:00;11:00;11:00;ATC-9270053;YOIGO;Averia;Realizado;Cliente de ejemplo 2;Calle Ejemplo 2;43001;Tarragona;Tarragona;600000002;cliente2@example.com;;OBREMO
+22/09/2026;15:00;15:00;18:00;PP34167798285;PEPEPHONE;Alta Solo Datos;Realizado;Cliente de ejemplo 3;Calle Ejemplo 3;43008;Tarragona;Tarragona;600000003;cliente3@example.com;;OBREMO
+22/09/2026;18:00;18:00;20:00;WD_13427243;MARBLANCA;Alta Solo Datos;Pendiente;Cliente de ejemplo 4;Calle Ejemplo 4;43003;Tarragona;Tarragona;600000004;cliente4@example.com;;OBREMO

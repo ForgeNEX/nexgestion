@@ -1,0 +1,1545 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NEXGestion External API",
+    "version": "v1",
+    "description": "Extensión del contrato externo. Hereda el contrato principal y completa operaciones registradas en runtime."
+  },
+  "x-inherits": "openapi.json",
+  "paths": {
+    "/commercial-documents": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /commercial-documents",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /commercial-documents",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/commercial-documents/{type}/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /commercial-documents/{type}/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PATCH /commercial-documents/{type}/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PUT /commercial-documents/{type}/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/commercial-documents/proposal/{id}/convert-to-budget": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /commercial-documents/proposal/{id}/convert-to-budget",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/commercial-documents/{type}/{id}/send-email": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /commercial-documents/{type}/{id}/send-email",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/erp/{resource}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /erp/{resource}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/emails/logs": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /emails/logs",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/emails/logs/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /emails/logs/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/emails/send": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /emails/send",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/communication-preferences": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /communication-preferences",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PATCH /communication-preferences",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /communication-preferences",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaign-suppressions": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /campaign-suppressions",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /campaign-suppressions",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaign-suppressions/release": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /campaign-suppressions/release",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaigns": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /campaigns",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /campaigns",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaigns/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /campaigns/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PATCH /campaigns/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PUT /campaigns/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaigns/{id}/dispatch": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /campaigns/{id}/dispatch",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaigns/{id}/pause": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /campaigns/{id}/pause",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaigns/{id}/resume": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /campaigns/{id}/resume",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaigns/{id}/cancel": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /campaigns/{id}/cancel",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaigns/{id}/deliveries": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /campaigns/{id}/deliveries",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/campaigns/{id}/events": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /campaigns/{id}/events",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/mail/threads": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /mail/threads",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/mail/threads/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /mail/threads/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/mail/threads/{id}/reply": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /mail/threads/{id}/reply",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/mail/threads/{id}/assign": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /mail/threads/{id}/assign",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/mail/threads/{id}/link": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /mail/threads/{id}/link",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/mail/threads/{id}/convert-to-ticket": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /mail/threads/{id}/convert-to-ticket",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/books": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /knowledge/books",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/books",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/books/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /knowledge/books/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PATCH /knowledge/books/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "DELETE /knowledge/books/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/books/{id}/members": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/books/{id}/members",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/books/{id}/portal-access": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/books/{id}/portal-access",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/articles": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /knowledge/articles",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/articles",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/articles/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /knowledge/articles/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PATCH /knowledge/articles/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "DELETE /knowledge/articles/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/articles/{id}/members": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/articles/{id}/members",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/articles/{id}/portal-access": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/articles/{id}/portal-access",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/pages": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /knowledge/pages",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/pages",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/pages/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /knowledge/pages/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PATCH /knowledge/pages/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "DELETE /knowledge/pages/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/pages/{id}/publish": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/pages/{id}/publish",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/pages/{id}/steps": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/pages/{id}/steps",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/pages/{id}/tags": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/pages/{id}/tags",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/pages/{id}/order": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/pages/{id}/order",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/pages/{id}/revisions": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /knowledge/pages/{id}/revisions",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/pages/{id}/revisions/{revision_id}/restore": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/pages/{id}/revisions/{revision_id}/restore",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/pages/{id}/attachments": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /knowledge/pages/{id}/attachments",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/knowledge/attachments/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /knowledge/attachments/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/forms/templates": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /forms/templates",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/forms": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /forms",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /forms",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/forms/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /forms/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PATCH /forms/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PUT /forms/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "DELETE /forms/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/forms/{id}/duplicate": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /forms/{id}/duplicate",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/forms/{id}/publish": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /forms/{id}/publish",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/forms/{id}/submissions": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /forms/{id}/submissions",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/forms/{id}/public-links": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /forms/{id}/public-links",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/form-submissions": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /form-submissions",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/form-submissions/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /form-submissions/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PATCH /form-submissions/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PUT /form-submissions/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/form-submissions/{id}/link": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /form-submissions/{id}/link",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/mail/messages/{id}/forward": {
+      "post": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "POST /mail/messages/{id}/forward",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/mail/attachments/{id}": {
+      "get": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "GET /mail/attachments/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/webhooks/{id}": {
+      "put": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PUT /webhooks/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "External API"
+        ],
+        "summary": "PATCH /webhooks/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "get": {
+        "tags": [
+          "MCP"
+        ],
+        "summary": "GET /mcp",
+        "responses": {
+          "200": {
+            "description": "Canal SSE Streamable HTTP"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "406": {
+            "description": "Accept no compatible"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "MCP"
+        ],
+        "summary": "POST /mcp",
+        "responses": {
+          "200": {
+            "description": "Respuesta JSON-RPC MCP"
+          },
+          "400": {
+            "description": "Envelope o versión MCP no válidos"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Origin no permitido"
+          },
+          "413": {
+            "description": "Cuerpo MCP demasiado grande"
+          },
+          "415": {
+            "description": "Content-Type no admitido"
+          }
+        }
+      }
+    }
+  }
+}

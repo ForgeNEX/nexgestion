@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+
+{% block title %}Iniciar Sesión - NEXGestion{% endblock %}
+
+{% block extra_head %}
+<style>
+  .auth-shell { display: flex; justify-content: center; align-items: center; min-height: 60vh; padding: 1rem 0; }
+  .auth-card { width: 100%; max-width: 26rem; padding: 2rem; }
+  .auth-eyebrow { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .6rem; border-radius: 999px; background: rgba(255, 106, 0, 0.1); color: var(--fgx-red-hover); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .auth-title { margin: .9rem 0 0; font-size: 1.9rem; line-height: 1.1; }
+  .auth-field { margin-top: 1rem; }
+  .auth-field:first-of-type { margin-top: 1.5rem; }
+  .auth-field-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .4rem; }
+  .auth-label { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .auth-forgot { font-size: .72rem; font-weight: 700; color: var(--fgx-red); }
+  .auth-forgot:hover { text-decoration: underline; }
+  .auth-error { margin-top: 1rem; padding: .7rem .85rem; border: 1px solid var(--fgx-danger-border); border-radius: var(--fgx-control-radius); background: var(--fgx-danger-surface); color: var(--fgx-danger); font-size: .8rem; font-weight: 600; }
+  .auth-submit { width: 100%; margin-top: 1.5rem; }
+  .auth-divider { display: flex; align-items: center; gap: .75rem; margin: 1.5rem 0; color: var(--fgx-muted); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--fgx-border); }
+  .auth-note { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--fgx-border); color: var(--fgx-muted); font-size: .72rem; line-height: 1.5; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="brutalist-card auth-card bg-white">
+    <span class="auth-eyebrow"><i class="fa-solid fa-lock"></i> Acceso privado</span>
+    <h1 class="auth-title font-extrabold">Iniciar sesión</h1>
+
+    {% if error %}
+    <div class="auth-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+      <input type="text" name="{{ honeypot_field }}" value="" autocomplete="off" tabindex="-1" class="hidden" aria-hidden="true">
+      <div class="auth-field">
+        <div class="auth-field-head"><label for="email" class="auth-label">Correo electrónico</label></div>
+        <input id="email" name="email" type="email" value="{{ email }}" placeholder="admin@dominio.com" class="form-input" required autofocus>
+      </div>
+      <div class="auth-field">
+        <div class="auth-field-head">
+          <label for="password" class="auth-label">Contraseña</label>
+          <a href="{{ url_for('forgot_password') }}" class="auth-forgot">¿Has olvidado tu contraseña?</a>
+        </div>
+        <input id="password" name="password" type="password" placeholder="********" class="form-input" required>
+      </div>
+      {% if turnstile_enabled %}
+      <div class="auth-field">
+        <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}"></div>
+      </div>
+      {% endif %}
+      <button type="submit" class="btn-red auth-submit">
+        Entrar <i class="fa-solid fa-arrow-right-long ml-2"></i>
+      </button>
+    </form>
+
+    <div class="auth-divider">o continúa con</div>
+    <a href="{{ url_for('control_plane_google_start', purpose='login') }}" class="btn-dark w-full text-center"><i class="fa-brands fa-google mr-2"></i>Google</a>
+
+    <p class="auth-note">
+      Las cuentas existentes deben vincular Google desde una sesión con contraseña. Si no tienes cuenta, Google te permitirá solicitar un alta Partner pendiente de aprobación.
+    </p>
+  </div>
+</div>
+{% if turnstile_enabled %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
+{% endblock %}

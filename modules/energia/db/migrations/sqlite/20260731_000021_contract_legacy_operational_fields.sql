@@ -1,0 +1,15 @@
+ALTER TABLE mod_energia_contratos ADD COLUMN tipo_suministro TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN tipo_suministro_gas TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN num_contrato_fibra TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN referencia_alarma TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN direccion_gas TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN segunda_direccion_gas TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN codigo_postal_gas TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN ciudad_gas TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN provincia_gas TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN sevilla_energia INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE mod_energia_contratos ADD COLUMN retrocomision_dias INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE mod_energia_contratos ADD COLUMN retrocomision_dias_gas INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE mod_energia_contratos ADD COLUMN urgente_at TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN fecha_real_entrada TEXT;
+ALTER TABLE mod_energia_contratos ADD COLUMN fecha_ultima_entrada_valida TEXT;

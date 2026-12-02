@@ -1,0 +1,11 @@
+ALTER TABLE mod_transfers_reservations ADD COLUMN trip_type TEXT NOT NULL DEFAULT 'one-way';
+ALTER TABLE mod_transfers_reservations ADD COLUMN return_origin_text TEXT NULL;
+ALTER TABLE mod_transfers_reservations ADD COLUMN return_destination_text TEXT NULL;
+ALTER TABLE mod_transfers_reservations ADD COLUMN return_date TEXT NULL;
+ALTER TABLE mod_transfers_reservations ADD COLUMN return_time TEXT NULL;
+ALTER TABLE mod_transfers_reservations ADD COLUMN return_start_at TEXT NULL;
+ALTER TABLE mod_transfers_reservations ADD COLUMN return_end_at TEXT NULL;
+ALTER TABLE mod_transfers_reservations ADD COLUMN origin_reference TEXT NULL;
+ALTER TABLE mod_transfers_reservations ADD COLUMN destination_reference TEXT NULL;
+ALTER TABLE mod_transfers_reservations ADD COLUMN return_origin_reference TEXT NULL;
+ALTER TABLE mod_transfers_reservations ADD COLUMN return_destination_reference TEXT NULL;

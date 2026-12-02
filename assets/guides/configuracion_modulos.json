@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "title": "Ciclo de vida de módulos",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Catálogo no significa acceso",
+      "text": "El CRM puede transportar muchos módulos, pero un tenant solo puede usar los que ya le pertenecen. Los incluidos por el partner nacen habilitados; los demás se adquieren desde la Tienda.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-modules-catalog=\"1\"]",
+      "title": "Directorio del tenant",
+      "text": "Aquí gestionas módulos ya disponibles para este CRM: instalar, activar, desactivar y actualizar. Desactivar no elimina los datos; confirma siempre qué usuarios dependen de esa función.",
+      "side": "top"
+    },
+    {
+      "target": "#modules-grid-body",
+      "title": "Actualizar no es reinstalar",
+      "text": "Las actualizaciones aplican cambios del módulo que el tenant ya tiene permitido. Los módulos propios de Labs o ZIP se conservan aparte para no perder personalizaciones del cliente.",
+      "side": "top"
+    }
+  ]
+}

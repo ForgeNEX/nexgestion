@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "title": "API y Webhooks sin sorpresas",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Antes de conectar nada",
+      "text": "Esta consola conecta servicios externos con el CRM. Primero decide qué sistema se integrará y qué datos necesita; no crees una clave con acceso total por comodidad.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-api-group=\"conexion\"]",
+      "title": "1. Empieza por Conexión API",
+      "text": "Aquí configuras la base y las API keys. Una clave identifica a una integración, no a una persona: asígnale solo los scopes imprescindibles, pon caducidad cuando sea posible y guárdala fuera del CRM; al crearla se muestra una sola vez.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-api-group=\"saliente\"]",
+      "title": "2. Webhooks salientes",
+      "text": "El CRM envía eventos a otra aplicación. Selecciona solo los eventos necesarios, usa una URL HTTPS controlada y revisa los registros antes de asumir que la otra parte recibió los datos.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-api-group=\"entrada\"]",
+      "title": "3. Inbound recibe datos externos",
+      "text": "Aquí ocurre lo contrario: una aplicación externa puede crear o actualizar datos. Exige firma cuando esté disponible, mapea campos con cuidado y prueba primero con información no real.",
+      "side": "bottom"
+    }
+  ]
+}

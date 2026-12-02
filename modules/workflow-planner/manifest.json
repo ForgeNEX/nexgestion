@@ -1,0 +1,124 @@
+{
+    "slug": "workflow_planner",
+    "name": "Workflow Planner (NexLaunch)",
+    "description": "Lienzo interactivo de validación de proyectos con flujos lógicos, colaboración en tiempo real e integración con el CRM.",
+    "version": "1.0.0",
+    "icon": "sitemap",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 5900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": [
+        "crm_core"
+    ],
+    "provides": [
+        "workflow_planner.capability.canvas"
+    ],
+    "consumes": [
+        "crm_core.ai.context",
+        "crm_core.tasks",
+        "crm_core.billing"
+    ],
+    "views": [
+        {
+            "id": "workflow_planner_list",
+            "title": "Workflow Planner",
+            "file": "list.php",
+            "menu": true,
+            "order": 100,
+            "permissions": [
+                "ver",
+                "editar",
+                "eliminar",
+                "gestionar",
+                "comentar"
+            ]
+        },
+        {
+            "id": "workflow_planner_canvas",
+            "title": "Workflow Planner · Canvas",
+            "file": "panel.php",
+            "menu": false,
+            "order": 101,
+            "permissions": [
+                "ver",
+                "editar",
+                "eliminar",
+                "gestionar",
+                "comentar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_canvas",
+            "view": "workflow_planner_canvas",
+            "file": "save_canvas.php",
+            "permission": "workflow_planner_canvas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "add_comment",
+            "view": "workflow_planner_canvas",
+            "file": "add_comment.php",
+            "permission": "workflow_planner_canvas.comentar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "trigger_task",
+            "view": "workflow_planner_canvas",
+            "file": "trigger_task.php",
+            "permission": "workflow_planner_canvas.editar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "view_flow",
+            "title": "Ver Flujo de Validación",
+            "file": "public/view_flow.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "wf/view",
+            "iframe_enabled": true,
+            "iframe_height": 800
+        }
+    ],
+    "mounts": [
+        {
+            "id": "workflow_planner_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "wf_viability_stats",
+            "title": "Viabilidad Proyectos",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 100,
+            "permission": "workflow_planner_canvas.ver"
+        },
+        {
+            "id": "workflow_planner_lead_panel",
+            "point": "client.profile.panels",
+            "title": "Validación NexLaunch",
+            "file": "client_panel.php",
+            "order": 100,
+            "permission": "workflow_planner_canvas.ver"
+        }
+    ],
+    "hooks": [
+        {
+            "id": "workflow_planner_ai_context",
+            "anchor": "ai.context.customer",
+            "file": "ai_customer_block.php",
+            "priority": 25
+        }
+    ]
+}

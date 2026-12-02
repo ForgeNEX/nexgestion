@@ -1,0 +1,220 @@
+{
+  "slug": "gob_postventa",
+  "name": "NEX Obras · Postventa y garantías",
+  "description": "Postventa de la suite NEX Obras: incidencias de postventa sobre obras entregadas (comparte gob_incidencias con el módulo Obras, ámbito postventa) y garantías LOE con avisos de vencimiento.",
+  "version": "1.0.0",
+  "icon": "wrench",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 4900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core",
+    "gob_base",
+    "gob_obras"
+  ],
+  "suggests": [
+    "gob_clientes360",
+    "gob_finanzas"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.postventa.core"
+  ],
+  "consumes": [
+    "gob.base.core",
+    "gob.obras.core",
+    "crm_core.clients"
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gob/postventa/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_postventa_sidebar",
+      "point": "sidebar.main",
+      "title": "NEX Obras · Postventa",
+      "file": "sidebar_link.php",
+      "order": 372,
+      "permission": "gobv_postventa.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobv_postventa",
+      "title": "Postventa · Incidencias",
+      "file": "postventa.php",
+      "menu": false,
+      "order": 372,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    },
+    {
+      "id": "gobv_postventa_detalle",
+      "title": "Incidencia · Detalle",
+      "file": "postventa_detalle.php",
+      "menu": false,
+      "order": 372.1,
+      "permissions": [
+        "ver",
+        "editar"
+      ]
+    },
+    {
+      "id": "gobv_garantias",
+      "title": "Garantías",
+      "file": "garantias.php",
+      "menu": true,
+      "order": 372.2,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobv_pv_save",
+      "view": "gobv_postventa",
+      "file": "gobv_pv_save.php",
+      "permission": "gobv_postventa.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_pv_delete",
+      "view": "gobv_postventa",
+      "file": "gobv_pv_delete.php",
+      "permission": "gobv_postventa.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_pv_estado",
+      "view": "gobv_postventa",
+      "file": "gobv_pv_estado.php",
+      "permission": "gobv_postventa.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_pv_asignar",
+      "view": "gobv_postventa",
+      "file": "gobv_pv_asignar.php",
+      "permission": "gobv_postventa.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_pv_bulk",
+      "view": "gobv_postventa",
+      "file": "gobv_pv_bulk.php",
+      "permission": "gobv_postventa.bulk",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_pv_accion_save",
+      "view": "gobv_postventa_detalle",
+      "file": "gobv_pv_accion_save.php",
+      "permission": "gobv_postventa_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_pv_cerrar",
+      "view": "gobv_postventa_detalle",
+      "file": "gobv_pv_cerrar.php",
+      "permission": "gobv_postventa_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_pv_informe",
+      "view": "gobv_postventa",
+      "file": "gobv_pv_informe.php",
+      "permission": "gobv_postventa.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_pv_export",
+      "view": "gobv_postventa",
+      "file": "gobv_pv_export.php",
+      "permission": "gobv_postventa.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_gar_save",
+      "view": "gobv_garantias",
+      "file": "gobv_gar_save.php",
+      "permission": "gobv_garantias.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_gar_delete",
+      "view": "gobv_garantias",
+      "file": "gobv_gar_delete.php",
+      "permission": "gobv_garantias.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobv_gar_export",
+      "view": "gobv_garantias",
+      "file": "gobv_gar_export.php",
+      "permission": "gobv_garantias.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    }
+  ]
+}

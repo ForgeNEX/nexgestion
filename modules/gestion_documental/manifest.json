@@ -1,0 +1,305 @@
+{
+    "slug": "gestdoc",
+    "name": "Gestión Documental",
+    "description": "Gestión documental genérica multi-negocio: expedientes por cliente con tipos de operación configurables, fases con checklist obligatorio por fase, visitas/citas, firmas, documentos, financiero y vencimientos.",
+    "version": "1.0.0",
+    "icon": "document-list",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "gestdoc_panel",
+            "title": "Gestión Documental · Expedientes",
+            "file": "panel.php",
+            "menu": true,
+            "order": 186,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "gestdoc_expediente",
+            "title": "Gestión Documental · Expediente",
+            "file": "expediente.php",
+            "menu": false,
+            "order": 187,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "gestdoc_nuevo",
+            "title": "Gestión Documental · Nuevo expediente",
+            "file": "nuevo.php",
+            "menu": false,
+            "order": 188,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "gestdoc_ajustes",
+            "title": "Gestión Documental · Ajustes globales",
+            "file": "ajustes.php",
+            "menu": true,
+            "order": 189,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "gestdoc_admin",
+            "title": "Gestión Documental · Plantillas checklist",
+            "file": "admin.php",
+            "menu": false,
+            "order": 190,
+            "permissions": ["ver", "gestionar"]
+        }
+    ],
+    "actions": [
+        {
+            "id": "create_expediente",
+            "view": "gestdoc_panel",
+            "file": "create_expediente.php",
+            "permission": "gestdoc_panel.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "update_expediente",
+            "view": "gestdoc_expediente",
+            "file": "update_expediente.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_expediente",
+            "view": "gestdoc_panel",
+            "file": "delete_expediente.php",
+            "permission": "gestdoc_panel.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "update_expediente_status",
+            "view": "gestdoc_expediente",
+            "file": "update_expediente_status.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "advance_phase",
+            "view": "gestdoc_expediente",
+            "file": "advance_phase.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "create_check_item",
+            "view": "gestdoc_expediente",
+            "file": "create_check_item.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "toggle_check_item",
+            "view": "gestdoc_expediente",
+            "file": "toggle_check_item.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_check_item",
+            "view": "gestdoc_expediente",
+            "file": "delete_check_item.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "attach_media_to_item",
+            "view": "gestdoc_expediente",
+            "file": "attach_media_to_item.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "item_media_add",
+            "view": "gestdoc_expediente",
+            "file": "item_media_add.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "sync_template_items",
+            "view": "gestdoc_expediente",
+            "file": "sync_template_items.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "custom_value_save",
+            "view": "gestdoc_expediente",
+            "file": "custom_value_save.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "detach_media_from_item",
+            "view": "gestdoc_expediente",
+            "file": "detach_media_from_item.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_template_item",
+            "view": "gestdoc_admin",
+            "file": "save_template_item.php",
+            "permission": "gestdoc_admin.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_template_item",
+            "view": "gestdoc_admin",
+            "file": "delete_template_item.php",
+            "permission": "gestdoc_admin.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "visita_save",
+            "view": "gestdoc_expediente",
+            "file": "visita_save.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "visita_delete",
+            "view": "gestdoc_expediente",
+            "file": "visita_delete.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "firma_save",
+            "view": "gestdoc_expediente",
+            "file": "firma_save.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "firma_delete",
+            "view": "gestdoc_expediente",
+            "file": "firma_delete.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "nota_save",
+            "view": "gestdoc_expediente",
+            "file": "nota_save.php",
+            "permission": "gestdoc_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "settings_view_save",
+            "view": "gestdoc_ajustes",
+            "file": "settings_view_save.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "settings_tabs_save",
+            "view": "gestdoc_ajustes",
+            "file": "settings_tabs_save.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "section_save",
+            "view": "gestdoc_ajustes",
+            "file": "section_save.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "section_delete",
+            "view": "gestdoc_ajustes",
+            "file": "section_delete.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "section_visibility_save",
+            "view": "gestdoc_ajustes",
+            "file": "section_visibility_save.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "custom_field_save",
+            "view": "gestdoc_ajustes",
+            "file": "custom_field_save.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "custom_field_delete",
+            "view": "gestdoc_ajustes",
+            "file": "custom_field_delete.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "phase_save",
+            "view": "gestdoc_ajustes",
+            "file": "phase_save.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "phase_delete",
+            "view": "gestdoc_ajustes",
+            "file": "phase_delete.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "operation_visibility_save",
+            "view": "gestdoc_ajustes",
+            "file": "operation_visibility_save.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "generic_phase_save",
+            "view": "gestdoc_ajustes",
+            "file": "generic_phase_save.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "flow_save",
+            "view": "gestdoc_ajustes",
+            "file": "flow_save.php",
+            "permission": "gestdoc_ajustes.gestionar",
+            "methods": ["POST"]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "gestdoc_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "gestdoc",
+            "title": "Gestión Documental",
+            "file": "client_panel.php",
+            "order": 286,
+            "permission": "gestdoc_panel.ver"
+        },
+        {
+            "id": "gestdoc_calendar_provider",
+            "point": "calendar.providers",
+            "title": "Proveedor calendario Gestión Documental",
+            "file": "calendar_provider.php",
+            "order": 205,
+            "permission": "gestdoc_panel.ver"
+        }
+    ],
+    "depends_on": ["crm_core"],
+    "suggests": ["contracts"],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

@@ -1,0 +1,139 @@
+{
+    "slug": "lista_espera_vehiculos",
+    "name": "Lista de espera de vehículos",
+    "description": "Bandeja previa a la recepción para talleres y negocios de vehículos (coches, motos, bicis y cualquier vehículo). Registra el posible cliente, su vehículo, el motivo, el plazo con semáforo y la prioridad, y lo pasa con un botón a Clientes del CRM y a la Recepción del módulo de Taller de reparaciones.",
+    "version": "1.0.0",
+    "icon": "clock",
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "lev_lista",
+            "title": "Lista de espera",
+            "file": "lev_lista.php",
+            "menu": true,
+            "order": 140,
+            "icon": "clock",
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "lev_ficha",
+            "title": "Entrada",
+            "file": "lev_ficha.php",
+            "menu": false,
+            "order": 141,
+            "parent_view": "lev_lista",
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "lev_ajustes",
+            "title": "Ajustes",
+            "file": "lev_ajustes.php",
+            "menu": false,
+            "order": 142,
+            "permissions": ["ver", "gestionar"]
+        }
+    ],
+    "actions": [
+        {
+            "id": "entrada_crear",
+            "view": "lev_lista",
+            "file": "entrada_crear.php",
+            "permission": "lev_lista.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "entrada_actualizar",
+            "view": "lev_lista",
+            "file": "entrada_actualizar.php",
+            "permission": "lev_lista.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "entrada_eliminar",
+            "view": "lev_lista",
+            "file": "entrada_eliminar.php",
+            "permission": "lev_lista.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "pasar_a_cliente",
+            "view": "lev_lista",
+            "file": "pasar_a_cliente.php",
+            "permission": "lev_lista.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "marcar_taller",
+            "view": "lev_lista",
+            "file": "marcar_taller.php",
+            "permission": "lev_lista.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "adjunto_subir",
+            "view": "lev_ficha",
+            "file": "adjunto_subir.php",
+            "permission": "lev_ficha.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "adjunto_eliminar",
+            "view": "lev_ficha",
+            "file": "adjunto_eliminar.php",
+            "permission": "lev_ficha.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "guardar_ajustes",
+            "view": "lev_ajustes",
+            "file": "guardar_ajustes.php",
+            "permission": "lev_ajustes.gestionar",
+            "methods": ["POST"]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "lev_sidebar",
+            "point": "sidebar.main",
+            "title": "Lista de espera",
+            "file": "sidebar_link.php",
+            "order": 140,
+            "permission": "lev_lista.ver"
+        },
+        {
+            "id": "lev_dashboard",
+            "point": "dashboard.widgets",
+            "title": "Lista de espera",
+            "file": "dashboard_widget.php",
+            "order": 140,
+            "permission": "lev_lista.ver"
+        },
+        {
+            "id": "lev_client_panel",
+            "point": "client.profile.panels",
+            "title": "Lista de espera",
+            "file": "client_panel.php",
+            "order": 140,
+            "permission": "lev_lista.ver"
+        }
+    ],
+    "custom_field_surfaces": [
+        {
+            "entity_type": "lev_entrada",
+            "label": "Lista de espera (vehículos)",
+            "table": "lev_entradas",
+            "identity_column": "id",
+            "permission": "lev_lista.gestionar",
+            "renders_at": ["lev_ficha"]
+        }
+    ],
+    "depends_on": ["crm_core"],
+    "suggests": ["taller_reparaciones"],
+    "conflicts_with": [],
+    "provides": ["lista_espera_vehiculos.espera"],
+    "consumes": ["crm_core.clients", "crm_core.users", "workshop.orders.core"]
+}

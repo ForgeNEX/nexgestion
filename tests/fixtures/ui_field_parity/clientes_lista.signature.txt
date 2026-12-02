@@ -1,0 +1,153 @@
+<input hx-get=router.php?view=clientes&modo=lista&per_page=<?php echo $query_per_page; ?>&page=1 hx-include=#clients-filter-state hx-target=#main-content hx-trigger=keyup changed delay:500ms id=clients-search-input name=search placeholder=Buscar por nombre, DNI, correo o dirección... type=text value=<?php echo s($search); ?>
+<button id=clients-tags-manager-button title=Gestor de etiquetas type=button
+<button hx-get=router.php?view=configuracion_campos&from=clientes&entity_type=client hx-push-url=admin.php?view=configuracion_campos&entity_type=client hx-target=#main-content title=Campos personalizados type=button
+<button aria-pressed=false id=clients-advanced-toggle title=Vista avanzada type=button
+<button data-clients-import-open=1 title=Importar CSV type=button
+<button id=client-open-create title=Alta manual type=button
+<button id=client-invite-button title=Invitar cliente type=button
+<button hx-get=router.php?view=clientes&modo=lista&search=<?php echo $query_search; ?>&per_page=<?php echo $query_per_page; ?>&page=1&client_type=all&tag_id=<?php echo $query_tag_id; ?>&insight=<?php echo $query_insight; ?> hx-target=#main-content id=clients-count-chip-all
+<button hx-get=router.php?view=clientes&modo=lista&search=<?php echo $query_search; ?>&per_page=<?php echo $query_per_page; ?>&page=1&client_type=empresa&tag_id=<?php echo $query_tag_id; ?>&insight=<?php echo $query_insight; ?> hx-target=#main-content id=clients-count-chip-empresa
+<button hx-get=router.php?view=clientes&modo=lista&search=<?php echo $query_search; ?>&per_page=<?php echo $query_per_page; ?>&page=1&client_type=persona&tag_id=<?php echo $query_tag_id; ?>&insight=<?php echo $query_insight; ?> hx-target=#main-content id=clients-count-chip-persona
+<input name=client_type type=hidden value=<?php echo s($client_type_filter); ?>
+<input name=tag_id type=hidden value=<?php echo (int) $tag_filter_id; ?>
+<input name=insight type=hidden value=<?php echo s($insight_filter); ?>
+<select data-core-select= data-core-select-placeholder=Orden data-core-select-search=false id=clients-grid-sort options=[created_desc*,name_asc*,city_asc*]
+<button aria-expanded=false data-core-list-toggle=columns id=clients-grid-columns type=button
+<button id=clients-reset-view type=button
+<button id=client-invite-close type=button
+<label
+<input name=invite_email required= type=email
+<button id=client-invite-cancel type=button
+<button type=submit
+<button id=clients-tags-modal-close type=button
+<input name=name placeholder=Nombre required= type=text
+<input name=color type=color value=#3B82F6
+<button type=submit
+<label
+<input data-col-toggle=nombre data-core-list-column-toggle=nombre type=checkbox
+<label
+<input data-col-toggle=dni data-core-list-column-toggle=dni type=checkbox
+<label
+<input data-col-toggle=contacto data-core-list-column-toggle=contacto type=checkbox
+<label
+<input data-col-toggle=localizacion data-core-list-column-toggle=localizacion type=checkbox
+<label
+<input data-col-toggle=etiquetas data-core-list-column-toggle=etiquetas type=checkbox
+<label
+<input data-col-toggle=acciones data-core-list-column-toggle=acciones type=checkbox
+<label
+<input data-grid-filter-toggle=hide_incomplete_persona type=checkbox
+<label
+<input data-grid-filter-toggle=hide_incomplete_empresa type=checkbox
+<input id=clients-bulk-ids-assign name=client_ids type=hidden value=
+<select data-core-select= data-core-select-placeholder=Etiqueta... name=tag_id options=[0,<?php echo (int) ($tag_option_bulk['id'] ?? 0); ?>]
+<button type=submit
+<input id=clients-bulk-ids-delete name=client_ids type=hidden value=
+<button type=submit
+<input id=clients-bulk-select-all type=checkbox
+<button aria-label=Ordenar por nombre o empresa data-core-list-sort-trigger=1 type=button
+<button aria-label=Ordenar por localización data-core-list-sort-trigger=1 type=button
+<input type=checkbox value=<?php echo (int) $client['id']; ?>
+<button data-core-hover-card=1 data-hover-entity-id=<?php echo (int) ($client['id'] ?? 0); ?> data-hover-entity-type=client hx-get=<?php echo s($client_detail_url); ?> hx-push-url=<?php echo s($client_detail_push_url); ?> hx-swap=innerHTML hx-target=#main-content title=Abrir panel completo
+<button hx-get=<?php echo s($client_detail_url); ?> hx-push-url=<?php echo s($client_detail_push_url); ?> hx-swap=innerHTML hx-target=#main-content
+<button data-field=client_type data-inline-edit=1 data-value=<?php echo s($client_type); ?> title=Doble click para editar type=button
+<button data-field=city data-inline-edit=1 data-value=<?php echo s((string) ($client['city'] ?? '')); ?> title=Doble click para editar type=button
+<button data-field=province data-inline-edit=1 data-value=<?php echo s((string) ($client['province'] ?? '')); ?> title=Doble click para editar type=button
+<button data-client-tag-filter=<?php echo $tag_id; ?> type=button
+<button data-client-tag-id=<?php echo $tag_id; ?> data-client-tag-remove=<?php echo (int) ($client_tag['assignment_id'] ?? 0); ?> type=button
+<button data-client-tag-assign-btn=<?php echo (int) $client['id']; ?> title=Asignar etiquetas type=button
+<button aria-label=Abrir medios del cliente data-core-media-entity-id=<?php echo (int) $client['id']; ?> data-core-media-entity-type=client data-core-media-picker-open=1 data-core-media-target-label=Archivos de <?php echo s((string) ($client['name'] ?? 'Cliente')); ?> title=Medios type=button
+<button data-address=<?php echo s($client['address']); ?> data-avatar-style=<?php echo s((string) ($client['avatar_style'] ?? 'initials')); ?> data-birth-date=<?php echo s((string) ($client['birth_date'] ?? '')); ?> data-city=<?php echo s($client['city']); ?> data-client-action=view data-client-type=<?php echo s($client_type); ?> data-country=<?php echo s((string) ($client['country'] ?? 'España')); ?> data-created-at=<?php echo s($client['created_at']); ?> data-custom-fields=<?php echo s($client_custom_values_json); ?> data-dni=<?php echo s($client['dni']); ?> data-document-type=<?php echo s((string) ($client['document_type'] ?? '')); ?> data-email=<?php echo s($client['email']); ?> data-first-name=<?php echo s((string) ($client['first_name'] ?? '')); ?> data-iban=<?php echo s((string) ($client['iban'] ?? '')); ?> data-id=<?php echo (int) $client['id']; ?> data-last-name1=<?php echo s((string) ($client['last_name1'] ?? '')); ?> data-last-name2=<?php echo s((string) ($client['last_name2'] ?? '')); ?> data-latitude=<?php echo s((string) ($client['latitude'] ?? '')); ?> data-longitude=<?php echo s((string) ($client['longitude'] ?? '')); ?> data-name=<?php echo s($client['name']); ?> data-nationality=<?php echo s((string) ($client['nationality'] ?? '')); ?> data-phone=<?php echo s($client['phone']); ?> data-province=<?php echo s($client['province']); ?> data-representative-ids=<?php echo s(implode(',', array_map('strval', $rep_ids))); ?> data-representative-names=<?php echo s(implode(', ', $rep_names)); ?> data-zip-code=<?php echo s($client['zip_code']); ?> title=Ver Detalles type=button
+<button data-address=<?php echo s($client['address']); ?> data-birth-date=<?php echo s((string) ($client['birth_date'] ?? '')); ?> data-city=<?php echo s($client['city']); ?> data-client-action=edit data-client-type=<?php echo s($client_type); ?> data-country=<?php echo s((string) ($client['country'] ?? 'España')); ?> data-created-at=<?php echo s($client['created_at']); ?> data-custom-fields=<?php echo s($client_custom_values_json); ?> data-dni=<?php echo s($client['dni']); ?> data-document-type=<?php echo s((string) ($client['document_type'] ?? '')); ?> data-email=<?php echo s($client['email']); ?> data-first-name=<?php echo s((string) ($client['first_name'] ?? '')); ?> data-iban=<?php echo s((string) ($client['iban'] ?? '')); ?> data-id=<?php echo (int) $client['id']; ?> data-last-name1=<?php echo s((string) ($client['last_name1'] ?? '')); ?> data-last-name2=<?php echo s((string) ($client['last_name2'] ?? '')); ?> data-latitude=<?php echo s((string) ($client['latitude'] ?? '')); ?> data-longitude=<?php echo s((string) ($client['longitude'] ?? '')); ?> data-name=<?php echo s($client['name']); ?> data-nationality=<?php echo s((string) ($client['nationality'] ?? '')); ?> data-phone=<?php echo s($client['phone']); ?> data-province=<?php echo s($client['province']); ?> data-representative-ids=<?php echo s(implode(',', array_map('strval', $rep_ids))); ?> data-representative-names=<?php echo s(implode(', ', $rep_names)); ?> data-zip-code=<?php echo s($client['zip_code']); ?> title=Editar type=button
+<input name=id type=hidden value=<?php echo (int) $client['id']; ?>
+<button title=Eliminar type=submit
+<button disabled= title=No hay una cuenta de portal disponible para impersonar type=button
+<input name=client_id type=hidden value=<?php echo (int) $client['id']; ?>
+<button title=Enviar enlace de recuperación type=submit
+<button data-action-url=router.php?view=clientes&modo=lista&search=<?php echo $query_search; ?>&per_page=<?php echo $query_per_page; ?>&page=<?php echo (int) $page; ?>&client_type=<?php echo $query_client_type; ?>&tag_id=<?php echo $query_tag_id; ?>&insight=<?php echo $query_insight; ?>&action=reset_portal_password_manual data-client-id=<?php echo (int) $client['id']; ?> data-client-name=<?php echo s((string) ($client['name'] ?? 'Cliente')); ?> data-portal-password-trigger= title=Restablecer contraseña manual type=button
+<label
+<select data-core-select= data-core-select-placeholder=Por página data-core-select-search=false hx-get=router.php?view=clientes&modo=lista hx-include=#clients-search-input, #clients-filter-state hx-target=#main-content hx-trigger=change hx-vals={"page":"1"} name=per_page options=[50*,100*,all*]
+<button hx-get=router.php?view=clientes&modo=lista&search=<?php echo $query_search; ?>&per_page=<?php echo $query_per_page; ?>&<?php echo $cursor_mode ? ('cursor=' . urlencode($cursor_prev) . '&cursor_dir=prev') : ('page=' . (int) $prev_page); ?>&client_type=<?php echo $query_client_type; ?>&tag_id=<?php echo $query_tag_id; ?>&insight=<?php echo $query_insight; ?> hx-target=#main-content
+<button hx-get=router.php?view=clientes&modo=lista&search=<?php echo $query_search; ?>&per_page=<?php echo $query_per_page; ?>&cursor=<?php echo urlencode($cursor_next); ?>&cursor_dir=next&client_type=<?php echo $query_client_type; ?>&tag_id=<?php echo $query_tag_id; ?>&insight=<?php echo $query_insight; ?> hx-target=#main-content
+<button id=portal-password-close type=button
+<input id=portal-password-client-id name=client_id type=hidden value=
+<label
+<input id=portal-password-new-password minlength=8 name=new_password required= type=password
+<button id=portal-password-cancel type=button
+<button type=submit
+<button aria-label=Cerrar cliente data-core-pines-modal-close=1 id=client-modal-close type=button
+<input id=client-id name=id type=hidden
+<label for=client-avatar-file
+<input accept=image/jpeg,image/png,image/gif,image/webp data-core-filepond= data-core-filepond-label-idle=Arrastra una foto o <span class=&quot;filepond--label-action&quot;>explora tu equipo</span> data-core-filepond-max-file-size=5MB data-core-filepond-max-files=1 data-core-filepond-multiple=false data-core-filepond-store-as-file=true id=client-avatar-file name=avatar_file type=file
+<label for=client-type
+<select data-core-select= data-core-select-engine=native id=client-type name=client_type options=[persona,autonomo,empresa]
+<label for=client-first-name
+<input autocomplete=given-name id=client-first-name name=first_name required= type=text
+<label for=client-last-name1
+<input autocomplete=family-name id=client-last-name1 name=last_name1 type=text
+<label for=client-last-name2
+<input autocomplete=additional-name id=client-last-name2 name=last_name2 type=text
+<label for=client-birth-date
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-placeholder=Selecciona fecha data-core-datepicker-value-format=Y-m-d id=client-birth-date name=birth_date type=text
+<label for=client-name id=client-name-label
+<input autocomplete=organization id=client-name name=name required= type=text
+<label for=client-representative-tags
+<button id=client-representative-quick-add type=button
+<input autocomplete=off id=client-representative-tags placeholder=Buscar por nombre o correo... type=text
+<select aria-hidden=true id=client-representative-ids multiple= name=representative_ids[] tabindex=-1 options=[<?php echo (int) ($representative_option['id'] ?? 0); ?>]
+<label for=client-document-type
+<select data-core-select= data-core-select-engine=native id=client-document-type name=document_type options=[,dni,nie,passport,cif]
+<label for=client-dni id=client-dni-label
+<input autocomplete=off data-core-mask=dni_nie id=client-dni name=dni type=text
+<label for=client-nationality
+<input autocomplete=country-name id=client-nationality name=nationality type=text
+<label for=client-iban
+<input aria-describedby=client-iban-help autocomplete=off data-core-mask=iban id=client-iban name=iban placeholder=ES00 0000 0000 0000 0000 0000 type=text
+<label for=client-phone
+<input autocomplete=tel data-core-mask=phone_es id=client-phone name=phone type=tel
+<label for=client-email
+<input autocomplete=email data-core-mask=email_sanitize id=client-email name=email required= type=email
+<label for=client-portal-password id=client-portal-password-label
+<input autocomplete=new-password id=client-portal-password minlength=8 name=portal_password placeholder=Mínimo 8 caracteres required= type=password
+<button aria-label=Mostrar contraseña id=client-toggle-password type=button
+<button id=client-generate-password type=button
+<label for=client-address
+<input autocomplete=street-address data-addr-city-target=#client-city data-addr-lat-target=#client-latitude data-addr-lon-target=#client-longitude data-addr-province-target=#client-province data-addr-zip-target=#client-zip-code data-address-autocomplete=1 id=client-address list=client-address-suggestions name=address type=text
+<input id=client-latitude name=latitude type=hidden
+<input id=client-longitude name=longitude type=hidden
+<label for=client-zip-code
+<input autocomplete=postal-code data-core-mask=postal_es id=client-zip-code name=zip_code type=text
+<label for=client-city
+<input autocomplete=address-level2 id=client-city name=city type=text
+<label for=client-province
+<input autocomplete=address-level1 id=client-province name=province type=text
+<label for=client-country
+<input autocomplete=country-name id=client-country name=country type=text value=España
+<label id=client-silent-registration-wrap
+<input name=portal_skip_welcome_email type=checkbox value=1
+<label for=client-created-at
+<input id=client-created-at readonly= type=text
+<button data-core-pines-modal-close=1 id=client-modal-cancel type=button
+<button aria-live=polite id=client-submit-button type=submit
+<button id=client-profile-open-full type=button
+<button data-core-pines-modal-close=1 id=client-profile-close type=button
+<button id=client-quick-representative-close type=button
+<label
+<select data-core-select= data-core-select-placeholder=Tipo data-core-select-search=false name=client_type options=[persona,autonomo]
+<label
+<input name=first_name type=text
+<label
+<input name=last_name1 type=text
+<label
+<input name=last_name2 type=text
+<label
+<input name=dni type=text
+<label
+<input name=phone type=text
+<label
+<input name=email type=email
+<button id=client-quick-representative-cancel type=button
+<button id=client-quick-representative-submit type=button
+<input := HX-Request= ID= X-Requested-With= accept=.csv,text/csv aria-label= aria-pressed= checked=!!bulkSelectAll.checked; data-client-action=edit data-client-delete-form=1 data-client-row=1 data-client-tag-assign-btn]= data-client-tag-filter]= data-client-tag-ids= data-client-tag-remove= data-client-tag-remove]= data-core-datepicker= data-core-filepond= data-core-filepond-allow-image-preview=false data-core-filepond-label-idle="Arrastra data-core-filepond-max-file-size=16MB data-core-filepond-max-files=1 data-core-filepond-multiple=false data-core-filepond-store-as-file=true data-grid-col=${col} data-grid-filter-toggle= data-identity-document-type-field=1 data-lucide= data-tag-color= data-tag-delete= data-tag-delete]= data-tag-name= data-tag-save= data-tag-save]= data-value= for= form=event.currentTarget; hx-encoding=multipart/form-data hx-on::after-request=document.getElementById('clients-import-modal')?.classList.add('hidden') hx-post= hx-swap= hx-target= id= name=String(row.querySelector('[data-tag-name]')?.value readOnly= readonly= required= rows=Array.from(gridBody.querySelectorAll('tr[data-client-row="1"]')); type=text value=${String(tag.name || '').replace(/ x-www-form-urlencoded=
+<button id=clients-import-cancel type=button
+<button type=submit

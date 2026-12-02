@@ -1,0 +1,47 @@
+<button :aria-pressed=tab === 'content' @click=tab = 'content'
+<button :aria-pressed=tab === 'steps' @click=tab = 'steps'
+<button :aria-pressed=tab === 'meta' @click=tab = 'meta'
+<input name=id type=hidden value=<?php echo (int) ($selectedPage['id'] ?? 0); ?>
+<select data-core-select= data-core-select-placeholder=Biblioteca name=book_id required= options=[0,<?php echo (int) ($book['id'] ?? 0); ?>*]
+<select data-core-select= data-core-select-placeholder=Articulo name=article_id required= options=[0,<?php echo (int) ($article['id'] ?? 0); ?>*]
+<input name=title placeholder=Titulo de la pagina required= type=text value=<?php echo s((string) ($selectedPage['title'] ?? '')); ?>
+<textarea name=summary placeholder=Resumen breve visible en el indice rows=2
+<textarea id=knowledge-content-html name=content_html rows=10
+<input id=knowledge-content-json name=content_json type=hidden value=<?php echo s((string) ($selectedPage['content_json'] ?? '')); ?>
+<input id=knowledge-content-text name=content_text type=hidden value=<?php echo s((string) ($selectedPage['content_text'] ?? '')); ?>
+<select data-core-select= data-core-select-placeholder=Tipo documental data-core-select-search=false name=page_type options=[<?php echo s($typeKey); ?>*]
+<select data-core-select= data-core-select-placeholder=Responsable name=owner_user_id options=[0,<?php echo (int) ($user['id'] ?? 0); ?>*]
+<select data-core-select= data-core-select-search=false name=status options=[<?php echo s($statusValue); ?>*]
+<select data-core-select= data-core-select-search=false name=visibility options=[<?php echo s($visibilityValue); ?>*]
+<label
+<input min=1 name=sort_order placeholder=10 step=1 type=number value=<?php echo $pageEditorSortOrder; ?>
+<label
+<input name=review_due_at type=date value=<?php echo s((string) ($selectedPage['review_due_at'] ?? '')); ?>
+<label
+<input name=expires_at type=date value=<?php echo s((string) ($selectedPage['expires_at'] ?? '')); ?>
+<input name=publication_note placeholder=Nota opcional para esta publicación: qué cambia y por qué type=text value=
+<button type=submit
+<button formaction=router.php?view=knowledge&modo=paginas&book_id=<?php echo $pageEditorBookId; ?>&article_id=<?php echo $pageEditorArticleId; ?>&page_id=<?php echo (int) ($selectedPage['id'] ?? 0); ?>&action=publish_page formmethod=post hx-confirm=¿Publicar esta revisión? El equipo y el portal verán este contenido. hx-post=router.php?view=knowledge&modo=paginas&book_id=<?php echo $pageEditorBookId; ?>&article_id=<?php echo $pageEditorArticleId; ?>&page_id=<?php echo (int) ($selectedPage['id'] ?? 0); ?>&action=publish_page hx-target=#main-content name=id type=submit value=<?php echo (int) ($selectedPage['id'] ?? 0); ?>
+<button formaction=router.php?view=knowledge&modo=paginas&book_id=<?php echo $pageEditorBookId; ?>&article_id=<?php echo $pageEditorArticleId; ?>&action=delete_page formmethod=post hx-confirm=¿Eliminar esta pagina? hx-post=router.php?view=knowledge&modo=paginas&book_id=<?php echo $pageEditorBookId; ?>&article_id=<?php echo $pageEditorArticleId; ?>&action=delete_page hx-target=#main-content name=id type=submit value=<?php echo (int) ($selectedPage['id'] ?? 0); ?>
+<input name=page_id type=hidden value=<?php echo (int) ($selectedPage['id'] ?? 0); ?>
+<input id=knowledge-steps-json name=steps_json type=hidden value=
+<input data-step-title=1 placeholder=Titulo del paso type=text value=<?php echo s((string) ($step['title'] ?? '')); ?>
+<textarea data-step-body=1 placeholder=Detalle del paso rows=3
+<label
+<input data-step-required=1 type=checkbox
+<button data-step-remove=1 type=button
+<button id=knowledge-step-add type=button
+<button type=submit
+<input name=page_id type=hidden value=<?php echo (int) ($selectedPage['id'] ?? 0); ?>
+<input data-core-filepond= data-core-filepond-label-idle=Arrastra adjuntos o <span class=&quot;filepond--label-action&quot;>explora tu equipo</span> data-core-filepond-max-file-size=15MB data-core-filepond-max-files=5 data-core-filepond-multiple=true data-core-filepond-store-as-file=true id=knowledge-attachments-input multiple= name=attachments[] type=file
+<button type=submit
+<input name=page_id type=hidden value=<?php echo (int) ($selectedPage['id'] ?? 0); ?>
+<input id=knowledge-tag-names-csv name=tag_names_csv type=hidden value=<?php echo s(implode(', ', array_map(static fn(array $tag): string => (string) ($tag['name'] ?? ''), $selectedPageTags))); ?>
+<input id=knowledge-page-tags-input placeholder=Añade tags type=text
+<button type=submit
+<input name=id type=hidden value=<?php echo $pageId; ?>
+<label
+<input min=1 name=sort_order step=1 type=number value=<?php echo (int) ($page['sort_order'] ?? 10); ?>
+<button type=submit
+<input name=id type=hidden value=<?php echo $pageId; ?>
+<button type=submit

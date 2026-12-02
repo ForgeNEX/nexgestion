@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Guía del portal de clientes",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "El portal expone información fuera del equipo",
+      "text": "Cada panel visible aquí puede verlo el cliente final al iniciar sesión. Antes de publicarlo, piensa qué datos muestra, si pertenece al módulo correcto y si un cliente no debería ver información de otro ámbito.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-portal-mounts=\"1\"]",
+      "title": "Visible y orden son decisiones distintas",
+      "text": "Mostrar habilita el panel; el orden solo decide su posición. Ocultar un panel no borra sus datos ni desinstala el módulo. Publica de uno en uno y comprueba el portal con un usuario cliente antes de anunciar una nueva función.",
+      "side": "top"
+    }
+  ]
+}

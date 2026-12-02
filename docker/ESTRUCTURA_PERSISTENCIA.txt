@@ -1,0 +1,36 @@
+Estructura base de persistencia del stack Docker
+
+Objetivo
+- Que una copia limpia del repositorio ya traiga creadas las carpetas host necesarias.
+- Evitar fallos por bind mounts a rutas inexistentes.
+- Reducir dependencia de volúmenes Docker internos.
+
+Carpetas placeholder incluidas
+
+Infra
+- `docker/infra/mariadb_data/`
+- `docker/infra/redis_data/`
+- `docker/infra/npmplus_data/`
+
+Control plane
+- `docker/control_plane/data/`
+
+Labs
+- `docker/labs/data/tenants/`
+- `docker/labs/data/sandboxes/`
+
+Module Store
+- `docker/module_store/data/catalog/`
+- `docker/module_store/data/catalog/_backups/`
+- `docker/module_store/data/packages/`
+- `docker/module_store/data/public/`
+
+Tenant template
+- `docker/tenant/data/uploads/`
+- `docker/tenant/data/storage/`
+- `docker/tenant/modules_custom/`
+
+Notas
+- Las carpetas con datos reales deben seguir respaldándose fuera del repo.
+- Los `.gitkeep` son solo marcadores para conservar la estructura.
+- En producción puedes redefinir rutas con variables `.env` absolutas si no quieres usar estas carpetas locales.

@@ -1,0 +1,170 @@
+{
+    "slug": "coaching",
+    "name": "Coaching",
+    "description": "Expedientes de coaching personal y empresarial no clínico: objetivos, sesiones y progreso.",
+    "version": "0.3.0",
+    "icon": "target",
+    "billing": {
+        "sale_enabled": false,
+        "type": "one_time",
+        "amount_cents": 0,
+        "currency": "EUR",
+        "channels": ["direct", "partner"],
+        "developer_share_percent": 0
+    },
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": ["crm_core"],
+    "suggests": ["contracts", "firmas_digitales"],
+    "conflicts_with": [],
+    "provides": ["coaching.capability.engagements"],
+    "consumes": [
+        "crm_core.clients",
+        "crm_core.prospects",
+        "crm_core.tasks",
+        "crm_core.calendar",
+        "crm_core.forms",
+        "crm_core.notifications",
+        "crm_core.media",
+        "crm_core.notes",
+        "crm_core.ai.context"
+    ],
+    "views": [
+        {
+            "id": "coaching_panel",
+            "title": "Coaching",
+            "file": "panel.php",
+            "menu": false,
+            "order": 235,
+            "permissions": ["ver", "crear", "editar", "gestionar"]
+        },
+        {
+            "id": "coaching_engagement",
+            "title": "Coaching · Expediente",
+            "file": "engagement.php",
+            "menu": false,
+            "order": 236,
+            "permissions": ["ver", "editar", "gestionar"]
+        }
+    ],
+    "actions": [
+        {
+            "id": "engagement_save",
+            "view": "coaching_panel",
+            "file": "engagement_save.php",
+            "permission": "coaching_panel.crear",
+            "methods": ["POST"]
+        },
+        {
+            "id": "goal_save",
+            "view": "coaching_engagement",
+            "file": "goal_save.php",
+            "permission": "coaching_engagement.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "action_save",
+            "view": "coaching_engagement",
+            "file": "action_save.php",
+            "permission": "coaching_engagement.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "session_save",
+            "view": "coaching_engagement",
+            "file": "session_save.php",
+            "permission": "coaching_engagement.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "checkin_save",
+            "view": "coaching_engagement",
+            "file": "checkin_save.php",
+            "permission": "coaching_engagement.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "note_save",
+            "view": "coaching_engagement",
+            "file": "note_save.php",
+            "permission": "coaching_engagement.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "media_save",
+            "view": "coaching_engagement",
+            "file": "media_save.php",
+            "permission": "coaching_engagement.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "demo_seed",
+            "view": "coaching_panel",
+            "file": "demo_seed.php",
+            "permission": "coaching_panel.gestionar",
+            "methods": ["POST"]
+        }
+    ],
+    "public_endpoints": [],
+    "mounts": [
+        {
+            "id": "coaching_sidebar",
+            "point": "sidebar.main",
+            "title": "Coaching",
+            "file": "sidebar_link.php",
+            "order": 235,
+            "permission": "coaching_panel.ver"
+        },
+        {
+            "id": "coaching_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "coaching_widget",
+            "title": "Coaching · Expedientes",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 235,
+            "permission": "coaching_panel.ver"
+        },
+        {
+            "id": "coaching_client_panel",
+            "point": "client.profile.panels",
+            "title": "Coaching",
+            "file": "client_panel.php",
+            "order": 235,
+            "permission": "coaching_panel.ver"
+        },
+        {
+            "id": "coaching_calendar_provider",
+            "point": "calendar.providers",
+            "title": "Coaching · Sesiones",
+            "file": "calendar_provider.php",
+            "order": 235,
+            "permission": "coaching_panel.ver"
+        },
+        {
+            "id": "coaching_reports_catalog",
+            "point": "reports.catalog",
+            "title": "Informes de Coaching",
+            "file": "reports_catalog.php",
+            "order": 235,
+            "permission": "coaching_panel.ver"
+        }
+    ],
+    "hooks": [
+        {
+            "id": "coaching_ai_customer",
+            "anchor": "ai.context.customer",
+            "file": "ai_customer_block.php",
+            "priority": 35
+        },
+        {
+            "id": "coaching_ai_prospect",
+            "anchor": "ai.context.prospect",
+            "file": "ai_prospect_block.php",
+            "priority": 35
+        }
+    ]
+}

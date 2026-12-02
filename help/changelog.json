@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "date": "2026-05-23",
+      "title": "Estandarización UI core reutilizable",
+      "summary": "Se documenta y consolida el uso global de Editor.js, Tagify y FullCalendar en el núcleo CRM.",
+      "items": [
+        "Contrato técnico de integración reutilizable para módulos core.",
+        "Patrones oficiales para modales flotantes, edición enriquecida y selectores inteligentes.",
+        "Calendario unificado en FullCalendar como implementación única."
+      ]
+    },
+    {
+      "date": "2026-04-30",
+      "title": "Centro de Ayuda integrado",
+      "summary": "Se añade un botón de ayuda con manual funcional y novedades.",
+      "items": [
+        "Nuevo panel Ayuda y Novedades.",
+        "El contenido se carga desde core y módulos activos.",
+        "Formato de ayuda/changelog reutilizable para módulos externos."
+      ]
+    }
+  ]
+}

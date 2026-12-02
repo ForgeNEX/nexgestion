@@ -1,0 +1,2 @@
+<label data-core-form-choice=1
+<input type=<?php echo $escape($type); ?> value=<?php echo $escape($value); ?>

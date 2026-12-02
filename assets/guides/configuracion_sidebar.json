@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "title": "Guía de la barra lateral",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "El menú organiza; los permisos autorizan",
+      "text": "Cambiar esta barra lateral modifica cómo se presenta la navegación. Ocultar un enlace no revoca acceso y mostrarlo no concede permiso: ambos comportamientos se resuelven desde Grupos y permisos de cada vista.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-sidebar-editor=\"1\"]",
+      "title": "Ordena y agrupa sin romper rutas",
+      "text": "Puedes renombrar, ordenar, elegir icono o asignar padre. Conserva URLs y vistas reales salvo que sepas qué integra cada una; antes de crear jerarquías grandes, prueba el menú con un grupo limitado y comprueba que no queden entradas inaccesibles.",
+      "side": "top"
+    },
+    {
+      "target": "#sidebar-add-node",
+      "title": "Un nodo organizador no es una funcionalidad",
+      "text": "Los nodos propios sirven para agrupar entradas, pero no crean una pantalla ni permisos nuevos. Guarda tras añadirlo y revisa su padre, orden e icono. Restaurar fábrica elimina los cambios de estructura personalizados.",
+      "side": "top"
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NEXGestion Portal API",
+    "version": "v1",
+    "description": "Contrato de operaciones del portal cliente."
+  },
+  "paths": {
+    "/portal/auth/login": {
+      "post": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "POST /portal/auth/login",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/auth/me": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/auth/me",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/auth/logout": {
+      "post": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "POST /portal/auth/logout",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/summary": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/summary",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/tickets": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/tickets",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "POST /portal/tickets",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/tickets/{id}": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/tickets/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/tickets/{id}/messages": {
+      "post": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "POST /portal/tickets/{id}/messages",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/meetings": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/meetings",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/meetings/{id}": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/meetings/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/knowledge/pages": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/knowledge/pages",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/knowledge/pages/{id}": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/knowledge/pages/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/chat/topics": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/chat/topics",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/chat/topics/{id}": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/chat/topics/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/chat/topics/{id}/messages": {
+      "post": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "POST /portal/chat/topics/{id}/messages",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/budgets": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/budgets",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/budgets/{id}": {
+      "get": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "GET /portal/budgets/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/portal/budgets/{id}/decision": {
+      "post": {
+        "tags": [
+          "Portal"
+        ],
+        "summary": "POST /portal/budgets/{id}/decision",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    }
+  }
+}
+

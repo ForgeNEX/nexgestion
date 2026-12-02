@@ -1,0 +1,682 @@
+{
+  "slug": "whatsapp",
+  "name": "WhatsApp Cloud",
+  "description": "Bandeja de WhatsApp Cloud API integrada en el CRM: inbox estilo WhatsApp Business Web (chats, hilo, ficha de contacto), contactos, etiquetas, dashboard e IA de resumen/sugerencia/clasificación.",
+  "version": "1.0.0",
+            "icon": "chat",
+  "billing": {
+    "sale_enabled": false,
+    "type": "one_time",
+    "amount_cents": 0,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core"
+  ],
+  "suggests": [
+    "tasks",
+    "calendar",
+    "notes",
+    "forms"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "whatsapp.inbox",
+    "whatsapp.agent_api"
+  ],
+  "consumes": [
+    "crm_core.clients",
+    "crm_core.prospects",
+    "crm_core.ai.context",
+    "crm_core.notifications"
+  ],
+  "views": [
+    {
+      "id": "wa_inbox",
+      "title": "WhatsApp",
+      "file": "inbox.php",
+      "menu": true,
+      "order": 160,
+      "icon": "chat",
+      "permissions": [
+        "ver",
+        "responder",
+        "asignar",
+        "etiquetar",
+        "resolver",
+        "notas",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "wa_contactos",
+      "title": "WhatsApp · Contactos",
+      "file": "contactos.php",
+      "menu": true,
+      "order": 161,
+      "icon": "users",
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "wa_etiquetas",
+      "title": "WhatsApp · Etiquetas",
+      "file": "etiquetas.php",
+      "menu": true,
+      "order": 162,
+      "icon": "tag",
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar"
+      ]
+    },
+    {
+      "id": "wa_dashboard",
+      "title": "WhatsApp · Dashboard",
+      "file": "dashboard.php",
+      "menu": true,
+      "order": 163,
+      "icon": "activity",
+      "permissions": [
+        "ver"
+      ]
+    },
+    {
+      "id": "wa_configuracion",
+      "title": "WhatsApp · Configuración",
+      "file": "configuracion.php",
+      "menu": false,
+      "order": 164,
+      "icon": "settings",
+      "permissions": [
+        "gestionar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "inbox_sync",
+      "view": "wa_inbox",
+      "file": "inbox_sync.php",
+      "permission": "wa_inbox.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "inbox_send",
+      "view": "wa_inbox",
+      "file": "inbox_send.php",
+      "permission": "wa_inbox.responder",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_retry",
+      "view": "wa_inbox",
+      "file": "inbox_retry.php",
+      "permission": "wa_inbox.responder",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_note",
+      "view": "wa_inbox",
+      "file": "inbox_note.php",
+      "permission": "wa_inbox.notas",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_status",
+      "view": "wa_inbox",
+      "file": "inbox_status.php",
+      "permission": "wa_inbox.resolver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_assign",
+      "view": "wa_inbox",
+      "file": "inbox_assign.php",
+      "permission": "wa_inbox.asignar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_tag",
+      "view": "wa_inbox",
+      "file": "inbox_tag.php",
+      "permission": "wa_inbox.etiquetar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_archive",
+      "view": "wa_inbox",
+      "file": "inbox_archive.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_unarchive",
+      "view": "wa_inbox",
+      "file": "inbox_unarchive.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_mute",
+      "view": "wa_inbox",
+      "file": "inbox_mute.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_new_chat",
+      "view": "wa_inbox",
+      "file": "inbox_new_chat.php",
+      "permission": "wa_inbox.responder",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_link_client",
+      "view": "wa_inbox",
+      "file": "inbox_link_client.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_create_client",
+      "view": "wa_inbox",
+      "file": "inbox_create_client.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_create_prospect",
+      "view": "wa_inbox",
+      "file": "inbox_create_prospect.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_create_task",
+      "view": "wa_inbox",
+      "file": "inbox_create_task.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_create_appointment",
+      "view": "wa_inbox",
+      "file": "inbox_create_appointment.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_create_note",
+      "view": "wa_inbox",
+      "file": "inbox_create_note.php",
+      "permission": "wa_inbox.notas",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_task_toggle",
+      "view": "wa_inbox",
+      "file": "inbox_task_toggle.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_send_form",
+      "view": "wa_inbox",
+      "file": "inbox_send_form.php",
+      "permission": "wa_inbox.responder",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_export_chat",
+      "view": "wa_inbox",
+      "file": "inbox_export_chat.php",
+      "permission": "wa_inbox.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "ai_summary",
+      "view": "wa_inbox",
+      "file": "ai_summary.php",
+      "permission": "wa_inbox.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "ai_suggest_reply",
+      "view": "wa_inbox",
+      "file": "ai_suggest_reply.php",
+      "permission": "wa_inbox.responder",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "ai_classify",
+      "view": "wa_inbox",
+      "file": "ai_classify.php",
+      "permission": "wa_inbox.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "contacto_save",
+      "view": "wa_contactos",
+      "file": "contacto_save.php",
+      "permission": "wa_contactos.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "contacto_delete",
+      "view": "wa_contactos",
+      "file": "contacto_delete.php",
+      "permission": "wa_contactos.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "contacto_link",
+      "view": "wa_contactos",
+      "file": "contacto_link.php",
+      "permission": "wa_contactos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "contacto_bulk",
+      "view": "wa_contactos",
+      "file": "contacto_bulk.php",
+      "permission": "wa_contactos.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "contacto_export",
+      "view": "wa_contactos",
+      "file": "contacto_export.php",
+      "permission": "wa_contactos.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "etiqueta_save",
+      "view": "wa_etiquetas",
+      "file": "etiqueta_save.php",
+      "permission": "wa_etiquetas.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "etiqueta_delete",
+      "view": "wa_etiquetas",
+      "file": "etiqueta_delete.php",
+      "permission": "wa_etiquetas.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "dashboard_data",
+      "view": "wa_dashboard",
+      "file": "dashboard_data.php",
+      "permission": "wa_dashboard.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "dashboard_export",
+      "view": "wa_dashboard",
+      "file": "dashboard_export.php",
+      "permission": "wa_dashboard.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "dashboard_ai_report",
+      "view": "wa_dashboard",
+      "file": "dashboard_ai_report.php",
+      "permission": "wa_dashboard.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "config_save",
+      "view": "wa_configuracion",
+      "file": "config_save.php",
+      "permission": "wa_configuracion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "config_test_connection",
+      "view": "wa_configuracion",
+      "file": "config_test_connection.php",
+      "permission": "wa_configuracion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "config_agent_save",
+      "view": "wa_configuracion",
+      "file": "config_agent_save.php",
+      "permission": "wa_configuracion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "config_agent_delete",
+      "view": "wa_configuracion",
+      "file": "config_agent_delete.php",
+      "permission": "wa_configuracion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    }
+  ],
+  "public_endpoints": [
+    {
+      "id": "webhook",
+      "title": "Webhook entrante WhatsApp Cloud API",
+      "file": "public/webhook.php",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "suggested_alias": "whatsapp/webhook",
+      "iframe_enabled": false,
+      "iframe_height": 0
+    }
+  ],
+  "agent_api": {
+    "version": 1,
+    "entities": [
+      "wa_conversation",
+      "wa_contact",
+      "wa_message"
+    ],
+    "events": [
+      "whatsapp.message.received",
+      "whatsapp.message.sent",
+      "whatsapp.conversation.assigned",
+      "whatsapp.conversation.resolved"
+    ],
+    "read_models": [
+      {
+        "id": "wa_conversation",
+        "title": "Conversación de WhatsApp",
+        "primary_key": "id",
+        "supports_list": true,
+        "supports_detail": true
+      },
+      {
+        "id": "wa_contact",
+        "title": "Contacto de WhatsApp",
+        "primary_key": "id",
+        "supports_list": true,
+        "supports_detail": true
+      }
+    ],
+    "read_endpoints": [
+      {
+        "id": "list_wa_conversations",
+        "method": "GET",
+        "path": "/api/v1/agent/modules/whatsapp/records?model=wa_conversation",
+        "title": "Listar conversaciones de WhatsApp",
+        "filters": [
+          "q",
+          "estado",
+          "agente_id",
+          "cliente_id",
+          "prospecto_id",
+          "etiqueta_id",
+          "archivada",
+          "limit"
+        ]
+      },
+      {
+        "id": "read_wa_conversation",
+        "method": "GET",
+        "path": "/api/v1/agent/modules/whatsapp/records/{id}?model=wa_conversation",
+        "title": "Leer conversación de WhatsApp (con últimos mensajes)"
+      },
+      {
+        "id": "list_wa_contacts",
+        "method": "GET",
+        "path": "/api/v1/agent/modules/whatsapp/records?model=wa_contact",
+        "title": "Listar contactos de WhatsApp",
+        "filters": [
+          "q",
+          "cliente_id",
+          "prospecto_id",
+          "no_contactar",
+          "limit"
+        ]
+      },
+      {
+        "id": "read_wa_contact",
+        "method": "GET",
+        "path": "/api/v1/agent/modules/whatsapp/records/{id}?model=wa_contact",
+        "title": "Leer contacto de WhatsApp"
+      }
+    ],
+    "actions": [],
+    "search_fields": [
+      "telefono",
+      "nombre",
+      "nombre_perfil_wa",
+      "ultimo_mensaje_preview",
+      "cliente_nombre",
+      "prospecto_nombre"
+    ],
+    "entity_labels": {
+      "wa_conversation": "Conversación de WhatsApp",
+      "wa_contact": "Contacto de WhatsApp",
+      "wa_message": "Mensaje de WhatsApp"
+    },
+    "ui": {
+      "entrypoint_view": "wa_inbox",
+      "admin_view": "wa_configuracion"
+    }
+  },
+  "module_api": {
+    "version": 1,
+    "scopes": [
+      {
+        "id": "module:whatsapp:conversations:read",
+        "title": "WhatsApp — lectura de conversaciones",
+        "description": "Consulta conversaciones, etiquetas y mensajes visibles de WhatsApp."
+      },
+      {
+        "id": "module:whatsapp:contacts:read",
+        "title": "WhatsApp — lectura de contactos",
+        "description": "Consulta contactos de WhatsApp y sus vínculos CRM."
+      },
+      {
+        "id": "module:whatsapp:messages:send",
+        "title": "WhatsApp — enviar mensajes",
+        "description": "Envía texto dentro de la ventana permitida de WhatsApp."
+      }
+    ],
+    "operations": [
+      {
+        "id": "list_conversations",
+        "title": "Listar conversaciones de WhatsApp",
+        "method": "GET",
+        "scope": "module:whatsapp:conversations:read",
+        "risk": "low",
+        "input": {"required": [], "properties": ["q", "estado", "agente_id", "cliente_id", "prospecto_id", "etiqueta_id", "archivada", "limit"]}
+      },
+      {
+        "id": "read_conversation",
+        "title": "Leer conversación de WhatsApp",
+        "method": "GET",
+        "scope": "module:whatsapp:conversations:read",
+        "risk": "low",
+        "input": {"required": ["id"], "properties": ["id"]}
+      },
+      {
+        "id": "list_contacts",
+        "title": "Listar contactos de WhatsApp",
+        "method": "GET",
+        "scope": "module:whatsapp:contacts:read",
+        "risk": "low",
+        "input": {"required": [], "properties": ["q", "cliente_id", "prospecto_id", "no_contactar", "limit"]}
+      },
+      {
+        "id": "read_contact",
+        "title": "Leer contacto de WhatsApp",
+        "method": "GET",
+        "scope": "module:whatsapp:contacts:read",
+        "risk": "low",
+        "input": {"required": ["id"], "properties": ["id"]}
+      },
+      {
+        "id": "send_text",
+        "title": "Enviar mensaje de WhatsApp",
+        "method": "POST",
+        "scope": "module:whatsapp:messages:send",
+        "risk": "high",
+        "confirmation_required": true,
+        "input": {"required": ["conversation_id", "text"], "properties": {"conversation_id": {"type": "integer", "minimum": 1}, "text": {"type": "string", "min_length": 1, "max_length": 4096}, "confirmed": {"type": "boolean"}}}
+      }
+    ],
+    "webhooks": [
+      {"id": "meta_cloud_events", "direction": "inbound", "event": "whatsapp.message.received", "authentication": "hmac_sha256"},
+      {"id": "message_sent", "title": "WhatsApp — mensaje enviado", "direction": "outbound", "event": "module.whatsapp.message.sent", "authentication": "hmac_sha256"}
+    ]
+  },
+  "mounts": [
+    {
+      "id": "whatsapp_client_panel",
+      "point": "client.profile.panels",
+      "tab_id": "whatsapp",
+      "title": "WhatsApp",
+      "file": "client_panel.php",
+      "order": 320,
+      "permission": "wa_inbox.ver"
+    },
+    {
+      "id": "whatsapp_prospect_panel",
+      "point": "prospect.profile.panels",
+      "tab_id": "whatsapp",
+      "title": "WhatsApp",
+      "file": "prospect_panel.php",
+      "order": 320,
+      "permission": "wa_inbox.ver"
+    },
+    {
+      "id": "whatsapp_topbar_icon",
+      "point": "topbar.icons",
+      "title": "WhatsApp",
+      "file": "topbar_icon.php",
+      "order": 90,
+      "permission": "wa_inbox.ver"
+    },
+    {
+      "id": "whatsapp_dashboard_widget",
+      "point": "dashboard.widgets",
+      "widget_id": "whatsapp_kpis",
+      "title": "WhatsApp · Resumen",
+      "file": "dashboard_widget.php",
+      "size": "small",
+      "order": 320,
+      "permission": "wa_inbox.ver"
+    },
+    {
+      "id": "whatsapp_settings_button",
+      "point": "admin.settings.modules",
+      "title": "WhatsApp Cloud",
+      "file": "config_button.php",
+      "order": 320,
+      "permission": "wa_configuracion.gestionar"
+    }
+  ],
+  "hooks": [
+    {
+      "id": "whatsapp_ai_customer",
+      "anchor": "ai.context.customer",
+      "file": "ai_context_customer.php",
+      "priority": 40
+    },
+    {
+      "id": "whatsapp_ai_prospect",
+      "anchor": "ai.context.prospect",
+      "file": "ai_context_prospect.php",
+      "priority": 40
+    }
+  ],
+  "integration_points": []
+}

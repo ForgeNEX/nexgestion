@@ -1,0 +1,220 @@
+{
+  "slug": "gob_base",
+  "name": "NEX Obras · Base y Configuración",
+  "description": "Módulo base de la suite NEX Obras (construcción y reformas): configuración de empresa y marca, parámetros del motor, numeración automática, notificaciones, auditoría y categorías de oficio con coste/hora. Aporta la librería compartida (lib.php) que usan los demás módulos de la suite: seguimientos, reservas, clientes 360°, presupuestos IA, obras, finanzas, RRHH, compras, postventa e IA.",
+  "version": "1.2.6",
+  "icon": "sliders",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 4900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core"
+  ],
+  "suggests": [
+    "gob_seguimientos",
+    "gob_reservas",
+    "gob_clientes360",
+    "gob_presupuestos",
+    "gob_obras",
+    "gob_finanzas",
+    "gob_rrhh",
+    "gob_compras",
+    "gob_postventa",
+    "gob_ia"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.base.core"
+  ],
+  "consumes": [
+    "crm_core.clients",
+    "crm_core.tasks"
+  ],
+  "public_endpoints": [
+    {
+      "id": "portal",
+      "title": "Portal del cliente (obras, presupuestos, facturas, incidencias de la suite)",
+      "file": "public/portal.php",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "suggested_alias": "gob/portal",
+      "iframe_enabled": false,
+      "iframe_height": 920
+    },
+    {
+      "id": "status",
+      "title": "Estado del módulo y de la suite",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gob/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_base_sidebar",
+      "point": "sidebar.main",
+      "title": "NEX Obras · Config",
+      "file": "sidebar_link.php",
+      "order": 375,
+      "permission": "gobc_config.ver"
+    },
+    {
+      "id": "gob_base_config_button",
+      "point": "admin.settings.modules",
+      "title": "NEX Obras · Configuración",
+      "file": "config_button.php",
+      "order": 375,
+      "permission": "gobc_config.gestionar"
+    },
+    {
+      "id": "gob_base_dashboard_widget",
+      "point": "dashboard.widgets",
+      "title": "NEX Obras · KPIs de la suite",
+      "file": "dashboard_widget.php",
+      "order": 375,
+      "permission": "gobc_config.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobc_config",
+      "title": "Configuración",
+      "file": "config.php",
+      "menu": false,
+      "order": 375,
+      "permissions": [
+        "ver",
+        "gestionar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobc_cfg_empresa_save",
+      "file": "gobc_cfg_empresa_save.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_cfg_empresa_pdf",
+      "file": "gobc_cfg_empresa_pdf.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_cfg_marca_pdf",
+      "file": "gobc_cfg_marca_pdf.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_cfg_params_save",
+      "file": "gobc_cfg_params_save.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_cfg_marca_save",
+      "file": "gobc_cfg_marca_save.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_cat_item_save",
+      "file": "gobc_cat_item_save.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_cat_item_delete",
+      "file": "gobc_cat_item_delete.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_cat_item_reorder",
+      "file": "gobc_cat_item_reorder.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_cat_export",
+      "file": "gobc_cat_export.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_cat_import",
+      "file": "gobc_cat_import.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_oficio_save",
+      "file": "gobc_oficio_save.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobc_oficio_delete",
+      "file": "gobc_oficio_delete.php",
+      "view": "gobc_config",
+      "permission": "gobc_config.gestionar",
+      "methods": [
+        "POST"
+      ]
+    }
+  ]
+}

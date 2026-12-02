@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Guía de solicitudes RGPD",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Una solicitud requiere verificación y trazabilidad",
+      "text": "No apruebes ni rechaces una solicitud solo por el nombre o el correo mostrado. Verifica la identidad por el procedimiento interno, registra el motivo y consulta al responsable de protección de datos cuando haya dudas.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-rgpd-request=\"1\"]",
+      "title": "Aprueba, resuelve parcialmente o rechaza con motivo",
+      "text": "La resolución debe reflejar qué se hizo y por qué. Una respuesta parcial puede ser correcta cuando existen datos que deben conservarse por obligación legal; no significa ignorar la solicitud. Evita poner datos sensibles innecesarios en el resumen.",
+      "side": "top"
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{% extends "layout.html" %}
+{% block title %}Mis CRM - NEXGestion{% endblock %}
+{% block extra_head %}
+<style>
+  .customer-shell { display: grid; gap: 1.25rem; }
+  .customer-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+  .customer-heading h1 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.45rem); line-height: 1.05; letter-spacing: -.035em; }
+  .customer-heading p { margin: .45rem 0 0; max-width: 42rem; color: var(--fgx-muted); font-size: .875rem; font-weight: 600; }
+  .customer-notice { padding: .85rem 1rem; border: 1px solid #f0c7c4; border-radius: var(--fgx-card-radius); background: #fff7f6; color: #812b27; font-size: .82rem; font-weight: 700; }
+  .customer-create-lock { max-width: 42rem; margin: .35rem 0 0; color: #8a5a19; font-size: .75rem; line-height: 1.45; }
+  .customer-tabs { display: flex; gap: .3rem; width: fit-content; padding: .25rem; border: 1px solid var(--fgx-border); border-radius: .6rem; background: var(--fgx-surface); box-shadow: var(--fgx-shadow); }
+  .customer-tabs__link { min-height: 2.15rem; padding: .46rem .7rem; border-radius: .4rem; color: #607085; font-size: .72rem; font-weight: 800; }
+  .customer-tabs__link:hover, .customer-tabs__link:focus-visible { color: var(--fgx-dark); background: #edf2f7; outline: none; }
+  .customer-tabs__link[aria-current="page"] { color: #fff; background: var(--fgx-dark); }
+  .customer-profile { padding: 1rem; background: var(--fgx-surface); border: 1px solid var(--fgx-border); border-radius: var(--fgx-card-radius); box-shadow: var(--fgx-shadow); }
+  .customer-profile summary { cursor: pointer; color: #23384f; font-size: .8rem; font-weight: 800; }
+  .customer-profile summary span { display: block; margin-top: .25rem; color: var(--fgx-muted); font-size: .7rem; font-weight: 500; }
+  .customer-profile__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; }
+  .customer-profile__form label { display: grid; gap: .35rem; color: #52667c; font-size: .68rem; font-weight: 800; }
+  .customer-profile__form .customer-profile__wide, .customer-profile__actions { grid-column: 1 / -1; }
+  .customer-profile__actions { display: flex; justify-content: flex-end; }
+  .crm-commercial-preview { display: grid; grid-template-columns: minmax(13rem, .48fr) minmax(0, 1fr); gap: 1.15rem; align-items: center; padding: 1rem 1.1rem; background: linear-gradient(135deg, #ffffff 0%, #f8fbfe 100%); border: 1px solid var(--fgx-border); border-radius: var(--fgx-card-radius); box-shadow: var(--fgx-shadow); }
+  .crm-commercial-preview__eyebrow { margin: 0 0 .28rem; color: #62758b; font-size: .64rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+  .crm-commercial-preview__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem; color: var(--fgx-dark); }
+  .crm-commercial-preview__price strong { font-size: 1.45rem; letter-spacing: -.035em; }
+  .crm-commercial-preview__price span { color: var(--fgx-muted); font-size: .75rem; font-weight: 700; }
+  .crm-commercial-preview__help { margin: .32rem 0 0; color: var(--fgx-muted); font-size: .7rem; line-height: 1.45; }
+  .crm-commercial-preview__features { min-width: 0; padding-left: 1.15rem; border-left: 1px solid var(--fgx-border); }
+  .crm-commercial-preview__title { margin: 0 0 .55rem; color: #34475b; font-size: .7rem; font-weight: 800; }
+  .crm-preview-features { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .crm-preview-feature { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2.05rem; height: 2.05rem; border: 1px solid #d7e2ed; border-radius: .55rem; background: #fff; color: #284967; cursor: help; transition: border-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease; }
+  .crm-preview-feature:hover, .crm-preview-feature:focus-visible { z-index: 2; border-color: #91abc4; color: var(--fgx-red); outline: none; transform: translateY(-1px); box-shadow: 0 .35rem .85rem rgba(6, 26, 51, .12); }
+  .crm-preview-feature i { font-size: .82rem; }
+  .crm-preview-tooltip { position: absolute; z-index: 3; bottom: calc(100% + .45rem); left: 50%; width: max-content; max-width: 13rem; padding: .42rem .55rem; border-radius: .42rem; background: var(--fgx-dark); color: #fff; font-size: .64rem; font-weight: 600; line-height: 1.35; text-align: left; box-shadow: 0 .45rem 1rem rgba(6, 26, 51, .18); opacity: 0; pointer-events: none; transform: translate(-50%, .18rem); transition: opacity .14s ease, transform .14s ease; }
+  .crm-preview-feature:hover .crm-preview-tooltip, .crm-preview-feature:focus-visible .crm-preview-tooltip { opacity: 1; transform: translate(-50%, 0); }
+  .customer-mobile-app { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1rem 1.1rem; background: var(--fgx-surface); border: 1px solid var(--fgx-border); border-radius: var(--fgx-card-radius); box-shadow: var(--fgx-shadow); }
+  .customer-mobile-app__eyebrow { margin: 0 0 .28rem; color: #62758b; font-size: .64rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+  .customer-mobile-app h2 { margin: 0; font-size: 1rem; letter-spacing: -.015em; }
+  .customer-mobile-app__copy { margin: .38rem 0 .8rem; max-width: 43rem; color: var(--fgx-muted); font-size: .72rem; line-height: 1.45; }
+  .customer-mobile-app__qr { display: grid; gap: .35rem; justify-items: center; margin: 0; padding: .55rem; border: 1px solid #d7e2ed; border-radius: .55rem; background: #fff; }
+  .customer-mobile-app__qr img { display: block; width: 7rem; height: 7rem; }
+  .customer-mobile-app__qr figcaption { color: #607085; font-size: .58rem; font-weight: 700; text-align: center; }
+  .crm-mobile-setup { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e8edf3; }
+  .crm-mobile-setup__step { margin: 0 0 .18rem; color: #62758b; font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .crm-mobile-setup__copy { margin: 0; color: var(--fgx-muted); font-size: .7rem; line-height: 1.45; }
+  .crm-mobile-setup__copy strong { color: #34475b; }
+  .crm-mobile-setup__qr { display: block; width: 5.5rem; height: 5.5rem; padding: .3rem; border: 1px solid #d7e2ed; border-radius: .45rem; background: #fff; }
+  .customer-payments { padding: 1rem 1.1rem; background: var(--fgx-surface); border: 1px solid var(--fgx-border); border-radius: var(--fgx-card-radius); box-shadow: var(--fgx-shadow); }
+  .customer-payments__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .customer-payments h2 { margin: 0; font-size: .98rem; letter-spacing: -.015em; }
+  .customer-payments__intro { margin: .25rem 0 0; color: var(--fgx-muted); font-size: .7rem; line-height: 1.4; }
+  .customer-payments__list { display: grid; gap: .1rem; margin-top: .8rem; }
+  .customer-payment { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .8rem; align-items: center; padding: .7rem 0; border-top: 1px solid #e8edf3; }
+  .customer-payment__name { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .5rem; color: #2a3f55; font-size: .75rem; font-weight: 800; }
+  .customer-payment__badge { display: inline-flex; align-items: center; min-height: 1.35rem; padding: .14rem .42rem; border-radius: 999px; background: #dcfce7; color: #166534; font-size: .58rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .customer-payment__meta { margin: .2rem 0 0; color: #7b8b9d; font-size: .65rem; font-variant-numeric: tabular-nums; }
+  .customer-payment__amount { color: var(--fgx-dark); font-size: .82rem; font-weight: 800; white-space: nowrap; }
+  .customer-payments__empty { margin: .75rem 0 0; color: var(--fgx-muted); font-size: .72rem; }
+  .customer-grid { display: grid; gap: 1rem; }
+  .crm-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, .55fr); gap: 1.5rem; padding: 1.35rem; background: var(--fgx-surface); border: 1px solid var(--fgx-border); border-radius: var(--fgx-card-radius); box-shadow: var(--fgx-shadow); }
+  .crm-card__head { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+  .crm-card__slug { margin: .15rem 0 0; font-size: 1.35rem; line-height: 1.15; letter-spacing: -.025em; }
+  .crm-card__domain { margin-top: .3rem; color: var(--fgx-muted); font-size: .78rem; overflow-wrap: anywhere; }
+  .crm-card__status { min-width: 0; padding-left: 1.5rem; border-left: 1px solid var(--fgx-border); }
+  .crm-state { display: inline-flex; align-items: center; min-height: 1.65rem; padding: .2rem .55rem; border-radius: 999px; background: #eef3f8; color: #45586d; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .035em; }
+  .crm-state[data-state="trialing"], .crm-state[data-state="active"] { background: #dcfce7; color: #166534; }
+  .crm-state[data-state="payment_required"], .crm-state[data-state="past_due"] { background: #fef3c7; color: #92400e; }
+  .crm-state[data-state="checkout_pending"] { background: #dbeafe; color: #1d4ed8; }
+  .crm-state[data-state="purged"], .crm-state[data-state="cancelled"] { background: #e5e7eb; color: #4b5563; }
+  .crm-progress { margin-top: 1.1rem; }
+  .crm-progress__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .75rem; }
+  .crm-progress__label { color: #34475b; font-weight: 750; }
+  .crm-progress__percent { color: #8290a2; font-variant-numeric: tabular-nums; }
+  .crm-progress__track { height: .42rem; margin-top: .5rem; overflow: hidden; border-radius: 999px; background: #e8edf3; }
+  .crm-progress__fill { display: block; height: 100%; border-radius: inherit; background: var(--fgx-red); transition: width .45s cubic-bezier(.2,.8,.2,1), background-color .2s ease; }
+  .crm-progress__fill.is-ready { background: #16824b; }
+  .crm-progress__fill.is-failed { background: #b42318; }
+  .crm-detail { min-height: 1.2rem; margin: .55rem 0 0; color: var(--fgx-muted); font-size: .74rem; line-height: 1.45; }
+  .crm-trial { display: grid; gap: .35rem; }
+  .crm-trial__label { color: #53667b; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .055em; }
+  .crm-trial__time { font-size: 1.22rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .crm-trial__help { color: var(--fgx-muted); font-size: .73rem; line-height: 1.45; }
+  .crm-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+  .crm-delegates { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid #e8edf3; }
+  .crm-delegates__title { margin: 0 0 .42rem; color: #53667b; font-size: .66rem; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+  .crm-delegate { display: flex; align-items: center; justify-content: space-between; gap: .65rem; padding: .52rem 0; border-top: 1px solid #f0f3f6; }
+  .crm-delegate__name { min-width: 0; color: #34475b; font-size: .72rem; font-weight: 750; overflow-wrap: anywhere; }
+  .crm-delegate__status { display: block; margin-top: .12rem; color: #7b8b9d; font-size: .62rem; font-weight: 600; }
+  .crm-delegate__revoke { flex: 0 0 auto; border: 0; color: #9f2f2a; background: transparent; font-size: .66rem; font-weight: 800; cursor: pointer; text-decoration: underline; }
+  .crm-empty { padding: 2rem; text-align: center; background: var(--fgx-surface); border: 1px solid var(--fgx-border); border-radius: var(--fgx-card-radius); box-shadow: var(--fgx-shadow); }
+  .crm-empty h2 { margin: 0; font-size: 1.2rem; }
+  .crm-empty p { margin: .45rem auto 1rem; max-width: 32rem; color: var(--fgx-muted); font-size: .84rem; }
+  .crm-payment-unavailable { margin-top: .7rem; color: #92400e; font-size: .72rem; font-weight: 700; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) {
+    .customer-heading { align-items: stretch; flex-direction: column; }
+    .customer-heading .btn-red { width: 100%; }
+    .customer-tabs { width: 100%; }
+    .customer-tabs__link { flex: 1; text-align: center; }
+    .crm-card { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+    .crm-card__status { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--fgx-border); }
+    .customer-profile__form { grid-template-columns: 1fr; }
+    .customer-profile__form .customer-profile__wide, .customer-profile__actions { grid-column: auto; }
+    .crm-commercial-preview { grid-template-columns: 1fr; gap: .9rem; padding: .95rem; }
+    .crm-commercial-preview__features { padding: .9rem 0 0; border-top: 1px solid var(--fgx-border); border-left: 0; }
+    .customer-mobile-app { grid-template-columns: 1fr; padding: .95rem; }
+    .customer-mobile-app__qr { justify-self: start; }
+    .crm-mobile-setup { grid-template-columns: 1fr; }
+    .customer-payments { padding: .95rem; }
+    .customer-payments__head { align-items: flex-start; flex-direction: column; }
+    .customer-payment { grid-template-columns: 1fr; gap: .3rem; }
+  }
+</style>
+{% endblock %}
+{% block content %}
+<section class="customer-shell">
+  <header class="customer-heading">
+    <div>
+      <h1>{{ 'Facturación' if account_tab == 'billing' else 'Mis CRM' }}</h1>
+      <p>{{ 'Consulta pagos, facturas y la gestión de tus suscripciones.' if account_tab == 'billing' else 'Crea, sigue y contrata tus espacios desde una sola cuenta.' }}</p>
+      {% if not crm_availability['allowed'] %}<p class="customer-create-lock">{{ crm_availability['reason'] }}</p>{% endif %}
+    </div>
+    {% if account_tab == 'crms' and crm_availability['allowed'] %}<a href="{{ url_for('customer_onboarding') }}" class="btn-red">Crear CRM</a>{% endif %}
+  </header>
+
+  {% if account_notice and account_notice['message'] %}
+  <div class="customer-notice" role="status">{{ account_notice['message'] }}</div>
+  {% endif %}
+
+  <nav class="customer-tabs" aria-label="Secciones de la cuenta">
+    <a class="customer-tabs__link" href="{{ url_for('customer_account') }}" {% if account_tab == 'crms' %}aria-current="page"{% endif %}>Mis CRM</a>
+    <a class="customer-tabs__link" href="{{ url_for('customer_account', tab='billing') }}" {% if account_tab == 'billing' %}aria-current="page"{% endif %}>Facturación</a>
+  </nav>
+
+  {% if account_tab == 'crms' %}
+  <details class="customer-profile">
+    <summary>Datos de tu cuenta <span>Actualiza el móvil obligatorio y, si quieres, la información que nos ayuda a orientarte.</span></summary>
+    <form method="post" action="{{ url_for('customer_update_profile') }}" class="customer-profile__form">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <label>Empresa o marca<input class="form-input" name="company_name" maxlength="190" autocomplete="organization" value="{{ customer_profile.get('company_name') or '' }}"></label>
+      <label>Móvil de contacto<input class="form-input" name="contact_phone" required maxlength="60" autocomplete="tel" inputmode="tel" value="{{ customer_profile.get('phone') or '' }}"></label>
+      <label>¿Eres una empresa?<select class="form-input" name="is_business"><option value="">Prefiero no indicarlo</option><option value="yes" {% if customer_profile.get('is_business') == 1 %}selected{% endif %}>Sí</option><option value="no" {% if customer_profile.get('is_business') == 0 %}selected{% endif %}>No</option></select></label>
+      <label>Tamaño del equipo<select class="form-input" name="company_size"><option value="">Prefiero no indicarlo</option><option value="1-10" {% if customer_profile.get('company_size') == '1-10' %}selected{% endif %}>1–10 personas</option><option value="11-50" {% if customer_profile.get('company_size') == '11-50' %}selected{% endif %}>11–50 personas</option><option value="51+" {% if customer_profile.get('company_size') == '51+' %}selected{% endif %}>Más de 50 personas</option></select></label>
+      <label class="customer-profile__wide">Primera necesidad con NEXGestion<select class="form-input" name="primary_need"><option value="">Prefiero explorarlo por mi cuenta</option><option value="sales" {% if customer_profile.get('primary_need') == 'sales' %}selected{% endif %}>Clientes, ventas y seguimiento</option><option value="operations" {% if customer_profile.get('primary_need') == 'operations' %}selected{% endif %}>Equipo, tareas y operaciones</option><option value="billing" {% if customer_profile.get('primary_need') == 'billing' %}selected{% endif %}>Facturación y gestión comercial</option><option value="custom" {% if customer_profile.get('primary_need') == 'custom' %}selected{% endif %}>Una solución a medida</option></select></label>
+      <div class="customer-profile__actions"><button type="submit" class="btn-dark">Guardar perfil</button></div>
+    </form>
+  </details>
+
+  <section class="crm-commercial-preview" aria-label="Resumen comercial del CRM">
+    <div>
+      <p class="crm-commercial-preview__eyebrow">Precio actual del CRM</p>
+      {% if direct_offer %}
+      <div class="crm-commercial-preview__price">
+        <strong>{{ direct_offer['formatted_amount'] }}</strong>
+        {% if direct_offer['interval_label'] %}<span>{{ direct_offer['interval_label'] }}</span>{% endif %}
+      </div>
+      <p class="crm-commercial-preview__help">Tarifa directa vigente. Puedes contratar durante la prueba y conservar este mismo CRM.</p>
+      {% else %}
+      <p class="crm-commercial-preview__help">La tarifa se mostrará cuando esté disponible para contratación.</p>
+      {% endif %}
+    </div>
+    <div class="crm-commercial-preview__features">
+      <p class="crm-commercial-preview__title">Incluido en el core de NEXGestion</p>
+      <div class="crm-preview-features" aria-label="Capacidades incluidas">
+        {% for feature in crm_preview_capabilities %}
+        <span class="crm-preview-feature" tabindex="0" aria-label="{{ feature['label'] }}: {{ feature['description'] }}" title="{{ feature['label'] }}">
+          <i class="{{ feature['icon'] }}" aria-hidden="true"></i>
+          <span class="crm-preview-tooltip" aria-hidden="true"><strong>{{ feature['label'] }}</strong> · {{ feature['description'] }}</span>
+        </span>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="customer-mobile-app" aria-labelledby="customer-mobile-app-title">
+    <div>
+      <p class="customer-mobile-app__eyebrow">NEXGestion en móvil</p>
+      <h2 id="customer-mobile-app-title">Lleva tus CRM contigo</h2>
+      <p class="customer-mobile-app__copy"><strong>Paso 1 · Escanea para descargar.</strong> Instala la app Android. Cuando el CRM esté disponible, el paso 2 aparecerá en su tarjeta para añadirlo desde la app.</p>
+      <a class="btn-dark" href="{{ mobile_app_play_store_url }}" target="_blank" rel="noopener noreferrer">Descargar en Google Play</a>
+    </div>
+    {% if mobile_app_qr_src %}
+    <figure class="customer-mobile-app__qr">
+      <img src="{{ mobile_app_qr_src }}" alt="Código QR para descargar NEXGestion en Google Play">
+      <figcaption>Escanea para descargar</figcaption>
+    </figure>
+    {% endif %}
+  </section>
+
+  {% else %}
+  <section class="customer-payments" aria-labelledby="customer-payments-title">
+    <div class="customer-payments__head">
+      <div>
+        <h2 id="customer-payments-title">Pagos y facturas</h2>
+        <p class="customer-payments__intro">Historial de cobros automáticos confirmados por Stripe para tus CRM.</p>
+      </div>
+      {% if customer_billing_portal_available %}<a class="btn-dark" href="{{ url_for('customer_account_billing_portal') }}">Ver facturas en Stripe</a>{% endif %}
+    </div>
+    {% if customer_payments %}
+    <div class="customer-payments__list">
+      {% for payment in customer_payments %}
+      <article class="customer-payment">
+        <div>
+          <div class="customer-payment__name"><span class="customer-payment__badge">Pago confirmado</span> {{ payment['tenant_label'] }}</div>
+          <p class="customer-payment__meta">{{ payment['paid_at'] }}{% if payment['stripe_invoice_id'] %} · Factura {{ payment['stripe_invoice_id'] }}{% endif %}</p>
+        </div>
+        <div class="customer-payment__amount">{{ payment['amount_label'] }}</div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="customer-payments__empty">Aún no hay pagos confirmados. Los próximos cobros automáticos aparecerán aquí cuando Stripe los procese.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if account_tab == 'crms' %}
+  <div class="customer-grid">
+  {% for item in tenants %}
+    <article
+      class="crm-card"
+      data-request-card="{{ item['id'] }}"
+      data-status-url="{{ url_for('customer_request_status', request_id=item['id']) }}"
+      data-deadline="{{ item['trial_ends_at_iso'] }}"
+    >
+      <div>
+        <div class="crm-card__head">
+          <div>
+            <div class="crm-state" data-billing data-state="{{ item['billing_status'] }}">
+              {% if item['billing_status'] == 'trialing' %}En prueba{% elif item['billing_status'] == 'active' %}Activo{% elif item['billing_status'] == 'billing_scheduled' %}Pago programado{% elif item['billing_status'] == 'payment_required' %}Pago requerido{% elif item['billing_status'] == 'checkout_pending' %}Pago pendiente{% elif item['billing_status'] == 'past_due' %}Pago atrasado{% else %}{{ item['billing_status'] }}{% endif %}
+            </div>
+            <h2 class="crm-card__slug">{{ item['business_name'] or item['slug'] }}</h2>
+            <div class="crm-card__domain">{{ item['domain'] or item['slug'] }}</div>
+          </div>
+        </div>
+        <div class="crm-progress">
+          <div class="crm-progress__row">
+            <span class="crm-progress__label" data-progress>{{ item['queue_progress_label'] or ('CRM listo' if item['ready'] else item['provision_status']) }}</span>
+            <span class="crm-progress__percent" data-progress-percent>{{ item['progress_percent'] }}%</span>
+          </div>
+          <div class="crm-progress__track" role="progressbar" aria-label="Progreso de creación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ item['progress_percent'] }}">
+            <span class="crm-progress__fill {{ 'is-ready' if item['ready'] else ('is-failed' if item['failed'] else '') }}" data-progress-fill style="width: {{ item['progress_percent'] }}%"></span>
+          </div>
+          <p class="crm-detail" data-detail>{{ item['queue_detail'] or ('El espacio está disponible.' if item['ready'] else 'Estamos preparando los recursos del CRM.') }}</p>
+        </div>
+        {% if item['mobile_qr_src'] %}
+        <div class="crm-mobile-setup">
+          <div>
+            <p class="crm-mobile-setup__step">Paso 2 · Añade este CRM</p>
+            <p class="crm-mobile-setup__copy">En la app abre <strong>Ajustes → Destinos CRM → Escanear QR</strong> y escanea este código. Después elige <strong>Continuar con Google</strong> y usa la misma cuenta Google vinculada, administradora inicial de este CRM.</p>
+          </div>
+          <img class="crm-mobile-setup__qr" src="{{ item['mobile_qr_src'] }}" alt="Código QR para añadir {{ item['business_name'] or item['slug'] }} en la app NEXGestion">
+        </div>
+        {% endif %}
+      </div>
+
+      <aside class="crm-card__status">
+        <div class="crm-trial">
+          <span class="crm-trial__label" data-trial-label>{% if item['billing_status'] == 'active' %}Suscripción{% elif item['billing_status'] == 'billing_scheduled' %}Cobro programado{% elif item['trial_expired'] %}Prueba finalizada{% else %}Tiempo de prueba{% endif %}</span>
+          <strong class="crm-trial__time" data-countdown>{% if item['billing_status'] == 'active' %}Plan activo{% elif item['billing_status'] == 'billing_scheduled' %}{{ item['scheduled_billing_starts_at'] }}{% elif item['trial_expired'] %}Finalizada{% else %}Calculando...{% endif %}</strong>
+          <span class="crm-trial__help" data-trial-help>{% if item['billing_status'] == 'active' %}Tu CRM continúa operativo con normalidad.{% elif item['billing_status'] == 'billing_scheduled' %}No se generará ningún cargo antes de esa fecha.{% elif item['trial_expired'] %}Contrata el mismo CRM para conservar el slug y los datos.{% else %}No necesitas tarjeta durante la prueba.{% endif %}</span>
+        </div>
+        <div class="crm-actions">
+          {% if item['domain'] and item['ready'] %}<a class="btn-dark" href="https://{{ item['domain'] }}">Abrir CRM</a>{% endif %}
+          {% if item['failed'] %}
+          <form method="post" action="{{ url_for('customer_retry_request_provision', request_id=item['id']) }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+            <button type="submit" class="btn-dark">Reintentar creación</button>
+          </form>
+          {% endif %}
+          {% if item['billing_status'] == 'active' and customer_billing_portal_available %}
+          <a class="btn-dark" href="{{ url_for('customer_account_billing_portal') }}">Gestionar suscripción</a>
+          {% elif direct_offer_available and item['billing_status'] not in ['active', 'cancelling', 'cancelled', 'purged'] %}
+          <form method="post" action="{{ url_for('customer_request_checkout', request_id=item['id']) }}" data-payment-action {% if not item['payment_available'] %}hidden{% endif %}>
+            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+            <button type="submit" class="btn-red" data-payment-label>{{ 'Continuar pago' if item['billing_status'] == 'checkout_pending' else 'Contratar CRM' }}</button>
+          </form>
+          {% elif item['payment_due'] and not direct_offer_available %}
+          <div class="crm-payment-unavailable">La tarifa directa aún no está publicada. Contacta con soporte.</div>
+          {% endif %}
+        </div>
+        {% if item['partner_delegations'] %}
+        <section class="crm-delegates" aria-label="Administración delegada">
+          <p class="crm-delegates__title">Administración delegada</p>
+          {% for delegation in item['partner_delegations'] %}
+          <div class="crm-delegate">
+            <div class="crm-delegate__name">
+              {{ delegation['partner_name'] }}
+              <span class="crm-delegate__status">Partner · {{ 'Retirada pendiente de sincronización' if delegation['status'] == 'revoke_failed' else 'Administrador del CRM' }}</span>
+            </div>
+            <form method="post" action="{{ url_for('customer_revoke_partner_delegate', request_id=item['id'], partner_user_id=delegation['partner_user_id']) }}">
+              <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+              <button type="submit" class="crm-delegate__revoke" onclick="return confirm('¿Retirar el acceso de este Partner al CRM?');">Retirar acceso</button>
+            </form>
+          </div>
+          {% endfor %}
+        </section>
+        {% endif %}
+      </aside>
+    </article>
+  {% else %}
+    <div class="crm-empty">
+      <h2>Tu primer CRM está a un paso</h2>
+      <p>La identidad Google ya cubre el acceso. Solo necesitas elegir el nombre y el subdominio.</p>
+      <a href="{{ url_for('customer_onboarding') }}" class="btn-red">Iniciar prueba</a>
+    </div>
+  {% endfor %}
+  </div>
+  {% endif %}
+</section>
+<script>
+(() => {
+  const billingLabels = {
+    trialing: 'En prueba', active: 'Activo', billing_scheduled: 'Pago programado', payment_required: 'Pago requerido',
+    checkout_pending: 'Pago pendiente', past_due: 'Pago atrasado', purged: 'Finalizado', cancelled: 'Cancelado'
+  };
+  const formatRemaining = (seconds) => {
+    const safe = Math.max(0, Number(seconds) || 0);
+    if (safe <= 0) return 'Finalizada';
+    const days = Math.floor(safe / 86400);
+    const hours = Math.floor((safe % 86400) / 3600);
+    const minutes = Math.floor((safe % 3600) / 60);
+    if (days > 0) return `${days} d ${hours} h`;
+    return `${hours} h ${minutes} min`;
+  };
+  document.querySelectorAll('[data-request-card]').forEach((card) => {
+    const billing = card.querySelector('[data-billing]');
+    const progress = card.querySelector('[data-progress]');
+    const detail = card.querySelector('[data-detail]');
+    const fill = card.querySelector('[data-progress-fill]');
+    const percent = card.querySelector('[data-progress-percent]');
+    const progressbar = card.querySelector('[role="progressbar"]');
+    const countdown = card.querySelector('[data-countdown]');
+    const trialLabel = card.querySelector('[data-trial-label]');
+    const trialHelp = card.querySelector('[data-trial-help]');
+    const paymentAction = card.querySelector('[data-payment-action]');
+    let remaining = 0;
+    const deadline = Date.parse(card.dataset.deadline || '');
+    if (Number.isFinite(deadline)) remaining = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+
+    const paintTrial = (status, paymentAvailable) => {
+      if (status === 'active') {
+        countdown.textContent = 'Plan activo';
+        trialLabel.textContent = 'Suscripción';
+        trialHelp.textContent = 'Tu CRM continúa operativo con normalidad.';
+        if (paymentAction) paymentAction.hidden = true;
+        return;
+      }
+      if (status === 'billing_scheduled') {
+        trialLabel.textContent = 'Cobro programado';
+        trialHelp.textContent = 'No se generará ningún cargo antes de la fecha programada.';
+        if (paymentAction) paymentAction.hidden = true;
+        return;
+      }
+      countdown.textContent = formatRemaining(remaining);
+      if (remaining <= 0) {
+        trialLabel.textContent = 'Prueba finalizada';
+        trialHelp.textContent = 'Contrata el mismo CRM para conservar el slug y los datos.';
+        if (paymentAction && paymentAvailable !== false) paymentAction.hidden = false;
+      }
+    };
+    paintTrial(billing.dataset.state || '', undefined);
+    const countdownTimer = window.setInterval(() => {
+      if (remaining > 0) remaining -= 1;
+      paintTrial(billing.dataset.state || '', undefined);
+      if (remaining <= 0 || billing.dataset.state === 'active') window.clearInterval(countdownTimer);
+    }, 1000);
+
+    const refresh = async () => {
+      try {
+        const response = await fetch(card.dataset.statusUrl, {headers: {'Accept': 'application/json'}, credentials: 'same-origin'});
+        if (!response.ok) return;
+        const data = await response.json();
+        const state = data.billing_status || 'pending';
+        billing.dataset.state = state;
+        billing.textContent = billingLabels[state] || state;
+        progress.textContent = data.ready ? 'CRM listo' : (data.progress || data.provision_status || 'Preparando CRM');
+        detail.textContent = data.detail || (data.ready ? 'El espacio está disponible.' : 'Estamos preparando los recursos del CRM.');
+        const value = Math.max(0, Math.min(100, Number(data.progress_percent) || 0));
+        fill.style.width = `${value}%`;
+        fill.classList.toggle('is-ready', Boolean(data.ready));
+        fill.classList.toggle('is-failed', Boolean(data.failed));
+        percent.textContent = `${value}%`;
+        progressbar.setAttribute('aria-valuenow', String(value));
+        if (Number.isFinite(Number(data.trial_remaining_seconds))) remaining = Math.max(0, Number(data.trial_remaining_seconds));
+        paintTrial(state, Boolean(data.payment_available));
+        if (data.ready || data.failed) window.clearInterval(statusTimer);
+      } catch (_) {
+        detail.textContent = 'No se pudo actualizar el estado. Se reintentará automáticamente.';
+      }
+    };
+    const statusTimer = window.setInterval(refresh, 4000);
+    refresh();
+  });
+})();
+</script>
+{% endblock %}

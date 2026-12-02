@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "date": "2026-04-30",
+      "title": "Lanzamiento de Tarjeta de Presentacion",
+      "summary": "Nueva tarjeta digital por usuario con landing publica y QR.",
+      "items": [
+        "Editor de tarjeta en Mi perfil",
+        "Soporte de foto de perfil y banner apaisado",
+        "URL publica compartible y codigo QR",
+        "Enlaces de contacto y redes sociales"
+      ]
+    }
+  ]
+}

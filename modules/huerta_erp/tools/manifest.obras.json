@@ -1,0 +1,2479 @@
+{
+ "slug": "huerta_erp",
+ "name": "CORECONS · CRM Construcción y Reformas",
+ "icon": "hard-hat",
+ "description": "CRM vertical all-in-one para empresas de construcción y reformas: motor de presupuestos con IA (consolidación de precios reales en vivo), CRM comercial con pipeline de obra, proyectos y obras con cronograma e incidencias, control financiero con certificaciones y tesorería, RRHH con partes y coste/hora real, compras y proveedores con comparador, postventa y garantías LOE, analítica IA transversal y configuración con catálogo y plantillas.",
+ "version": "1.0.0",
+ "billing": {
+  "sale_enabled": true,
+  "type": "one_time",
+  "amount_cents": 24900,
+  "currency": "EUR",
+  "channels": [
+   "direct",
+   "partner"
+  ],
+  "developer_share_percent": 0
+ },
+ "enabled_by_default": false,
+ "install_sql_mysql": "db/install.mysql.sql",
+ "install_sql_sqlite": "db/install.sqlite.sql",
+ "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+ "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+ "depends_on": [
+  "crm_core"
+ ],
+ "suggests": [],
+ "conflicts_with": [],
+ "provides": [
+  "huerta_erp.capability.crm_construccion",
+  "huerta_erp.capability.presupuestos_ia"
+ ],
+ "consumes": [
+  "crm_core.clients",
+  "crm_core.tasks",
+  "crm_core.ai.context"
+ ],
+ "views": [
+  {
+   "id": "hue_inicio",
+   "title": "CORECONS · Inicio",
+   "file": "inicio.php",
+   "menu": false,
+   "order": 322,
+   "permissions": [
+    "ver"
+   ]
+  },
+  {
+   "id": "hue_hub_comercial",
+   "title": "Seguimiento comercial",
+   "file": "hub_comercial.php",
+   "menu": true,
+   "order": 323,
+   "permissions": [
+    "ver"
+   ]
+  },
+  {
+   "id": "hue_pipeline",
+   "title": "Seguimientos",
+   "file": "pipeline.php",
+   "menu": false,
+   "order": 323,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_preventas",
+   "title": "Preventas y reservas",
+   "file": "preventas.php",
+   "menu": false,
+   "order": 324,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_clientes",
+   "title": "Clientes 360°",
+   "file": "clientes.php",
+   "menu": false,
+   "order": 325,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_cliente_detalle",
+   "title": "Cliente · Historial 360°",
+   "file": "cliente_detalle.php",
+   "menu": false,
+   "order": 326,
+   "permissions": [
+    "ver",
+    "editar"
+   ]
+  },
+  {
+   "id": "hue_hub_presupuestos",
+   "title": "Presupuestos",
+   "file": "hub_presupuestos.php",
+   "menu": true,
+   "order": 327,
+   "permissions": [
+    "ver"
+   ]
+  },
+  {
+   "id": "hue_presupuestos",
+   "title": "Presupuestos IA",
+   "file": "presupuestos.php",
+   "menu": false,
+   "order": 327,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk",
+    "duplicar",
+    "enviar",
+    "aceptar"
+   ]
+  },
+  {
+   "id": "hue_presupuesto_form",
+   "title": "Presupuesto · Asistente",
+   "file": "presupuesto_form.php",
+   "menu": false,
+   "order": 328,
+   "permissions": [
+    "crear",
+    "editar"
+   ]
+  },
+  {
+   "id": "hue_presupuesto_detalle",
+   "title": "Presupuesto · Detalle",
+   "file": "presupuesto_detalle.php",
+   "menu": false,
+   "order": 329,
+   "permissions": [
+    "ver",
+    "editar",
+    "exportar",
+    "enviar",
+    "duplicar",
+    "aceptar"
+   ]
+  },
+  {
+   "id": "hue_banco_precios",
+   "title": "Banco de precios",
+   "file": "banco_precios.php",
+   "menu": false,
+   "order": 330,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "importar"
+   ]
+  },
+  {
+   "id": "hue_proyectos",
+   "title": "Obras y proyectos",
+   "file": "proyectos.php",
+   "menu": true,
+   "order": 331,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_proyecto_form",
+   "title": "Obra · Formulario",
+   "file": "proyecto_form.php",
+   "menu": false,
+   "order": 332,
+   "permissions": [
+    "crear",
+    "editar"
+   ]
+  },
+  {
+   "id": "hue_proyecto_detalle",
+   "title": "Obra · Panel",
+   "file": "proyecto_detalle.php",
+   "menu": false,
+   "order": 333,
+   "permissions": [
+    "ver",
+    "editar",
+    "exportar"
+   ]
+  },
+  {
+   "id": "hue_hub_finanzas",
+   "title": "Control financiero",
+   "file": "hub_finanzas.php",
+   "menu": true,
+   "order": 334,
+   "permissions": [
+    "ver"
+   ]
+  },
+  {
+   "id": "hue_finanzas",
+   "title": "Control financiero",
+   "file": "finanzas.php",
+   "menu": false,
+   "order": 334,
+   "permissions": [
+    "ver",
+    "editar",
+    "exportar"
+   ]
+  },
+  {
+   "id": "hue_certificaciones",
+   "title": "Certificaciones",
+   "file": "certificaciones.php",
+   "menu": false,
+   "order": 335,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_facturas",
+   "title": "Facturación",
+   "file": "facturas.php",
+   "menu": false,
+   "order": 336,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_factura_form",
+   "title": "Factura · Formulario",
+   "file": "factura_form.php",
+   "menu": false,
+   "order": 337,
+   "permissions": [
+    "crear",
+    "editar"
+   ]
+  },
+  {
+   "id": "hue_tesoreria",
+   "title": "Tesorería",
+   "file": "tesoreria.php",
+   "menu": false,
+   "order": 338,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_hub_rrhh",
+   "title": "RRHH y partes",
+   "file": "hub_rrhh.php",
+   "menu": true,
+   "order": 339,
+   "permissions": [
+    "ver"
+   ]
+  },
+  {
+   "id": "hue_trabajadores",
+   "title": "Trabajadores",
+   "file": "trabajadores.php",
+   "menu": false,
+   "order": 339,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_trabajador_detalle",
+   "title": "Trabajador · Ficha",
+   "file": "trabajador_detalle.php",
+   "menu": false,
+   "order": 340,
+   "permissions": [
+    "ver",
+    "editar"
+   ]
+  },
+  {
+   "id": "hue_fichajes",
+   "title": "Fichajes de horas",
+   "file": "fichajes.php",
+   "menu": false,
+   "order": 341,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_partes",
+   "title": "Partes diarios",
+   "file": "partes.php",
+   "menu": false,
+   "order": 342,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_costes_mo",
+   "title": "Coste/hora real",
+   "file": "costes_mo.php",
+   "menu": false,
+   "order": 343,
+   "permissions": [
+    "ver",
+    "editar",
+    "exportar"
+   ]
+  },
+  {
+   "id": "hue_ausencias",
+   "title": "Ausencias y calendario",
+   "file": "ausencias.php",
+   "menu": false,
+   "order": 344,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_prl",
+   "title": "EPIs y formación PRL",
+   "file": "prl.php",
+   "menu": false,
+   "order": 345,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_hub_compras",
+   "title": "Compras y proveedores",
+   "file": "hub_compras.php",
+   "menu": true,
+   "order": 346,
+   "permissions": [
+    "ver"
+   ]
+  },
+  {
+   "id": "hue_proveedores",
+   "title": "Proveedores",
+   "file": "proveedores.php",
+   "menu": false,
+   "order": 346,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_proveedor_detalle",
+   "title": "Proveedor · Ficha",
+   "file": "proveedor_detalle.php",
+   "menu": false,
+   "order": 347,
+   "permissions": [
+    "ver",
+    "editar"
+   ]
+  },
+  {
+   "id": "hue_tarifas",
+   "title": "Tarifas de materiales",
+   "file": "tarifas.php",
+   "menu": false,
+   "order": 348,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_comparador",
+   "title": "Comparador de precios",
+   "file": "comparador.php",
+   "menu": false,
+   "order": 349,
+   "permissions": [
+    "ver",
+    "editar",
+    "exportar"
+   ]
+  },
+  {
+   "id": "hue_pedidos",
+   "title": "Pedidos de compra",
+   "file": "pedidos.php",
+   "menu": false,
+   "order": 350,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_pedido_detalle",
+   "title": "Pedido · Detalle",
+   "file": "pedido_detalle.php",
+   "menu": false,
+   "order": 351,
+   "permissions": [
+    "ver",
+    "editar",
+    "exportar"
+   ]
+  },
+  {
+   "id": "hue_facturas_proveedor",
+   "title": "Facturas de proveedor",
+   "file": "facturas_proveedor.php",
+   "menu": false,
+   "order": 352,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_hub_postventa",
+   "title": "Postventa y garantías",
+   "file": "hub_postventa.php",
+   "menu": true,
+   "order": 353,
+   "permissions": [
+    "ver"
+   ]
+  },
+  {
+   "id": "hue_postventa",
+   "title": "Postventa · Incidencias",
+   "file": "postventa.php",
+   "menu": false,
+   "order": 353,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_postventa_detalle",
+   "title": "Incidencia · Detalle",
+   "file": "postventa_detalle.php",
+   "menu": false,
+   "order": 354,
+   "permissions": [
+    "ver",
+    "editar"
+   ]
+  },
+  {
+   "id": "hue_garantias",
+   "title": "Garantías",
+   "file": "garantias.php",
+   "menu": false,
+   "order": 355,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "bulk"
+   ]
+  },
+  {
+   "id": "hue_ia_paneles",
+   "title": "IA y Analítica",
+   "file": "ia_paneles.php",
+   "menu": true,
+   "order": 356,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar"
+   ]
+  },
+  {
+   "id": "hue_config",
+   "title": "Configuración",
+   "file": "config.php",
+   "menu": true,
+   "order": 361,
+   "permissions": [
+    "ver",
+    "gestionar"
+   ]
+  },
+  {
+   "id": "hue_catalogo",
+   "title": "Catálogo de precios",
+   "file": "catalogo.php",
+   "menu": false,
+   "order": 362,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar",
+    "exportar",
+    "importar"
+   ]
+  },
+  {
+   "id": "hue_plantillas",
+   "title": "Plantillas de presupuesto",
+   "file": "plantillas.php",
+   "menu": false,
+   "order": 363,
+   "permissions": [
+    "ver",
+    "crear",
+    "editar",
+    "eliminar"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "lead_save",
+   "view": "hue_pipeline",
+   "file": "lead_save.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "lead_delete",
+   "view": "hue_pipeline",
+   "file": "lead_delete.php",
+   "permission": "hue_pipeline.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "lead_status",
+   "view": "hue_pipeline",
+   "file": "lead_status.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "lead_descartar",
+   "view": "hue_pipeline",
+   "file": "lead_descartar.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "lead_bulk",
+   "view": "hue_pipeline",
+   "file": "lead_bulk.php",
+   "permission": "hue_pipeline.bulk",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "lead_convertir",
+   "view": "hue_pipeline",
+   "file": "lead_convertir.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "lead_export",
+   "view": "hue_pipeline",
+   "file": "lead_export.php",
+   "permission": "hue_pipeline.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "lead_interaccion_save",
+   "view": "hue_pipeline",
+   "file": "lead_interaccion_save.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "lead_email_ia",
+   "view": "hue_pipeline",
+   "file": "lead_email_ia.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "hue_diag",
+   "view": "hue_pipeline",
+   "file": "hue_diag.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "opp_save",
+   "view": "hue_pipeline",
+   "file": "opp_save.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "opp_move",
+   "view": "hue_pipeline",
+   "file": "opp_move.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "etapa_save",
+   "view": "hue_pipeline",
+   "file": "etapa_save.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "etapa_delete",
+   "view": "hue_pipeline",
+   "file": "etapa_delete.php",
+   "permission": "hue_pipeline.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "opp_delete",
+   "view": "hue_pipeline",
+   "file": "opp_delete.php",
+   "permission": "hue_pipeline.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "opp_estado",
+   "view": "hue_pipeline",
+   "file": "opp_estado.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "opp_tarea",
+   "view": "hue_pipeline",
+   "file": "opp_tarea.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "opp_presupuesto",
+   "view": "hue_pipeline",
+   "file": "opp_presupuesto.php",
+   "permission": "hue_pipeline.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "opp_export",
+   "view": "hue_pipeline",
+   "file": "opp_export.php",
+   "permission": "hue_pipeline.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "preventa_save",
+   "view": "hue_preventas",
+   "file": "preventa_save.php",
+   "permission": "hue_preventas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "preventa_delete",
+   "view": "hue_preventas",
+   "file": "preventa_delete.php",
+   "permission": "hue_preventas.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "preventa_estado",
+   "view": "hue_preventas",
+   "file": "preventa_estado.php",
+   "permission": "hue_preventas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "preventa_contrato",
+   "view": "hue_preventas",
+   "file": "preventa_contrato.php",
+   "permission": "hue_preventas.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "preventa_export",
+   "view": "hue_preventas",
+   "file": "preventa_export.php",
+   "permission": "hue_preventas.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "cliente_save",
+   "view": "hue_clientes",
+   "file": "cliente_save.php",
+   "permission": "hue_clientes.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cliente_delete",
+   "view": "hue_clientes",
+   "file": "cliente_delete.php",
+   "permission": "hue_clientes.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cliente_export",
+   "view": "hue_clientes",
+   "file": "cliente_export.php",
+   "permission": "hue_clientes.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "cliente_interaccion_save",
+   "view": "hue_cliente_detalle",
+   "file": "cliente_interaccion_save.php",
+   "permission": "hue_cliente_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cliente_reactivar",
+   "view": "hue_cliente_detalle",
+   "file": "cliente_reactivar.php",
+   "permission": "hue_cliente_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_save",
+   "view": "hue_presupuestos",
+   "file": "pre_save.php",
+   "permission": "hue_presupuestos.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_save",
+   "view": "hue_presupuesto_form",
+   "file": "pre_save.php",
+   "permission": "hue_presupuesto_form.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_delete",
+   "view": "hue_presupuestos",
+   "file": "pre_delete.php",
+   "permission": "hue_presupuestos.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_duplicar",
+   "view": "hue_presupuestos",
+   "file": "pre_duplicar.php",
+   "permission": "hue_presupuestos.duplicar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_duplicar",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_duplicar.php",
+   "permission": "hue_presupuesto_detalle.duplicar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_estado",
+   "view": "hue_presupuestos",
+   "file": "pre_estado.php",
+   "permission": "hue_presupuestos.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_enviar",
+   "view": "hue_presupuestos",
+   "file": "pre_enviar.php",
+   "permission": "hue_presupuestos.enviar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_enviar",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_enviar.php",
+   "permission": "hue_presupuesto_detalle.enviar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_aceptar",
+   "view": "hue_presupuestos",
+   "file": "pre_aceptar.php",
+   "permission": "hue_presupuestos.aceptar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_aceptar",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_aceptar.php",
+   "permission": "hue_presupuesto_detalle.aceptar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_bulk",
+   "view": "hue_presupuestos",
+   "file": "pre_bulk.php",
+   "permission": "hue_presupuestos.bulk",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_export",
+   "view": "hue_presupuestos",
+   "file": "pre_export.php",
+   "permission": "hue_presupuestos.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_pdf",
+   "view": "hue_presupuestos",
+   "file": "pre_pdf.php",
+   "permission": "hue_presupuestos.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_margenes_save",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_margenes_save.php",
+   "permission": "hue_presupuesto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_capitulo_save",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_capitulo_save.php",
+   "permission": "hue_presupuesto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_capitulo_delete",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_capitulo_delete.php",
+   "permission": "hue_presupuesto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_partida_save",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_partida_save.php",
+   "permission": "hue_presupuesto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_partida_delete",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_partida_delete.php",
+   "permission": "hue_presupuesto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_reordenar",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_reordenar.php",
+   "permission": "hue_presupuesto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_consolidar",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_consolidar.php",
+   "permission": "hue_presupuesto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_simular",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_simular.php",
+   "permission": "hue_presupuesto_detalle.ver",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_comparar",
+   "view": "hue_presupuesto_detalle",
+   "file": "pre_comparar.php",
+   "permission": "hue_presupuesto_detalle.ver",
+   "methods": [
+    "GET"
+   ]
+  },
+  {
+   "id": "pre_memoria",
+   "view": "hue_presupuesto_form",
+   "file": "pre_memoria.php",
+   "permission": "hue_presupuesto_form.crear",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pre_desde_plantilla",
+   "view": "hue_presupuesto_form",
+   "file": "pre_desde_plantilla.php",
+   "permission": "hue_presupuesto_form.crear",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "banco_save",
+   "view": "hue_banco_precios",
+   "file": "banco_save.php",
+   "permission": "hue_banco_precios.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "banco_delete",
+   "view": "hue_banco_precios",
+   "file": "banco_delete.php",
+   "permission": "hue_banco_precios.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "banco_import",
+   "view": "hue_banco_precios",
+   "file": "banco_import.php",
+   "permission": "hue_banco_precios.importar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "banco_export",
+   "view": "hue_banco_precios",
+   "file": "banco_export.php",
+   "permission": "hue_banco_precios.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "obra_geocode",
+   "view": "hue_proyectos",
+   "file": "obra_geocode.php",
+   "permission": "hue_proyectos.editar",
+   "methods": [
+    "GET"
+   ]
+  },
+  {
+   "id": "obra_save",
+   "view": "hue_proyectos",
+   "file": "obra_save.php",
+   "permission": "hue_proyectos.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "obra_save",
+   "view": "hue_proyecto_form",
+   "file": "obra_save.php",
+   "permission": "hue_proyecto_form.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "obra_delete",
+   "view": "hue_proyectos",
+   "file": "obra_delete.php",
+   "permission": "hue_proyectos.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "obra_estado",
+   "view": "hue_proyectos",
+   "file": "obra_estado.php",
+   "permission": "hue_proyectos.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "obra_cerrar",
+   "view": "hue_proyectos",
+   "file": "obra_cerrar.php",
+   "permission": "hue_proyectos.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "obra_bulk",
+   "view": "hue_proyectos",
+   "file": "obra_bulk.php",
+   "permission": "hue_proyectos.bulk",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "obra_export",
+   "view": "hue_proyectos",
+   "file": "obra_export.php",
+   "permission": "hue_proyectos.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "obra_certificar",
+   "view": "hue_proyecto_detalle",
+   "file": "obra_certificar.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "crono_save",
+   "view": "hue_proyecto_detalle",
+   "file": "crono_save.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "crono_delete",
+   "view": "hue_proyecto_detalle",
+   "file": "crono_delete.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "crono_move",
+   "view": "hue_proyecto_detalle",
+   "file": "crono_move.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "crono_export",
+   "view": "hue_proyecto_detalle",
+   "file": "crono_export.php",
+   "permission": "hue_proyecto_detalle.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "tarea_save",
+   "view": "hue_proyecto_detalle",
+   "file": "tarea_save.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "tarea_delete",
+   "view": "hue_proyecto_detalle",
+   "file": "tarea_delete.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "tarea_estado",
+   "view": "hue_proyecto_detalle",
+   "file": "tarea_estado.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "sub_save",
+   "view": "hue_proyecto_detalle",
+   "file": "sub_save.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "sub_delete",
+   "view": "hue_proyecto_detalle",
+   "file": "sub_delete.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "sub_hito_save",
+   "view": "hue_proyecto_detalle",
+   "file": "sub_hito_save.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "sub_eval",
+   "view": "hue_proyecto_detalle",
+   "file": "sub_eval.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "doc_save",
+   "view": "hue_proyecto_detalle",
+   "file": "doc_save.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "doc_delete",
+   "view": "hue_proyecto_detalle",
+   "file": "doc_delete.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "inc_save",
+   "view": "hue_proyecto_detalle",
+   "file": "inc_save.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "inc_estado",
+   "view": "hue_proyecto_detalle",
+   "file": "inc_estado.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "inc_delete",
+   "view": "hue_proyecto_detalle",
+   "file": "inc_delete.php",
+   "permission": "hue_proyecto_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "inc_lecciones",
+   "view": "hue_proyectos",
+   "file": "inc_lecciones.php",
+   "permission": "hue_proyectos.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "fin_umbral_save",
+   "view": "hue_finanzas",
+   "file": "fin_umbral_save.php",
+   "permission": "hue_finanzas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "fin_simular",
+   "view": "hue_finanzas",
+   "file": "fin_simular.php",
+   "permission": "hue_finanzas.ver",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "fin_export",
+   "view": "hue_finanzas",
+   "file": "fin_export.php",
+   "permission": "hue_finanzas.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "cert_save",
+   "view": "hue_certificaciones",
+   "file": "cert_save.php",
+   "permission": "hue_certificaciones.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cert_delete",
+   "view": "hue_certificaciones",
+   "file": "cert_delete.php",
+   "permission": "hue_certificaciones.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cert_pdf",
+   "view": "hue_certificaciones",
+   "file": "cert_pdf.php",
+   "permission": "hue_certificaciones.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "cert_facturar",
+   "view": "hue_certificaciones",
+   "file": "cert_facturar.php",
+   "permission": "hue_certificaciones.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cert_export",
+   "view": "hue_certificaciones",
+   "file": "cert_export.php",
+   "permission": "hue_certificaciones.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "fac_save",
+   "view": "hue_facturas",
+   "file": "fac_save.php",
+   "permission": "hue_facturas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "fac_save",
+   "view": "hue_factura_form",
+   "file": "fac_save.php",
+   "permission": "hue_factura_form.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "fac_delete",
+   "view": "hue_facturas",
+   "file": "fac_delete.php",
+   "permission": "hue_facturas.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "fac_estado",
+   "view": "hue_facturas",
+   "file": "fac_estado.php",
+   "permission": "hue_facturas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "fac_rectificar",
+   "view": "hue_facturas",
+   "file": "fac_rectificar.php",
+   "permission": "hue_facturas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "fac_pdf",
+   "view": "hue_facturas",
+   "file": "fac_pdf.php",
+   "permission": "hue_facturas.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "fac_export",
+   "view": "hue_facturas",
+   "file": "fac_export.php",
+   "permission": "hue_facturas.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "tes_save",
+   "view": "hue_tesoreria",
+   "file": "tes_save.php",
+   "permission": "hue_tesoreria.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "tes_delete",
+   "view": "hue_tesoreria",
+   "file": "tes_delete.php",
+   "permission": "hue_tesoreria.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "tes_estado",
+   "view": "hue_tesoreria",
+   "file": "tes_estado.php",
+   "permission": "hue_tesoreria.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "aval_save",
+   "view": "hue_tesoreria",
+   "file": "aval_save.php",
+   "permission": "hue_tesoreria.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "aval_delete",
+   "view": "hue_tesoreria",
+   "file": "aval_delete.php",
+   "permission": "hue_tesoreria.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "tes_export",
+   "view": "hue_tesoreria",
+   "file": "tes_export.php",
+   "permission": "hue_tesoreria.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "trab_save",
+   "view": "hue_trabajadores",
+   "file": "trab_save.php",
+   "permission": "hue_trabajadores.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "trab_delete",
+   "view": "hue_trabajadores",
+   "file": "trab_delete.php",
+   "permission": "hue_trabajadores.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "trab_estado",
+   "view": "hue_trabajadores",
+   "file": "trab_estado.php",
+   "permission": "hue_trabajadores.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "trab_bulk",
+   "view": "hue_trabajadores",
+   "file": "trab_bulk.php",
+   "permission": "hue_trabajadores.bulk",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "trab_export",
+   "view": "hue_trabajadores",
+   "file": "trab_export.php",
+   "permission": "hue_trabajadores.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "epi_save",
+   "view": "hue_trabajador_detalle",
+   "file": "epi_save.php",
+   "permission": "hue_trabajador_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "epi_save",
+   "view": "hue_prl",
+   "file": "epi_save.php",
+   "permission": "hue_prl.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "epi_delete",
+   "view": "hue_trabajador_detalle",
+   "file": "epi_delete.php",
+   "permission": "hue_trabajador_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "epi_delete",
+   "view": "hue_prl",
+   "file": "epi_delete.php",
+   "permission": "hue_prl.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "prl_save",
+   "view": "hue_prl",
+   "file": "prl_save.php",
+   "permission": "hue_prl.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "prl_save",
+   "view": "hue_trabajador_detalle",
+   "file": "prl_save.php",
+   "permission": "hue_trabajador_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "prl_delete",
+   "view": "hue_prl",
+   "file": "prl_delete.php",
+   "permission": "hue_prl.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "prl_delete",
+   "view": "hue_trabajador_detalle",
+   "file": "prl_delete.php",
+   "permission": "hue_trabajador_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "prl_export",
+   "view": "hue_prl",
+   "file": "prl_export.php",
+   "permission": "hue_prl.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "fich_save",
+   "view": "hue_fichajes",
+   "file": "fich_save.php",
+   "permission": "hue_fichajes.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "fich_delete",
+   "view": "hue_fichajes",
+   "file": "fich_delete.php",
+   "permission": "hue_fichajes.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "fich_export",
+   "view": "hue_fichajes",
+   "file": "fich_export.php",
+   "permission": "hue_fichajes.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "parte_save",
+   "view": "hue_partes",
+   "file": "parte_save.php",
+   "permission": "hue_partes.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "parte_validar",
+   "view": "hue_partes",
+   "file": "parte_validar.php",
+   "permission": "hue_partes.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "parte_delete",
+   "view": "hue_partes",
+   "file": "parte_delete.php",
+   "permission": "hue_partes.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "parte_sync",
+   "view": "hue_partes",
+   "file": "parte_sync.php",
+   "permission": "hue_partes.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "parte_export",
+   "view": "hue_partes",
+   "file": "parte_export.php",
+   "permission": "hue_partes.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "coste_ajustar",
+   "view": "hue_costes_mo",
+   "file": "coste_ajustar.php",
+   "permission": "hue_costes_mo.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "coste_recalcular",
+   "view": "hue_costes_mo",
+   "file": "coste_recalcular.php",
+   "permission": "hue_costes_mo.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "coste_export",
+   "view": "hue_costes_mo",
+   "file": "coste_export.php",
+   "permission": "hue_costes_mo.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+   {
+   "id": "aus_create",
+   "view": "hue_ausencias",
+   "file": "aus_create.php",
+   "permission": "hue_ausencias.crear",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "aus_save",
+   "view": "hue_ausencias",
+   "file": "aus_save.php",
+   "permission": "hue_ausencias.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "aus_delete",
+   "view": "hue_ausencias",
+   "file": "aus_delete.php",
+   "permission": "hue_ausencias.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "aus_export",
+   "view": "hue_ausencias",
+   "file": "aus_export.php",
+   "permission": "hue_ausencias.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "prov_save",
+   "view": "hue_proveedores",
+   "file": "prov_save.php",
+   "permission": "hue_proveedores.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "prov_delete",
+   "view": "hue_proveedores",
+   "file": "prov_delete.php",
+   "permission": "hue_proveedores.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "prov_estado",
+   "view": "hue_proveedores",
+   "file": "prov_estado.php",
+   "permission": "hue_proveedores.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "prov_bulk",
+   "view": "hue_proveedores",
+   "file": "prov_bulk.php",
+   "permission": "hue_proveedores.bulk",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "prov_export",
+   "view": "hue_proveedores",
+   "file": "prov_export.php",
+   "permission": "hue_proveedores.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "mat_save",
+   "view": "hue_tarifas",
+   "file": "mat_save.php",
+   "permission": "hue_tarifas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "mat_delete",
+   "view": "hue_tarifas",
+   "file": "mat_delete.php",
+   "permission": "hue_tarifas.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "tarifa_save",
+   "view": "hue_tarifas",
+   "file": "tarifa_save.php",
+   "permission": "hue_tarifas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "tarifa_delete",
+   "view": "hue_tarifas",
+   "file": "tarifa_delete.php",
+   "permission": "hue_tarifas.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "tarifa_export",
+   "view": "hue_tarifas",
+   "file": "tarifa_export.php",
+   "permission": "hue_tarifas.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "comp_preferido",
+   "view": "hue_comparador",
+   "file": "comp_preferido.php",
+   "permission": "hue_comparador.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "comp_export",
+   "view": "hue_comparador",
+   "file": "comp_export.php",
+   "permission": "hue_comparador.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "ped_save",
+   "view": "hue_pedidos",
+   "file": "ped_save.php",
+   "permission": "hue_pedidos.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ped_delete",
+   "view": "hue_pedidos",
+   "file": "ped_delete.php",
+   "permission": "hue_pedidos.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ped_estado",
+   "view": "hue_pedidos",
+   "file": "ped_estado.php",
+   "permission": "hue_pedidos.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ped_linea_save",
+   "view": "hue_pedido_detalle",
+   "file": "ped_linea_save.php",
+   "permission": "hue_pedido_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ped_linea_delete",
+   "view": "hue_pedido_detalle",
+   "file": "ped_linea_delete.php",
+   "permission": "hue_pedido_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ped_pdf",
+   "view": "hue_pedidos",
+   "file": "ped_pdf.php",
+   "permission": "hue_pedidos.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "ped_export",
+   "view": "hue_pedidos",
+   "file": "ped_export.php",
+   "permission": "hue_pedidos.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "facp_save",
+   "view": "hue_facturas_proveedor",
+   "file": "facp_save.php",
+   "permission": "hue_facturas_proveedor.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "facp_delete",
+   "view": "hue_facturas_proveedor",
+   "file": "facp_delete.php",
+   "permission": "hue_facturas_proveedor.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "facp_estado",
+   "view": "hue_facturas_proveedor",
+   "file": "facp_estado.php",
+   "permission": "hue_facturas_proveedor.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "facp_export",
+   "view": "hue_facturas_proveedor",
+   "file": "facp_export.php",
+   "permission": "hue_facturas_proveedor.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "pv_save",
+   "view": "hue_postventa",
+   "file": "pv_save.php",
+   "permission": "hue_postventa.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pv_delete",
+   "view": "hue_postventa",
+   "file": "pv_delete.php",
+   "permission": "hue_postventa.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pv_estado",
+   "view": "hue_postventa",
+   "file": "pv_estado.php",
+   "permission": "hue_postventa.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pv_asignar",
+   "view": "hue_postventa",
+   "file": "pv_asignar.php",
+   "permission": "hue_postventa.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pv_bulk",
+   "view": "hue_postventa",
+   "file": "pv_bulk.php",
+   "permission": "hue_postventa.bulk",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pv_accion_save",
+   "view": "hue_postventa_detalle",
+   "file": "pv_accion_save.php",
+   "permission": "hue_postventa_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pv_cerrar",
+   "view": "hue_postventa_detalle",
+   "file": "pv_cerrar.php",
+   "permission": "hue_postventa_detalle.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "pv_informe",
+   "view": "hue_postventa",
+   "file": "pv_informe.php",
+   "permission": "hue_postventa.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "pv_export",
+   "view": "hue_postventa",
+   "file": "pv_export.php",
+   "permission": "hue_postventa.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "gar_save",
+   "view": "hue_garantias",
+   "file": "gar_save.php",
+   "permission": "hue_garantias.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "gar_delete",
+   "view": "hue_garantias",
+   "file": "gar_delete.php",
+   "permission": "hue_garantias.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "gar_export",
+   "view": "hue_garantias",
+   "file": "gar_export.php",
+   "permission": "hue_garantias.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_panel_save",
+   "view": "hue_ia_paneles",
+   "file": "ia_panel_save.php",
+   "permission": "hue_ia_paneles.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_panel_delete",
+   "view": "hue_ia_paneles",
+   "file": "ia_panel_delete.php",
+   "permission": "hue_ia_paneles.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_panel_export",
+   "view": "hue_ia_paneles",
+   "file": "ia_panel_export.php",
+   "permission": "hue_ia_paneles.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_riesgo_gestionar",
+   "view": "hue_ia_paneles",
+   "file": "ia_riesgo_gestionar.php",
+   "permission": "hue_ia_paneles.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_umbral_save",
+   "view": "hue_ia_paneles",
+   "file": "ia_umbral_save.php",
+   "permission": "hue_ia_paneles.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_recalcular",
+   "view": "hue_ia_paneles",
+   "file": "ia_recalcular.php",
+   "permission": "hue_ia_paneles.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_riesgo_export",
+   "view": "hue_ia_paneles",
+   "file": "ia_riesgo_export.php",
+   "permission": "hue_ia_paneles.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_mercado_export",
+   "view": "hue_ia_paneles",
+   "file": "ia_mercado_export.php",
+   "permission": "hue_ia_paneles.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_sent_export",
+   "view": "hue_ia_paneles",
+   "file": "ia_sent_export.php",
+   "permission": "hue_ia_paneles.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "ia_informe",
+   "view": "hue_ia_paneles",
+   "file": "ia_informe.php",
+   "permission": "hue_ia_paneles.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "cfg_empresa_save",
+   "view": "hue_config",
+   "file": "cfg_empresa_save.php",
+   "permission": "hue_config.gestionar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cfg_params_save",
+   "view": "hue_config",
+   "file": "cfg_params_save.php",
+   "permission": "hue_config.gestionar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cfg_marca_save",
+   "view": "hue_config",
+   "file": "cfg_marca_save.php",
+   "permission": "hue_config.gestionar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cat_save",
+   "view": "hue_catalogo",
+   "file": "cat_save.php",
+   "permission": "hue_catalogo.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cat_delete",
+   "view": "hue_catalogo",
+   "file": "cat_delete.php",
+   "permission": "hue_catalogo.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cat_cat_save",
+   "view": "hue_catalogo",
+   "file": "cat_cat_save.php",
+   "permission": "hue_catalogo.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cat_cat_delete",
+   "view": "hue_catalogo",
+   "file": "cat_cat_delete.php",
+   "permission": "hue_catalogo.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cat_import",
+   "view": "hue_catalogo",
+   "file": "cat_import.php",
+   "permission": "hue_catalogo.importar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "cat_export",
+   "view": "hue_catalogo",
+   "file": "cat_export.php",
+   "permission": "hue_catalogo.exportar",
+   "methods": [
+    "GET",
+    "POST"
+   ]
+  },
+  {
+   "id": "plt_save",
+   "view": "hue_plantillas",
+   "file": "plt_save.php",
+   "permission": "hue_plantillas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "plt_delete",
+   "view": "hue_plantillas",
+   "file": "plt_delete.php",
+   "permission": "hue_plantillas.eliminar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "plt_duplicar",
+   "view": "hue_plantillas",
+   "file": "plt_duplicar.php",
+   "permission": "hue_plantillas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "plt_partida_save",
+   "view": "hue_plantillas",
+   "file": "plt_partida_save.php",
+   "permission": "hue_plantillas.editar",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "id": "plt_partida_delete",
+   "view": "hue_plantillas",
+   "file": "plt_partida_delete.php",
+   "permission": "hue_plantillas.editar",
+   "methods": [
+    "POST"
+   ]
+  }
+ ],
+ "public_endpoints": [
+  {
+   "id": "portal",
+   "title": "Portal del cliente (obras, presupuestos, incidencias)",
+   "file": "public/portal.php",
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "suggested_alias": "huerta/portal",
+   "iframe_enabled": false,
+   "iframe_height": 920
+  },
+  {
+   "id": "status",
+   "title": "Estado del módulo",
+   "file": "public/status.php",
+   "methods": [
+    "GET"
+   ],
+   "suggested_alias": "huerta/status",
+   "iframe_enabled": false,
+   "iframe_height": 420
+  }
+ ],
+ "mounts": [
+  {
+   "id": "hue_sidebar",
+   "point": "sidebar.main",
+   "title": "CORECONS Construcción",
+   "file": "sidebar_link.php",
+   "order": 320,
+   "permission": "hue_hub_comercial.ver"
+  },
+  {
+   "id": "hue_dashboard_widget",
+   "point": "dashboard.widgets",
+   "widget_id": "hue_kpis",
+   "title": "CORECONS · KPIs de obra",
+   "file": "dashboard_widget.php",
+   "size": "wide",
+   "order": 320,
+   "permission": "hue_pipeline.ver"
+  },
+  {
+   "id": "hue_config_button",
+   "point": "admin.settings.modules",
+   "title": "CORECONS Construcción",
+   "file": "config_button.php",
+   "order": 320,
+   "permission": "hue_config.gestionar"
+  },
+  {
+   "id": "hue_client_panel",
+   "point": "client.profile.panels",
+   "tab_id": "vista_general",
+   "title": "Obras y presupuestos del cliente",
+   "file": "client_panel.php",
+   "order": 320,
+   "permission": "hue_clientes.ver"
+  },
+  {
+   "id": "hue_client_budgets_panel",
+   "point": "client.profile.panels",
+   "tab_id": "vista_general",
+   "title": "Presupuestos",
+   "file": "client_portal_budgets.php",
+   "order": 321,
+   "permission": "hue_presupuestos.ver"
+  },
+  {
+   "id": "hue_client_invoices_panel",
+   "point": "client.profile.panels",
+   "tab_id": "vista_general",
+   "title": "Facturas emitidas",
+   "file": "client_portal_invoices.php",
+   "order": 322,
+   "permission": "hue_facturas.ver"
+  }
+ ],
+ "hooks": [
+  {
+   "id": "hue_dashboard_hook",
+   "anchor": "dashboard_widgets",
+   "file": "dashboard_hook.php"
+  },
+  {
+   "id": "hue_ai_customer",
+   "anchor": "ai.context.customer",
+   "file": "ai_customer_block.php"
+  }
+ ],
+ "integration_points": []
+}

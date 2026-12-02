@@ -1,0 +1,43 @@
+CREATE TABLE IF NOT EXISTS erp_purchase_receipts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    receipt_number VARCHAR(60) NOT NULL UNIQUE,
+    purchase_order_id INT NOT NULL,
+    supplier_id INT NOT NULL,
+    warehouse_id INT NOT NULL,
+    status VARCHAR(40) NOT NULL DEFAULT 'posted',
+    lines_count INT NOT NULL DEFAULT 0,
+    total_units DECIMAL(18,4) NOT NULL DEFAULT 0.0000,
+    notes MEDIUMTEXT NULL,
+    received_at DATETIME NULL,
+    created_by_user_id INT NULL,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_erp_purchase_receipts_order (purchase_order_id),
+    INDEX idx_erp_purchase_receipts_supplier (supplier_id),
+    INDEX idx_erp_purchase_receipts_warehouse (warehouse_id),
+    CONSTRAINT fk_erp_purchase_receipts_order FOREIGN KEY (purchase_order_id) REFERENCES erp_purchase_orders(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_erp_purchase_receipts_supplier FOREIGN KEY (supplier_id) REFERENCES erp_suppliers(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_erp_purchase_receipts_warehouse FOREIGN KEY (warehouse_id) REFERENCES erp_warehouses(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_purchase_receipt_lines (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    receipt_id INT NOT NULL,
+    purchase_order_line_id INT NOT NULL,
+    product_id INT NOT NULL,
+    product_name VARCHAR(190) NOT NULL,
+    sku VARCHAR(120) NOT NULL,
+    unit_code VARCHAR(32) NOT NULL DEFAULT 'unit',
+    unit_name VARCHAR(120) NOT NULL DEFAULT 'Unidad',
+    unit_symbol VARCHAR(32) NOT NULL DEFAULT 'ud',
+    quantity_precision TINYINT UNSIGNED NOT NULL DEFAULT 2,
+    quantity_received DECIMAL(18,4) NOT NULL DEFAULT 0.0000,
+    unit_cost DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    line_total DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_erp_purchase_receipt_lines_receipt (receipt_id),
+    INDEX idx_erp_purchase_receipt_lines_order_line (purchase_order_line_id),
+    CONSTRAINT fk_erp_purchase_receipt_lines_receipt FOREIGN KEY (receipt_id) REFERENCES erp_purchase_receipts(id) ON DELETE CASCADE,
+    CONSTRAINT fk_erp_purchase_receipt_lines_order_line FOREIGN KEY (purchase_order_line_id) REFERENCES erp_purchase_order_lines(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_erp_purchase_receipt_lines_product FOREIGN KEY (product_id) REFERENCES erp_products(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

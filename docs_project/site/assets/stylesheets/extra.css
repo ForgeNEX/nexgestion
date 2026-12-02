@@ -1,0 +1,375 @@
+/*
+ * NexGestión public documentation theme
+ *
+ * Keep the visual system in these tokens so both Material schemes stay in
+ * sync. The public site uses a light canvas by default and a deep navy slate
+ * mode, while the utility bar and section tabs remain brand surfaces.
+ */
+:root,
+:root > *,
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #4669db;
+  --md-primary-fg-color--light: #8da6ff;
+  --md-primary-fg-color--dark: #304fb7;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+  --md-accent-fg-color: #4669db;
+  --md-accent-fg-color--transparent: #4669db1a;
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: #ffffffb3;
+}
+
+[data-md-color-scheme="default"] {
+  color-scheme: light;
+  --md-default-bg-color: #f4f7fb;
+  --md-default-bg-color--light: #ffffff;
+  --md-default-bg-color--lighter: #ffffff;
+  --md-default-bg-color--lightest: #ffffff;
+  --md-default-fg-color: #17213a;
+  --md-default-fg-color--light: #5e6c84;
+  --md-default-fg-color--lighter: #8a96a8;
+  --md-default-fg-color--lightest: #dce4ef;
+  --md-code-bg-color: #edf2f8;
+  --md-code-bg-color--light: #f7f9fc;
+  --md-code-bg-color--lighter: #ffffff;
+  --md-code-fg-color: #17213a;
+  --md-footer-bg-color: #0b1730;
+  --md-footer-bg-color--dark: #071126;
+  --md-footer-fg-color: #eef3ff;
+  --md-footer-fg-color--light: #c5d0e3;
+  --md-footer-fg-color--lighter: #93a2bb;
+  --nx-page-bg: #f4f7fb;
+  --nx-surface: #ffffff;
+  --nx-surface-muted: #edf2f8;
+  --nx-border: #d7e0ec;
+  --nx-text: #17213a;
+  --nx-text-muted: #5e6c84;
+  --nx-text-subtle: #7d8aa0;
+  --nx-header-bg: #ffffff;
+  --nx-header-text: #17213a;
+  --nx-nav-hover: #edf2ff;
+  --nx-nav-active: #e5ebff;
+  --nx-shadow: rgb(7 20 45 / 10%);
+}
+
+[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+  --md-default-bg-color: #0b1428;
+  --md-default-bg-color--light: #111d35;
+  --md-default-bg-color--lighter: #172541;
+  --md-default-bg-color--lightest: #223454;
+  --md-default-fg-color: #eef3ff;
+  --md-default-fg-color--light: #b7c3d8;
+  --md-default-fg-color--lighter: #8e9db7;
+  --md-default-fg-color--lightest: #415170;
+  --md-code-bg-color: #111d35;
+  --md-code-bg-color--light: #172541;
+  --md-code-bg-color--lighter: #223454;
+  --md-code-fg-color: #eef3ff;
+  --md-primary-bg-color: #111d35;
+  --md-primary-bg-color--light: #172541b3;
+  --md-accent-bg-color: #111d35;
+  --md-accent-bg-color--light: #172541b3;
+  --md-footer-bg-color: #071126;
+  --md-footer-bg-color--dark: #040b1c;
+  --md-footer-fg-color: #eef3ff;
+  --md-footer-fg-color--light: #c5d0e3;
+  --md-footer-fg-color--lighter: #93a2bb;
+  --nx-page-bg: #0b1428;
+  --nx-surface: #111d35;
+  --nx-surface-muted: #172541;
+  --nx-border: #2b3c5c;
+  --nx-text: #eef3ff;
+  --nx-text-muted: #b7c3d8;
+  --nx-text-subtle: #8e9db7;
+  --nx-header-bg: #111d35;
+  --nx-header-text: #eef3ff;
+  --nx-nav-hover: #172541;
+  --nx-nav-active: #223a68;
+  --nx-shadow: rgb(0 0 0 / 28%);
+}
+
+body,
+.md-main,
+.md-content,
+.md-sidebar {
+  background: var(--nx-page-bg);
+  color: var(--nx-text);
+}
+
+body {
+  min-block-size: 100%;
+}
+
+.md-grid {
+  max-inline-size: 88rem;
+}
+
+.md-content__inner {
+  padding-block-start: 2rem;
+}
+
+.md-content img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--nx-border);
+  border-radius: 0.9rem;
+  box-shadow: 0 0.8rem 2rem var(--nx-shadow);
+}
+
+/* Corporate links above the documentation header. */
+.nx-utility-bar {
+  display: block;
+  inline-size: 100%;
+  background: #07142d;
+  color: #ffffff;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.nx-utility-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-inline-size: 76rem;
+  min-block-size: 2rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.nx-utility-bar__context {
+  color: #cbd5e1;
+}
+
+.nx-utility-bar__links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nx-utility-bar a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nx-utility-bar a:hover,
+.nx-utility-bar a:focus-visible {
+  color: #aebdff;
+}
+
+.nx-utility-bar__cta {
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  background: #4669db;
+}
+
+.nx-utility-bar__cta:hover,
+.nx-utility-bar__cta:focus-visible {
+  color: #ffffff !important;
+  background: #304fb7;
+}
+
+/* Header and section tabs use the NexGestión navy/blue identity in both modes. */
+.md-header {
+  color: var(--nx-header-text);
+  background: var(--nx-header-bg);
+  border-block-end: 1px solid var(--nx-border);
+  box-shadow: 0 0.2rem 0.65rem var(--nx-shadow);
+}
+
+.md-header__button,
+.md-header__title,
+.md-header__topic,
+.md-header .md-icon {
+  color: var(--nx-header-text);
+}
+
+.md-header__title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.md-header .md-logo img {
+  filter: invert(43%) sepia(86%) saturate(1374%) hue-rotate(203deg) brightness(101%) contrast(102%);
+}
+
+.md-search__form {
+  background: var(--nx-surface-muted);
+  border: 1px solid var(--nx-border);
+}
+
+.md-search__form:hover,
+.md-search__form:focus-within {
+  background: var(--nx-surface);
+  border-color: #8da6ff;
+}
+
+.md-search__input,
+.md-search__input::placeholder,
+.md-search .md-icon {
+  color: var(--nx-text-muted);
+}
+
+.md-search__input::placeholder {
+  opacity: 1;
+}
+
+.md-tabs {
+  background: #07142d;
+  border-block-end: 3px solid #4669db;
+}
+
+.md-tabs__link {
+  color: #dbe4ff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.md-tabs__link--active,
+.md-tabs__link:focus-visible,
+.md-tabs__link:hover {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Reading content. Do not use white text in the light scheme. */
+.md-typeset {
+  color: var(--nx-text);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  color: var(--nx-text);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.md-typeset h1 {
+  margin-block-end: 1.5rem;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.12;
+}
+
+.md-typeset h2 {
+  font-size: clamp(1.45rem, 2vw, 2rem);
+}
+
+.md-typeset a,
+.md-typeset a:visited {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus-visible {
+  color: var(--md-primary-fg-color--dark);
+}
+
+.md-typeset .md-button--primary {
+  border-color: #4669db;
+  background: #4669db;
+  color: #ffffff;
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus-visible {
+  border-color: #304fb7;
+  background: #304fb7;
+}
+
+.md-typeset code,
+.md-typeset pre > code {
+  color: var(--md-code-fg-color);
+}
+
+/* Left navigation and right-hand table of contents. */
+.md-nav__title,
+.md-nav__link {
+  color: var(--nx-text);
+}
+
+.md-nav__title {
+  background: var(--nx-surface);
+  box-shadow: none;
+}
+
+.md-nav__link {
+  border-radius: 0.45rem;
+}
+
+.md-nav__link:hover,
+.md-nav__link:focus-visible {
+  color: var(--md-primary-fg-color--dark);
+  background: var(--nx-nav-hover);
+}
+
+.md-nav__link--active {
+  color: var(--md-primary-fg-color--dark);
+  background: var(--nx-nav-active);
+  font-weight: 600;
+}
+
+.md-nav--secondary .md-nav__title {
+  color: var(--nx-text);
+}
+
+.md-sidebar__scrollwrap {
+  scrollbar-color: #8da6ff transparent;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-color: var(--nx-border);
+  background: var(--nx-surface);
+}
+
+/* Keep keyboard focus visible on the light and dark canvases. */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 0.15rem solid #8da6ff;
+  outline-offset: 0.15rem;
+}
+
+@media (width < 45em) {
+  .nx-utility-bar__inner {
+    min-block-size: 2.25rem;
+    justify-content: flex-end;
+  }
+
+  .nx-utility-bar__context {
+    display: none;
+  }
+
+  .nx-utility-bar__links {
+    gap: 0.7rem;
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-md-color-scheme="default"] {
+    --nx-border: #aebbd0;
+    --nx-text-muted: #40506a;
+  }
+
+  [data-md-color-scheme="slate"] {
+    --nx-border: #6b7d9d;
+    --nx-text-muted: #d4def0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

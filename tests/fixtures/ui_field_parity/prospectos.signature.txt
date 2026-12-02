@@ -1,0 +1,295 @@
+<button hx-get=router.php?view=prospectos&modo=lista hx-target=#main-content
+<button hx-get=router.php?view=prospectos&modo=ads_google hx-target=#main-content
+<button data-followup-routes-open=1 type=button
+<button aria-label=Programar actividad data-prospect-id=<?php echo $pid; ?> data-prospect-name=<?php echo s($name); ?> data-quick-activity-open=1 title=Programar actividad type=button
+<button hx-get=router.php?view=prospecto_ficha&id=<?php echo $pid; ?> hx-push-url=admin.php?view=prospecto_ficha&id=<?php echo $pid; ?> hx-swap=innerHTML hx-target=#main-content type=button
+<button data-prospect-id=<?php echo $pid; ?> data-star-value=<?php echo $i; ?> title=Prioridad <?php echo $i; ?> type=button
+<button aria-label=Cerrar programación de actividad data-core-pines-modal-close=1 type=button
+<input id=quick-activity-prospect-id name=prospect_id type=hidden value=
+<label for=quick-activity-type
+<select data-core-select= data-core-select-placeholder=Tipo data-core-select-search=false id=quick-activity-type name=interaction_type options=[email,llamada,reunion,general]
+<label for=quick-activity-outcome
+<select data-core-select= data-core-select-placeholder=Resultado data-core-select-search=false id=quick-activity-outcome name=outcome options=[pendiente,contactado,positivo,neutral,negativo]
+<label for=quick-activity-summary
+<input id=quick-activity-summary name=summary required= type=text
+<label for=quick-activity-next-step
+<input id=quick-activity-next-step name=next_step type=text
+<label for=quick-activity-next-step-at
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y H:i data-core-datepicker-compact=true data-core-datepicker-enable-time=true data-core-datepicker-placeholder=Próximo paso data-core-datepicker-presets=now,+1h,+1d,clear data-core-datepicker-value-format=Y-m-d\TH:i id=quick-activity-next-step-at name=next_step_at type=text
+<button data-core-pines-modal-close=1 type=button
+<button type=submit
+<button aria-label=Cerrar ajuste de rutas data-core-pines-modal-close=1 type=button
+<input id=prospect-routes-json name=routes_json type=hidden value=
+<input data-route-id=1 type=hidden value=<?php echo s((string) ($r['id'] ?? '')); ?>
+<input aria-label=Nombre de la ruta data-route-label=1 type=text value=<?php echo s((string) ($r['label'] ?? '')); ?>
+<button aria-label=Subir ruta data-route-move=up type=button
+<button aria-label=Bajar ruta data-route-move=down type=button
+<button data-route-remove=1 type=button
+<button id=prospect-route-add type=button
+<button data-core-pines-modal-close=1 type=button
+<button type=submit
+<input data-route-id=1 type=hidden value=
+<input aria-label=Nombre de la ruta data-route-label=1 type=text value=
+<button aria-label=Subir ruta data-route-move=up type=button
+<button aria-label=Bajar ruta data-route-move=down type=button
+<button data-route-remove=1 type=button
+<button data-prospect-interaction-open=1 id=prospect-open-interaction-modal type=button
+<button id=prospect-open-media type=button
+<button hx-get=router.php?view=prospectos&modo=lista<?php echo $list_context_suffix; ?> hx-target=#main-content
+<button data-activity-id=<?php echo (int) $detail_id; ?> data-activity-key=prospect data-activity-title=Actividad rápida · <?php echo s((string) ($detail['name'] ?? 'Prospecto')); ?> data-activity-url=router.php?view=prospectos&action=activity_quick&prospect_id=<?php echo (int) $detail_id; ?> id=prospect-open-activity-slideover type=button
+<button hx-get=router.php?view=prospecto_ficha&id=<?php echo (int) $detail_id; ?>&tab=<?php echo urlencode($prospect_tab_id); ?><?php echo $list_context_suffix; ?> hx-push-url=admin.php?view=prospecto_ficha&id=<?php echo (int) $detail_id; ?>&tab=<?php echo urlencode($prospect_tab_id); ?><?php echo $list_context_suffix; ?> hx-swap=innerHTML hx-target=#main-content
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<input name=snapshot_id type=hidden value=<?php echo (int) ($snapshot['id'] ?? 0); ?>
+<button type=submit
+<button data-star-value=<?php echo $i; ?> title=Valoración <?php echo $i; ?> type=button
+<button data-copy-prospect-id=<?php echo s((string) $detail['dni']); ?> title=Copiar DNI / ID type=button
+<button aria-label=Datos adicionales id=prospect-sidebar-context title=Datos adicionales type=button
+<button aria-label=Medios id=prospect-sidebar-media title=Medios type=button
+<button aria-label=Editar prospecto hx-get=<?php echo s('router.php?view=prospectos&modo=lista&open_edit=' . (int) ($detail['id'] ?? 0) . $list_context_suffix); ?> hx-target=#main-content id=prospect-sidebar-edit title=Editar prospecto type=button
+<input name=id type=hidden value=<?php echo (int) ($detail['id'] ?? 0); ?>
+<button aria-label=Convertir a cliente title=Convertir a cliente type=submit
+<button hx-get=router.php?view=configuracion_campos&from=prospectos&entity_type=prospect hx-push-url=admin.php?view=configuracion_campos&entity_type=prospect hx-target=#main-content type=button
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<input name=snapshot_id type=hidden value=<?php echo (int) ($snapshot['id'] ?? 0); ?>
+<button type=submit
+<select data-core-select= data-core-select-placeholder=Tipo data-core-select-search=false data-filter=type options=[,llamada,email,reunion,visita,chat,otro]
+<select data-core-select= data-core-select-placeholder=Resultado data-core-select-search=false data-filter=outcome options=[,contactado,sin_respuesta,positivo,neutral,negativo,pendiente]
+<input data-filter=search placeholder=Buscar en resumen... type=text
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Desde data-core-datepicker-value-format=Y-m-d data-filter=from type=text
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Hasta data-core-datepicker-value-format=Y-m-d data-filter=to type=text
+<label
+<input data-filter=pending type=checkbox
+<input name=interaction_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($row['id'] ?? 0); ?>
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<button type=submit
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<label
+<select data-core-select= data-core-select-placeholder=Tipo data-core-select-search=false name=interaction_type options=[llamada,email,reunion,visita,chat,otro]
+<label
+<select data-core-select= data-core-select-placeholder=Resultado data-core-select-search=false name=outcome options=[contactado,sin_respuesta,positivo,neutral,negativo,pendiente]
+<label
+<textarea name=summary placeholder=Detalle de la conversación... required= rows=3
+<label
+<input name=next_step placeholder=Ej: enviar propuesta, volver a contactar... type=text
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y H:i data-core-datepicker-compact=true data-core-datepicker-enable-time=true data-core-datepicker-placeholder=Próximo paso data-core-datepicker-presets=now,+1h,+1d,clear data-core-datepicker-value-format=Y-m-d\TH:i name=next_step_at type=text
+<label
+<select data-core-select= data-core-select-placeholder=Origen data-core-select-search=false name=source options=[manual,ai,sistema]
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($fu['id'] ?? 0); ?>
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($fu['id'] ?? 0); ?>
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<input name=days type=hidden value=1
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($fu['id'] ?? 0); ?>
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<input name=days type=hidden value=3
+<button type=submit
+<input name=interaction_id type=hidden value=<?php echo (int) ($fu['id'] ?? 0); ?>
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<button type=submit
+<button hx-get=router.php?view=notas&modo=lista&prospect_id=<?php echo (int) ($detail['id'] ?? 0); ?>&crear=1 hx-target=#main-content
+<button hx-get=router.php?view=notas&modo=lista&prospect_id=<?php echo (int) ($detail['id'] ?? 0); ?> hx-target=#main-content
+<button aria-expanded=false type=button
+<button type=button
+<button aria-label=Cerrar datos adicionales type=button
+<button aria-label=Cerrar
+<input name=prospect_id type=hidden value=<?php echo (int) $detail_id; ?>
+<input name=source type=hidden value=manual
+<select name=interaction_type options=[llamada,email,reunion,visita,chat,otro]
+<select name=outcome options=[contactado,pendiente,positivo,neutral,negativo]
+<textarea name=summary placeholder=Qué ha ocurrido... required= rows=4
+<input name=next_step placeholder=Siguiente paso (opcional)
+<input name=next_step_at type=datetime-local
+<button type=submit
+<button type=button
+<button hx-get=router.php?view=prospectos&modo=lista hx-target=#main-content
+<button hx-get=router.php?view=prospectos&modo=ads_google hx-target=#main-content
+<button hx-get=router.php?view=prospectos&modo=lista hx-target=#main-content
+<button hx-get=router.php?view=prospectos&modo=ads_google hx-target=#main-content
+<button hx-get=router.php?view=prospectos&modo=ads_google_config hx-target=#main-content
+<button hx-get=router.php?view=prospectos&modo=ads_google hx-target=#main-content
+<button hx-get=router.php?view=prospectos&modo=ads_google_config hx-target=#main-content
+<input name=source_id type=hidden value=<?php echo (int) ($adsEditingSource['id'] ?? 0); ?>
+<label
+<input name=name placeholder=Ej. Lead form Sevilla verano required= type=text value=<?php echo s((string) ($adsEditingSource['name'] ?? '')); ?>
+<label
+<input name=google_form_id placeholder=Opcional, fija la fuente a un formulario type=text value=<?php echo s((string) ($adsEditingSource['google_form_id'] ?? '')); ?>
+<label
+<input name=google_campaign_id placeholder=Opcional type=text value=<?php echo s((string) ($adsEditingSource['google_campaign_id'] ?? '')); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Estado inicial data-core-select-search=false name=default_prospect_status options=[<?php echo s($adsProspectStatus); ?>*]
+<label
+<input name=default_tags_text placeholder=Ej. Ads, Google, Captación fría type=text value=<?php echo s((string) ($adsEditingSource['default_tags_text'] ?? '')); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Activa data-core-select-search=false name=is_active options=[1*,0*]
+<label
+<select data-core-select= data-core-select-placeholder=Auto crear data-core-select-search=false name=auto_create options=[1*,0*]
+<label
+<textarea name=notes placeholder=Observaciones internas de esta fuente rows=3
+<button type=submit
+<button hx-get=router.php?view=prospectos&modo=ads_google_config&open_source=<?php echo (int) ($adsSource['id'] ?? 0); ?> hx-target=#main-content
+<input name=source_id type=hidden value=<?php echo (int) ($adsSource['id'] ?? 0); ?>
+<button type=submit
+<button hx-get=router.php?view=prospectos&modo=ads_google_config hx-target=#main-content
+<input name=view type=hidden value=prospectos
+<input name=modo type=hidden value=ads_google
+<select data-core-select= data-core-select-placeholder=Fuente data-core-select-search=false name=ads_source_id options=[0*,<?php echo (int) ($adsSource['id'] ?? 0); ?>*]
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=ads_status options=[*,<?php echo s($adsAllowedStatusValue); ?>*]
+<button type=submit
+<button hx-get=<?php echo s($adsOpenProspectUrl); ?> hx-target=#main-content
+<button data-ads-google-detail=<?php echo s((string) json_encode($adsLeadDetail, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?> type=button
+<input name=lead_id type=hidden value=<?php echo $adsLeadId; ?>
+<button type=submit
+<input name=lead_id type=hidden value=<?php echo $adsLeadId; ?>
+<button type=submit
+<input name=lead_id type=hidden value=<?php echo $adsLeadId; ?>
+<button type=submit
+<input hx-get=<?php echo s($list_base_url); ?> hx-include=#prospect-filter-state hx-target=#main-content hx-trigger=keyup changed delay:450ms id=prospect-filter-search name=search placeholder=Buscar por nombre, correo, teléfono o DNI... type=text value=<?php echo s($search); ?>
+<button aria-pressed=false id=prospects-advanced-toggle title=Vista avanzada type=button
+<button aria-label=Importar prospectos CSV data-prospects-import-open=1 title=Importar CSV type=button
+<button aria-label=Crear prospecto id=prospect-open-create title=Nuevo prospecto type=button
+<button aria-label=Gestionar etiquetas de prospectos data-prospects-tags-open= title=Etiquetas type=button
+<button aria-label=Campos personalizados de prospectos hx-get=router.php?view=configuracion_campos&from=prospectos&entity_type=prospect hx-push-url=admin.php?view=configuracion_campos&entity_type=prospect hx-target=#main-content title=Campos personalizados type=button
+<button hx-get=router.php?view=prospectos&modo=ads_google hx-target=#main-content title=Google Ads
+<input id=prospect-filter-type name=f_type type=hidden value=<?php echo s($filter_type); ?>
+<input id=prospect-filter-status name=f_status type=hidden value=<?php echo s($filter_status); ?>
+<input id=prospect-filter-label name=f_label type=hidden value=<?php echo (int) $filter_label_id; ?>
+<input id=prospect-filter-links name=f_links type=hidden value=<?php echo s($filter_links); ?>
+<input id=prospects-bulk-ids-assign name=prospect_ids type=hidden value=
+<select data-core-select= data-core-select-placeholder=Etiqueta... name=label_id options=[0,<?php echo (int) ($label_bulk['id'] ?? 0); ?>]
+<button type=submit
+<input id=prospects-bulk-ids-delete name=prospect_ids type=hidden value=
+<button type=submit
+<button id=prospects-grid-refresh title=Refrescar type=button
+<button hx-get=router.php?view=prospectos&modo=seguimiento hx-push-url=admin.php?view=prospectos&modo=seguimiento hx-swap=innerHTML hx-target=#main-content title=Abrir seguimiento kanban type=button
+<select data-core-select= data-core-select-placeholder=Orden data-core-select-search=false id=prospects-grid-sort options=[created_desc*,name_asc*,status_asc*]
+<button aria-expanded=false data-core-list-toggle=columns id=prospects-grid-columns type=button
+<button id=prospects-reset-view type=button
+<button aria-label=Cerrar gestión de etiquetas data-core-pines-modal-close=1 type=button
+<label for=prospects-tags-create-name
+<input autocomplete=off id=prospects-tags-create-name name=name required= type=text
+<label for=prospects-tags-create-color
+<input id=prospects-tags-create-color name=color type=color value=#3B82F6
+<button type=submit
+<label
+<input data-col-toggle=prospecto data-core-list-column-toggle=prospecto type=checkbox
+<label
+<input data-col-toggle=contacto data-core-list-column-toggle=contacto type=checkbox
+<label
+<input data-col-toggle=origen data-core-list-column-toggle=origen type=checkbox
+<label
+<input data-col-toggle=estado data-core-list-column-toggle=estado type=checkbox
+<label
+<input data-col-toggle=acciones data-core-list-column-toggle=acciones type=checkbox
+<label
+<input data-grid-filter-toggle=hide_incomplete_persona type=checkbox
+<label
+<input data-grid-filter-toggle=hide_incomplete_empresa type=checkbox
+<input id=prospects-bulk-select-all type=checkbox
+<button aria-label=Ordenar por prospecto data-core-list-sort-trigger=1 type=button
+<button aria-label=Ordenar por estado data-core-list-sort-trigger=1 type=button
+<input type=checkbox value=<?php echo (int) ($prospect['id'] ?? 0); ?>
+<button data-core-hover-card=1 data-hover-entity-id=<?php echo (int) ($prospect['id'] ?? 0); ?> data-hover-entity-type=prospect hx-get=<?php echo s($prospect_detail_url); ?> hx-push-url=<?php echo s($prospect_detail_push_url); ?> hx-swap=innerHTML hx-target=#main-content type=button
+<button data-field=prospect_type data-inline-edit=1 data-value=<?php echo s($prospect_type_row); ?> title=Doble click para editar type=button
+<button data-core-hover-card=1 data-hover-entity-id=<?php echo $representativeId; ?> data-hover-entity-type=client hx-get=<?php echo s('router.php?view=clientes&modo=detalle&id=' . $representativeId); ?> hx-swap=innerHTML hx-target=#main-content type=button
+<button data-prospect-tag-filter=<?php echo (int) ($rowLabel['id'] ?? 0); ?> type=button
+<button data-prospect-tag-id=<?php echo (int) ($rowLabel['id'] ?? 0); ?> data-prospect-tag-remove=<?php echo (int) ($rowLabel['assignment_id'] ?? 0); ?> type=button
+<button data-field=source data-inline-edit=1 data-value=<?php echo s((string) ($prospect['source'] ?? '')); ?> title=Doble click para editar type=button
+<button data-field=status data-inline-edit=1 data-value=<?php echo s($status); ?> title=Doble click para editar type=button
+<button aria-label=Abrir medios del prospecto data-core-media-entity-id=<?php echo (int) ($prospect['id'] ?? 0); ?> data-core-media-entity-type=prospect data-core-media-picker-open=1 data-core-media-target-label=Archivos de <?php echo s((string) ($prospect['name'] ?? 'Prospecto')); ?> title=Medios type=button
+<button data-prospect-tag-assign-btn=<?php echo (int) ($prospect['id'] ?? 0); ?> title=Asignar etiquetas type=button
+<button hx-get=<?php echo s($prospect_detail_url); ?> hx-push-url=<?php echo s($prospect_detail_push_url); ?> hx-swap=innerHTML hx-target=#main-content title=Ver type=button
+<button aria-label=Editar prospecto data-address=<?php echo s((string) ($prospect['address'] ?? '')); ?> data-avatar-style=<?php echo s((string) ($prospect['avatar_style'] ?? 'initials')); ?> data-city=<?php echo s((string) ($prospect['city'] ?? '')); ?> data-created-at=<?php echo s(!empty($prospect['created_at']) ? date('d/m/Y H:i', strtotime((string) $prospect['created_at'])) : ''); ?> data-custom-fields=<?php echo s((string) json_encode($prospect_custom_values_map[(int) $prospect['id']] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?> data-dni=<?php echo s((string) ($prospect['dni'] ?? '')); ?> data-document-type=<?php echo s((string) ($prospect['document_type'] ?? '')); ?> data-email=<?php echo s((string) ($prospect['email'] ?? '')); ?> data-first-name=<?php echo s((string) ($prospect['first_name'] ?? '')); ?> data-iban=<?php echo s((string) ($prospect['iban'] ?? '')); ?> data-id=<?php echo (int) $prospect['id']; ?> data-label-ids=<?php echo s($labelIdsCsv); ?> data-label-names=<?php echo s($labelNamesCsv); ?> data-last-name1=<?php echo s((string) ($prospect['last_name1'] ?? '')); ?> data-last-name2=<?php echo s((string) ($prospect['last_name2'] ?? '')); ?> data-name=<?php echo s((string) ($prospect['name'] ?? '')); ?> data-nationality=<?php echo s((string) ($prospect['nationality'] ?? '')); ?> data-notes=<?php echo s((string) ($prospect['notes'] ?? '')); ?> data-phone=<?php echo s((string) ($prospect['phone'] ?? '')); ?> data-prospect-action=edit data-prospect-type=<?php echo s((string) ($prospect['prospect_type'] ?? 'persona')); ?> data-province=<?php echo s((string) ($prospect['province'] ?? '')); ?> data-related-client-ids=<?php echo s($relatedClientIdsCsv); ?> data-related-prospect-ids=<?php echo s($relatedProspectIdsCsv); ?> data-source=<?php echo s((string) ($prospect['source'] ?? '')); ?> data-status=<?php echo s((string) ($prospect['status'] ?? 'nuevo')); ?> data-zip-code=<?php echo s((string) ($prospect['zip_code'] ?? '')); ?> title=Editar type=button
+<input name=id type=hidden value=<?php echo (int) $prospect['id']; ?>
+<button title=Convertir a cliente type=submit
+<input name=id type=hidden value=<?php echo (int) $prospect['id']; ?>
+<button title=Eliminar type=submit
+<label
+<select data-core-select= data-core-select-placeholder=Por página data-core-select-search=false hx-get=<?php echo s($list_base_url); ?> hx-include=#prospect-filter-state hx-swap=innerHTML hx-target=#main-content hx-trigger=change hx-vals={"page":"1"} id=prospects-per-page name=per_page options=[<?php echo $optPerPage; ?>*]
+<button hx-get=<?php echo s($list_page_base_url . '&' . ($cursor_mode ? ('cursor=' . urlencode($cursor_prev) . '&cursor_dir=prev') : ('page=' . max(1, $page - 1))) . '&per_page=' . $perPage); ?> hx-swap=innerHTML hx-target=#main-content
+<button hx-get=<?php echo s($list_page_base_url . '&' . ($cursor_mode ? ('cursor=' . urlencode($cursor_next) . '&cursor_dir=next') : ('page=' . min($totalPages, $page + 1))) . '&per_page=' . $perPage); ?> hx-swap=innerHTML hx-target=#main-content
+<button aria-label=Cerrar prospecto data-core-pines-modal-close=1 id=prospect-modal-close type=button
+<input id=prospect-id name=id type=hidden
+<label for=prospect-avatar-file
+<input accept=image/jpeg,image/png,image/gif,image/webp data-core-filepond= data-core-filepond-label-idle=Arrastra una foto o <span class=&quot;filepond--label-action&quot;>explora tu equipo</span> data-core-filepond-max-file-size=5MB data-core-filepond-max-files=1 data-core-filepond-multiple=false data-core-filepond-store-as-file=true id=prospect-avatar-file name=avatar_file type=file
+<label for=prospect-type
+<select autocomplete=off data-core-select= id=prospect-type name=prospect_type options=[persona,autonomo,empresa]
+<label for=prospect-created-at
+<input autocomplete=off id=prospect-created-at readonly= type=text
+<label for=prospect-first-name id=prospect-first-name-label
+<input autocomplete=given-name id=prospect-first-name name=first_name type=text
+<label for=prospect-last-name1
+<input autocomplete=family-name id=prospect-last-name1 name=last_name1 type=text
+<label for=prospect-last-name2
+<input autocomplete=additional-name id=prospect-last-name2 name=last_name2 type=text
+<label for=prospect-name id=prospect-name-label
+<input autocomplete=organization id=prospect-name name=name type=text
+<label for=prospect-document-type
+<select data-core-select= id=prospect-document-type name=document_type options=[,dni,nie,passport,cif]
+<label for=prospect-dni id=prospect-dni-label
+<input autocomplete=off data-core-mask=dni_nie id=prospect-dni name=dni spellcheck=false type=text
+<label for=prospect-nationality
+<input autocomplete=country-name id=prospect-nationality name=nationality type=text
+<label for=prospect-iban
+<input aria-describedby=prospect-iban-help autocomplete=off data-core-mask=iban id=prospect-iban name=iban placeholder=ES00 0000 0000 0000 0000 0000 type=text
+<label for=prospect-phone
+<input autocomplete=tel data-core-mask=phone_es id=prospect-phone name=phone type=tel
+<label for=prospect-email
+<input autocomplete=email data-core-mask=email_sanitize id=prospect-email name=email spellcheck=false type=email
+<label for=prospect-representative-tags
+<button aria-label=Añadir representante id=prospect-representative-quick-add type=button
+<input autocomplete=off id=prospect-representative-tags placeholder=Buscar representante por nombre o correo… type=text
+<select aria-hidden=true id=prospect-representative-ids multiple= name=related_client_ids[] tabindex=-1 options=[<?php echo (int) ($representative_option['id'] ?? 0); ?>]
+<label for=prospect-related-prospect-tags
+<input autocomplete=off id=prospect-related-prospect-tags placeholder=Buscar lead por nombre o correo… type=text
+<select aria-hidden=true id=prospect-related-prospect-ids multiple= name=related_prospect_ids[] tabindex=-1 options=[<?php echo (int) ($prospect_option['id'] ?? 0); ?>]
+<label for=prospect-address
+<input autocomplete=street-address data-addr-city-target=#prospect-city data-addr-province-target=#prospect-province data-addr-zip-target=#prospect-zip-code data-address-autocomplete=1 id=prospect-address name=address type=text
+<label for=prospect-zip-code
+<input autocomplete=postal-code data-core-mask=postal_es id=prospect-zip-code name=zip_code type=text
+<label for=prospect-city
+<input autocomplete=address-level2 id=prospect-city name=city type=text
+<label for=prospect-province
+<input autocomplete=address-level1 id=prospect-province name=province type=text
+<label for=prospect-source
+<input autocomplete=off id=prospect-source name=source type=text
+<label for=prospect-status
+<select autocomplete=off data-core-select= data-core-select-placeholder=Estado id=prospect-status name=status options=[nuevo,contactado,calificado,descartado]
+<label id=prospect-notes-label
+<input id=prospect-notes name=notes type=hidden value=
+<input id=prospect-notes-json type=hidden value=
+<textarea aria-labelledby=prospect-notes-label autocomplete=off id=prospect-notes-fallback placeholder=Notas del prospecto… rows=4
+<label for=prospect-label-search
+<input autocomplete=off id=prospect-label-search placeholder=Buscar y añadir etiquetas… type=text
+<select id=prospect-label-ids multiple= name=label_ids[] options=[<?php echo $lid; ?>]
+<button id=prospect-open-full type=button
+<button data-core-pines-modal-close=1 id=prospect-modal-cancel type=button
+<button aria-live=polite id=prospect-submit-button type=submit
+<button aria-label=Cerrar nuevo representante data-core-pines-modal-close=1 type=button
+<label for=prospect-quick-representative-type
+<select autocomplete=off data-core-select= id=prospect-quick-representative-type name=client_type options=[persona,autonomo]
+<label for=prospect-quick-representative-first-name
+<input autocomplete=given-name id=prospect-quick-representative-first-name name=first_name required= type=text
+<label for=prospect-quick-representative-last-name1
+<input autocomplete=family-name id=prospect-quick-representative-last-name1 name=last_name1 type=text
+<label for=prospect-quick-representative-last-name2
+<input autocomplete=additional-name id=prospect-quick-representative-last-name2 name=last_name2 type=text
+<label for=prospect-quick-representative-dni
+<input autocomplete=off data-core-mask=dni_nie id=prospect-quick-representative-dni name=dni type=text
+<label for=prospect-quick-representative-phone
+<input autocomplete=tel data-core-mask=phone_es id=prospect-quick-representative-phone name=phone type=tel
+<label for=prospect-quick-representative-email
+<input autocomplete=email data-core-mask=email_sanitize id=prospect-quick-representative-email name=email type=email
+<button data-core-pines-modal-close=1 type=button
+<button id=prospect-quick-representative-submit type=submit
+<button aria-label=Cerrar importación de prospectos data-core-pines-modal-close=1 type=button
+<label for=prospects-import-file
+<input accept=.csv,text/csv data-core-filepond= data-core-filepond-allow-image-preview=false data-core-filepond-expected-types=Solo CSV data-core-filepond-label-idle=Arrastra el CSV de prospectos o <span class=&quot;filepond--label-action&quot;>explora tu equipo</span> data-core-filepond-max-file-size=16MB data-core-filepond-max-files=1 data-core-filepond-multiple=false data-core-filepond-store-as-file=true id=prospects-import-file name=file required= type=file
+<button data-core-pines-modal-close=1 id=prospects-import-cancel type=button
+<button id=prospects-import-submit type=submit

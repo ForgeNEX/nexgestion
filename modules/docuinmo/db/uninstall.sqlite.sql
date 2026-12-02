@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS mod_docuinmo_custom_flows;
+DROP TABLE IF EXISTS mod_docuinmo_custom_values;
+DROP TABLE IF EXISTS mod_docuinmo_custom_fields;
+DROP TABLE IF EXISTS mod_docuinmo_sections;
+DROP TABLE IF EXISTS mod_docuinmo_settings;
+DROP TABLE IF EXISTS mod_docuinmo_notas;
+DROP TABLE IF EXISTS mod_docuinmo_firmas;
+DROP TABLE IF EXISTS mod_docuinmo_visitas;
+DROP TABLE IF EXISTS mod_docuinmo_item_media_links;
+DROP TABLE IF EXISTS mod_docuinmo_expediente_items;
+DROP TABLE IF EXISTS mod_docuinmo_templates;
+DROP TABLE IF EXISTS mod_docuinmo_phase_history;
+DROP TABLE IF EXISTS mod_docuinmo_phases;
+DROP TABLE IF EXISTS mod_docuinmo_expedientes;

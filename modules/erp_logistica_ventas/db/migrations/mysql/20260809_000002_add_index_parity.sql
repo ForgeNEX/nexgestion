@@ -1,0 +1,10 @@
+CREATE INDEX IF NOT EXISTS idx_erp_sales_orders_client ON erp_sales_orders(client_id);
+CREATE INDEX IF NOT EXISTS idx_erp_sales_orders_status ON erp_sales_orders(status);
+CREATE INDEX IF NOT EXISTS idx_erp_sales_reservations_order ON erp_sales_order_reservations(order_id);
+CREATE INDEX IF NOT EXISTS idx_erp_sales_reservations_line ON erp_sales_order_reservations(order_line_id);
+CREATE INDEX IF NOT EXISTS idx_erp_sales_reservations_lookup ON erp_sales_order_reservations(warehouse_id, product_id, status);
+CREATE INDEX IF NOT EXISTS idx_erp_sales_returns_order ON erp_sales_returns(order_id);
+CREATE INDEX IF NOT EXISTS idx_erp_sales_returns_client ON erp_sales_returns(client_id);
+CREATE INDEX IF NOT EXISTS idx_erp_sales_returns_status ON erp_sales_returns(status);
+CREATE INDEX IF NOT EXISTS idx_erp_loyalty_accounts_client ON erp_customer_loyalty_accounts(client_id);
+CREATE INDEX IF NOT EXISTS idx_erp_loyalty_movements_client ON erp_customer_loyalty_movements(client_id);

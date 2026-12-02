@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS erp_sales_commercial_links;
+DROP TABLE IF EXISTS erp_sales_order_reservations;
+DROP TABLE IF EXISTS erp_customer_loyalty_movements;
+DROP TABLE IF EXISTS erp_customer_loyalty_accounts;
+DROP TABLE IF EXISTS erp_sales_return_lines;
+DROP TABLE IF EXISTS erp_sales_returns;
+DROP TABLE IF EXISTS erp_sales_order_lines;
+DROP TABLE IF EXISTS erp_sales_orders;
+DROP TABLE IF EXISTS module_erp_logistica_ventas_meta;

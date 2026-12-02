@@ -1,0 +1,177 @@
+{
+    "slug": "recursos_humanos",
+    "name": "Recursos Humanos",
+    "description": "Gestión integral de personal: ficha de empleado con foto y documentación, ausencias y vacaciones con saldo, evaluaciones de desempeño, organigrama por departamentos e integración con el módulo Fichador (control horario).",
+    "version": "1.0.0",
+    "icon": "id-card",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 4900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "fichador"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "recursos_humanos.empleados"
+    ],
+    "consumes": [
+        "crm_core.notifications",
+        "crm_core.calendar"
+    ],
+    "views": [
+        {
+            "id": "rrhh_dashboard",
+            "title": "Dashboard",
+            "file": "dashboard.php",
+            "menu": false,
+            "order": 210,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "rrhh_empleados",
+            "title": "Empleados",
+            "file": "empleados.php",
+            "menu": true,
+            "order": 211,
+            "permissions": ["ver", "crear", "editar", "eliminar", "gestionar"]
+        },
+        {
+            "id": "rrhh_empleado_form",
+            "title": "Ficha de empleado",
+            "file": "empleado_form.php",
+            "menu": false,
+            "order": 212,
+            "permissions": ["ver", "crear", "editar"]
+        },
+        {
+            "id": "rrhh_empleado_detalle",
+            "title": "Detalle de empleado",
+            "file": "empleado_detalle.php",
+            "menu": false,
+            "order": 213,
+            "permissions": ["ver", "editar"]
+        },
+        {
+            "id": "rrhh_ausencias",
+            "title": "Ausencias y vacaciones",
+            "file": "ausencias.php",
+            "menu": true,
+            "order": 214,
+            "permissions": ["ver", "crear", "gestionar"]
+        },
+        {
+            "id": "rrhh_evaluaciones",
+            "title": "Evaluaciones",
+            "file": "evaluaciones.php",
+            "menu": true,
+            "order": 215,
+            "permissions": ["ver", "crear", "gestionar"]
+        },
+        {
+            "id": "rrhh_importar",
+            "title": "Importar empleados",
+            "file": "importar.php",
+            "menu": false,
+            "order": 216,
+            "permissions": ["ver", "crear"]
+        },
+        {
+            "id": "rrhh_ajustes",
+            "title": "Ajustes RRHH",
+            "file": "ajustes.php",
+            "menu": true,
+            "order": 217,
+            "permissions": ["ver", "gestionar"]
+        }
+    ],
+    "actions": [
+        {"id": "empleado_save",       "view": "rrhh_empleado_form", "file": "empleado_save.php",       "permission": "rrhh_empleados.crear",    "methods": ["POST"]},
+        {"id": "empleado_delete",     "view": "rrhh_empleados",     "file": "empleado_delete.php",     "permission": "rrhh_empleados.eliminar", "methods": ["POST"]},
+        {"id": "empleado_foto",       "view": "rrhh_empleado_detalle", "file": "empleado_foto.php",    "permission": "rrhh_empleados.editar",   "methods": ["POST"]},
+        {"id": "empleado_export",     "view": "rrhh_empleados",     "file": "empleado_export.php",     "permission": "rrhh_empleados.ver",      "methods": ["GET", "POST"]},
+        {"id": "empleado_ai_summary", "view": "rrhh_empleado_detalle", "file": "empleado_ai_summary.php", "permission": "rrhh_empleados.ver",   "methods": ["GET", "POST"]},
+        {"id": "import_template",     "view": "rrhh_importar",      "file": "import_template.php",     "permission": "rrhh_empleados.crear",    "methods": ["GET"]},
+        {"id": "import_empleados",    "view": "rrhh_importar",      "file": "import_empleados.php",    "permission": "rrhh_empleados.crear",    "methods": ["POST"]},
+        {"id": "rrhh_file",           "view": "rrhh_empleado_detalle", "file": "rrhh_file.php",        "permission": "rrhh_empleados.ver",      "methods": ["GET"]},
+        {"id": "documento_upload",    "view": "rrhh_empleado_detalle", "file": "documento_upload.php", "permission": "rrhh_empleados.editar",   "methods": ["POST"]},
+        {"id": "documento_delete",    "view": "rrhh_empleado_detalle", "file": "documento_delete.php", "permission": "rrhh_empleados.editar",   "methods": ["POST"]},
+        {"id": "nota_save",           "view": "rrhh_empleado_detalle", "file": "nota_save.php",        "permission": "rrhh_empleados.editar",   "methods": ["POST"]},
+        {"id": "nota_delete",         "view": "rrhh_empleado_detalle", "file": "nota_delete.php",      "permission": "rrhh_empleados.editar",   "methods": ["POST"]},
+        {"id": "ausencia_save",       "view": "rrhh_ausencias",     "file": "ausencia_save.php",       "permission": "rrhh_ausencias.crear",    "methods": ["POST"]},
+        {"id": "ausencia_review",     "view": "rrhh_ausencias",     "file": "ausencia_review.php",     "permission": "rrhh_ausencias.gestionar","methods": ["POST"]},
+        {"id": "ausencia_delete",     "view": "rrhh_ausencias",     "file": "ausencia_delete.php",     "permission": "rrhh_ausencias.gestionar","methods": ["POST"]},
+        {"id": "ausencia_export",     "view": "rrhh_ausencias",     "file": "ausencia_export.php",     "permission": "rrhh_ausencias.ver",      "methods": ["GET", "POST"]},
+        {"id": "evaluacion_save",     "view": "rrhh_evaluaciones",  "file": "evaluacion_save.php",     "permission": "rrhh_evaluaciones.crear", "methods": ["POST"]},
+        {"id": "evaluacion_delete",   "view": "rrhh_evaluaciones",  "file": "evaluacion_delete.php",   "permission": "rrhh_evaluaciones.gestionar", "methods": ["POST"]},
+        {"id": "evaluacion_export",   "view": "rrhh_evaluaciones",  "file": "evaluacion_export.php",   "permission": "rrhh_evaluaciones.ver",   "methods": ["GET", "POST"]},
+        {"id": "departamento_save",   "view": "rrhh_ajustes",       "file": "departamento_save.php",   "permission": "rrhh_ajustes.gestionar",  "methods": ["POST"]},
+        {"id": "departamento_delete", "view": "rrhh_ajustes",       "file": "departamento_delete.php", "permission": "rrhh_ajustes.gestionar",  "methods": ["POST"]},
+        {"id": "festivo_save",        "view": "rrhh_ajustes",       "file": "festivo_save.php",        "permission": "rrhh_ajustes.gestionar",  "methods": ["POST"]},
+        {"id": "festivo_delete",      "view": "rrhh_ajustes",       "file": "festivo_delete.php",      "permission": "rrhh_ajustes.gestionar",  "methods": ["POST"]},
+        {"id": "rrhh_settings_save",  "view": "rrhh_ajustes",       "file": "rrhh_settings_save.php",  "permission": "rrhh_ajustes.gestionar",  "methods": ["POST"]},
+        {"id": "dashboard_data",      "view": "rrhh_dashboard",     "file": "dashboard_data.php",      "permission": "rrhh_dashboard.ver",      "methods": ["GET"]},
+        {"id": "absentismo_scan",     "view": "rrhh_dashboard",     "file": "absentismo_scan.php",     "permission": "rrhh_dashboard.ver",      "methods": ["GET", "POST"]}
+    ],
+    "public_endpoints": [
+        {
+            "id": "status",
+            "title": "Estado del módulo RRHH",
+            "file": "public/status.php",
+            "methods": ["GET"],
+            "suggested_alias": "rrhh/status",
+            "iframe_enabled": false,
+            "iframe_height": 420
+        }
+    ],
+    "mounts": [
+        {
+            "id": "rrhh_sidebar",
+            "point": "sidebar.main",
+            "title": "Recursos Humanos",
+            "file": "sidebar_link.php",
+            "order": 210,
+            "permission": "rrhh_dashboard.ver"
+        },
+        {
+            "id": "rrhh_dashboard_widget",
+            "point": "dashboard.widgets",
+            "widget_id": "rrhh_widget",
+            "title": "RRHH · Personal",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 210,
+            "permission": "rrhh_dashboard.ver"
+        },
+        {
+            "id": "rrhh_settings",
+            "point": "admin.settings.modules",
+            "title": "Recursos Humanos",
+            "file": "config_button.php",
+            "order": 210,
+            "permission": "rrhh_ajustes.ver"
+        },
+        {
+            "id": "rrhh_calendar_provider",
+            "point": "calendar.providers",
+            "title": "RRHH · Ausencias y vencimientos",
+            "file": "calendar_provider.php",
+            "order": 210,
+            "permission": "rrhh_ausencias.ver"
+        },
+        {
+            "id": "rrhh_reports_catalog",
+            "point": "reports.catalog",
+            "title": "Informes de Recursos Humanos",
+            "file": "reports_catalog.php",
+            "order": 220,
+            "permission": "rrhh_dashboard.ver"
+        }
+    ],
+    "hooks": []
+}

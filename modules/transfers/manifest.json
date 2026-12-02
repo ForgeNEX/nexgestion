@@ -1,0 +1,70 @@
+{
+    "slug": "transfers",
+    "name": "Transfers",
+    "description": "Reservas de transfers de vehículos con landing pública, disponibilidad y calendario operativo.",
+    "version": "0.3.0",
+    "icon": "route",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 0, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "depends_on": ["crm_core"],
+    "suggests": ["hospitality_ops", "landing_builder", "gob_finanzas"],
+    "conflicts_with": [],
+    "provides": ["transfers.reservations.core", "transfers.calendar.provider"],
+    "consumes": ["crm_core.calendar", "crm_core.clients", "crm_core.prospects", "crm_core.payments", "crm_core.ui"],
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "transfers_panel",
+            "title": "Transfers · Reservas",
+            "file": "panel.php",
+            "menu": false,
+            "order": 430,
+            "permissions": ["ver", "crear", "gestionar"]
+        },
+        {
+            "id": "transfers_calendario",
+            "title": "Transfers · Calendario",
+            "file": "calendario.php",
+            "menu": true,
+            "order": 431,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "transfers_catalogo",
+            "title": "Transfers · Catálogo",
+            "file": "catalogo.php",
+            "menu": true,
+            "order": 432,
+            "permissions": ["ver", "gestionar"]
+        }
+    ],
+    "actions": [
+        {"id": "create_reservation", "view": "transfers_panel", "file": "create_reservation.php", "permission": "transfers_panel.crear", "methods": ["POST"]},
+        {"id": "create_location", "view": "transfers_catalogo", "file": "create_location.php", "permission": "transfers_catalogo.gestionar", "methods": ["POST"]},
+        {"id": "update_location", "view": "transfers_catalogo", "file": "update_location.php", "permission": "transfers_catalogo.gestionar", "methods": ["POST"]},
+        {"id": "create_vehicle", "view": "transfers_catalogo", "file": "create_vehicle.php", "permission": "transfers_catalogo.gestionar", "methods": ["POST"]},
+        {"id": "update_vehicle", "view": "transfers_catalogo", "file": "update_vehicle.php", "permission": "transfers_catalogo.gestionar", "methods": ["POST"]},
+        {"id": "update_reservation_status", "view": "transfers_panel", "file": "update_reservation_status.php", "permission": "transfers_panel.gestionar", "methods": ["POST"]},
+        {"id": "reservation_detail", "view": "transfers_panel", "file": "reservation_detail.php", "permission": "transfers_panel.ver", "methods": ["GET"]},
+        {"id": "create_block", "view": "transfers_calendario", "file": "create_block.php", "permission": "transfers_calendario.gestionar", "methods": ["POST"]},
+        {"id": "calendar_feed", "view": "transfers_calendario", "file": "calendar_feed.php", "permission": "transfers_calendario.ver", "methods": ["GET"]}
+    ],
+    "public_endpoints": [
+        {
+            "id": "landing",
+            "title": "Landing pública de reservas",
+            "file": "public/landing.php",
+            "methods": ["GET", "POST"],
+            "suggested_alias": "transfers",
+            "iframe_enabled": true,
+            "iframe_height": 1100
+        }
+    ],
+    "mounts": [
+        {"id": "transfers_sidebar", "point": "sidebar.main", "title": "Transfers", "file": "sidebar_link.php", "order": 430, "permission": "transfers_panel.ver"},
+        {"id": "transfers_calendar_provider", "point": "calendar.providers", "title": "Transfers · Calendario", "file": "calendar_provider.php", "order": 430, "permission": "transfers_calendario.ver"}
+    ]
+}

@@ -1,0 +1,612 @@
+{
+  "slug": "nexo-foundation",
+  "name": "Nexo Foundation",
+  "description": "Tema fundacional del CRM: claridad operativa, lectura sostenida y jerarquía sobria para staff, portal y superficies públicas.",
+  "schemaVersion": "2.0",
+  "extends": "enterprise",
+  "meta": {
+    "author": "ForgeNEX",
+    "purpose": "foundation",
+    "appearance": "light",
+    "counterpart": "nexo-foundation-dark",
+    "density": "comfortable",
+    "contrastTarget": "WCAG-AA",
+    "supportsReducedMotion": true,
+    "capabilities": [
+      "foundations",
+      "semantic-colors",
+      "component-recipes",
+      "layout-recipes",
+      "data-visualization",
+      "accessibility",
+      "portal",
+      "public-surfaces",
+      "library-adapters"
+    ]
+  },
+  "tokens": {
+    "primitive": {
+      "colors": {
+        "primary": "#1E293B",
+        "secondary": "#5E6B80",
+        "tertiary": "#3568D4",
+        "neutral": "#F3F5F8",
+        "surface": "#FFFFFF",
+        "border": "#D4DCE7",
+        "on_primary": "#FFFFFF",
+        "canvas": "#F8FAFC",
+        "surface_soft": "#F1F5F9",
+        "surface_strong": "#DEE5EE",
+        "ink": "#1E293B",
+        "ink_subtle": "#526078",
+        "ink_muted": "#6B7890",
+        "blue_700": "#2957B8",
+        "blue_600": "#3568D4",
+        "blue_100": "#D9E5FF",
+        "blue_50": "#F0F5FF",
+        "green_700": "#16794A",
+        "green_100": "#CAEFD9",
+        "green_50": "#EDF9F1",
+        "amber_700": "#A76000",
+        "amber_100": "#F9E2B7",
+        "amber_50": "#FFF8E9",
+        "red_700": "#C43737",
+        "red_100": "#F8D3D3",
+        "red_50": "#FFF0F0",
+        "violet_700": "#6D4CC2",
+        "violet_100": "#E8DDFB",
+        "violet_50": "#F7F3FF",
+        "navy_950": "#101C33",
+        "navy_900": "#263550",
+        "navy_700": "#4A5A74",
+        "white": "#FFFFFF"
+      },
+      "typography": {
+        "display": {
+          "fontFamily": "Assistant",
+          "fontSize": "1.875rem",
+          "fontWeight": 650,
+          "lineHeight": 1.15,
+          "letterSpacing": "-0.025em"
+        },
+        "h1": {
+          "fontFamily": "Assistant",
+          "fontSize": "1.5rem",
+          "fontWeight": 650,
+          "lineHeight": 1.2,
+          "letterSpacing": "-0.02em"
+        },
+        "h2": {
+          "fontFamily": "Assistant",
+          "fontSize": "1.125rem",
+          "fontWeight": 600,
+          "lineHeight": 1.3
+        },
+        "h3": {
+          "fontFamily": "Assistant",
+          "fontSize": "1rem",
+          "fontWeight": 600,
+          "lineHeight": 1.35
+        },
+        "body": {
+          "fontFamily": "Assistant",
+          "fontSize": "1rem",
+          "fontWeight": 400,
+          "lineHeight": 1.5
+        },
+        "body_sm": {
+          "fontFamily": "Assistant",
+          "fontSize": "0.875rem",
+          "fontWeight": 400,
+          "lineHeight": 1.45
+        },
+        "label": {
+          "fontFamily": "Assistant",
+          "fontSize": "0.75rem",
+          "fontWeight": 600,
+          "lineHeight": 1.3,
+          "letterSpacing": "0.02em"
+        },
+        "button": {
+          "fontFamily": "Assistant",
+          "fontSize": "0.875rem",
+          "fontWeight": 600,
+          "lineHeight": 1.2
+        },
+        "metric": {
+          "fontFamily": "Assistant",
+          "fontSize": "1.75rem",
+          "fontWeight": 650,
+          "lineHeight": 1,
+          "letterSpacing": "-0.025em"
+        }
+      },
+      "rounded": {
+        "none": "0px",
+        "xs": "4px",
+        "sm": "6px",
+        "md": "8px",
+        "lg": "12px",
+        "xl": "16px",
+        "full": "9999px"
+      },
+      "spacing": {
+        "none": "0px",
+        "xxs": "4px",
+        "xs": "6px",
+        "sm": "8px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px",
+        "xxl": "48px"
+      },
+      "shadow": {
+        "none": "none",
+        "xs": "0 1px 2px rgba(30, 41, 59, 0.035)",
+        "sm": "0 4px 14px rgba(30, 41, 59, 0.055)",
+        "md": "0 14px 32px rgba(30, 41, 59, 0.10)",
+        "lg": "0 24px 56px rgba(30, 41, 59, 0.14)",
+        "focus": "0 0 0 3px rgba(53, 104, 212, 0.20)"
+      }
+    },
+    "semantic": {
+      "surface": {
+        "canvas": "{primitive.colors.canvas}",
+        "card": "{primitive.colors.surface}",
+        "elevated": "{primitive.colors.white}",
+        "sunken": "{primitive.colors.surface_soft}",
+        "selected": "{primitive.colors.blue_50}",
+        "overlay": "{primitive.colors.navy_950}"
+      },
+      "content": {
+        "primary": "{primitive.colors.ink}",
+        "secondary": "{primitive.colors.ink_subtle}",
+        "tertiary": "{primitive.colors.ink_muted}",
+        "muted": "{primitive.colors.ink_muted}",
+        "inverse": "{primitive.colors.white}",
+        "disabled": "{primitive.colors.ink_muted}",
+        "link": "{primitive.colors.blue_700}"
+      },
+      "action": {
+        "primary": "{primitive.colors.blue_600}",
+        "primary_hover": "{primitive.colors.blue_700}",
+        "secondary": "{primitive.colors.neutral}",
+        "secondary_hover": "{primitive.colors.blue_50}",
+        "destructive": "{primitive.colors.red_700}",
+        "focus": "{primitive.colors.blue_600}",
+        "disabled": "{primitive.colors.surface_strong}"
+      },
+      "border": {
+        "subtle": "{primitive.colors.surface_strong}",
+        "default": "{primitive.colors.border}",
+        "strong": "{primitive.colors.ink_muted}",
+        "interactive": "{primitive.colors.blue_600}",
+        "danger": "{primitive.colors.red_700}"
+      },
+      "status": {
+        "success": "{primitive.colors.green_700}",
+        "success_surface": "{primitive.colors.green_50}",
+        "success_border": "{primitive.colors.green_100}",
+        "warning": "{primitive.colors.amber_700}",
+        "warning_surface": "{primitive.colors.amber_50}",
+        "warning_border": "{primitive.colors.amber_100}",
+        "danger": "{primitive.colors.red_700}",
+        "danger_surface": "{primitive.colors.red_50}",
+        "danger_border": "{primitive.colors.red_100}",
+        "info": "{primitive.colors.blue_700}",
+        "info_surface": "{primitive.colors.blue_50}",
+        "info_border": "{primitive.colors.blue_100}",
+        "special": "{primitive.colors.violet_700}",
+        "special_surface": "{primitive.colors.violet_50}",
+        "special_border": "{primitive.colors.violet_100}"
+      },
+      "navigation": {
+        "background": "#172B4D",
+        "content": "#EAF2FF",
+        "muted": "#A8BCD6",
+        "active": "{primitive.colors.blue_600}",
+        "active_content": "{primitive.colors.white}",
+        "divider": "#2A4770"
+      },
+      "data": {
+        "series_1": "{primitive.colors.blue_600}",
+        "series_2": "{primitive.colors.violet_700}",
+        "series_3": "{primitive.colors.green_700}",
+        "series_4": "{primitive.colors.amber_700}",
+        "series_5": "{primitive.colors.red_700}",
+        "grid": "{primitive.colors.surface_strong}",
+        "axis": "{primitive.colors.ink_muted}"
+      }
+    },
+    "component": {
+      "button": {
+        "primary": {
+          "background": "{semantic.action.primary}",
+          "backgroundHover": "{semantic.action.primary_hover}",
+          "content": "{semantic.content.inverse}",
+          "border": "{semantic.action.primary}",
+          "radius": "{primitive.rounded.sm}",
+          "height": "38px",
+          "paddingInline": "{primitive.spacing.md}",
+          "shadow": "{primitive.shadow.none}"
+        },
+        "secondary": {
+          "background": "{semantic.action.secondary}",
+          "backgroundHover": "{semantic.action.secondary_hover}",
+          "content": "{semantic.content.primary}",
+          "border": "{semantic.border.default}",
+          "radius": "{primitive.rounded.sm}",
+          "height": "38px",
+          "paddingInline": "{primitive.spacing.md}",
+          "shadow": "{primitive.shadow.none}"
+        },
+        "danger": {
+          "background": "{semantic.action.destructive}",
+          "content": "{semantic.content.inverse}",
+          "border": "{semantic.action.destructive}",
+          "radius": "{primitive.rounded.sm}",
+          "height": "38px",
+          "paddingInline": "{primitive.spacing.md}",
+          "shadow": "{primitive.shadow.none}"
+        }
+      },
+      "input": {
+        "background": "{semantic.surface.card}",
+        "content": "{semantic.content.primary}",
+        "placeholder": "{semantic.content.muted}",
+        "border": "{semantic.border.strong}",
+        "borderFocus": "{semantic.border.interactive}",
+        "radius": "{primitive.rounded.sm}",
+        "height": "38px",
+        "focusShadow": "{primitive.shadow.focus}"
+      },
+      "choice": {
+        "background": "{semantic.surface.card}",
+        "border": "{semantic.border.strong}",
+        "selectedBackground": "{semantic.surface.selected}",
+        "selectedBorder": "{semantic.border.interactive}",
+        "content": "{semantic.content.primary}",
+        "description": "{semantic.content.secondary}",
+        "accent": "{semantic.action.primary}",
+        "radius": "{primitive.rounded.sm}",
+        "controlSize": "18px",
+        "focusShadow": "{semantic.interaction.focus_ring}"
+      },
+      "select": {
+        "triggerBackground": "{component.input.background}",
+        "triggerBorder": "{component.input.border}",
+        "triggerContent": "{component.input.content}",
+        "triggerPlaceholder": "{component.input.placeholder}",
+        "triggerRadius": "{component.input.radius}",
+        "triggerHeight": "{component.input.height}",
+        "menuBackground": "{semantic.surface.elevated}",
+        "menuBorder": "{semantic.border.default}",
+        "menuRadius": "{primitive.rounded.md}",
+        "menuShadow": "{primitive.shadow.md}",
+        "searchBackground": "{component.input.background}",
+        "searchBorder": "{component.input.border}",
+        "optionContent": "{semantic.content.primary}",
+        "optionMuted": "{semantic.content.secondary}",
+        "optionHover": "{semantic.surface.selected}",
+        "optionSelected": "{semantic.surface.selected}",
+        "optionSelectedBorder": "{semantic.border.interactive}",
+        "focusShadow": "{semantic.interaction.focus_ring}"
+      },
+      "card": {
+        "background": "{semantic.surface.card}",
+        "content": "{semantic.content.primary}",
+        "border": "{semantic.border.default}",
+        "radius": "{primitive.rounded.lg}",
+        "padding": "{primitive.spacing.md}",
+        "shadow": "{primitive.shadow.xs}"
+      },
+      "table": {
+        "background": "{semantic.surface.card}",
+        "headerBackground": "{semantic.surface.sunken}",
+        "headerContent": "{semantic.content.secondary}",
+        "rowContent": "{semantic.content.primary}",
+        "rowHover": "{semantic.surface.selected}",
+        "divider": "{semantic.border.subtle}",
+        "rowHeight": "48px"
+      },
+      "modal": {
+        "background": "{semantic.surface.elevated}",
+        "content": "{semantic.content.primary}",
+        "border": "{semantic.border.default}",
+        "radius": "{primitive.rounded.xl}",
+        "shadow": "{primitive.shadow.lg}",
+        "backdrop": "{semantic.navigation.background}",
+        "closeBackground": "{semantic.action.secondary}",
+        "closeContent": "{semantic.content.secondary}",
+        "closeBorder": "{semantic.border.default}"
+      },
+      "sidebar": {
+        "background": "{semantic.navigation.background}",
+        "content": "{semantic.navigation.content}",
+        "iconColorMode": "monochrome",
+        "iconColor": "{semantic.navigation.muted}",
+        "animatedIconBackground": "transparent",
+        "activeBackground": "{semantic.navigation.active}",
+        "activeContent": "{semantic.navigation.active_content}",
+        "buttonBackground": "transparent",
+        "buttonContent": "{semantic.navigation.content}",
+        "buttonHoverBackground": "#213D66",
+        "buttonHoverContent": "{semantic.navigation.content}",
+        "buttonActiveBackground": "#213D66",
+        "buttonActiveContent": "{semantic.navigation.active_content}",
+        "divider": "{semantic.navigation.divider}"
+      },
+      "topbar": {
+        "background": "{semantic.surface.card}",
+        "content": "{semantic.content.primary}",
+        "border": "{semantic.border.default}",
+        "shadow": "{primitive.shadow.none}"
+      },
+      "toast": {
+        "background": "{semantic.surface.elevated}",
+        "content": "{semantic.content.primary}",
+        "border": "{semantic.border.default}",
+        "radius": "{primitive.rounded.md}",
+        "shadow": "{primitive.shadow.sm}"
+      },
+      "tooltip": {
+        "background": "{primitive.colors.navy_950}",
+        "content": "{semantic.content.inverse}",
+        "border": "{semantic.border.default}",
+        "radius": "{primitive.rounded.sm}",
+        "shadow": "{primitive.shadow.md}",
+        "maxWidth": "280px",
+        "triggerBackground": "{semantic.surface.selected}",
+        "triggerBorder": "{semantic.border.interactive}",
+        "triggerContent": "{semantic.action.primary}",
+        "triggerHoverBackground": "{semantic.action.primary}",
+        "triggerHoverBorder": "{semantic.action.primary}",
+        "triggerHoverContent": "{semantic.content.inverse}",
+        "focusShadow": "{semantic.interaction.focus_ring}"
+      },
+      "tabs": {
+        "background": "{semantic.surface.card}",
+        "border": "{semantic.border.default}",
+        "content": "{semantic.content.secondary}",
+        "hoverBackground": "{semantic.surface.selected}",
+        "hoverContent": "{semantic.content.primary}",
+        "activeBackground": "{semantic.action.primary}",
+        "activeBorder": "{semantic.action.primary}",
+        "activeContent": "{semantic.content.inverse}",
+        "radius": "{primitive.rounded.md}",
+        "focusShadow": "{semantic.interaction.focus_ring}"
+      },
+      "menu": {
+        "background": "{semantic.surface.elevated}",
+        "border": "{semantic.border.default}",
+        "content": "{semantic.content.primary}",
+        "hoverBackground": "{semantic.surface.selected}",
+        "hoverBorder": "{semantic.border.interactive}",
+        "danger": "{semantic.status.danger}",
+        "separator": "{semantic.border.subtle}",
+        "radius": "{primitive.rounded.md}",
+        "shadow": "{primitive.shadow.md}"
+      },
+      "hoverCard": {
+        "background": "{semantic.surface.elevated}",
+        "border": "{semantic.border.default}",
+        "content": "{semantic.content.primary}",
+        "muted": "{semantic.content.secondary}",
+        "actionBackground": "{semantic.surface.selected}",
+        "actionBorder": "{semantic.border.default}",
+        "actionContent": "{semantic.content.primary}",
+        "actionHoverBackground": "{semantic.surface.sunken}",
+        "radius": "{primitive.rounded.md}",
+        "shadow": "{primitive.shadow.md}"
+      },
+      "rating": {
+        "inactive": "{semantic.content.muted}",
+        "active": "{semantic.status.warning}",
+        "focusShadow": "{semantic.interaction.focus_ring}"
+      },
+      "datepicker": {
+        "background": "{semantic.surface.elevated}",
+        "content": "{semantic.content.primary}",
+        "muted": "{semantic.content.secondary}",
+        "border": "{semantic.border.default}",
+        "hover": "{semantic.surface.selected}",
+        "selected": "{semantic.action.primary}",
+        "selectedContent": "{semantic.content.inverse}",
+        "radius": "{primitive.rounded.md}",
+        "shadow": "{primitive.shadow.md}"
+      },
+      "filepond": {
+        "background": "{semantic.surface.sunken}",
+        "border": "{semantic.border.default}",
+        "content": "{semantic.content.primary}",
+        "accent": "{semantic.action.primary}",
+        "accentStrong": "{semantic.action.primary_hover}",
+        "soft": "{semantic.surface.selected}",
+        "radius": "{primitive.rounded.lg}",
+        "shadow": "{primitive.shadow.xs}"
+      },
+      "slideover": {
+        "background": "{semantic.surface.elevated}",
+        "content": "{semantic.content.primary}",
+        "muted": "{semantic.content.secondary}",
+        "border": "{semantic.border.default}",
+        "divider": "{semantic.border.subtle}",
+        "backdrop": "{semantic.surface.overlay}",
+        "radius": "{primitive.rounded.lg}",
+        "shadow": "{primitive.shadow.lg}"
+      },
+      "floatingView": {
+        "background": "{semantic.surface.elevated}",
+        "content": "{semantic.content.primary}",
+        "muted": "{semantic.content.secondary}",
+        "border": "{semantic.border.default}",
+        "divider": "{semantic.border.subtle}",
+        "actionBorder": "{semantic.border.default}",
+        "actionHover": "{semantic.action.primary}",
+        "danger": "{semantic.status.danger}",
+        "backdrop": "{semantic.surface.overlay}",
+        "radius": "{primitive.rounded.xl}",
+        "shadow": "{primitive.shadow.lg}"
+      },
+      "dashboardGrid": {
+        "canvas": "{semantic.surface.canvas}",
+        "gap": "8px",
+        "widget": {
+          "background": "{semantic.surface.elevated}",
+          "content": "{semantic.content.primary}",
+          "border": "{semantic.border.default}",
+          "radius": "{primitive.rounded.md}",
+          "shadow": "{primitive.shadow.none}"
+        },
+        "kpi": {
+          "background": "{semantic.surface.elevated}",
+          "content": "{semantic.content.primary}",
+          "border": "{semantic.border.default}",
+          "radius": "{primitive.rounded.md}",
+          "shadow": "{primitive.shadow.none}",
+          "accent": "{semantic.action.primary}",
+          "label": "{semantic.content.secondary}",
+          "value": "{semantic.content.primary}"
+        },
+        "panel": {
+          "background": "{semantic.surface.elevated}",
+          "content": "{semantic.content.primary}",
+          "border": "{semantic.border.default}",
+          "radius": "{primitive.rounded.md}",
+          "shadow": "{primitive.shadow.none}"
+        },
+        "editor": {
+          "outline": "{semantic.border.interactive}",
+          "handleBackground": "{semantic.surface.elevated}",
+          "handleContent": "{semantic.content.secondary}",
+          "handleBorder": "{semantic.border.default}",
+          "handleRadius": "{primitive.rounded.sm}",
+          "handleShadow": "{primitive.shadow.none}"
+        }
+      },
+      "richEditor": {
+        "background": "{semantic.surface.card}",
+        "content": "{semantic.content.primary}",
+        "muted": "{semantic.content.secondary}",
+        "border": "{semantic.border.default}",
+        "borderFocus": "{primitive.colors.blue_600}",
+        "toolbarBackground": "{primitive.colors.blue_50}",
+        "toolbarContent": "{primitive.colors.navy_700}",
+        "toolbarBorder": "{primitive.colors.blue_100}",
+        "toolHover": "{primitive.colors.blue_100}",
+        "toolActive": "{primitive.colors.blue_700}",
+        "popoverBackground": "{semantic.surface.elevated}",
+        "popoverContent": "{semantic.content.primary}",
+        "popoverBorder": "{semantic.border.default}",
+        "inlineCodeBackground": "{primitive.colors.surface_soft}",
+        "markerBackground": "{primitive.colors.amber_100}",
+        "radius": "{primitive.rounded.md}",
+        "shadow": "{primitive.shadow.xs}",
+        "focusShadow": "{semantic.interaction.focus_ring}",
+        "markerContent": "{primitive.colors.amber_700}"
+      },
+      "tagInput": {
+        "background": "{semantic.surface.card}",
+        "content": "{semantic.content.primary}",
+        "placeholder": "{semantic.content.muted}",
+        "border": "{semantic.border.strong}",
+        "borderFocus": "{primitive.colors.blue_600}",
+        "tagBackground": "{primitive.colors.blue_50}",
+        "tagContent": "{primitive.colors.blue_700}",
+        "tagBorder": "{primitive.colors.blue_100}",
+        "tagHover": "{primitive.colors.blue_100}",
+        "dropdownBackground": "{semantic.surface.elevated}",
+        "dropdownContent": "{semantic.content.primary}",
+        "dropdownBorder": "{semantic.border.default}",
+        "optionHover": "{primitive.colors.blue_50}",
+        "optionSelected": "{primitive.colors.blue_600}",
+        "optionSelectedContent": "{primitive.colors.white}",
+        "danger": "{primitive.colors.red_700}",
+        "radius": "{primitive.rounded.md}",
+        "tagRadius": "{primitive.rounded.sm}",
+        "shadow": "{primitive.shadow.xs}",
+        "focusShadow": "{semantic.interaction.focus_ring}"
+      },
+      "calendar": {
+        "background": "{semantic.surface.card}",
+        "content": "{semantic.content.primary}",
+        "muted": "{semantic.content.secondary}",
+        "border": "{semantic.border.default}",
+        "buttonBackground": "{primitive.colors.blue_600}",
+        "buttonContent": "{primitive.colors.white}",
+        "buttonBorder": "{primitive.colors.blue_600}",
+        "buttonHover": "{primitive.colors.blue_700}",
+        "todayBackground": "{primitive.colors.blue_50}",
+        "selection": "{primitive.colors.blue_100}",
+        "eventBackground": "{primitive.colors.blue_600}",
+        "eventContent": "{primitive.colors.white}",
+        "radius": "{primitive.rounded.md}",
+        "shadow": "{primitive.shadow.xs}"
+      },
+      "dataGrid": {
+        "background": "{semantic.surface.card}",
+        "content": "{semantic.content.primary}",
+        "border": "{semantic.border.default}",
+        "headerBackground": "{primitive.colors.navy_900}",
+        "headerContent": "{primitive.colors.white}",
+        "rowHover": "{primitive.colors.blue_50}",
+        "rowSelected": "{primitive.colors.blue_600}",
+        "rowSelectedContent": "{primitive.colors.white}",
+        "footerBackground": "{primitive.colors.surface_soft}",
+        "footerContent": "{semantic.content.secondary}",
+        "menuBackground": "{semantic.surface.elevated}",
+        "menuContent": "{semantic.content.primary}",
+        "accent": "{primitive.colors.blue_600}",
+        "radius": "{primitive.rounded.md}",
+        "shadow": "{primitive.shadow.xs}"
+      }
+    },
+    "recipes": {
+      "button": {
+        "variant": "solid",
+        "shape": "rounded",
+        "elevation": "none"
+      },
+      "card": {
+        "variant": "elevated",
+        "padding": "comfortable"
+      },
+      "dashboard": {
+        "surface": "framed",
+        "kpi": "accented",
+        "panels": "quiet"
+      },
+      "table": {
+        "variant": "contained",
+        "density": "comfortable"
+      },
+      "list": {
+        "variant": "airy",
+        "toolbar": "standard"
+      },
+      "detail": {
+        "variant": "quiet",
+        "header": "standard"
+      },
+      "form": {
+        "variant": "quiet-sections",
+        "progress": "standard"
+      },
+      "overlay": {
+        "variant": "quiet",
+        "backdrop": "standard"
+      },
+      "density": "comfortable"
+    },
+    "layout": {
+      "shell": "framed-workspace",
+      "dashboard": "open-grid",
+      "form": "sectioned",
+      "table": "contained",
+      "list": "contained",
+      "detail": {
+        "mode": "split"
+      }
+    }
+  }
+}

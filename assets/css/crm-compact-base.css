@@ -1,0 +1,1382 @@
+[data-ds-component="hero-actions"].hero-actions--empty {
+    display: none;
+}
+
+.a11y-preferences-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.a11y-preferences-group {
+    display: grid;
+    gap: .65rem;
+    min-inline-size: 0;
+}
+
+.a11y-preferences-group legend,
+.a11y-field > span {
+    color: var(--color-secondary);
+    font-family: var(--font-mono, monospace);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.a11y-field {
+    display: grid;
+    gap: .4rem;
+}
+
+@media (width < 48rem) {
+    .a11y-preferences-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+body[data-a11y-word-spacing="1"] #workspace-main {
+    word-spacing: 0.08em;
+}
+
+body[data-a11y-word-spacing="2"] #workspace-main {
+    word-spacing: 0.14em;
+}
+
+body[data-a11y-word-spacing="3"] #workspace-main {
+    word-spacing: 0.2em;
+}
+
+body[data-a11y-line-height="1"] #workspace-main {
+    line-height: 1.65;
+}
+
+body[data-a11y-line-height="2"] #workspace-main {
+    line-height: 1.85;
+}
+
+html[data-a11y-scale="112"] { font-size: 112%; }
+html[data-a11y-scale="125"] { font-size: 125%; }
+html[data-a11y-scale="140"] { font-size: 140%; }
+
+body.a11y-high-contrast {
+    --color-primary: #050505;
+    --color-secondary: #1f2937;
+    --color-neutral: #ffffff;
+    --color-surface: #ffffff;
+}
+
+body.a11y-high-contrast #workspace-main,
+body.a11y-high-contrast #workspace-header,
+body.a11y-high-contrast #main-content {
+    background: #ffffff !important;
+    color: #050505 !important;
+}
+
+body.a11y-high-contrast #workspace-main *,
+body.a11y-high-contrast #workspace-header * {
+    color: #050505 !important;
+}
+
+/* Los overlays deben cubrir el shell persistente completo. Los modales que
+   viven en la vista y los que se portalizan a body quedan así por encima del
+   topbar y del rail ClickUp; el shell pierde también interacción. */
+body.crm-overlay-active #workspace-header,
+body.crm-overlay-active #workspace-mobile-header,
+body.crm-overlay-active #sidebar-clickup-shell,
+body.crm-overlay-active #sidebar-clickup-shell .clickup-shell,
+body.crm-overlay-active #sidebar-clickup-shell .core-pines-navmenu,
+body.crm-overlay-active #legacy-sidebar-shell {
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Contrato global de capas del shell.
+   La topbar sigue perteneciendo al nivel persistente para que sus
+   desplegables (CRM, Módulos, Acciones) queden por encima del lienzo; todo
+   overlay modal de viewport debe quedar por encima de ambos, aunque la vista
+   haya usado históricamente z-50/z-80/z-90.
+   CRMUI-053 retiró #sidebar-clickup-shell de este nivel: esa elevación
+   sostenía los flyouts del rail, retirados en CRMUI-020d. Sin ellos, el
+   shell no necesita quedar por encima del lienzo en escritorio -es un
+   hermano en flujo dentro de #app-shell, no una capa flotante-, y mantenerlo
+   elevado es lo que lo hacía leerse como una pieza superpuesta. El drawer
+   móvil (subárbol propio, fuera de #sidebar-clickup-shell) y los menús que sí
+   necesitan escapar del lienzo -pines, perfil- conservan su propio z-index
+   explícito más abajo; no dependen de esta capa. */
+:root {
+    --nxg-z-shell: 170;
+    --nxg-z-toast: 440;
+    --nxg-z-modal: 1000;
+    /* La franja segura de los toasts es "debajo de la cabecera": se deriva de
+       la altura única de la topbar en vez de repetir su literal.
+       Fuente: assets/css/theme-runtime-v2.css (:root, CONTRATO_CORE_SHELL §2). */
+    --nxg-toast-top-safe: calc(var(--nxg-topbar-height) + 1rem + env(safe-area-inset-top, 0px));
+}
+
+@media (min-width: 1024px) {
+    #workspace-header {
+        z-index: var(--nxg-z-shell) !important;
+    }
+}
+
+.fixed.inset-0[class*="z-"]:not(.hidden):not(#mobile-sidebar-backdrop),
+.fixed.inset-0[id*="modal"]:not(.hidden),
+.fixed.inset-0[id*="overlay"]:not(.hidden),
+.fixed.inset-0[style*="z-index"]:not(.hidden) {
+    z-index: var(--nxg-z-modal) !important;
+    isolation: isolate;
+    overscroll-behavior: contain;
+}
+
+/* En el workspace de administración, #main-content necesita una capa propia
+   para quedar por encima del backdrop decorativo. Si un modal vive dentro de
+   esa vista, esa capa también limita cualquier z-index del modal frente a la
+   topbar. Solo mientras haya un overlay visible elevamos el contenedor para
+   que el overlay pueda competir con el shell persistente. */
+body.admin-workspace #main-content:has(
+    .fixed.inset-0:not(.hidden):not([hidden]):not([x-cloak]):not([style*="display:none"]):not([style*="display: none"])
+) {
+    z-index: var(--nxg-z-modal) !important;
+}
+
+body.a11y-high-contrast button,
+body.a11y-high-contrast a,
+body.a11y-high-contrast input,
+body.a11y-high-contrast select,
+body.a11y-high-contrast textarea {
+    border-color: #111827 !important;
+}
+
+body.a11y-underlined-links #workspace-main a[href] {
+    text-decoration-line: underline;
+    text-decoration-thickness: .125em;
+    text-underline-offset: .16em;
+}
+
+body.a11y-focus-visible :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: .2rem solid color-mix(in srgb, var(--color-tertiary) 78%, #ffffff) !important;
+    outline-offset: .2rem;
+}
+
+html[data-a11y-reduce-motion="true"] {
+    scroll-behavior: auto !important;
+}
+
+html[data-a11y-reduce-motion="true"] *,
+html[data-a11y-reduce-motion="true"] *::before,
+html[data-a11y-reduce-motion="true"] *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+}
+
+/* Store interno: aislado de los temas (especialmente Nexo v2) porque este
+   diálogo se porta a body y no puede depender de utilidades Tailwind del shell. */
+#internal-module-store {
+    background: rgba(15, 23, 42, .45) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+}
+
+#internal-module-store [data-internal-store-close] {
+    background: transparent !important;
+}
+
+/* Editor de un permiso: el fragmento llega por HTMX a un mount global y debe
+   conservar siempre comportamiento de modal, aunque falle una utilidad CSS. */
+.group-permission-editor-modal-root {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 10000 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    padding: .5rem !important;
+    background: transparent !important;
+    isolation: isolate !important;
+}
+
+/* El backdrop queda separado del panel para que theme-v2 no convierta todo
+   el viewport en una superficie blanca al aplicar sus reglas de [role=dialog]. */
+.group-permission-editor-backdrop {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    appearance: none !important;
+    background: rgba(15, 29, 54, .55) !important;
+    background-color: rgba(15, 29, 54, .55) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+.group-permission-editor-panel {
+    position: relative !important;
+    z-index: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: min(42rem, 100%) !important;
+    max-width: 42rem !important;
+    max-height: calc(100dvh - 4.5rem) !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    margin-top: 3rem !important;
+    border-radius: 1.5rem !important;
+    background: var(--color-surface, #fff) !important;
+    box-shadow: 0 24px 80px -32px rgba(15, 29, 54, .45) !important;
+}
+
+.group-permission-editor-body {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    scrollbar-gutter: stable !important;
+}
+
+/* El sidebar ClickUp no debe heredar una altura intermedia de un contenedor
+   flex tras cambios de densidad del topbar. Mantiene el fondo hasta el borde. */
+@media (min-width: 1024px) {
+    #sidebar-clickup-shell,
+    #sidebar-clickup-shell .clickup-shell {
+        height: 100vh !important;
+        min-height: 100vh !important;
+    }
+
+    @supports (height: 100dvh) {
+        #sidebar-clickup-shell,
+        #sidebar-clickup-shell .clickup-shell {
+            height: 100dvh !important;
+            min-height: 100dvh !important;
+        }
+    }
+}
+
+.nx-store-modal .nx-store-dialog {
+    max-height: min(92dvh, 52rem);
+}
+
+.nx-store-heading {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: .8rem;
+}
+
+.nx-store-heading__icon,
+.nx-store-card__icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border-radius: .8rem;
+}
+
+.nx-store-heading__icon {
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+}
+
+.nx-store-content {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.nx-store-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(16rem, 1fr);
+    align-items: end;
+    gap: 1.25rem;
+    padding: .9rem 1.5rem 1rem;
+    border-block-end: 1px solid color-mix(in srgb, var(--color-secondary, #64748b) 14%, transparent);
+    background: color-mix(in srgb, var(--color-surface, #fff) 94%, var(--color-neutral, #f8fafc));
+}
+
+.nx-store-tabs {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.nx-store-search {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .45rem .85rem;
+}
+
+.nx-store-search[hidden],
+.nx-store-empty[hidden],
+.nx-store-card[hidden] {
+    display: none !important;
+}
+
+.nx-store-search__label {
+    color: var(--color-primary, #0f172a);
+    font-size: .6875rem;
+    font-weight: 700;
+}
+
+.nx-store-search__control {
+    position: relative;
+    grid-column: 1 / -1;
+}
+
+.nx-store-search__icon {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 50%;
+    inset-inline-start: .75rem;
+    color: var(--color-secondary, #64748b);
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+/*
+ * AQUI VIVIA `.nx-store-modal .nx-store-search__control > input.nx-store-search__input`.
+ *
+ * Decidia ancho, alto (2,35rem), relleno y cuerpo (0,75rem) del buscador del
+ * catalogo, y lo hacia SIN CAPA: ganaba a `.ui-field` de `@layer components` y
+ * a `px-3`/`text-sm` de `@layer utilities`. Poner la primitiva al lado sin
+ * retirarla habria sido adopcion falsa.
+ *
+ * Se RETIRA en vez de acotarse con `:not(.ui-field)` porque su UNICO sujeto
+ * era ese buscador -`nx-store-search__input` no aparecia en ningun otro sitio
+ * del marcado-: acotarla habria dejado una regla muerta. Es el mismo criterio
+ * que con `.wb-textarea` en `whiteboards.php`.
+ *
+ * EL HUECO DE LA LUPA Y EL DE LA ASPA NO SE PIERDEN, CAMBIAN DE ORIGEN: los
+ * 2,25rem de la izquierda y los 2,5rem de la derecha pasan a `pl-9 pr-10` en
+ * el marcado, al lado de la primitiva, y `.pl-*`/`.pr-*` se emiten DESPUES de
+ * `.px-*` en el CSS compilado, asi que ganan al `px-3` de la primitiva.
+ * MEDIDO: 36 px y 40 px antes y despues. La caja pasa de 37,6 a 40 px de alto
+ * -el suelo del campo- y el cuerpo de 12 a 14 px.
+ */
+
+.nx-store-search__clear {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: .45rem;
+    display: inline-flex;
+    inline-size: 1.8rem;
+    block-size: 1.8rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: .5rem;
+    color: var(--color-secondary, #64748b);
+    transform: translateY(-50%);
+}
+
+.nx-store-search__clear:hover {
+    background: var(--color-neutral, #f8fafc);
+    color: var(--color-primary, #0f172a);
+}
+
+.nx-store-search__clear:focus-visible {
+    outline: 2px solid var(--color-tertiary, #2563eb);
+    outline-offset: 1px;
+}
+
+.nx-store-search__results {
+    align-self: end;
+    color: var(--color-secondary, #64748b);
+    font-family: var(--font-label, monospace);
+    font-size: .625rem;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.nx-store-modal.core-pines-modal--settings .nx-store-body {
+    display: block;
+    min-height: 0;
+    max-height: none;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1.25rem 1.5rem 1.5rem;
+    overscroll-behavior: contain;
+}
+
+.nx-store-panel {
+    min-width: 0;
+}
+
+.nx-store-notice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .65rem;
+    margin-block-end: 1rem;
+    padding: .75rem .85rem;
+    border: 1px solid color-mix(in srgb, var(--color-warning, #d97706) 28%, transparent);
+    border-radius: .8rem;
+    background: color-mix(in srgb, var(--color-warning, #d97706) 8%, var(--color-surface, #fff));
+}
+
+.nx-store-notice__icon {
+    display: inline-flex;
+    inline-size: 1.8rem;
+    block-size: 1.8rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: .55rem;
+    color: var(--color-warning, #b45309);
+    background: color-mix(in srgb, var(--color-warning, #d97706) 14%, transparent);
+}
+
+.nx-store-notice__title {
+    color: var(--color-primary, #0f172a);
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+.nx-store-notice__copy,
+.nx-store-notice__details {
+    margin-block-start: .2rem;
+    color: var(--color-secondary, #64748b);
+    font-size: .7rem;
+    line-height: 1.45;
+}
+
+.nx-store-notice__details summary {
+    width: fit-content;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.nx-store-notice__details p {
+    margin-block-start: .35rem;
+    overflow-wrap: anywhere;
+}
+
+.nx-store-grid {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    gap: 1rem;
+}
+
+.nx-store-card {
+    display: flex;
+    min-width: 0;
+    min-height: 14.5rem;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-secondary, #64748b) 16%, transparent);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-surface, #fff) 94%, var(--color-neutral, #f8fafc));
+    box-shadow: 0 .55rem 1.7rem -.95rem color-mix(in srgb, var(--color-primary, #0f172a) 24%, transparent);
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.nx-store-card:hover {
+    border-color: color-mix(in srgb, var(--color-tertiary, #2563eb) 34%, transparent);
+    box-shadow: 0 .75rem 2rem -1rem color-mix(in srgb, var(--color-primary, #0f172a) 32%, transparent);
+}
+
+.nx-store-card__icon {
+    inline-size: 2.65rem;
+    block-size: 2.65rem;
+}
+
+.nx-store-card__status {
+    max-width: 70%;
+    overflow: hidden;
+    padding: .25rem .45rem;
+    border-radius: 999px;
+    font-size: .6rem;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nx-store-card__title {
+    margin-block-start: .9rem;
+    color: var(--color-primary, #0f172a);
+    font-size: .9rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.nx-store-card__description {
+    min-height: 2.5rem;
+    margin-block-start: .25rem;
+    color: var(--color-secondary, #64748b);
+    font-size: .72rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.nx-store-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-block-start: auto;
+    padding-block-start: .9rem;
+}
+
+.nx-store-card__slug {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-secondary, #64748b);
+    font-size: .58rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nx-store-card__meta {
+    display: grid;
+    gap: .45rem;
+    margin-block-start: auto;
+    padding-block-start: .8rem;
+}
+
+.nx-store-empty {
+    display: grid;
+    min-height: 13rem;
+    place-items: center;
+    align-content: center;
+    gap: .4rem;
+    text-align: center;
+}
+
+.nx-store-empty__icon {
+    display: inline-flex;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    margin-block-end: .25rem;
+    border-radius: .8rem;
+    color: var(--color-secondary, #64748b);
+    background: var(--color-neutral, #f8fafc);
+}
+
+/* Topbar: dos familias claras. Accesos contextuales ligeros y un único grupo
+   de herramientas, sin la sucesión de cajas aisladas de los temas antiguos. */
+#workspace-header .workspace-topbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .55rem;
+}
+
+body.admin-workspace #workspace-header {
+    min-height: 2.7rem !important;
+    padding-top: .3rem !important;
+    padding-bottom: .3rem !important;
+    padding-left: .75rem !important;
+    padding-right: .75rem !important;
+}
+
+#workspace-header .topbar-utility-icons {
+    display: flex;
+    align-items: center;
+    gap: .2rem;
+    padding-right: .45rem;
+    border-right: 1px solid color-mix(in srgb, var(--color-secondary) 14%, transparent);
+}
+
+#workspace-header .topbar-primary-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: .1rem;
+    order: 2;
+}
+
+#workspace-header .topbar-utility-icons { order: 1; }
+#workspace-header .topbar-search-trigger { order: 3; }
+#workspace-header .topbar-tool-cluster--secondary { order: 4; }
+
+#workspace-header .topbar-utility-icons > button,
+#workspace-header .topbar-utility-icons #notifications-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0 !important;
+    border-radius: .55rem;
+}
+
+#workspace-header .topbar-utility-icons > button:hover,
+#workspace-header .topbar-utility-icons #notifications-toggle:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+}
+
+#workspace-header .topbar-search-trigger {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 178px;
+    height: 2.25rem;
+    padding: 0 .8rem;
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 14%, transparent);
+    border-radius: .65rem;
+    background: color-mix(in srgb, var(--color-neutral) 72%, var(--color-surface) 28%);
+}
+
+#workspace-header .topbar-tool-cluster {
+    display: inline-flex;
+    align-items: center;
+    gap: .1rem;
+    height: 2.25rem;
+    padding: .16rem;
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 14%, transparent);
+    border-radius: .65rem;
+    background: color-mix(in srgb, var(--color-neutral) 72%, var(--color-surface) 28%);
+}
+
+#workspace-header .topbar-primary-tools .topbar-tool-button {
+    background: transparent !important;
+}
+
+#workspace-header .topbar-primary-tools .topbar-tool-button:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent) !important;
+}
+
+#workspace-header .topbar-tool-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem !important;
+    height: 1.85rem !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: .45rem !important;
+    background: transparent !important;
+    color: var(--color-secondary);
+    transition: color .16s ease, background-color .16s ease;
+}
+
+#workspace-header .topbar-tool-cluster--secondary .topbar-tool-button > svg,
+#workspace-header .topbar-tool-cluster--secondary .topbar-tool-button > i[data-core-icon],
+#workspace-header .topbar-tool-cluster--secondary .topbar-tool-button .corechat-launcher__icon > svg {
+    width: 1.125rem !important;
+    height: 1.125rem !important;
+    flex: 0 0 1.125rem;
+}
+
+#workspace-header .topbar-tool-cluster--secondary .topbar-tool-button--automation,
+#workspace-header .topbar-tool-cluster--secondary .topbar-tool-button--help {
+    color: var(--color-tertiary);
+    background: color-mix(in srgb, var(--color-tertiary) 8%, transparent) !important;
+}
+
+#workspace-header .topbar-tool-cluster--secondary .topbar-tool-button--automation:hover,
+#workspace-header .topbar-tool-cluster--secondary .topbar-tool-button--help:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 18%, transparent) !important;
+    color: var(--color-tertiary);
+}
+
+#workspace-header .topbar-tool-button:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 12%, transparent) !important;
+    color: var(--color-tertiary);
+}
+
+/* Breadcrumb del shell: contexto navegable sin duplicar el h1 de la vista. */
+.workspace-context-nav {
+    display: flex;
+    min-width: 0;
+    min-height: 2.05rem;
+    flex: 1 1 auto;
+    align-items: center;
+    color: var(--color-primary);
+}
+
+/* El Panel CRM no muestra contexto, pero conserva su columna flexible para
+   que las utilidades persistentes no salten a la izquierda. */
+.workspace-context-nav--placeholder {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.workspace-breadcrumb {
+    display: flex;
+    min-width: 0;
+    max-width: min(34rem, 48vw);
+    align-items: center;
+    gap: .28rem;
+    margin: 0;
+    padding: 0;
+    color: var(--color-secondary);
+    list-style: none;
+}
+
+.workspace-breadcrumb__item {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+}
+
+.workspace-breadcrumb__link {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 1.8rem;
+    align-items: center;
+    gap: .3rem;
+    padding: .12rem .3rem;
+    border: 1px solid transparent;
+    border-radius: .42rem;
+    background: transparent;
+    color: var(--color-secondary);
+    font-size: .72rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color .16s ease, background-color .16s ease;
+}
+
+.workspace-breadcrumb__link:hover,
+.workspace-breadcrumb__link:focus-visible {
+    background: color-mix(in srgb, var(--color-tertiary) 9%, transparent);
+    color: var(--color-tertiary);
+    outline: none;
+}
+
+.workspace-breadcrumb__location-icon,
+.workspace-breadcrumb__separator > i {
+    width: .82rem;
+    height: .82rem;
+    flex: 0 0 .82rem;
+}
+
+.workspace-breadcrumb__location-icon {
+    color: var(--color-tertiary);
+}
+
+.workspace-breadcrumb__separator {
+    display: inline-flex;
+    align-items: center;
+    opacity: .55;
+}
+
+.workspace-breadcrumb__module {
+    flex: 0 1 auto;
+    overflow: hidden;
+    font-size: .72rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.workspace-breadcrumb__current {
+    display: inline-flex;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-primary);
+    font-size: .72rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.workspace-breadcrumb__ancestor {
+    max-width: 10rem;
+    overflow: hidden;
+    color: var(--color-primary);
+    font-size: .72rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.workspace-breadcrumb [data-workspace-breadcrumb-ancestor-item][hidden],
+.workspace-breadcrumb [data-workspace-breadcrumb-ancestor-separator][hidden] {
+    display: none !important;
+}
+
+@media (min-width: 1024px) {
+    body:not(.admin-workspace) #workspace-header > .workspace-context-nav {
+        position: static;
+        flex: 0 1 auto;
+    }
+
+    body:not(.admin-workspace) #workspace-header > .workspace-shell-context {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1023px) {
+    #workspace-context-nav {
+        display: none !important;
+    }
+}
+
+body.admin-workspace #workspace-context-nav {
+    display: none;
+}
+
+@media (max-width: 1180px) {
+    #workspace-header .topbar-search-trigger { min-width: auto; }
+    #workspace-header .topbar-search-trigger span:last-child { display: none; }
+    .workspace-breadcrumb { max-width: min(22rem, 38vw); }
+    .workspace-breadcrumb__module { max-width: 8rem; }
+}
+
+@media (max-width: 48rem) {
+    .nx-store-modal .nx-store-dialog {
+        max-height: calc(100dvh - 1rem);
+    }
+
+    .nx-store-modal.core-pines-modal--settings .core-pines-modal__header {
+        padding-block: 1rem .85rem;
+    }
+
+    .nx-store-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .65rem;
+        padding: .75rem 1rem .85rem;
+    }
+
+    .nx-store-tabs {
+        margin-inline: -.15rem;
+    }
+
+    .nx-store-modal.core-pines-modal--settings .nx-store-body {
+        padding: .85rem 1rem 1rem;
+    }
+
+    .nx-store-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nx-store-card {
+        transition: none;
+    }
+}
+
+/* The settings workspace is intentionally compact in every theme. Its shell
+   owns density, while colors continue to come from the active theme tokens. */
+@media (min-width: 1024px) {
+    [data-admin-settings-shell="1"] [data-admin-settings-hero="1"] {
+        margin-bottom: .75rem !important;
+        padding: .8rem 1rem !important;
+        border-radius: 1.1rem !important;
+    }
+
+    [data-admin-settings-shell="1"] [data-admin-settings-hero="1"] h2 {
+        font-size: 1.8rem !important;
+        line-height: 1 !important;
+    }
+
+    [data-admin-settings-shell="1"] [data-admin-settings-layout="1"] {
+        grid-template-columns: minmax(0, 220px) minmax(0, 1fr) !important;
+        gap: .75rem !important;
+    }
+
+    [data-admin-settings-shell="1"] [data-admin-settings-nav="1"] {
+        grid-column: auto / span 1 !important;
+        padding: .65rem !important;
+        border-radius: 1rem !important;
+    }
+
+    /*
+     * LA COLUMNA LA FIJA EL HIJO DIRECTO DEL GRID, y aqui son dos pistas
+     * -220 px y el resto-, no las doce de la utilidad. Apuntaba a
+     * `#config-seccion` porque era ese hijo; desde que el contenido va
+     * envuelto -para colgar encima el indice de la pantalla- el hijo es el
+     * envoltorio. Sin esta linea, su `col-span-9` pide nueve pistas de dos y
+     * el navegador lo manda a una fila nueva: el panel aparecia vacio y el
+     * contenido quedaba debajo del menu.
+     */
+    [data-admin-settings-shell="1"] [data-admin-settings-content="1"],
+    [data-admin-settings-shell="1"] #config-seccion {
+        grid-column: auto / span 1 !important;
+    }
+
+    [data-admin-settings-shell="1"] [data-admin-config-link="1"] {
+        min-height: 2.2rem;
+        padding: .42rem .65rem !important;
+        border-radius: .7rem !important;
+        letter-spacing: .15em !important;
+    }
+
+    [data-admin-settings-shell="1"] [data-admin-settings-nav="1"] .space-y-2 > :not(:last-child) {
+        margin-block-end: .35rem !important;
+    }
+
+    [data-admin-settings-shell="1"] #config-seccion :is(.p-8, .p-7, .p-6, .p-5) {
+        padding: .85rem !important;
+    }
+
+    [data-admin-settings-shell="1"] #config-seccion :is(.gap-8, .gap-7, .gap-6, .gap-5) {
+        gap: .75rem !important;
+    }
+
+    [data-admin-settings-shell="1"] #config-seccion :is(.space-y-8, .space-y-7, .space-y-6, .space-y-5) > :not(:last-child) {
+        margin-block-end: .75rem !important;
+    }
+
+    [data-admin-settings-shell="1"].is-compact [data-admin-settings-layout="1"] {
+        grid-template-columns: minmax(0, 64px) minmax(0, 1fr) !important;
+    }
+
+    [data-admin-settings-shell="1"].is-compact [data-admin-settings-nav="1"] {
+        padding: .5rem !important;
+    }
+
+    [data-admin-settings-shell="1"].is-compact [data-admin-settings-nav-title],
+    [data-admin-settings-shell="1"].is-compact [data-admin-settings-nav-count],
+    [data-admin-settings-shell="1"].is-compact [data-admin-settings-nav="1"] .pt-2 > p {
+        display: none !important;
+    }
+
+    [data-admin-settings-shell="1"].is-compact [data-admin-settings-nav-heading] {
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+
+    [data-admin-settings-shell="1"].is-compact [data-admin-config-link="1"] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.5rem;
+        padding: .35rem !important;
+        letter-spacing: 0 !important;
+    }
+
+    /*
+     * EN COMPACTO MANDA EL ICONO, NO LA INICIAL.
+     *
+     * Mientras la navegacion fue una lista plana sin iconos, lo unico que
+     * cabia en 64 px era la primera letra -`data-admin-config-short`-, y una
+     * columna de letras sueltas no se lee: «C» era Campos y «C» era Correo.
+     * Desde que el catalogo declara icono por seccion, en compacto se muestra
+     * el icono y la etiqueta desaparece del flujo; el nombre sigue llegando
+     * por el `title` y por el lector de pantalla.
+     */
+    [data-admin-settings-shell="1"].is-compact [data-admin-config-label="1"] {
+        display: none !important;
+    }
+
+    /* El buscador y los nombres de grupo no caben en el rail; el grupo se
+       sigue leyendo como separacion entre bloques. */
+    [data-admin-settings-shell="1"].is-compact [data-admin-config-search-wrap],
+    [data-admin-settings-shell="1"].is-compact [data-admin-config-group-title] {
+        display: none !important;
+    }
+
+    [data-admin-settings-shell="1"].is-compact [data-admin-config-group] + [data-admin-config-group] {
+        margin-block-start: .5rem;
+        padding-block-start: .5rem;
+        border-block-start: 1px solid var(--ds-semantic-border-subtle, rgba(148, 163, 184, .28));
+    }
+
+    [data-modules-catalog="1"] > div:first-child {
+        padding: .75rem .9rem !important;
+        gap: .65rem !important;
+    }
+
+    [data-modules-catalog="1"] .admin-soft-panel {
+        border-radius: .8rem !important;
+        padding: .65rem .75rem !important;
+    }
+
+    [data-modules-catalog="1"] table {
+        min-width: 880px !important;
+    }
+
+    [data-modules-catalog="1"] th {
+        padding: .7rem .9rem !important;
+        font-size: .58rem !important;
+    }
+
+    [data-modules-catalog="1"] td {
+        padding: .8rem .9rem !important;
+        vertical-align: top;
+    }
+
+    [data-modules-catalog="1"] td[data-grid-col="modulo"] {
+        width: 48%;
+    }
+
+    [data-modules-catalog="1"] td[data-grid-col="modulo"] > p.text-xs {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-height: 1.3;
+    }
+
+    [data-modules-catalog="1"] tr[data-sort-name] {
+        transition: background-color .16s ease, box-shadow .16s ease;
+    }
+
+    [data-modules-catalog="1"] tr[data-sort-name]:hover {
+        box-shadow: inset 3px 0 0 var(--color-tertiary);
+    }
+
+    [data-modules-catalog="1"] .filepond--root {
+        margin-bottom: 0 !important;
+    }
+}
+/* Guías contextuales: el disparador pertenece a la vista, no al topbar global.
+   La forma del botón (caja, radio, borde, fondo, foco) ya no se declara aquí:
+   vive en un único sitio, `.core-icon-trigger` (assets/css/theme-runtime-v2.css),
+   que también consume el icono de Personalizar para que ambos se lean como la
+   misma pareja de controles cuando coinciden junto al hero. Este bloque sólo
+   resuelve la posición del host dentro de la región donde se monta. */
+.crm-context-guide-host {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 0.75rem;
+}
+
+[data-ds-component="hero-actions"] .crm-context-guide-host {
+    margin: 0;
+}
+
+[data-context-guide-slot] .crm-context-guide-host {
+    margin: 0;
+}
+
+/* Workspace shell v3.1 (CRMUI-020b): la barra de utilidades de escritorio deja
+   de ser un dock flotante y vuelve al flujo como cabecera de #workspace-main,
+   igual que referencias/dashboard.html (h-14, fondo plano, border-bottom).
+   Al salir del modo fijo desaparecen dos duplicaciones de la anchura del
+   lateral (el `left` calculado y su variante .is-expanded) y el
+   `padding-top` compensatorio del lienzo: no quedan reglas muertas.
+   No es sticky: #workspace-main es una columna flex y quien scrollea es
+   #main-content, así que la cabecera nunca sale de vista.
+   La altura la fija --nxg-topbar-height; aquí no se declara ningún literal. */
+@media (min-width: 1024px) {
+    body:not(.admin-workspace) #workspace-header {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        width: auto;
+        flex: 0 0 auto;
+        border: 0 !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--color-secondary) 14%, transparent) !important;
+        border-radius: 0;
+        background: var(--color-surface) !important;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        pointer-events: auto;
+    }
+
+    body:not(.admin-workspace) #workspace-header > .workspace-shell-context {
+        display: none !important;
+    }
+
+    body:not(.admin-workspace) #workspace-header .workspace-topbar-actions {
+        pointer-events: auto;
+        flex: 0 0 auto;
+        gap: .25rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    body:not(.admin-workspace) #workspace-header .topbar-tool-cluster {
+        height: 2.15rem;
+        padding: .1rem;
+        border: 0;
+        background: transparent;
+    }
+
+    body:not(.admin-workspace) #workspace-header .topbar-search-trigger {
+        min-width: 12rem;
+        height: 2.15rem;
+    }
+
+    body:not(.admin-workspace) .dashboard-main-view {
+        gap: .75rem;
+    }
+
+    /* Aqui vivia un segundo dueno de la superficie del hero del Dashboard:
+       repintaba caja, borde, fondo y sombra con !important encima de la
+       variante `hero-canvas`, que declara justo lo contrario (padding 0,
+       border 0, fondo transparente, sin sombra). Ganaba el !important, y por
+       eso el titulo seguia dentro de una tarjeta blanca pese a estar sobre
+       lienzo. Retirado: la superficie la declara la variante, y solo ella.
+       Con el se va una regla que apuntaba a `h2` y estaba MUERTA: la variante
+       de lienzo renderiza `h1` (module_hero.php), asi que no casaba con nada.
+
+       Queda `p` mas abajo, que si aplica al subtitulo y sigue siendo un
+       segundo dueno de su tamano; su valor coincide casi exactamente con el
+       de la variante, asi que se deja hasta unificar tipografia de hero. */
+
+    body:not(.admin-workspace) .dashboard-main-view .dashboard-module-hero p {
+        color: var(--color-secondary) !important;
+        margin-top: .35rem !important;
+        font-size: .82rem;
+    }
+
+    body:not(.admin-workspace) .dashboard-main-view #dashboard-layout .core-dashboard-grid__widget[data-ds-widget-kind="kpi"] {
+        min-height: 0 !important;
+        padding: .72rem !important;
+        border-radius: .9rem !important;
+    }
+
+    body:not(.admin-workspace) .dashboard-main-view #dashboard-layout .core-dashboard-grid__widget[data-ds-widget-kind="kpi"] .text-4xl {
+        font-size: 2.05rem !important;
+        line-height: 1 !important;
+    }
+
+    body:not(.admin-workspace) .dashboard-main-view #dashboard-layout .core-dashboard-grid__widget[data-ds-widget-kind="kpi"] .mb-2 {
+        margin-bottom: .35rem !important;
+    }
+
+    body:not(.admin-workspace) .dashboard-main-view #dashboard-layout .core-dashboard-grid__widget[data-ds-widget-kind="kpi"] .mt-3 {
+        margin-top: .45rem !important;
+    }
+}
+
+body.a11y-high-contrast:not(.admin-workspace) #workspace-header .workspace-topbar-actions {
+    border-color: #111827;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+/* ==================================================================
+ * Carril lateral legacy — #legacy-sidebar-shell
+ * ------------------------------------------------------------------
+ * El MISMO <aside> es el cajon movil por debajo de 1024 px y el sidebar
+ * de escritorio por encima (admin.php, rama $sidebar_style !== 'clickup').
+ * Por eso TODO lo que cambia densidad, tipografia o disposicion vive aqui,
+ * en CSS acotado al breakpoint, y no en el markup de views/sidebar_menu.php:
+ * asi el cajon movil se sigue pintando exactamente igual que antes.
+ *
+ * El colapso es la excepcion deliberada: su regla base NO lleva media query
+ * -para que una prueba de render pueda comprobarla sin depender de que jsdom
+ * evalue @media, cosa que no hace- y se anula entera por debajo de 1024 px,
+ * donde el carril nunca se colapsa.
+ * ================================================================== */
+
+/* 1. Colapsado: solo iconos. Estado en <aside data-sidebar-rail>. */
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__brand-name,
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__label,
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__section,
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__chevron,
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__children,
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__account-identity,
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__account-caret {
+    display: none;
+}
+
+/* Montajes de modulo externo (modules/<slug>/mounts/sidebar_*.php): su icono
+   es el primer hijo del enlace y su etiqueta el siguiente. No se les pide
+   una clase nueva para que un modulo externo no tenga que reeditarse. */
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__nav a > span:not(:first-child) {
+    display: none;
+}
+
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__head,
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__brand,
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__link,
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__account-button {
+    justify-content: center;
+}
+
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__head {
+    flex-wrap: wrap;
+    row-gap: .4rem;
+}
+
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__link {
+    padding-left: .5rem;
+    padding-right: .5rem;
+}
+
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* Con el carril a 96 px el menu de cuenta no cabe debajo: sale flotando. */
+.nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__account-menu {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: .5rem;
+    width: 14rem;
+}
+
+/* 2. Por debajo de 1024 px el mismo <aside> es el cajon movil: el colapso
+      no existe alli, se anula declaracion por declaracion. */
+@media (max-width: 1023.98px) {
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__brand-name,
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__label,
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__nav a > span:not(:first-child) {
+        display: inline;
+    }
+
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__section,
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__children,
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__account-identity,
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__account-caret {
+        display: block;
+    }
+
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__chevron {
+        display: inline-block;
+    }
+
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__head,
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__brand,
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__link,
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__account-button {
+        justify-content: flex-start;
+    }
+
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__head {
+        flex-wrap: nowrap;
+    }
+
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__link {
+        padding-left: .75rem;
+        padding-right: .75rem;
+    }
+
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__toggle-icon {
+        transform: none;
+    }
+
+    .nxg-rail[data-sidebar-rail="collapsed"] .nxg-rail__account-menu {
+        position: static;
+        bottom: auto;
+        left: auto;
+        margin-bottom: 0;
+        width: 100%;
+    }
+}
+
+/* 3. El menu de cuenta se pintaba con bg-surface (blanco) DENTRO del carril,
+      donde theme-runtime-v2.css fuerza `.text-primary` al color de contenido
+      del sidebar con !important. Resultado: texto claro sobre blanco, el
+      panel "lavado" de la captura. No era opacidad: era un panel que se salia
+      del fondo del carril sin salirse de su primer plano. Ahora toma su
+      superficie de los mismos tokens del sidebar y vuelve a haber contraste. */
+#legacy-sidebar-shell .nxg-rail__account-menu {
+    background: color-mix(in srgb, var(--ds-component-sidebar-content, var(--color-primary)) 12%, var(--ds-component-sidebar-background, var(--color-surface)));
+    border-color: color-mix(in srgb, var(--ds-component-sidebar-content, var(--color-secondary)) 26%, transparent);
+}
+
+/* 4. Densidad y tipografia de ESCRITORIO. Criterio de eea8bb5: la mayoria
+      neutra crea el contraste, el color se confina a la marca mas pequena y
+      se reserva a estado y direccion. Aqui eso significa caja normal en vez
+      de mayusculas monoespaciadas y filas que caben al doble. */
+@media (min-width: 1024px) {
+    #legacy-sidebar-shell .nxg-rail__column {
+        padding: .875rem .625rem;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__head {
+        margin-bottom: .75rem;
+        gap: .5rem;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__brand-mark {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        box-shadow: none;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__brand {
+        gap: .5rem;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__brand-name {
+        font-family: var(--font-body), sans-serif;
+        font-size: .8125rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__toggle {
+        padding: .3125rem;
+        border-radius: .375rem;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__section {
+        font-family: var(--font-body), sans-serif;
+        font-size: .625rem;
+        font-weight: 600;
+        letter-spacing: .1em;
+        margin-bottom: .375rem;
+        margin-top: .25rem;
+        opacity: .6;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__link {
+        padding-top: .3125rem;
+        padding-bottom: .3125rem;
+        gap: .625rem;
+        font-size: .8125rem;
+        font-weight: 500;
+        border-radius: .5rem;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__icon {
+        width: 1.0625rem;
+        height: 1.0625rem;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__chevron {
+        padding: .1875rem .25rem;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__account {
+        padding-top: .5rem;
+        margin-top: .5rem;
+        flex-shrink: 0;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__account-button {
+        min-height: 0;
+        padding: .375rem .5rem;
+        gap: .5rem;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__account-avatar {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__account-name {
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__account-mail {
+        font-family: var(--font-body), sans-serif;
+        font-size: .6875rem;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    /* El grupo ya encabeza el menu desplegable: repetirlo aqui solo robaba
+       alto a la navegacion, que es el defecto de chrome_toEOeCRfFH.png. */
+    #legacy-sidebar-shell .nxg-rail__account-role {
+        display: none;
+    }
+
+    #legacy-sidebar-shell .nxg-rail__account-menu :is(a, button, p) {
+        font-family: var(--font-body), sans-serif;
+        font-size: .75rem;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+}

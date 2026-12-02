@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "title": "Guía de facturación y VERI*FACTU",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Facturación comercial y fiscal son capas distintas",
+      "text": "La numeración, plantillas e impuestos preparan documentos del CRM. VERI*FACTU añade la capa fiscal y de comunicación con AEAT. Configurar una no sustituye validar la otra, ni convierte un borrador en una factura emitida.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-billing-commercial=\"1\"]",
+      "title": "1. Define las series antes de emitir",
+      "text": "Cada tipo de documento tiene su propia serie y correlativo. No reutilices ni rebajes una numeración que ya tenga documentos emitidos: el sistema continuará desde el último número fiscal válido, aunque cambies el arranque aquí.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-tax-group=\"IVA\"]",
+      "title": "2. Los impuestos son un catálogo controlado",
+      "text": "IVA e IRPF se preparan aquí para que los usuarios elijan opciones consistentes. Revisa con tu asesor qué tipos aplican al tenant antes de crear o modificar tasas; esta pantalla no sustituye el criterio fiscal profesional.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-billing-fiscal=\"1\"]",
+      "title": "3. Empieza siempre en test",
+      "text": "El entorno test permite completar la configuración sin enviar información real. No pases a producción hasta validar el SIF, productor software, obligado tributario, certificado y un procedimiento interno de emisión y corrección.",
+      "side": "bottom"
+    },
+    {
+      "target": "[name=\"certificate_path\"]",
+      "title": "4. El certificado es una credencial crítica",
+      "text": "La ruta y la contraseña del P12/PFX deben pertenecer al emisor correcto y estar protegidas fuera del repositorio. Un certificado caducado, incorrecto o expuesto puede impedir envíos o comprometer la identidad fiscal del tenant.",
+      "side": "top"
+    }
+  ]
+}

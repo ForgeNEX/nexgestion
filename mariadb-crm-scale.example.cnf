@@ -1,0 +1,70 @@
+# Ejemplo de tuning MariaDB para CRM con volumen alto.
+# Copia solo los bloques que te interesen a tu fichero real:
+# - Debian/Ubuntu: /etc/mysql/mariadb.conf.d/50-server.cnf
+# - CentOS/RHEL:   /etc/my.cnf.d/server.cnf
+#
+# IMPORTANTE:
+# 1) Ajusta valores segun la RAM real del servidor.
+# 2) Reinicia MariaDB tras aplicar cambios.
+
+[mysqld]
+
+############################
+# Observabilidad (slow log)
+############################
+slow_query_log = 1
+slow_query_log_file = /var/log/mysql/mariadb-slow.log
+long_query_time = 0.5
+min_examined_row_limit = 1000
+log_queries_not_using_indexes = 0
+
+#####################################
+# InnoDB base para cargas grandes
+#####################################
+# Recomendado: 25%-40% de RAM total si MariaDB comparte servidor.
+# Si MariaDB es dedicado: 60%-70% de RAM total.
+innodb_buffer_pool_size = 4G
+innodb_buffer_pool_instances = 4
+innodb_log_file_size = 1G
+innodb_log_buffer_size = 64M
+innodb_flush_method = O_DIRECT
+innodb_flush_log_at_trx_commit = 1
+innodb_file_per_table = 1
+
+#####################################
+# Temporales / ordenaciones
+#####################################
+tmp_table_size = 128M
+max_heap_table_size = 128M
+sort_buffer_size = 4M
+join_buffer_size = 4M
+read_rnd_buffer_size = 4M
+
+#####################################
+# Concurrencia / conexiones
+#####################################
+max_connections = 300
+thread_cache_size = 100
+table_open_cache = 4000
+table_definition_cache = 2000
+
+#####################################
+# Seguridad y red
+#####################################
+skip_name_resolve = 1
+max_allowed_packet = 64M
+
+#####################################
+# Binlog (si replicas o PITR)
+#####################################
+# Activa solo si usas replicacion o backup point-in-time.
+# log_bin = /var/log/mysql/mariadb-bin
+# binlog_format = ROW
+# expire_logs_days = 7
+
+#####################################
+# Charset recomendado
+#####################################
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+

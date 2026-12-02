@@ -1,0 +1,172 @@
+{
+    "slug": "peluqueria_canina",
+    "name": "Peluquería Canina",
+    "description": "Gestión integral de peluquería canina: perfiles de mascotas, productos y recepción.",
+    "version": "1.2.0",
+    "icon": "scissors",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": true,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": [
+        "crm_core"
+    ],
+    "provides": [
+        "peluqueria_canina.core"
+    ],
+    "views": [
+        {
+            "id": "peluqueria_recepcion",
+            "title": "Recepción y Estado",
+            "file": "recepcion.php",
+            "menu": false,
+            "order": 10,
+            "icon": "briefcase",
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "peluqueria_perros",
+            "title": "Gestión de Perros",
+            "file": "gestion_perros.php",
+            "menu": false,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "peluqueria_productos",
+            "title": "Gestión de Productos",
+            "file": "gestion_productos.php",
+            "menu": false,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "peluqueria_historial",
+            "title": "Historial de Mascotas",
+            "file": "historial.php",
+            "menu": false,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "peluqueria_admin",
+            "title": "Peluquería · Configuración",
+            "file": "admin.php",
+            "menu": false,
+            "permissions": [
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_pet",
+            "view": "peluqueria_perros",
+            "file": "save_pet.php",
+            "permission": "peluqueria_perros.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "toggle_status",
+            "view": "peluqueria_recepcion",
+            "file": "toggle_status.php",
+            "permission": "peluqueria_recepcion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_product",
+            "view": "peluqueria_productos",
+            "file": "save_product.php",
+            "permission": "peluqueria_productos.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "apply_product",
+            "view": "peluqueria_recepcion",
+            "file": "apply_product.php",
+            "permission": "peluqueria_recepcion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "pc_sidebar_gestion",
+            "point": "sidebar.main",
+            "title": "Gestión Mascotas",
+            "file": "sidebar_gestion.php",
+            "order": 9,
+            "permission": "peluqueria_perros.ver"
+        },
+        {
+            "id": "pc_sidebar_recepcion",
+            "point": "sidebar.main",
+            "title": "Recepción Peluquería",
+            "file": "sidebar_recepcion.php",
+            "order": 10,
+            "permission": "peluqueria_recepcion.ver"
+        },
+        {
+            "id": "pc_sidebar_productos",
+            "point": "sidebar.main",
+            "title": "Productos Peluquería",
+            "file": "sidebar_productos.php",
+            "order": 11,
+            "permission": "peluqueria_productos.ver"
+        },
+        {
+            "id": "pc_sidebar_historial",
+            "point": "sidebar.main",
+            "title": "Historial Mascotas",
+            "file": "sidebar_historial.php",
+            "order": 12,
+            "permission": "peluqueria_historial.ver"
+        },
+        {
+            "id": "pc_dashboard_kpi",
+            "point": "dashboard.widgets",
+            "widget_id": "pc_kpi_perros_hoy",
+            "title": "Perros en Peluquería",
+            "file": "dashboard_kpi.php",
+            "size": "small",
+            "order": 1,
+            "permission": "peluqueria_recepcion.ver"
+        },
+        {
+            "id": "pc_client_pets",
+            "point": "client.profile.panels",
+            "title": "Mascotas",
+            "file": "client_pets_panel.php",
+            "order": 5,
+            "permission": "peluqueria_perros.ver"
+        }
+    ],
+    "suggests": [
+        "booking",
+        "fichador",
+        "gastos"
+    ],
+    "conflicts_with": [],
+    "consumes": []
+}

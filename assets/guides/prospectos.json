@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "title": "Guía de prospectos",
+  "steps": [
+    {"target":"[data-ds-component=\"module-hero\"]","title":"Embudo comercial","text":"Organiza los contactos aún no convertidos en clientes.","side":"bottom"},
+    {"target":"#prospect-open-create","title":"Nuevo prospecto","text":"Registra una oportunidad para empezar su seguimiento.","side":"left"}
+  ]
+}

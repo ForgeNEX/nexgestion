@@ -1,0 +1,338 @@
+{
+    "slug": "imprenta_ops",
+    "name": "Imprenta Ops",
+    "description": "Modulo externo de operativa de imprenta para trabajos tecnicos, ordenes de trabajo, maquinas, materiales y calculo de costes.",
+    "version": "0.1.0",
+    "icon": "printer",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 14900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "proposals"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "imprenta_ops.capability.production"
+    ],
+    "consumes": [
+        "crm_core.clients",
+        "crm_core.prospects",
+        "crm_core.ai.context"
+    ],
+    "views": [
+        {
+            "id": "imprenta_ops_dashboard",
+            "title": "Imprenta Ops",
+            "file": "dashboard.php",
+            "menu": false,
+            "order": 235,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_trabajos",
+            "title": "Trabajos Tecnicos",
+            "file": "trabajos.php",
+            "menu": true,
+            "order": 236,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_trabajo_detalle",
+            "title": "Trabajo Tecnico",
+            "file": "trabajo_detalle.php",
+            "menu": false,
+            "order": 236,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_ordenes",
+            "title": "Ordenes de Trabajo",
+            "file": "ordenes.php",
+            "menu": true,
+            "order": 237,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_maquinas",
+            "title": "Maquinas",
+            "file": "maquinas.php",
+            "menu": true,
+            "order": 238,
+            "permissions": [
+                "ver",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_materiales",
+            "title": "Materiales y Stock",
+            "file": "materiales.php",
+            "menu": true,
+            "order": 239,
+            "permissions": [
+                "ver",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_admin",
+            "title": "Imprenta Ops · Admin",
+            "file": "admin.php",
+            "menu": false,
+            "order": 240,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_tintas",
+            "title": "Tintas",
+            "file": "tintas.php",
+            "menu": true,
+            "order": 241,
+            "permissions": [
+                "ver",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_operaciones",
+            "title": "Operaciones",
+            "file": "operaciones.php",
+            "menu": true,
+            "order": 242,
+            "permissions": [
+                "ver",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_consumibles",
+            "title": "Consumibles (Cabezales...)",
+            "file": "consumibles.php",
+            "menu": true,
+            "order": 243,
+            "permissions": [
+                "ver",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_maquina_detalle",
+            "title": "Detalle Máquina",
+            "file": "maquina_detalle.php",
+            "menu": false,
+            "order": 244,
+            "permissions": [
+                "ver",
+                "editar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "imprenta_ops_parte_trabajo",
+            "title": "Parte de Trabajo",
+            "file": "parte_trabajo.php",
+            "menu": false,
+            "order": 245,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "ping",
+            "view": "imprenta_ops_dashboard",
+            "file": "ping.php",
+            "permission": "imprenta_ops_dashboard.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "save_job",
+            "view": "imprenta_ops_trabajo_detalle",
+            "file": "save_job.php",
+            "permission": "imprenta_ops_trabajo_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_component",
+            "view": "imprenta_ops_trabajo_detalle",
+            "file": "save_component.php",
+            "permission": "imprenta_ops_trabajo_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "recalculate_job",
+            "view": "imprenta_ops_trabajo_detalle",
+            "file": "recalculate_job.php",
+            "permission": "imprenta_ops_trabajo_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_component",
+            "view": "imprenta_ops_trabajo_detalle",
+            "file": "delete_component.php",
+            "permission": "imprenta_ops_trabajo_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_machine",
+            "view": "imprenta_ops_maquinas",
+            "file": "save_machine.php",
+            "permission": "imprenta_ops_maquinas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_material",
+            "view": "imprenta_ops_materiales",
+            "file": "save_material.php",
+            "permission": "imprenta_ops_materiales.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_consumable",
+            "view": "imprenta_ops_consumibles",
+            "file": "save_consumable.php",
+            "permission": "imprenta_ops_consumibles.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "assign_consumable",
+            "view": "imprenta_ops_maquina_detalle",
+            "file": "assign_consumable.php",
+            "permission": "imprenta_ops_maquina_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reset_consumable",
+            "view": "imprenta_ops_maquina_detalle",
+            "file": "reset_consumable.php",
+            "permission": "imprenta_ops_maquina_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "assign_ink",
+            "view": "imprenta_ops_maquina_detalle",
+            "file": "assign_ink.php",
+            "permission": "imprenta_ops_maquina_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "remove_ink",
+            "view": "imprenta_ops_maquina_detalle",
+            "file": "remove_ink.php",
+            "permission": "imprenta_ops_maquina_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "complete_order",
+            "view": "imprenta_ops_ordenes",
+            "file": "complete_order.php",
+            "permission": "imprenta_ops_ordenes.editar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "status",
+            "title": "Estado modulo Imprenta Ops",
+            "file": "public/status.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "imprenta/status",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        }
+    ],
+    "mounts": [
+        {
+            "id": "imprenta_ops_sidebar",
+            "point": "sidebar.main",
+            "title": "Imprenta Ops",
+            "file": "sidebar_link.php",
+            "order": 235,
+            "permission": "imprenta_ops_dashboard.ver"
+        },
+        {
+            "id": "imprenta_ops_dashboard_widget",
+            "point": "dashboard.widgets",
+            "widget_id": "imprenta_ops_widget",
+            "title": "Imprenta Ops · KPI",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 235,
+            "permission": "imprenta_ops_dashboard.ver"
+        },
+        {
+            "id": "imprenta_ops_settings",
+            "point": "admin.settings.modules",
+            "title": "Imprenta Ops",
+            "file": "config_button.php",
+            "order": 235,
+            "permission": "imprenta_ops_admin.ver"
+        }
+    ],
+    "hooks": [],
+    "integration_points": []
+}

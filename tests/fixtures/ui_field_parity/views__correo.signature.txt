@@ -1,0 +1,20 @@
+<button hx-post=router.php?view=correo&action=mail_sync_now<?php echo $mailThreadQueryString !== '' ? '&' . $mailThreadQueryString : ''; ?> hx-push-url=<?php echo s($mailThreadPushBase . ($mailThreadQueryString !== '' ? '&' . $mailThreadQueryString : '')); ?> hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=configuracion&section=configuracion_correo&correo_tab=dashboard hx-push-url=admin.php?view=configuracion&section=configuracion_correo&correo_tab=dashboard hx-swap=innerHTML hx-target=#main-content type=button
+<label
+<input name=q placeholder=Asunto, remitente o texto... type=text value=<?php echo s($mailQ); ?>
+<label
+<select name=mailbox_id options=[0,<?php echo (int) ($mailboxRow['id'] ?? 0); ?>*]
+<label
+<select name=status options=[,open*,closed*,archived*]
+<label
+<select name=entity_type options=[,client*,prospect*,proposal*,budget*,ticket*]
+<label
+<select name=needs_reply options=[,1*,0*]
+<input name=per_page type=hidden value=<?php echo (int) $mailPerPage; ?>
+<button type=submit
+<button hx-get=router.php?view=correo hx-push-url=admin.php?view=correo hx-swap=innerHTML hx-target=#main-content type=button
+<button data-mail-thread-id=<?php echo (int) ($thread['id'] ?? 0); ?> data-mail-thread-open=1 data-mail-thread-subject=<?php echo s((string) (($thread['subject'] ?? '') !== '' ? $thread['subject'] : 'Hilo de correo')); ?> data-mail-thread-url=<?php echo s($threadUrl); ?> type=button
+<label
+<select hx-get=router.php?view=correo<?php echo $mailThreadQueryString !== '' ? '&' . $mailThreadQueryString : ''; ?> hx-include=[name='q'],[name='status'],[name='entity_type'],[name='needs_reply'],[name='mailbox_id'] hx-push-url=true hx-swap=innerHTML hx-target=#main-content hx-vals=js:{ per_page: event.target.value } name=per_page options=[<?php echo $opt; ?>*]
+<button hx-get=router.php?view=correo&<?php echo s(http_build_query(array_filter($prevQuery, static fn($value): bool => (string) $value !== ''))); ?> hx-push-url=true hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=correo&<?php echo s(http_build_query(array_filter($nextQuery, static fn($value): bool => (string) $value !== ''))); ?> hx-push-url=true hx-swap=innerHTML hx-target=#main-content type=button

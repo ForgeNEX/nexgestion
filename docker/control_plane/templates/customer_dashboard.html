@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block title %}Mi Historial - NEXGestion{% endblock %}
+
+{% block content %}
+<section class="space-y-8">
+  <div class="admin-overview">
+    <div class="space-y-4">
+      <span class="bg-[var(--fgx-red)] text-white px-2 py-1 text-xs font-black uppercase tracking-widest">Área Cliente</span>
+      <h1 class="text-5xl font-extrabold uppercase leading-none">{{ snapshot['tenant']['slug'] if snapshot['tenant'].get('slug') else customer['tenant_slug'] }}</h1>
+      <p class="text-sm text-slate-500 font-semibold max-w-[50ch]">Aquí puedes revisar el estado del CRM, los módulos adquiridos y los cobros ya procesados para este tenant.</p>
+      <div class="flex flex-wrap gap-3">
+        {% if snapshot['has_billing_portal'] %}
+        <a href="{{ url_for('customer_billing_portal') }}" class="btn-dark">Portal Stripe</a>
+        {% endif %}
+        <a href="{{ url_for('customer_access_request') }}" class="btn-red">Nuevo enlace</a>
+      </div>
+    </div>
+    <div class="admin-kpi-grid">
+      <article class="brutalist-card p-6">
+        <div class="text-[10px] font-black uppercase text-slate-400">Estado cobro</div>
+        <div class="text-2xl font-extrabold uppercase mt-2">{{ snapshot['billing_status_label'] }}</div>
+      </article>
+      <article class="brutalist-card p-6">
+        <div class="text-[10px] font-black uppercase text-slate-400">Próximo cobro</div>
+        <div class="text-lg font-extrabold mt-2">{{ snapshot['tenant']['next_payment_due_at'] if snapshot['tenant'].get('next_payment_due_at') else '-' }}</div>
+      </article>
+      <article class="brutalist-card p-6">
+        <div class="text-[10px] font-black uppercase text-slate-400">Mensual acumulado</div>
+        <div class="text-2xl font-extrabold mt-2">{{ format_cents(snapshot['monthly_total_cents']) }}</div>
+      </article>
+      <article class="brutalist-card p-6">
+        <div class="text-[10px] font-black uppercase text-slate-400">Acceso</div>
+        <div class="text-sm font-bold mt-2 break-words">{{ customer['access_email'] }}</div>
+      </article>
+    </div>
+  </div>
+
+  <section class="brutalist-card p-6 bg-white">
+    <div class="flex items-center justify-between gap-4 mb-4">
+      <h2 class="text-2xl font-extrabold uppercase">Contrato CRM y módulos</h2>
+      <span class="text-xs font-black uppercase text-slate-400">{{ snapshot['source_label'] }}</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th>Neto</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in snapshot['billing_lines'] %}
+          <tr>
+            <td>{{ line['label'] }}</td>
+            <td>{{ line['billing_type_label'] }}</td>
+            <td>{{ line['status_label'] }}</td>
+            <td>{{ format_cents(line['net_amount_cents'], line['currency']) }}</td>
+          </tr>
+          {% endfor %}
+          {% if not snapshot['billing_lines'] %}
+          <tr><td colspan="4" class="text-slate-400 font-bold uppercase">Sin líneas de contrato registradas</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid lg:grid-cols-2 gap-8">
+    <article class="brutalist-card p-6 bg-white">
+      <h2 class="text-2xl font-extrabold uppercase mb-4">Compras de tienda</h2>
+      <div class="space-y-4">
+        {% for item in snapshot['direct_purchases'] %}
+        <div class="border-t-2 border-slate-100 pt-2">
+          <div class="font-black uppercase">{{ item['module_name'] }}</div>
+          <div class="text-xs text-slate-500 font-bold">{{ item['status_label'] }} · {{ format_cents(item['amount_cents'], item['currency']) }}</div>
+          <div class="text-xs text-slate-400 font-bold">{{ item['acquired_at'] if item.get('acquired_at') else item.get('updated_at') }}</div>
+          {% if item['has_portal'] %}
+          <div class="mt-2"><a href="{{ url_for('customer_module_billing_portal', module_slug=item['module_slug']) }}" class="btn-dark">Portal compra</a></div>
+          {% endif %}
+        </div>
+        {% endfor %}
+        {% if not snapshot['direct_purchases'] %}
+        <div class="text-slate-400 text-xs font-bold uppercase">No hay compras directas registradas</div>
+        {% endif %}
+      </div>
+    </article>
+
+    <article class="brutalist-card p-6 bg-white">
+      <h2 class="text-2xl font-extrabold uppercase mb-4">Historial de cobro</h2>
+      <div class="space-y-4">
+        {% for item in snapshot['invoice_events'] %}
+        <div class="border-t-2 border-slate-100 pt-2">
+          <div class="font-black uppercase">{{ item['event_type_label'] }}</div>
+          <div class="text-xs text-slate-500 font-bold">{{ item['stripe_invoice_id'] if item['stripe_invoice_id'] else '-' }} · {{ format_cents(item['amount_cents'], item['currency']) }}</div>
+          <div class="text-xs text-slate-400 font-bold">{{ item['created_at'] }}</div>
+        </div>
+        {% endfor %}
+        {% if not snapshot['invoice_events'] %}
+        <div class="text-slate-400 text-xs font-bold uppercase">Aún no hay eventos de cobro registrados</div>
+        {% endif %}
+      </div>
+    </article>
+  </section>
+</section>
+{% endblock %}

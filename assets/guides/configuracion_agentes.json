@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "title": "Agentes IA paso a paso",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Un agente necesita una conexión previa",
+      "text": "Un perfil de agente no conecta por sí solo con ningún modelo ni servicio. Antes debes preparar la API o proveedor correspondiente y una clave con permisos mínimos.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-agent-tab-trigger=\"perfiles\"]",
+      "title": "Perfil: comportamiento y límites",
+      "text": "El perfil define instrucciones, scopes y reglas de confirmación. No le des acceso a datos o acciones que una persona equivalente no debería poder usar.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-agent-tab-trigger=\"conocimiento\"]",
+      "title": "Conocimiento y memoria no son lo mismo",
+      "text": "El conocimiento es material que preparas para consultas; la memoria guarda contexto de actividad. Revisa qué información entra y cuánto tiempo debe conservarse.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-agent-tab-trigger=\"preview\"]",
+      "title": "Prueba antes de automatizar",
+      "text": "Usa Preview con casos seguros antes de conectar un agente a procesos reales. Después revisa Actividad para comprobar qué pidió, qué respondió y qué acciones intentó ejecutar.",
+      "side": "bottom"
+    }
+  ]
+}

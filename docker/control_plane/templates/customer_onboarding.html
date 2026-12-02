@@ -1,0 +1,131 @@
+{% extends "layout.html" %}
+{% block title %}Crear CRM - NEXGestion{% endblock %}
+{% block extra_head %}
+<style>
+  .onboarding-shell { width: min(58rem, 100%); margin: 0 auto; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); overflow: hidden; background: var(--fgx-surface); border: 1px solid var(--fgx-border); border-radius: 1rem; box-shadow: var(--fgx-shadow-raised); }
+  .onboarding-summary { padding: 1.5rem; color: #fff; background: linear-gradient(155deg, #17191c 0%, #2b2e33 100%); }
+  .onboarding-summary h1 { margin: .9rem 0 .55rem; font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.03; letter-spacing: -.04em; }
+  .onboarding-summary > p { margin: 0; color: #c3cfdb; font-size: .84rem; line-height: 1.55; }
+  .onboarding-trial { display: inline-flex; padding: .28rem .58rem; border-radius: 999px; background: rgba(255,106,0,.22); color: #ffb27a; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .identity-card { margin-top: 1.45rem; padding: .9rem; border: 1px solid rgba(255,255,255,.16); border-radius: .7rem; background: rgba(255,255,255,.07); }
+  .identity-card__label { color: #93a6ba; font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+  .identity-card__name { margin-top: .35rem; font-size: .88rem; font-weight: 750; overflow-wrap: anywhere; }
+  .identity-card__email { margin-top: .2rem; color: #7ee6b3; font-size: .73rem; overflow-wrap: anywhere; }
+  .onboarding-benefits { display: grid; gap: .7rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+  .onboarding-benefits li { display: grid; grid-template-columns: 1.35rem 1fr; gap: .55rem; color: #d8e1eb; font-size: .76rem; line-height: 1.4; }
+  .benefit-mark { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 999px; background: rgba(6, 118, 71, .35); color: #7ee6b3; font-size: .68rem; font-weight: 900; }
+  .onboarding-form { padding: 1.5rem; }
+  .onboarding-form h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
+  .onboarding-form > p { margin: .35rem 0 0; color: var(--fgx-muted); font-size: .8rem; line-height: 1.5; }
+  .onboarding-error { margin-top: 1rem; padding: .75rem .85rem; border: 1px solid var(--fgx-danger-border); border-radius: var(--fgx-control-radius); background: var(--fgx-danger-surface); color: var(--fgx-danger); font-size: .78rem; font-weight: 700; }
+  .onboarding-fields { display: grid; gap: 1rem; margin-top: 1.25rem; }
+  .field-label { display: block; margin-bottom: .38rem; color: var(--fgx-dark); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .field-help { display: block; margin-top: .35rem; color: var(--fgx-muted); font-size: .68rem; line-height: 1.4; }
+  .slug-control { display: flex; align-items: stretch; }
+  .slug-control .form-input { min-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .slug-suffix { display: flex; align-items: center; padding: 0 .7rem; border: 1px solid var(--fgx-border-strong); border-left: 0; border-radius: 0 var(--fgx-control-radius) var(--fgx-control-radius) 0; background: var(--fgx-surface-muted); color: var(--fgx-muted); font-size: .72rem; white-space: nowrap; }
+  .discovery-panel { padding: .9rem; border: 1px solid var(--fgx-border); border-radius: .7rem; background: var(--fgx-surface-muted); }
+  .discovery-panel__title { margin: 0; color: var(--fgx-dark); font-size: .75rem; font-weight: 800; }
+  .discovery-panel__help { margin: .3rem 0 .8rem; color: var(--fgx-muted); font-size: .68rem; line-height: 1.4; }
+  .discovery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .onboarding-submit { width: 100%; margin-top: .25rem; min-height: 2.65rem; font-size: .8rem; }
+  .onboarding-privacy { margin: .65rem 0 0; text-align: center; color: #8290a2; font-size: .65rem; line-height: 1.45; }
+  @media (max-width: 760px) {
+    .onboarding-shell { grid-template-columns: 1fr; }
+    .onboarding-summary, .onboarding-form { padding: 1.1rem; }
+    .onboarding-benefits { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .onboarding-benefits { grid-template-columns: 1fr; }
+    .discovery-grid { grid-template-columns: 1fr; }
+    .slug-suffix { max-width: 9.5rem; overflow: hidden; text-overflow: ellipsis; }
+  }
+</style>
+{% endblock %}
+{% block content %}
+<section class="onboarding-shell">
+  <aside class="onboarding-summary">
+    <span class="onboarding-trial">{{ trial_label }} sin tarjeta</span>
+    <h1>Tu CRM, listo en pocos minutos</h1>
+    <p>Usaremos tu identidad Google como propietario. La creación continúa en segundo plano y podrás seguir cada avance.</p>
+    <div class="identity-card">
+      <div class="identity-card__label">Propietario verificado</div>
+      <div class="identity-card__name">{{ identity_name }}</div>
+      <div class="identity-card__email">{{ identity_email }}</div>
+    </div>
+    <ul class="onboarding-benefits">
+      <li><span class="benefit-mark">1</span><span>Acceso con Google y clave temporal por correo.</span></li>
+      <li><span class="benefit-mark">2</span><span>Subdominio reservado mientras se crea el espacio.</span></li>
+      <li><span class="benefit-mark">3</span><span>Progreso y tiempo de prueba visibles desde tu cuenta.</span></li>
+    </ul>
+  </aside>
+
+  <div class="onboarding-form">
+    <h2>Configura tu espacio</h2>
+    <p>Completa tus datos esenciales; las preguntas de contexto son opcionales.</p>
+    {% if error %}<div class="onboarding-error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" class="onboarding-fields" data-onboarding-form>
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <div>
+        <label class="field-label" for="business-name">Nombre del CRM</label>
+        <input id="business-name" class="form-input" name="business_name" required maxlength="190" autocomplete="organization" value="{{ form_data['business_name'] }}" placeholder="Mi empresa">
+        <span class="field-help">Será el nombre visible del espacio. Puedes cambiarlo más adelante.</span>
+      </div>
+      <div>
+        <label class="field-label" for="tenant-slug">Dirección del CRM</label>
+        <div class="slug-control">
+          <input id="tenant-slug" class="form-input" name="slug" required minlength="2" maxlength="63" pattern="[a-z0-9][a-z0-9-]*" value="{{ form_data['slug'] }}" placeholder="miempresa" inputmode="url" autocapitalize="none" spellcheck="false">
+          <span class="slug-suffix">.{{ tenant_domain_suffix }}</span>
+        </div>
+        <span class="field-help">Vista previa: <strong data-domain-preview>{{ form_data['slug'] or 'miempresa' }}.{{ tenant_domain_suffix }}</strong></span>
+      </div>
+      <div>
+        <label class="field-label" for="contact-phone">Móvil de contacto</label>
+        <input id="contact-phone" class="form-input" name="contact_phone" required maxlength="60" autocomplete="tel" inputmode="tel" value="{{ form_data['contact_phone'] }}" placeholder="+34 600 000 000">
+        <span class="field-help">Lo usaremos únicamente para acompañarte durante la prueba y la contratación.</span>
+      </div>
+      <section class="discovery-panel" aria-labelledby="discovery-title">
+        <h3 id="discovery-title" class="discovery-panel__title">Cuéntanos un poco más (opcional)</h3>
+        <p class="discovery-panel__help">Nos ayuda a recomendarte una configuración útil de NEXGestion.</p>
+        <div class="discovery-grid">
+          <div>
+            <label class="field-label" for="is-business">¿Eres una empresa?</label>
+            <select id="is-business" class="form-input" name="is_business">
+              <option value="">Prefiero no indicarlo</option><option value="yes" {% if form_data['is_business'] == 'yes' %}selected{% endif %}>Sí</option><option value="no" {% if form_data['is_business'] == 'no' %}selected{% endif %}>No</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="company-size">Tamaño del equipo</label>
+            <select id="company-size" class="form-input" name="company_size">
+              <option value="">Prefiero no indicarlo</option><option value="1-10" {% if form_data['company_size'] == '1-10' %}selected{% endif %}>1–10 personas</option><option value="11-50" {% if form_data['company_size'] == '11-50' %}selected{% endif %}>11–50 personas</option><option value="51+" {% if form_data['company_size'] == '51+' %}selected{% endif %}>Más de 50 personas</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1">
+            <label class="field-label" for="primary-need">¿Qué te gustaría gestionar primero?</label>
+            <select id="primary-need" class="form-input" name="primary_need">
+              <option value="">Prefiero explorarlo por mi cuenta</option><option value="sales" {% if form_data['primary_need'] == 'sales' %}selected{% endif %}>Clientes, ventas y seguimiento</option><option value="operations" {% if form_data['primary_need'] == 'operations' %}selected{% endif %}>Equipo, tareas y operaciones</option><option value="billing" {% if form_data['primary_need'] == 'billing' %}selected{% endif %}>Facturación y gestión comercial</option><option value="custom" {% if form_data['primary_need'] == 'custom' %}selected{% endif %}>Una solución a medida</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <button type="submit" class="btn-red onboarding-submit">Crear mi CRM</button>
+      <p class="onboarding-privacy">Al continuar, la creación se ejecuta en segundo plano. No cierres tu cuenta Google vinculada.</p>
+    </form>
+  </div>
+</section>
+<script>
+(() => {
+  const form = document.querySelector('[data-onboarding-form]');
+  if (!form) return;
+  const slug = form.querySelector('[name="slug"]');
+  const preview = form.querySelector('[data-domain-preview]');
+  const suffix = {{ tenant_domain_suffix|tojson }};
+  const normalize = (value) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-').slice(0, 63);
+  slug.addEventListener('input', () => {
+    const normalized = normalize(slug.value);
+    if (slug.value !== normalized) slug.value = normalized;
+    preview.textContent = `${normalized || 'miempresa'}.${suffix}`;
+  });
+})();
+</script>
+{% endblock %}

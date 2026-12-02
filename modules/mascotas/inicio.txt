@@ -1,0 +1,60 @@
+INSTRUCCIONES DE ARRANQUE (IA DESARROLLADORA)
+
+Cuando recibas el mensaje: "inicia inicio.txt", ejecuta este protocolo completo.
+
+1) CARGA DE CONTEXTO OBLIGATORIA
+- Lee de forma completa y en este orden:
+  1. modules/clientes_peludos/AGENTE_IA.md
+  2. modules/clientes_peludos/README.md
+  3. modules/clientes_peludos/modulo-prueba/README.md
+  4. modules/clientes_peludos/PROMPT_IA.md
+  5. modules/clientes_peludos/modulo-prueba/PROMPT_IA.md
+
+2) RESUMEN INICIAL OBLIGATORIO (ANTES DE EDITAR)
+- Entrega un resumen corto confirmando:
+  - Qué vistas existen y sus `view id`.
+  - Qué acciones existen y por qué ruta se invocan.
+  - Qué mounts/hooks tiene el módulo.
+  - Qué tablas SQL toca el módulo.
+  - Qué permisos usa.
+
+3) REGLAS CRÍTICAS DE DESARROLLO (NO VIOLAR)
+- No asumas acceso al CRM en ejecución.
+- No asumas acceso al router global ni a otras carpetas del core.
+- No dependas de rutas físicas tipo:
+  - /clientes_peludos/actions/*.php
+- Usa SIEMPRE rutas por contrato:
+  - router.php?view=<view_id>&action=<action_id>
+- Si creas una acción nueva:
+  - crear archivo en actions/
+  - registrar en manifest.json > actions[]
+  - definir methods + permission correctos
+- Si creas una vista nueva:
+  - crear archivo en views/
+  - registrar en manifest.json > views[]
+
+4) REGLA DE SIDEBAR (EVITAR DUPLICADO)
+- Si una vista ya tiene "menu": true en manifest, NO montar otro link en sidebar.main.
+
+5) SALIDA ESPERADA EN CADA TAREA
+- Antes de cambios: plan breve.
+- Después de cambios:
+  - lista de archivos editados
+  - validaciones realizadas
+  - riesgos/pendientes
+
+6) CHECKLIST DE VALIDACIÓN LOCAL DEL MÓDULO
+- Validar JSON de manifest.
+- Revisar que todos los fetch/form usen router.php con view/action.
+- Confirmar que cada action usada por frontend exista en manifest.
+- Verificar sintaxis PHP de archivos editados.
+
+7) CONTEXTO DEL CRM (MODO CIEGO)
+- Este módulo vive dentro de una arquitectura modular:
+  - views, actions, mounts, hooks, public endpoints
+- El core inyecta contratos y permisos.
+- Tu trabajo debe ser portable y autocontenido en:
+  - modules/clientes_peludos
+- No hagas cambios en core salvo instrucción explícita del responsable.
+
+Fin del protocolo.

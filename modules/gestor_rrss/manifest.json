@@ -1,0 +1,876 @@
+{
+  "slug": "gestor_rrss",
+  "name": "Gestor de Redes Sociales",
+  "description": "Ecosistema completo para gestionar la presencia digital de muchos clientes: marcas, cuentas conectadas via SocialAPI.AI, publicación multi-red, bandeja unificada, radar de competencia y analítica, con aislamiento total por cliente y marca.",
+  "version": "1.0.0",
+  "icon": "megaphone",
+  "billing": {
+    "sale_enabled": false,
+    "type": "one_time",
+    "amount_cents": 0,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core"
+  ],
+  "suggests": [
+    "tickets",
+    "prospects",
+    "media"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gestor_rrss.social.publishing",
+    "gestor_rrss.social.inbox"
+  ],
+  "consumes": [
+    "crm_core.clients",
+    "crm_core.ai.context",
+    "crm_core.notifications"
+  ],
+  "views": [
+    {
+      "id": "rrss_panel",
+      "title": "Redes · Clientes y marcas",
+      "file": "panel.php",
+      "menu": false,
+      "order": 300,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_marca_form",
+      "title": "Redes · Marca",
+      "file": "marca_form.php",
+      "menu": false,
+      "order": 301,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_marca",
+      "title": "Redes · Hub de marca",
+      "file": "marca.php",
+      "menu": false,
+      "order": 302,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_cuentas",
+      "title": "Redes · Cuentas conectadas",
+      "file": "cuentas.php",
+      "menu": true,
+      "order": 303,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_posts",
+      "title": "Redes · Publicaciones",
+      "file": "posts.php",
+      "menu": true,
+      "order": 304,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_post_form",
+      "title": "Redes · Composer",
+      "file": "post_form.php",
+      "menu": false,
+      "order": 305,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_calendario",
+      "title": "Redes · Calendario",
+      "file": "calendario.php",
+      "menu": true,
+      "order": 306,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_inbox",
+      "title": "Redes · Bandeja unificada",
+      "file": "inbox.php",
+      "menu": true,
+      "order": 307,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_radar",
+      "title": "Redes · Radar social",
+      "file": "radar.php",
+      "menu": true,
+      "order": 308,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_analitica",
+      "title": "Redes · Analítica",
+      "file": "analitica.php",
+      "menu": true,
+      "order": 309,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_automatizacion",
+      "title": "Redes · Automatización",
+      "file": "automatizacion.php",
+      "menu": true,
+      "order": 310,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "rrss_ajustes",
+      "title": "Redes · Ajustes",
+      "file": "ajustes.php",
+      "menu": false,
+      "order": 311,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "marca_switch",
+      "view": "rrss_panel",
+      "file": "marca_switch.php",
+      "permission": "rrss_panel.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "marcas_export",
+      "view": "rrss_panel",
+      "file": "marcas_export.php",
+      "permission": "rrss_panel.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "panel_data",
+      "view": "rrss_panel",
+      "file": "panel_data.php",
+      "permission": "rrss_panel.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "marca_save",
+      "view": "rrss_marca_form",
+      "file": "marca_save.php",
+      "permission": "rrss_marca_form.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "marca_delete",
+      "view": "rrss_marca_form",
+      "file": "marca_delete.php",
+      "permission": "rrss_marca_form.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "cliente_quick_create",
+      "view": "rrss_marca_form",
+      "file": "cliente_quick_create.php",
+      "permission": "rrss_marca_form.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "marca_resumen_data",
+      "view": "rrss_marca",
+      "file": "marca_resumen_data.php",
+      "permission": "rrss_marca.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "cuenta_connect",
+      "view": "rrss_cuentas",
+      "file": "cuenta_connect.php",
+      "permission": "rrss_cuentas.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "cuenta_reconnect",
+      "view": "rrss_cuentas",
+      "file": "cuenta_reconnect.php",
+      "permission": "rrss_cuentas.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "cuenta_disconnect",
+      "view": "rrss_cuentas",
+      "file": "cuenta_disconnect.php",
+      "permission": "rrss_cuentas.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "cuenta_destino_save",
+      "view": "rrss_cuentas",
+      "file": "cuenta_destino_save.php",
+      "permission": "rrss_cuentas.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "invite_create",
+      "view": "rrss_cuentas",
+      "file": "invite_create.php",
+      "permission": "rrss_cuentas.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "invite_revoke",
+      "view": "rrss_cuentas",
+      "file": "invite_revoke.php",
+      "permission": "rrss_cuentas.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "cuentas_refresh",
+      "view": "rrss_cuentas",
+      "file": "cuentas_refresh.php",
+      "permission": "rrss_cuentas.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "post_delete",
+      "view": "rrss_posts",
+      "file": "post_delete.php",
+      "permission": "rrss_posts.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "post_duplicate",
+      "view": "rrss_posts",
+      "file": "post_duplicate.php",
+      "permission": "rrss_posts.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "post_retry",
+      "view": "rrss_posts",
+      "file": "post_retry.php",
+      "permission": "rrss_posts.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "post_cancel",
+      "view": "rrss_posts",
+      "file": "post_cancel.php",
+      "permission": "rrss_posts.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "post_unpublish",
+      "view": "rrss_posts",
+      "file": "post_unpublish.php",
+      "permission": "rrss_posts.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "post_request_approval",
+      "view": "rrss_posts",
+      "file": "post_request_approval.php",
+      "permission": "rrss_posts.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "post_publish_now",
+      "view": "rrss_posts",
+      "file": "post_publish_now.php",
+      "permission": "rrss_posts.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "posts_import_csv",
+      "view": "rrss_posts",
+      "file": "posts_import_csv.php",
+      "permission": "rrss_posts.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "posts_export",
+      "view": "rrss_posts",
+      "file": "posts_export.php",
+      "permission": "rrss_posts.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "post_save",
+      "view": "rrss_post_form",
+      "file": "post_save.php",
+      "permission": "rrss_post_form.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "post_validate",
+      "view": "rrss_post_form",
+      "file": "post_validate.php",
+      "permission": "rrss_post_form.ver",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "post_media_upload",
+      "view": "rrss_post_form",
+      "file": "post_media_upload.php",
+      "permission": "rrss_post_form.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "ia_generate",
+      "view": "rrss_post_form",
+      "file": "ia_generate.php",
+      "permission": "rrss_post_form.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "ia_adapt",
+      "view": "rrss_post_form",
+      "file": "ia_adapt.php",
+      "permission": "rrss_post_form.ver",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "post_move",
+      "view": "rrss_calendario",
+      "file": "post_move.php",
+      "permission": "rrss_calendario.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "calendario_export",
+      "view": "rrss_calendario",
+      "file": "calendario_export.php",
+      "permission": "rrss_calendario.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "calendario_data",
+      "view": "rrss_calendario",
+      "file": "calendario_data.php",
+      "permission": "rrss_calendario.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "inbox_reply",
+      "view": "rrss_inbox",
+      "file": "inbox_reply.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_hide",
+      "view": "rrss_inbox",
+      "file": "inbox_hide.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_like",
+      "view": "rrss_inbox",
+      "file": "inbox_like.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_delete",
+      "view": "rrss_inbox",
+      "file": "inbox_delete.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_private_reply",
+      "view": "rrss_inbox",
+      "file": "inbox_private_reply.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_read",
+      "view": "rrss_inbox",
+      "file": "inbox_read.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_archive",
+      "view": "rrss_inbox",
+      "file": "inbox_archive.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_sync",
+      "view": "rrss_inbox",
+      "file": "inbox_sync.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_create_ticket",
+      "view": "rrss_inbox",
+      "file": "inbox_create_ticket.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_create_lead",
+      "view": "rrss_inbox",
+      "file": "inbox_create_lead.php",
+      "permission": "rrss_inbox.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "inbox_ai_draft",
+      "view": "rrss_inbox",
+      "file": "inbox_ai_draft.php",
+      "permission": "rrss_inbox.ver",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "comp_save",
+      "view": "rrss_radar",
+      "file": "comp_save.php",
+      "permission": "rrss_radar.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "comp_delete",
+      "view": "rrss_radar",
+      "file": "comp_delete.php",
+      "permission": "rrss_radar.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "radar_refresh",
+      "view": "rrss_radar",
+      "file": "radar_refresh.php",
+      "permission": "rrss_radar.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "radar_config_save",
+      "view": "rrss_radar",
+      "file": "radar_config_save.php",
+      "permission": "rrss_radar.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "opp_to_post",
+      "view": "rrss_radar",
+      "file": "opp_to_post.php",
+      "permission": "rrss_radar.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "opp_dismiss",
+      "view": "rrss_radar",
+      "file": "opp_dismiss.php",
+      "permission": "rrss_radar.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "ana_data",
+      "view": "rrss_analitica",
+      "file": "ana_data.php",
+      "permission": "rrss_analitica.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "ana_export",
+      "view": "rrss_analitica",
+      "file": "ana_export.php",
+      "permission": "rrss_analitica.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "wh_save",
+      "view": "rrss_automatizacion",
+      "file": "wh_save.php",
+      "permission": "rrss_automatizacion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "wh_delete",
+      "view": "rrss_automatizacion",
+      "file": "wh_delete.php",
+      "permission": "rrss_automatizacion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "wh_toggle",
+      "view": "rrss_automatizacion",
+      "file": "wh_toggle.php",
+      "permission": "rrss_automatizacion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "wh_test",
+      "view": "rrss_automatizacion",
+      "file": "wh_test.php",
+      "permission": "rrss_automatizacion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "regla_save",
+      "view": "rrss_automatizacion",
+      "file": "regla_save.php",
+      "permission": "rrss_automatizacion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "regla_delete",
+      "view": "rrss_automatizacion",
+      "file": "regla_delete.php",
+      "permission": "rrss_automatizacion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "regla_toggle",
+      "view": "rrss_automatizacion",
+      "file": "regla_toggle.php",
+      "permission": "rrss_automatizacion.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "eventos_export",
+      "view": "rrss_automatizacion",
+      "file": "eventos_export.php",
+      "permission": "rrss_automatizacion.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "formato_save",
+      "view": "rrss_ajustes",
+      "file": "formato_save.php",
+      "permission": "rrss_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "formato_reset",
+      "view": "rrss_ajustes",
+      "file": "formato_reset.php",
+      "permission": "rrss_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "ajustes_save",
+      "view": "rrss_ajustes",
+      "file": "ajustes_save.php",
+      "permission": "rrss_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "asignacion_save",
+      "view": "rrss_ajustes",
+      "file": "asignacion_save.php",
+      "permission": "rrss_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "asignacion_delete",
+      "view": "rrss_ajustes",
+      "file": "asignacion_delete.php",
+      "permission": "rrss_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    }
+  ],
+  "public_endpoints": [
+    {
+      "id": "invite",
+      "title": "Invitación de conexión de cuentas",
+      "file": "public/invite.php",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "suggested_alias": "gestor-rrss/invite",
+      "iframe_enabled": false,
+      "iframe_height": 720
+    },
+    {
+      "id": "aprobar",
+      "title": "Aprobación de publicación por el cliente",
+      "file": "public/aprobar.php",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "suggested_alias": "gestor-rrss/aprobar",
+      "iframe_enabled": false,
+      "iframe_height": 720
+    },
+    {
+      "id": "webhook",
+      "title": "Webhook entrante (SocialAPI.AI / automatizaciones)",
+      "file": "public/webhook.php",
+      "methods": [
+        "POST"
+      ],
+      "suggested_alias": "gestor-rrss/webhook",
+      "iframe_enabled": false,
+      "iframe_height": 200
+    },
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gestor-rrss/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gestor_rrss_sidebar",
+      "point": "sidebar.main",
+      "title": "Redes Sociales",
+      "file": "sidebar_link.php",
+      "order": 300,
+      "permission": "rrss_panel.ver"
+    },
+    {
+      "id": "gestor_rrss_dashboard",
+      "point": "dashboard.widgets",
+      "widget_id": "gestor_rrss_kpis",
+      "title": "Redes Sociales · Resumen agencia",
+      "file": "dashboard_widget.php",
+      "size": "small",
+      "order": 300,
+      "permission": "rrss_panel.ver"
+    },
+    {
+      "id": "gestor_rrss_client_panel",
+      "point": "client.profile.panels",
+      "title": "Redes Sociales",
+      "file": "client_panel.php",
+      "order": 300,
+      "permission": "rrss_panel.ver"
+    },
+    {
+      "id": "gestor_rrss_settings",
+      "point": "admin.settings.modules",
+      "title": "Gestor de Redes Sociales",
+      "file": "config_button.php",
+      "order": 300,
+      "permission": "rrss_ajustes.gestionar"
+    }
+  ],
+  "hooks": [
+    {
+      "id": "gestor_rrss_ai_customer",
+      "anchor": "ai.context.customer",
+      "file": "ai_customer_block.php",
+      "priority": 40
+    }
+  ],
+  "integration_points": []
+}

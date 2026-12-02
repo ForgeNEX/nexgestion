@@ -1,0 +1,1068 @@
+{
+    "slug": "escuela_natacion",
+    "name": "Escuela Natación",
+    "description": "Programa Creador para escuelas de natación: temporadas (curso e intensivos), cribado, horario curso, horario de uso diario, asistencia, clases de apoyo y sincronización con la DB.",
+    "version": "2.4.0",
+    "icon": "waves",
+    "billing": {
+        "sale_enabled": false,
+        "type": "one_time",
+        "amount_cents": 9900,
+        "currency": "EUR",
+        "channels": [
+            "direct",
+            "partner"
+        ],
+        "developer_share_percent": 0
+    },
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "natacion_coordinacion",
+            "title": "Panel General",
+            "file": "panel.php",
+            "menu": true,
+            "order": 310,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "natacion_curso",
+            "title": "Matrículas",
+            "file": "curso_playoff.php",
+            "menu": true,
+            "order": 311,
+            "permissions": [
+                "ver",
+                "editar",
+                "crear"
+            ]
+        },
+        {
+            "id": "natacion_alumnos",
+            "title": "Alumnos",
+            "file": "alumnos_playoff.php",
+            "menu": true,
+            "order": 313,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "natacion_lista_espera",
+            "title": "Lista de Espera",
+            "file": "lista_espera_playoff.php",
+            "menu": true,
+            "order": 314,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_parametros",
+            "title": "Horarios · Temporadas y parámetros",
+            "file": "parametros.php",
+            "menu": true,
+            "order": 315,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_cribado",
+            "title": "Pre-horario · Cribado",
+            "file": "cribado_playoff.php",
+            "menu": true,
+            "order": 316,
+            "permissions": [
+                "ver",
+                "ejecutar",
+                "consolidar"
+            ]
+        },
+        {
+            "id": "natacion_horario_curso",
+            "title": "Horario curso",
+            "file": "horario_curso.php",
+            "menu": true,
+            "order": 317,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_horario_diario",
+            "title": "Horario de uso diario",
+            "file": "horario_diario.php",
+            "menu": true,
+            "order": 318,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_asistencia",
+            "title": "Control de asistencia",
+            "file": "asistencia.php",
+            "menu": true,
+            "order": 319,
+            "permissions": [
+                "ver",
+                "editar",
+                "datos_sensibles"
+            ]
+        },
+        {
+            "id": "natacion_apoyo",
+            "title": "Clases de apoyo",
+            "file": "apoyo.php",
+            "menu": true,
+            "order": 320,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_finanzas",
+            "title": "Finanzas",
+            "file": "finanzas_playoff.php",
+            "menu": true,
+            "order": 321,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_sesion",
+            "title": "Pase de lista",
+            "file": "sesion.php",
+            "menu": false,
+            "order": 0,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_credenciales",
+            "title": "Credenciales QR",
+            "file": "credenciales.php",
+            "menu": false,
+            "order": 329,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_incidencias",
+            "title": "Incidencias operativas",
+            "file": "incidencias.php",
+            "menu": false,
+            "order": 330,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_pool_tetris",
+            "title": "Pool Tetris",
+            "file": "pool_tetris.php",
+            "menu": false,
+            "order": 331,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_agenda",
+            "title": "Agenda semanal",
+            "file": "agenda.php",
+            "menu": false,
+            "order": 332,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "natacion_grupos",
+            "title": "Grupos y sesiones",
+            "file": "grupos.php",
+            "menu": false,
+            "order": 333,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "create_attendance_followup_task",
+            "view": "natacion_coordinacion",
+            "file": "create_attendance_followup_task.php",
+            "permission": "natacion_coordinacion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_operational_incident",
+            "view": "natacion_incidencias",
+            "file": "create_operational_incident.php",
+            "permission": "natacion_incidencias.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_operational_incident",
+            "view": "natacion_incidencias",
+            "file": "update_operational_incident.php",
+            "permission": "natacion_incidencias.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "issue_qr_credential",
+            "view": "natacion_credenciales",
+            "file": "issue_qr_credential.php",
+            "permission": "natacion_credenciales.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "revoke_qr_credential",
+            "view": "natacion_credenciales",
+            "file": "revoke_qr_credential.php",
+            "permission": "natacion_credenciales.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "register_session_attendance_from_roster",
+            "view": "natacion_sesion",
+            "file": "register_session_attendance.php",
+            "permission": "natacion_sesion.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_session_from_agenda",
+            "view": "natacion_agenda",
+            "file": "create_session.php",
+            "permission": "natacion_agenda.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reassign_session_teacher",
+            "view": "natacion_agenda",
+            "file": "reassign_session_teacher.php",
+            "permission": "natacion_agenda.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "deactivate_teacher_availability",
+            "view": "natacion_agenda",
+            "file": "deactivate_teacher_availability.php",
+            "permission": "natacion_agenda.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "add_teacher_availability",
+            "view": "natacion_agenda",
+            "file": "add_teacher_availability.php",
+            "permission": "natacion_agenda.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_group",
+            "view": "natacion_grupos",
+            "file": "create_group.php",
+            "permission": "natacion_grupos.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "enroll_student",
+            "view": "natacion_grupos",
+            "file": "enroll_student.php",
+            "permission": "natacion_grupos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "verify_guardian",
+            "view": "natacion_grupos",
+            "file": "verify_guardian.php",
+            "permission": "natacion_grupos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_session",
+            "view": "natacion_grupos",
+            "file": "create_session.php",
+            "permission": "natacion_grupos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "register_session_attendance",
+            "view": "natacion_grupos",
+            "file": "register_session_attendance.php",
+            "permission": "natacion_grupos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_pool_block",
+            "view": "natacion_pool_tetris",
+            "file": "create_pool_block.php",
+            "permission": "natacion_pool_tetris.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "move_pool_block",
+            "view": "natacion_pool_tetris",
+            "file": "move_pool_block.php",
+            "permission": "natacion_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "resize_pool_block",
+            "view": "natacion_pool_tetris",
+            "file": "resize_pool_block.php",
+            "permission": "natacion_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reassign_pool_block",
+            "view": "natacion_pool_tetris",
+            "file": "reassign_pool_block.php",
+            "permission": "natacion_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "assign_student_block",
+            "view": "natacion_pool_tetris",
+            "file": "assign_student_block.php",
+            "permission": "natacion_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "unassign_student_block",
+            "view": "natacion_pool_tetris",
+            "file": "unassign_student_block.php",
+            "permission": "natacion_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "move_student_block",
+            "view": "natacion_pool_tetris",
+            "file": "move_student_block.php",
+            "permission": "natacion_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_pool_block",
+            "view": "natacion_pool_tetris",
+            "file": "delete_pool_block.php",
+            "permission": "natacion_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_pool_block_meta",
+            "view": "natacion_pool_tetris",
+            "file": "update_pool_block_meta.php",
+            "permission": "natacion_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "set_pool_policy",
+            "view": "natacion_pool_tetris",
+            "file": "set_pool_policy.php",
+            "permission": "natacion_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_period",
+            "view": "natacion_parametros",
+            "file": "save_period.php",
+            "permission": "natacion_parametros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_period",
+            "view": "natacion_parametros",
+            "file": "delete_period.php",
+            "permission": "natacion_parametros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_period_categories",
+            "view": "natacion_parametros",
+            "file": "save_period_categories.php",
+            "permission": "natacion_parametros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_category",
+            "view": "natacion_parametros",
+            "file": "save_category.php",
+            "permission": "natacion_parametros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_period_teacher",
+            "view": "natacion_parametros",
+            "file": "save_period_teacher.php",
+            "permission": "natacion_parametros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "remove_period_teacher",
+            "view": "natacion_parametros",
+            "file": "remove_period_teacher.php",
+            "permission": "natacion_parametros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "copy_period_setup",
+            "view": "natacion_parametros",
+            "file": "copy_period_setup.php",
+            "permission": "natacion_parametros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_autoassign",
+            "view": "natacion_cribado",
+            "file": "cribado_autoassign.php",
+            "permission": "natacion_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_assign",
+            "view": "natacion_cribado",
+            "file": "cribado_assign.php",
+            "permission": "natacion_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_unassign",
+            "view": "natacion_cribado",
+            "file": "cribado_unassign.php",
+            "permission": "natacion_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_toggle_franja",
+            "view": "natacion_cribado",
+            "file": "cribado_toggle_franja.php",
+            "permission": "natacion_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_teacher_day",
+            "view": "natacion_cribado",
+            "file": "cribado_teacher_day.php",
+            "permission": "natacion_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_import",
+            "view": "natacion_cribado",
+            "file": "cribado_import.php",
+            "permission": "natacion_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_reset",
+            "view": "natacion_cribado",
+            "file": "cribado_reset.php",
+            "permission": "natacion_cribado.consolidar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_consolidate",
+            "view": "natacion_cribado",
+            "file": "cribado_consolidate.php",
+            "permission": "natacion_cribado.consolidar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "add_cribado_teacher",
+            "view": "natacion_cribado",
+            "file": "save_period_teacher.php",
+            "permission": "natacion_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "course_add_student",
+            "view": "natacion_horario_curso",
+            "file": "course_add_student.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "course_remove_student",
+            "view": "natacion_horario_curso",
+            "file": "course_remove_student.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "course_move_student",
+            "view": "natacion_horario_curso",
+            "file": "course_move_student.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "course_slot_delta",
+            "view": "natacion_horario_curso",
+            "file": "course_slot_delta.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "course_teacher_hours",
+            "view": "natacion_horario_curso",
+            "file": "course_teacher_hours.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "add_course_teacher",
+            "view": "natacion_horario_curso",
+            "file": "save_period_teacher.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "teacher_absence",
+            "view": "natacion_horario_curso",
+            "file": "teacher_absence.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "daily_mark",
+            "view": "natacion_horario_diario",
+            "file": "daily_mark.php",
+            "permission": "natacion_horario_diario.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "daily_reassign",
+            "view": "natacion_horario_diario",
+            "file": "daily_reassign.php",
+            "permission": "natacion_horario_diario.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "daily_remove_extra",
+            "view": "natacion_horario_diario",
+            "file": "daily_remove_extra.php",
+            "permission": "natacion_horario_diario.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "daily_teacher_absence",
+            "view": "natacion_horario_diario",
+            "file": "teacher_absence.php",
+            "permission": "natacion_horario_diario.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "attendance_mark",
+            "view": "natacion_asistencia",
+            "file": "daily_mark.php",
+            "permission": "natacion_asistencia.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "attendance_bulk",
+            "view": "natacion_asistencia",
+            "file": "attendance_bulk.php",
+            "permission": "natacion_asistencia.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "attendance_notice",
+            "view": "natacion_asistencia",
+            "file": "absence_notice.php",
+            "permission": "natacion_asistencia.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "attendance_qr",
+            "view": "natacion_asistencia",
+            "file": "attendance_qr.php",
+            "permission": "natacion_asistencia.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "followup_save",
+            "view": "natacion_asistencia",
+            "file": "followup_save.php",
+            "permission": "natacion_asistencia.datos_sensibles",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "attendance_student_save",
+            "view": "natacion_asistencia",
+            "file": "student_quick_save.php",
+            "permission": "natacion_asistencia.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "attendance_student_delete",
+            "view": "natacion_asistencia",
+            "file": "student_quick_delete.php",
+            "permission": "natacion_asistencia.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "support_save",
+            "view": "natacion_apoyo",
+            "file": "support_save.php",
+            "permission": "natacion_apoyo.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "support_status",
+            "view": "natacion_apoyo",
+            "file": "support_status.php",
+            "permission": "natacion_apoyo.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "support_assign",
+            "view": "natacion_apoyo",
+            "file": "support_assign.php",
+            "permission": "natacion_apoyo.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "support_unassign",
+            "view": "natacion_apoyo",
+            "file": "support_unassign.php",
+            "permission": "natacion_apoyo.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "playoff_preview",
+            "view": "natacion_coordinacion",
+            "file": "playoff_preview.php",
+            "permission": "natacion_coordinacion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "playoff_apply",
+            "view": "natacion_coordinacion",
+            "file": "playoff_apply.php",
+            "permission": "natacion_coordinacion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "panel_reassign",
+            "view": "natacion_coordinacion",
+            "file": "daily_reassign.php",
+            "permission": "natacion_coordinacion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "panel_notice",
+            "view": "natacion_coordinacion",
+            "file": "absence_notice.php",
+            "permission": "natacion_coordinacion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alumnos_student_save",
+            "view": "natacion_alumnos",
+            "file": "student_quick_save.php",
+            "permission": "natacion_alumnos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alumnos_student_delete",
+            "view": "natacion_alumnos",
+            "file": "student_quick_delete.php",
+            "permission": "natacion_alumnos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alumnos_category_save",
+            "view": "natacion_alumnos",
+            "file": "save_category.php",
+            "permission": "natacion_alumnos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alumnos_category_delete",
+            "view": "natacion_alumnos",
+            "file": "delete_category.php",
+            "permission": "natacion_alumnos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "waitlist_find_spots",
+            "view": "natacion_lista_espera",
+            "file": "waitlist_find_spots.php",
+            "permission": "natacion_lista_espera.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "waitlist_place",
+            "view": "natacion_lista_espera",
+            "file": "waitlist_place.php",
+            "permission": "natacion_lista_espera.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "payments_generate",
+            "view": "natacion_finanzas",
+            "file": "payments_generate.php",
+            "permission": "natacion_finanzas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "payment_update",
+            "view": "natacion_finanzas",
+            "file": "payment_update.php",
+            "permission": "natacion_finanzas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "student_fee_update",
+            "view": "natacion_finanzas",
+            "file": "student_fee_update.php",
+            "permission": "natacion_finanzas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_audit_fix",
+            "view": "natacion_cribado",
+            "file": "cribado_audit_fix.php",
+            "permission": "natacion_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cribado_force",
+            "view": "natacion_cribado",
+            "file": "cribado_force.php",
+            "permission": "natacion_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "week_override",
+            "view": "natacion_horario_curso",
+            "file": "teacher_week_override.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "daily_week_override",
+            "view": "natacion_horario_diario",
+            "file": "teacher_week_override.php",
+            "permission": "natacion_horario_diario.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "par_week_override",
+            "view": "natacion_parametros",
+            "file": "teacher_week_override.php",
+            "permission": "natacion_parametros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "course_add_block",
+            "view": "natacion_horario_curso",
+            "file": "course_add_block.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "daily_add_block",
+            "view": "natacion_horario_diario",
+            "file": "course_add_block.php",
+            "permission": "natacion_horario_diario.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "par_closed_dates",
+            "view": "natacion_parametros",
+            "file": "save_closed_dates.php",
+            "permission": "natacion_parametros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "course_day_reassign",
+            "view": "natacion_horario_curso",
+            "file": "daily_reassign.php",
+            "permission": "natacion_horario_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "curso_inscription_submit",
+            "view": "natacion_curso",
+            "file": "inscription_submit.php",
+            "permission": "natacion_curso.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "curso_form_settings_save",
+            "view": "natacion_curso",
+            "file": "form_settings_save.php",
+            "permission": "natacion_curso.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "curso_invite_send",
+            "view": "natacion_curso",
+            "file": "invite_send.php",
+            "permission": "natacion_curso.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "curso_invite_revoke",
+            "view": "natacion_curso",
+            "file": "invite_revoke.php",
+            "permission": "natacion_curso.crear",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "inscripcion",
+            "title": "Ficha de inscripción para familias (enlace personal por correo)",
+            "file": "public/inscripcion.php",
+            "methods": [
+                "GET",
+                "POST"
+            ],
+            "suggested_alias": "natacion/inscripcion",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "booking",
+        "fichador",
+        "time_tracker"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": [
+        "crm_core.calendar",
+        "crm_core.clients",
+        "crm_core.notifications",
+        "crm_core.tasks",
+        "crm_core.mail_runtime"
+    ],
+    "integration_points": [
+        {
+            "capability": "crm.automation.actions",
+            "register_hooks": [
+                {
+                    "id": "escuela_natacion_lifecycle_collect",
+                    "anchor": "module.lifecycle.collect",
+                    "file": "lifecycle_collect.php",
+                    "priority": 30
+                }
+            ]
+        }
+    ]
+}

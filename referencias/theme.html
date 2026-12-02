@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-[#f4f4f5]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXGestión - Studio Admin Theme</title>
+
+  <!-- Fuente Google Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#f4f4f5',
+              card: '#ffffff',
+              border: '#e4e4e7',
+              dark: '#09090b',
+              subtle: '#71717a',
+              accent: '#2563eb'
+            }
+          },
+          boxShadow: {
+            'studio': '0 1px 2px 0 rgba(0, 0, 0, 0.03)',
+            'studio-hover': '0 4px 12px 0 rgba(0, 0, 0, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    #secondary-sidebar {
+      transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+      will-change: width, opacity;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #d4d4d8;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="h-full text-zinc-900 antialiased flex overflow-hidden select-none bg-[#f4f4f5]">
+
+  <!-- ================================================================= -->
+  <!-- 1. BARRA 1: RAIL PRIMARIO (DOCK ULTRA-MINIMALISTA)                -->
+  <!-- ================================================================= -->
+  <aside class="w-14 shrink-0 bg-white border-r border-zinc-200 flex flex-col items-center justify-between py-3.5 z-40 relative">
+
+    <!-- Bloque Superior de Iconos -->
+    <div class="flex flex-col items-center gap-3 w-full">
+      <!-- Logo Marca (Studio Hex / NEX) -->
+      <button onclick="toggleSecondaryMenu()" title="Alternar menú lateral"
+              class="w-9 h-9 rounded-xl bg-zinc-900 text-white flex items-center justify-center hover:bg-zinc-800 transition shadow-xs">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+
+      <div class="w-6 h-px bg-zinc-200"></div>
+
+      <!-- Iconos Rápidos -->
+      <nav class="flex flex-col items-center gap-1 w-full px-1.5">
+        <!-- Dashboard ACTIVO (Pastilla gris Studio) -->
+        <button title="Dashboard" class="w-9 h-9 rounded-lg flex items-center justify-center bg-zinc-100 text-zinc-900 font-medium transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="7" height="7" x="3" y="3" rx="1"/>
+            <rect width="7" height="7" x="14" y="3" rx="1"/>
+            <rect width="7" height="7" x="14" y="14" rx="1"/>
+            <rect width="7" height="7" x="3" y="14" rx="1"/>
+          </svg>
+        </button>
+
+        <button title="CRM" class="w-9 h-9 rounded-lg flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </button>
+
+        <button title="Finanzas" class="w-9 h-9 rounded-lg flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="12" x2="12" y1="2" y2="22"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </button>
+
+        <button title="Analítica" class="w-9 h-9 rounded-lg flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 3v18h18"/>
+            <path d="m19 9-5 5-4-4-3 3"/>
+          </svg>
+        </button>
+
+        <button title="Tickets / Mensajes" class="w-9 h-9 rounded-lg flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bloque Inferior: Toggle y Avatar -->
+    <div class="flex flex-col items-center gap-2.5 w-full">
+      <button id="rail-expand-btn" onclick="toggleSecondaryMenu()" title="Expandir menú"
+              class="hidden w-8 h-8 rounded-lg bg-zinc-100 text-zinc-600 hover:text-zinc-900 flex items-center justify-center transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m13 5 7 7-7 7M5 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+      <!-- Avatar minimalista en blanco y negro Studio -->
+      <div class="w-8 h-8 rounded-full overflow-hidden border border-zinc-200 cursor-pointer hover:ring-2 hover:ring-zinc-400 transition">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================================================================= -->
+  <!-- 2. BARRA 2: SUBMENÚ SECUNDARIO (ESTILO STUDIO ADMIN)              -->
+  <!-- ================================================================= -->
+  <aside id="secondary-sidebar" class="w-64 shrink-0 bg-white border-r border-zinc-200 flex flex-col h-full overflow-hidden z-30">
+    <div class="w-64 h-full flex flex-col justify-between p-3.5">
+
+      <!-- Parte Superior -->
+      <div class="space-y-4">
+        <!-- Header de Marca Studio -->
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-zinc-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect width="18" height="18" x="3" y="3" rx="2"/>
+              <path d="M3 9h18M9 21V9"/>
+            </svg>
+            <span class="font-bold text-sm text-zinc-900 tracking-tight">Studio Admin</span>
+          </div>
+
+          <!-- Botón contraer [<] -->
+          <button onclick="toggleSecondaryMenu()" class="text-zinc-400 hover:text-zinc-700 p-1 rounded-md hover:bg-zinc-100 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Botón Negro "+ Quick Create" + Mail (Exacto a Studio Admin) -->
+        <div class="flex items-center gap-1.5">
+          <button class="flex-1 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-xs py-2 px-3 rounded-xl flex items-center gap-2 shadow-xs transition">
+            <div class="w-4 h-4 rounded-full border border-zinc-600 flex items-center justify-center text-[10px]">＋</div>
+            <span>Quick Create</span>
+          </button>
+          <button class="w-8 h-8 rounded-xl border border-zinc-200 hover:bg-zinc-50 flex items-center justify-center text-zinc-500 hover:text-zinc-900 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navegación: Categorías y Links -->
+        <div class="space-y-4 text-xs">
+          <div>
+            <div class="text-[11px] font-medium text-zinc-400 px-2 mb-1.5">Dashboards</div>
+            <ul class="space-y-0.5">
+              <li>
+                <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl bg-zinc-100 text-zinc-900 font-semibold transition">
+                  <svg class="w-4 h-4 text-zinc-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect width="7" height="7" x="3" y="3" rx="1"/>
+                    <rect width="7" height="7" x="14" y="3" rx="1"/>
+                    <rect width="7" height="7" x="14" y="14" rx="1"/>
+                    <rect width="7" height="7" x="3" y="14" rx="1"/>
+                  </svg>
+                  <span>Default</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition">
+                  <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                  </svg>
+                  <span>CRM</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition">
+                  <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <line x1="12" x2="12" y1="2" y2="22"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                  <span>Finance</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition">
+                  <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M3 3v18h18"/>
+                    <path d="m19 9-5 5-4-4-3 3"/>
+                  </svg>
+                  <span>Analytics</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition">
+                  <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                  <span>Productivity</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-medium text-zinc-400 px-2 mb-1.5">Pages</div>
+            <ul class="space-y-0.5">
+              <li>
+                <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition">
+                  <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                    <path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>
+                  </svg>
+                  <span>E-commerce</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition">
+                  <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+                  </svg>
+                  <span>File Manager</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque Inferior de Studio Admin: Card de sugerencias + Perfil -->
+      <div class="space-y-3 pt-3 border-t border-zinc-100">
+        <!-- Caja "Have something in mind?" -->
+        <div class="bg-zinc-50 border border-zinc-200/70 p-3 rounded-2xl text-xs space-y-1">
+          <div class="font-semibold text-zinc-900">Have something in mind?</div>
+          <p class="text-[11px] text-zinc-500 leading-relaxed">
+            Suggest a feature or discuss custom CRM workflow on <span class="font-bold text-zinc-900">𝕏</span> or by email.
+          </p>
+        </div>
+
+        <!-- Ficha de Usuario inferior -->
+        <div class="flex items-center justify-between p-1.5 rounded-xl hover:bg-zinc-50 cursor-pointer transition">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full overflow-hidden border border-zinc-200">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <div class="font-semibold text-xs text-zinc-900">Sergio V.</div>
+              <div class="text-[10px] text-zinc-400 font-mono">sergio@nexgestion.com</div>
+            </div>
+          </div>
+          <button class="text-zinc-400 hover:text-zinc-700">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="1.5"/>
+              <circle cx="19" cy="12" r="1.5"/>
+              <circle cx="5" cy="12" r="1.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ================================================================= -->
+  <!-- 3. ÁREA PRINCIPAL: DASHBOARD STUDIO ADMIN THEME                   -->
+  <!-- ================================================================= -->
+  <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#f4f4f5]">
+
+    <!-- TOPBAR SUPERIOR (Exacto a Studio Admin) -->
+    <header class="h-14 bg-white/80 backdrop-blur-md border-b border-zinc-200 px-6 flex items-center justify-between shrink-0">
+
+      <!-- Izquierda: Toggle Sidebar + Buscador con Shortcut ⌘ J -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSecondaryMenu()" title="Alternar panel" class="text-zinc-400 hover:text-zinc-800 p-1.5 rounded-lg hover:bg-zinc-100 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="18" height="18" x="3" y="3" rx="2"/>
+            <path d="M9 3v18"/>
+          </svg>
+        </button>
+
+        <div class="h-4 w-px bg-zinc-200"></div>
+
+        <!-- Input de Búsqueda Studio con badge ⌘ J -->
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" placeholder="Search"
+                 class="w-48 sm:w-64 pl-8 pr-12 py-1 text-xs bg-transparent border-0 text-zinc-900 placeholder-zinc-400 focus:outline-hidden focus:ring-0">
+          <kbd class="px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 border border-zinc-200 bg-zinc-50 rounded-md">⌘ J</kbd>
+        </div>
+      </div>
+
+      <!-- Derecha: Settings, Dark mode, Github, Avatar -->
+      <div class="flex items-center gap-2">
+        <button class="w-8 h-8 rounded-full hover:bg-zinc-100 flex items-center justify-center text-zinc-600 hover:text-zinc-900 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <button class="w-8 h-8 rounded-full bg-zinc-900 text-white flex items-center justify-center hover:bg-zinc-800 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button class="w-8 h-8 rounded-full bg-zinc-900 text-white flex items-center justify-center hover:bg-zinc-800 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </button>
+
+        <div class="w-8 h-8 rounded-full overflow-hidden border border-zinc-300 ml-1">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENIDO CON SCROLL -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 scrollbar-thin">
+
+      <!-- ============================================================= -->
+      <!-- A. LOS 4 KPIS EN ESTILO STUDIO ADMIN (CARD BLANCA + PILL BADGE)-->
+      <!-- ============================================================= -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <!-- KPI 1: Total Revenue -->
+        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-studio hover:shadow-studio-hover transition">
+          <div class="w-9 h-9 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-600 mb-3">
+            <span class="font-semibold text-sm">$</span>
+          </div>
+          <div class="text-xs text-zinc-500 font-medium">Total Revenue</div>
+          <div class="flex items-baseline gap-2.5 mt-1.5">
+            <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">$1,250.00</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-900 text-white">
+              ↗ +12.5%
+            </span>
+          </div>
+          <p class="text-xs text-zinc-400 mt-2 font-normal">Visitors for the last 6 months</p>
+        </div>
+
+        <!-- KPI 2: New Customers -->
+        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-studio hover:shadow-studio-hover transition">
+          <div class="w-9 h-9 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-600 mb-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <line x1="19" x2="19" y1="8" y2="14"/>
+              <line x1="22" x2="16" y1="11" y2="11"/>
+            </svg>
+          </div>
+          <div class="text-xs text-zinc-500 font-medium">New Customers</div>
+          <div class="flex items-baseline gap-2.5 mt-1.5">
+            <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">1,234</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-600 border border-rose-200/70">
+              ↘ -20%
+            </span>
+          </div>
+          <p class="text-xs text-zinc-400 mt-2 font-normal">Acquisition needs attention</p>
+        </div>
+
+        <!-- KPI 3: Active Accounts -->
+        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-studio hover:shadow-studio-hover transition">
+          <div class="w-9 h-9 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-600 mb-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="text-xs text-zinc-500 font-medium">Active Accounts</div>
+          <div class="flex items-baseline gap-2.5 mt-1.5">
+            <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">45,678</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-900 text-white">
+              ↗ +12.5%
+            </span>
+          </div>
+          <p class="text-xs text-zinc-400 mt-2 font-normal">Engagement exceeds targets</p>
+        </div>
+
+        <!-- KPI 4: Growth Rate -->
+        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-studio hover:shadow-studio-hover transition">
+          <div class="w-9 h-9 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-600 mb-3">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M2 12h2.5L7 7.5l4 9 4-6 2.5 3.5H22"/>
+            </svg>
+          </div>
+          <div class="text-xs text-zinc-500 font-medium">Growth Rate</div>
+          <div class="flex items-baseline gap-2.5 mt-1.5">
+            <span class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">4.5%</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-900 text-white">
+              ↗ +4.5%
+            </span>
+          </div>
+          <p class="text-xs text-zinc-400 mt-2 font-normal">Meets growth projections</p>
+        </div>
+
+      </div>
+
+      <!-- ============================================================= -->
+      <!-- B. GRÁFICO DE ACTIVIDAD CONTINUA (ESTILO STUDIO ADMIN EXACTO)  -->
+      <!-- ============================================================= -->
+      <div class="bg-white rounded-2xl border border-zinc-200/80 p-6 shadow-studio">
+
+        <!-- Header del Gráfico: Título, Filtros y Botón View report -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4">
+          <div>
+            <h2 class="font-bold text-base text-zinc-900 tracking-tight">Customer Activity</h2>
+            <p class="text-xs text-zinc-400">Customer activity for the last 3 months</p>
+          </div>
+
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="relative">
+              <select class="appearance-none bg-white border border-zinc-200 rounded-xl px-3 py-1.5 pr-8 text-xs font-medium text-zinc-700 hover:bg-zinc-50 focus:outline-hidden cursor-pointer">
+                <option>3 months</option>
+                <option>6 months</option>
+                <option>1 year</option>
+              </select>
+              <svg class="w-3.5 h-3.5 text-zinc-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"/>
+              </svg>
+            </div>
+
+            <div class="relative">
+              <select class="appearance-none bg-white border border-zinc-200 rounded-xl px-3 py-1.5 pr-8 text-xs font-medium text-zinc-700 hover:bg-zinc-50 focus:outline-hidden cursor-pointer">
+                <option>All segments</option>
+                <option>Enterprise</option>
+                <option>Individual</option>
+              </select>
+              <svg class="w-3.5 h-3.5 text-zinc-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7"/>
+              </svg>
+            </div>
+
+            <button class="px-3 py-1.5 rounded-xl border border-zinc-200 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition">
+              View report
+            </button>
+          </div>
+        </div>
+
+        <!-- Leyenda -->
+        <div class="flex items-center justify-end gap-5 text-xs text-zinc-500 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-sm bg-zinc-900"></span>
+            <span>Active Accounts</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-sm bg-zinc-400"></span>
+            <span>New Customers</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-sm bg-zinc-700"></span>
+            <span>Returning Users</span>
+          </div>
+        </div>
+
+        <!-- SVG Gráfico Multi-Línea Fluido (Calco visual del de Studio Admin) -->
+        <div class="relative h-64 w-full">
+          <svg class="w-full h-full" viewBox="0 0 1000 240" fill="none" preserveAspectRatio="none">
+            <!-- Cuadrícula horizontal sutil -->
+            <line x1="0" y1="60" x2="1000" y2="60" stroke="#f4f4f5" stroke-dasharray="3 3"/>
+            <line x1="0" y1="120" x2="1000" y2="120" stroke="#f4f4f5" stroke-dasharray="3 3"/>
+            <line x1="0" y1="180" x2="1000" y2="180" stroke="#f4f4f5" stroke-dasharray="3 3"/>
+
+            <!-- Línea base ondulada 1 (Inferior) -->
+            <path d="M0,210 Q40,218 80,212 T160,214 T240,210 T320,215 T400,211 T480,216 T560,210 T640,214 T720,210 T800,215 T880,212 T960,214 T1000,210"
+                  stroke="#27272a" stroke-width="1.6" fill="none"/>
+
+            <!-- Línea base ondulada 2 (Intermedia suave) -->
+            <path d="M0,195 Q50,190 100,196 T200,192 T300,197 T400,191 T500,198 T600,192 T700,197 T800,190 T900,196 T1000,194"
+                  stroke="#71717a" stroke-width="1.3" fill="none"/>
+
+            <!-- Línea Superior Dinámica (Picos de Actividad de Studio Admin) -->
+            <path d="M0,170
+                     L30,165 L50,175 L80,160 L110,140 L120,40 L130,155 L160,170
+                     L200,160 L215,90 L230,172 L260,170 L280,150 L295,70 L310,175
+                     L350,165 L380,170 L400,145 L415,120 L430,170 L460,165 L480,130 L495,30 L510,175
+                     L550,170 L580,160 L600,120 L615,50 L630,175 L670,165 L690,135 L705,75 L720,172
+                     L760,168 L785,140 L800,90 L815,170 L850,165 L870,110 L885,45 L900,170
+                     L940,160 L965,130 L980,80 L1000,170"
+                  stroke="#a1a1aa" stroke-width="1.8" fill="none"/>
+          </svg>
+
+          <!-- Eje X Fechas (Exacto al gráfico) -->
+          <div class="flex justify-between text-[11px] text-zinc-400 font-mono pt-3 border-t border-zinc-100">
+            <span>Jun 15</span>
+            <span>Jun 22</span>
+            <span>Jun 29</span>
+            <span>Jul 6</span>
+            <span>Jul 13</span>
+            <span>Jul 26</span>
+            <span>Aug 2</span>
+            <span>Aug 9</span>
+            <span>Aug 16</span>
+            <span>Aug 23</span>
+            <span>Aug 30</span>
+            <span>Sep 7</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============================================================= -->
+      <!-- C. TABLA DE CLIENTES (ESTILO "18,426 CUSTOMERS" DE STUDIO)    -->
+      <!-- ============================================================= -->
+      <div class="bg-white rounded-2xl border border-zinc-200/80 shadow-studio overflow-hidden">
+
+        <!-- Cabecera de la tabla -->
+        <div class="p-5 border-b border-zinc-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base text-zinc-900 tracking-tight">18,426 Customers</h3>
+            <p class="text-xs text-zinc-400">Recent customer records with plan, billing, status, and signup activity.</p>
+          </div>
+
+          <!-- Botón Export con Icono -->
+          <button class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-zinc-200 bg-white text-xs font-semibold text-zinc-700 hover:bg-zinc-50 shadow-xs transition">
+            <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            Export
+          </button>
+        </div>
+
+        <!-- Tabla -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-zinc-200/80 text-zinc-400 font-medium text-[11px] bg-zinc-50/50">
+                <th class="py-3 px-5 w-12 text-center">
+                  <input type="checkbox" class="w-4 h-4 rounded-md border-zinc-300 text-zinc-900 focus:ring-0 cursor-pointer">
+                </th>
+                <th class="py-3 px-4 font-semibold">Customer</th>
+                <th class="py-3 px-4 font-semibold">Status</th>
+                <th class="py-3 px-4 font-semibold">Plan</th>
+                <th class="py-3 px-4 font-semibold">Billing</th>
+                <th class="py-3 px-4 font-semibold">Assigned Agent</th>
+                <th class="py-3 px-5 text-right font-semibold">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-100">
+
+              <!-- Registro 1 -->
+              <tr class="hover:bg-zinc-50/80 transition">
+                <td class="py-3.5 px-5 text-center">
+                  <input type="checkbox" class="w-4 h-4 rounded-md border-zinc-300 text-zinc-900 focus:ring-0 cursor-pointer">
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded-full bg-zinc-900 text-white font-bold text-[10px] flex items-center justify-center">
+                      FP
+                    </div>
+                    <div>
+                      <div class="font-semibold text-zinc-900">Fabian Perez</div>
+                      <div class="text-[11px] text-zinc-400 font-mono">fabian.perez@example.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-900 text-white">
+                    Active
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 font-mono text-zinc-600">Enterprise Plus</td>
+                <td class="py-3.5 px-4 font-mono font-semibold text-zinc-900">$2,400 / yr</td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-1.5 text-zinc-600">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Sergio V.</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <button class="p-1 rounded-md text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="1.5"/>
+                      <circle cx="19" cy="12" r="1.5"/>
+                      <circle cx="5" cy="12" r="1.5"/>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Registro 2 -->
+              <tr class="hover:bg-zinc-50/80 transition">
+                <td class="py-3.5 px-5 text-center">
+                  <input type="checkbox" class="w-4 h-4 rounded-md border-zinc-300 text-zinc-900 focus:ring-0 cursor-pointer">
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded-full bg-zinc-200 text-zinc-800 font-bold text-[10px] flex items-center justify-center">
+                      EN
+                    </div>
+                    <div>
+                      <div class="font-semibold text-zinc-900">Elena Navarro Gil</div>
+                      <div class="text-[11px] text-zinc-400 font-mono">elena.navarro@domain.es</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-600 border border-rose-200/60">
+                    Pending
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 font-mono text-zinc-600">Pro Tier</td>
+                <td class="py-3.5 px-4 font-mono font-semibold text-zinc-900">$490 / yr</td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-1.5 text-zinc-600">
+                    <span class="w-2 h-2 rounded-full bg-zinc-300"></span>
+                    <span>No asignado</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <button class="p-1 rounded-md text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="1.5"/>
+                      <circle cx="19" cy="12" r="1.5"/>
+                      <circle cx="5" cy="12" r="1.5"/>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Registro 3 -->
+              <tr class="hover:bg-zinc-50/80 transition">
+                <td class="py-3.5 px-5 text-center">
+                  <input type="checkbox" class="w-4 h-4 rounded-md border-zinc-300 text-zinc-900 focus:ring-0 cursor-pointer">
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded-full bg-zinc-900 text-white font-bold text-[10px] flex items-center justify-center">
+                      RC
+                    </div>
+                    <div>
+                      <div class="font-semibold text-zinc-900">Raúl Cabrera Prieto</div>
+                      <div class="text-[11px] text-zinc-400 font-mono">cabrera.invest@holdings.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-900 text-white">
+                    Active
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 font-mono text-zinc-600">Enterprise Plus</td>
+                <td class="py-3.5 px-4 font-mono font-semibold text-zinc-900">$3,200 / yr</td>
+                <td class="py-3.5 px-4">
+                  <div class="flex items-center gap-1.5 text-zinc-600">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Sergio V.</span>
+                  </div>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <button class="p-1 rounded-md text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="1.5"/>
+                      <circle cx="19" cy="12" r="1.5"/>
+                      <circle cx="5" cy="12" r="1.5"/>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- JAVASCRIPT: COLAPSO / EXPANSIÓN                                   -->
+  <!-- ================================================================= -->
+  <script>
+    let isMenuExpanded = true;
+
+    function toggleSecondaryMenu() {
+      const secondarySidebar = document.getElementById('secondary-sidebar');
+      const railExpandBtn = document.getElementById('rail-expand-btn');
+
+      if (isMenuExpanded) {
+        secondarySidebar.style.width = '0px';
+        secondarySidebar.style.opacity = '0';
+        secondarySidebar.style.pointerEvents = 'none';
+        railExpandBtn.classList.remove('hidden');
+        isMenuExpanded = false;
+      } else {
+        secondarySidebar.style.width = '16rem'; // w-64
+        secondarySidebar.style.opacity = '1';
+        secondarySidebar.style.pointerEvents = 'auto';
+        railExpandBtn.classList.add('hidden');
+        isMenuExpanded = true;
+      }
+    }
+  </script>
+</body>
+</html>

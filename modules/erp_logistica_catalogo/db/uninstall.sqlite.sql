@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS erp_product_pack_items;
+DROP TABLE IF EXISTS erp_product_packs;
+DROP TABLE IF EXISTS erp_product_prices;
+DROP TABLE IF EXISTS erp_products;
+DROP TABLE IF EXISTS erp_units_of_measure;
+DROP TABLE IF EXISTS erp_product_tags;
+DROP TABLE IF EXISTS erp_product_attributes;
+DROP TABLE IF EXISTS erp_product_types;
+DROP TABLE IF EXISTS erp_product_brands;
+DROP TABLE IF EXISTS erp_product_categories;
+DROP TABLE IF EXISTS module_erp_logistica_catalogo_meta;

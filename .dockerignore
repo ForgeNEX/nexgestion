@@ -1,0 +1,58 @@
+.git
+.gitignore
+.allowmodules
+.agent
+.agents
+.agent-skills
+.awesome-design-md
+.claude
+.cline
+.codex
+.continue
+.gemini
+docs_project
+
+# Material de construccion del front. No se sirve nunca: en el codigo
+# node_modules solo aparece dentro de una lista de exclusiones.
+# Eran 469 MB que se copiaban a la imagen y de ahi a cada tenant.
+node_modules
+**/node_modules
+
+*.log
+*.sqlite
+# Basura que dejan Windows y macOS al navegar por las carpetas.
+**/Thumbs.db
+**/.DS_Store
+**/graphify-out/
+**/graphify-out/**
+.env
+.env.*
+AGENTS.md
+storage
+uploads
+tmp
+tests
+!tests/
+tests/*
+!tests/lib/
+!tests/lib/ui_handwritten_criteria.php
+PROMPTS
+app_scrapper
+app_android_flutter
+nexgestion
+docker
+modules/*
+!modules/_plantilla/
+!modules/_plantilla/**
+!docker/nginx/
+!docker/nginx/50-deny-exec-uploads-storage.conf
+!docker/php/
+!docker/php/opcache.prod.ini
+!docker/build/
+!docker/build/modules/
+# Ojo: docker/ hace falta en el CONTEXTO (de docker/build/modules salen
+# los modulos y de docker/nginx y docker/php la configuracion), pero NO
+# acaba dentro de la imagen: la etapa `arbol` del Dockerfile lo borra
+# despues de usarlo. Antes se quedaba en /var/www/html/docker, con los
+# mismos 326 MB de modulos repetidos.
+skills-library

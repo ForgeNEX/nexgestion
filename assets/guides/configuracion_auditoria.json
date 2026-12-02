@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "title": "Guía de auditoría",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "La auditoría explica qué ocurrió",
+      "text": "Registra accesos y cambios para investigar incidencias o demostrar trazabilidad. No es un cuadro de mando: usa filtros concretos y conserva el contexto del evento antes de decidir que un dato fue modificado por error.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-audit-explorer=\"1\"]",
+      "title": "Filtra antes de exportar",
+      "text": "Acota por actor, evento, recurso y fechas. Exportar todo suele incluir datos innecesarios y hace más difícil encontrar la causa. Una exportación debe seguir las mismas normas de acceso y custodia que el resto de datos del tenant.",
+      "side": "top"
+    },
+    {
+      "target": "[data-audit-retention=\"1\"]",
+      "title": "Compactar o borrar elimina evidencias",
+      "text": "La retención debe acordarse con la política interna y las obligaciones aplicables. Antes de borrar o compactar, verifica que no exista una investigación, incidencia o plazo legal que requiera conservar los eventos.",
+      "side": "top"
+    }
+  ]
+}

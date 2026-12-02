@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS rrhh_audit_log;
+DROP TABLE IF EXISTS rrhh_notas;
+DROP TABLE IF EXISTS rrhh_evaluacion_objetivos;
+DROP TABLE IF EXISTS rrhh_evaluaciones;
+DROP TABLE IF EXISTS rrhh_ausencias;
+DROP TABLE IF EXISTS rrhh_documentos;
+DROP TABLE IF EXISTS rrhh_empleados;
+DROP TABLE IF EXISTS rrhh_departamentos;
+DROP TABLE IF EXISTS rrhh_festivos;
+DROP TABLE IF EXISTS rrhh_settings;

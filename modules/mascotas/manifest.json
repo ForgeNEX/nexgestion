@@ -1,0 +1,299 @@
+{
+  "slug": "clientes_peludos",
+  "name": "Clientes Peludos",
+  "icon": "paw",
+  "description": "Gestión integral de expedientes: historial técnico, médico y comportamiento de animales para registrar nuevos clientes.",
+    "version": "2.1.0",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 4900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core"
+  ],
+  "suggests": [
+    "booking"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "clientes_peludos.expedientes"
+  ],
+  "consumes": [
+    "crm_core.ai.context"
+  ],
+  "views": [
+    {
+      "id": "clientes_peludos_panel",
+      "title": "Clientes Peludos",
+      "file": "panel.php",
+      "menu": true,
+      "order": 245,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "clientes_peludos_expediente",
+      "title": "Expediente Peludo",
+      "file": "expediente.php",
+      "menu": false,
+      "order": 246,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "clientes_peludos_admin",
+      "title": "Clientes Peludos · Admin",
+      "file": "admin.php",
+      "menu": false,
+      "order": 247,
+      "permissions": [
+        "ver",
+        "gestionar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "create_pet",
+      "view": "clientes_peludos_panel",
+      "file": "create_pet.php",
+      "permission": "clientes_peludos_panel.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "add_historial",
+      "view": "clientes_peludos_expediente",
+      "file": "add_historial.php",
+      "permission": "clientes_peludos_expediente.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update_pet",
+      "view": "clientes_peludos_expediente",
+      "file": "update_pet.php",
+      "permission": "clientes_peludos_expediente.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "ping",
+      "view": "clientes_peludos_panel",
+      "file": "ping.php",
+      "permission": "clientes_peludos_panel.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "load_settings",
+      "view": "clientes_peludos_panel",
+      "file": "load_settings.php",
+      "permission": "clientes_peludos_panel.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "settings",
+      "view": "clientes_peludos_panel",
+      "file": "settings.php",
+      "permission": "clientes_peludos_panel.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "bulk_actions",
+      "view": "clientes_peludos_panel",
+      "file": "bulk_actions.php",
+      "permission": "clientes_peludos_panel.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update_pet_tags",
+      "view": "clientes_peludos_panel",
+      "file": "update_pet_tags.php",
+      "permission": "clientes_peludos_panel.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update_pet_status",
+      "view": "clientes_peludos_panel",
+      "file": "update_pet_status.php",
+      "permission": "clientes_peludos_panel.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "export_pets",
+      "view": "clientes_peludos_panel",
+      "file": "export_pets.php",
+      "permission": "clientes_peludos_panel.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "search_pets",
+      "view": "clientes_peludos_panel",
+      "file": "search_pets.php",
+      "permission": "clientes_peludos_panel.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "capability_echo",
+      "view": "clientes_peludos_panel",
+      "file": "capability_echo.php",
+      "permission": "clientes_peludos_panel.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "check_table",
+      "view": "clientes_peludos_admin",
+      "file": "check_table.php",
+      "permission": "clientes_peludos_admin.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "generate_ai_summary",
+      "view": "clientes_peludos_expediente",
+      "file": "generate_ai_summary.php",
+      "permission": "clientes_peludos_expediente.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "get_inactive_pets",
+      "view": "clientes_peludos_panel",
+      "file": "get_inactive_pets.php",
+      "permission": "clientes_peludos_panel.ver",
+      "methods": [
+        "GET"
+      ]
+    }
+  ],
+  "public_endpoints": [
+    {
+      "id": "clientes_peludos_landing",
+      "suggested_alias": "clientes-peludos",
+      "file": "public/landing.php",
+      "methods": ["GET", "POST"],
+      "iframe": true,
+      "iframe_width": 920
+    },
+    {
+      "id": "clientes_peludos_status",
+      "suggested_alias": "clientes-peludos-status",
+      "file": "public/status.php",
+      "methods": ["GET"],
+      "iframe": false
+    }
+  ],
+  "integration_points": [
+    {
+      "capability": "clientes_peludos.expedientes",
+      "description": "Expedientes técnicos, médicos y de comportamiento de animales"
+    }
+  ],
+  "mounts": [
+    {
+      "id": "clientes_peludos_dashboard",
+      "point": "dashboard.widgets",
+      "widget_id": "clientes_peludos_widget",
+      "title": "Clientes Peludos · Resumen",
+      "file": "dashboard_widget.php",
+      "size": "small",
+      "order": 245,
+      "permission": "clientes_peludos_panel.ver"
+    },
+    {
+      "id": "clientes_peludos_dashboard_status",
+      "point": "dashboard.widgets",
+      "widget_id": "clientes_peludos_widget_status",
+      "title": "Clientes Peludos · Estado de expedientes",
+      "file": "dashboard_widget_status.php",
+      "size": "small",
+      "order": 246,
+      "permission": "clientes_peludos_panel.ver"
+    },
+    {
+      "id": "clientes_peludos_dashboard_breeds",
+      "point": "dashboard.widgets",
+      "widget_id": "clientes_peludos_widget_breeds",
+      "title": "Clientes Peludos · Distribución por raza",
+      "file": "dashboard_widget_breeds.php",
+      "size": "small",
+      "order": 247,
+      "permission": "clientes_peludos_panel.ver"
+    },
+    {
+      "id": "clientes_peludos_dashboard_trend",
+      "point": "dashboard.widgets",
+      "widget_id": "clientes_peludos_widget_trend",
+      "title": "Clientes Peludos · Evolución de altas",
+      "file": "dashboard_widget_trend.php",
+      "size": "small",
+      "order": 248,
+      "permission": "clientes_peludos_panel.ver"
+    },
+    {
+      "id": "clientes_peludos_settings",
+      "point": "admin.settings.modules",
+      "title": "Clientes Peludos",
+      "file": "config_button.php",
+      "order": 260,
+      "permission": "clientes_peludos_admin.ver"
+    },
+    {
+      "id": "clientes_peludos_client_panel",
+      "point": "client.profile.panels",
+      "title": "Clientes Peludos",
+      "file": "client_panel.php",
+      "order": 245,
+      "permission": "clientes_peludos_panel.ver"
+    },
+    {
+      "id": "clientes_peludos_calendar_provider",
+      "point": "calendar.providers",
+      "title": "Proveedor calendario Clientes Peludos",
+      "file": "calendar_provider.php",
+      "order": 220,
+      "permission": "clientes_peludos_panel.ver"
+    }
+  ],
+  "hooks": [
+    {
+      "id": "clientes_peludos_ai_customer",
+      "anchor": "ai.context.customer",
+      "file": "ai_customer_block.php",
+      "priority": 30
+    }
+  ]
+}

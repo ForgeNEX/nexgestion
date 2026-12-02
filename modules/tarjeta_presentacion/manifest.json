@@ -1,0 +1,70 @@
+{
+    "slug": "tarjeta_presentacion",
+    "name": "Tarjeta de Presentacion",
+    "description": "Tarjeta digital tipo Linktree empresarial por usuario con QR y landing publica.",
+    "version": "0.1.0",
+    "icon": "qr",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 0, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "tarjeta_presentacion_profile",
+            "title": "Tarjeta · Perfil",
+            "file": "profile.php",
+            "menu": true,
+            "icon": "file",
+            "order": 220,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_profile_card",
+            "view": "tarjeta_presentacion_profile",
+            "file": "save_profile_card.php",
+            "permission": "tarjeta_presentacion_profile.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "hooks": [
+        {
+            "id": "tp_profile_card",
+            "anchor": "user_profile_cards",
+            "file": "profile_card.php",
+            "priority": 30
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "public_card",
+            "title": "Tarjeta publica",
+            "file": "public/card.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "tarjeta",
+            "iframe_enabled": true,
+            "iframe_height": 920
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "landing_builder",
+        "wp_connector",
+        "proposals"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

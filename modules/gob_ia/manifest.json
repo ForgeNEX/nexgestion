@@ -1,0 +1,222 @@
+{
+  "slug": "gob_ia",
+  "name": "NEX Obras · IA y Analítica",
+  "description": "Analítica transversal de la suite NEX Obras: paneles KPI configurables, riesgos calculados por reglas sobre datos reales de obra, radar de mercado y análisis de sentimiento. Lee de todos los módulos de la suite instalados (con degradación si faltan) y escribe solo sus propias tablas.",
+  "version": "1.0.0",
+  "icon": "sparkles",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 5900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core",
+    "gob_base"
+  ],
+  "suggests": [
+    "gob_obras",
+    "gob_presupuestos",
+    "gob_seguimientos",
+    "gob_finanzas",
+    "gob_clientes360",
+    "gob_postventa"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.ia.analitica"
+  ],
+  "consumes": [
+    "gob.base.core",
+    "crm_core.ai.context"
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gob/ia/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_ia_sidebar",
+      "point": "sidebar.main",
+      "title": "NEX Obras · IA",
+      "file": "sidebar_link.php",
+      "order": 373,
+      "permission": "gobi_ia_paneles.ver"
+    }
+  ],
+  "hooks": [
+    {
+      "id": "gob_ia_ai_customer",
+      "anchor": "ai.context.customer",
+      "file": "ai_customer_block.php"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobi_ia_paneles",
+      "title": "IA y Analítica",
+      "file": "ia_paneles.php",
+      "menu": false,
+      "order": 373,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobi_ia_panel_save",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_panel_save.php",
+      "permission": "gobi_ia_paneles.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_ia_panel_delete",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_panel_delete.php",
+      "permission": "gobi_ia_paneles.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_ia_panel_export",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_panel_export.php",
+      "permission": "gobi_ia_paneles.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_ia_riesgo_gestionar",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_riesgo_gestionar.php",
+      "permission": "gobi_ia_paneles.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_ia_umbral_save",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_umbral_save.php",
+      "permission": "gobi_ia_paneles.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_ia_recalcular",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_recalcular.php",
+      "permission": "gobi_ia_paneles.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_ia_riesgo_export",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_riesgo_export.php",
+      "permission": "gobi_ia_paneles.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_ia_mercado_export",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_mercado_export.php",
+      "permission": "gobi_ia_paneles.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_ia_sent_export",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_sent_export.php",
+      "permission": "gobi_ia_paneles.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_ia_informe",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_ia_informe.php",
+      "permission": "gobi_ia_paneles.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_mercado_save",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_mercado_save.php",
+      "permission": "gobi_ia_paneles.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_mercado_delete",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_mercado_delete.php",
+      "permission": "gobi_ia_paneles.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_sent_save",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_sent_save.php",
+      "permission": "gobi_ia_paneles.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobi_sent_delete",
+      "view": "gobi_ia_paneles",
+      "file": "gobi_sent_delete.php",
+      "permission": "gobi_ia_paneles.eliminar",
+      "methods": [
+        "POST"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+    "slug": "hestiacp",
+    "name": "HestiaCP Integración",
+    "description": "Vincula clientes del CRM con cuentas de HestiaCP para visualizar sus webs, correos y bases de datos en tiempo real.",
+    "version": "0.1.0",
+    "icon": "server",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "hestiacp_panel",
+            "title": "HestiaCP",
+            "file": "panel.php",
+            "menu": true,
+            "order": 240,
+            "permissions": [
+                "ver",
+                "vincular"
+            ]
+        },
+        {
+            "id": "hestiacp_admin",
+            "title": "HestiaCP · Ajustes",
+            "file": "admin.php",
+            "menu": false,
+            "order": 241,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_settings",
+            "view": "hestiacp_admin",
+            "file": "save_settings.php",
+            "permission": "hestiacp_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "test_connection",
+            "view": "hestiacp_admin",
+            "file": "test_connection.php",
+            "permission": "hestiacp_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "link_account",
+            "view": "hestiacp_panel",
+            "file": "link_account.php",
+            "permission": "hestiacp_panel.vincular",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "unlink_account",
+            "view": "hestiacp_panel",
+            "file": "unlink_account.php",
+            "permission": "hestiacp_panel.vincular",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "retry_password_sync",
+            "view": "hestiacp_panel",
+            "file": "retry_password_sync.php",
+            "permission": "hestiacp_panel.vincular",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "hestiacp_config",
+            "point": "admin.settings.modules",
+            "title": "HestiaCP",
+            "file": "config_button.php",
+            "order": 240,
+            "permission": "hestiacp_admin.ver"
+        },
+        {
+            "id": "hestiacp_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "hestiacp_dashboard",
+            "title": "HestiaCP · Estado",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 95,
+            "permission": "hestiacp_panel.ver"
+        },
+        {
+            "id": "hestiacp_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "hestiacp",
+            "title": "Hosting",
+            "file": "client_panel.php",
+            "order": 260,
+            "permission": "hestiacp_panel.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "wp_connector",
+        "landing_builder"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

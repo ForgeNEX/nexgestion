@@ -1,0 +1,146 @@
+{
+  "base_url": "http://localhost:8080",
+  "scenario": "crm-read",
+  "clients": 40,
+  "duration_seconds": 181.154,
+  "think_time_seconds": {
+    "min": 0.75,
+    "max": 2.5
+  },
+  "requests": 3064,
+  "requests_per_second": 16.91,
+  "endpoints": {
+    "agent-health": {
+      "requests": 799,
+      "ok": 799,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "latency_all_ms": {
+        "min": 80.04,
+        "mean": 644.04,
+        "p50": 439.1,
+        "p95": 1707.77,
+        "p99": 2187.94,
+        "max": 3251.37
+      },
+      "latency_success_ms": {
+        "min": 80.04,
+        "mean": 644.04,
+        "p50": 439.1,
+        "p95": 1707.77,
+        "p99": 2187.94,
+        "max": 3251.37
+      },
+      "status_codes": {
+        "200": 799
+      },
+      "response_header_samples": {
+        "200": {
+          "X-RateLimit-Limit": "5000",
+          "X-RateLimit-Remaining": "4978",
+          "X-RateLimit-Policy": "sliding-window;window=60"
+        }
+      },
+      "error_examples": []
+    },
+    "calendar": {
+      "requests": 736,
+      "ok": 736,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "latency_all_ms": {
+        "min": 67.0,
+        "mean": 663.83,
+        "p50": 443.85,
+        "p95": 1801.77,
+        "p99": 2307.02,
+        "max": 4250.66
+      },
+      "latency_success_ms": {
+        "min": 67.0,
+        "mean": 663.83,
+        "p50": 443.85,
+        "p95": 1801.77,
+        "p99": 2307.02,
+        "max": 4250.66
+      },
+      "status_codes": {
+        "200": 736
+      },
+      "response_header_samples": {
+        "200": {
+          "X-RateLimit-Limit": "5000",
+          "X-RateLimit-Remaining": "4913",
+          "X-RateLimit-Policy": "sliding-window;window=60"
+        }
+      },
+      "error_examples": []
+    },
+    "dashboard": {
+      "requests": 754,
+      "ok": 754,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "latency_all_ms": {
+        "min": 69.42,
+        "mean": 622.77,
+        "p50": 457.63,
+        "p95": 1660.68,
+        "p99": 2187.44,
+        "max": 4184.55
+      },
+      "latency_success_ms": {
+        "min": 69.42,
+        "mean": 622.77,
+        "p50": 457.63,
+        "p95": 1660.68,
+        "p99": 2187.44,
+        "max": 4184.55
+      },
+      "status_codes": {
+        "200": 754
+      },
+      "response_header_samples": {
+        "200": {
+          "X-RateLimit-Limit": "5000",
+          "X-RateLimit-Remaining": "4800",
+          "X-RateLimit-Policy": "sliding-window;window=60"
+        }
+      },
+      "error_examples": []
+    },
+    "tasks": {
+      "requests": 775,
+      "ok": 775,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "latency_all_ms": {
+        "min": 88.96,
+        "mean": 806.06,
+        "p50": 614.35,
+        "p95": 1921.84,
+        "p99": 2365.56,
+        "max": 4426.87
+      },
+      "latency_success_ms": {
+        "min": 88.96,
+        "mean": 806.06,
+        "p50": 614.35,
+        "p95": 1921.84,
+        "p99": 2365.56,
+        "max": 4426.87
+      },
+      "status_codes": {
+        "200": 775
+      },
+      "response_header_samples": {
+        "200": {
+          "X-RateLimit-Limit": "5000",
+          "X-RateLimit-Remaining": "4926",
+          "X-RateLimit-Policy": "sliding-window;window=60"
+        }
+      },
+      "error_examples": []
+    }
+  }
+}

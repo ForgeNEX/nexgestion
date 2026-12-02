@@ -1,0 +1,325 @@
+/*
+ * elfinder-theme.css — NEXGestion CRM Custom Skin
+ *
+ * This file overrides the Material Theme (mt-darkblue) to match
+ * the NEXGestion CRM design system:
+ *   - COLOR_PRIMARY   : #17191C  (near-black — CRM sidebar/header bg)
+ *   - COLOR_SECONDARY : #636870  (medium gray)
+ *   - COLOR_TERTIARY  : #FF6A00  (orange accent)
+ *   - COLOR_NEUTRAL   : #F2F3F5  (light gray surface)
+ *   - COLOR_SURFACE   : #FFFFFF
+ *
+ * elFinder preserves the Material Dark Blue visual used by the CRM:
+ *   Toolbar  → dark blue (#01060D)
+ *   Navbar   → dark blue (#020A17)
+ *   Workzone → dark blue (#030E20)
+ */
+
+/* ═══════════════════════════════════════════════════════════════
+   Layout & containment
+   ═══════════════════════════════════════════════════════════════ */
+#elfinder.elfinder {
+    border: 0;
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    color-scheme: dark;
+}
+
+#elfinder *,
+#elfinder *::before,
+#elfinder *::after {
+    box-sizing: content-box;
+}
+
+#elfinder .elfinder-workzone,
+#elfinder .elfinder-cwd-wrapper,
+#elfinder .elfinder-cwd,
+#elfinder .elfinder-navbar {
+    min-width: 0 !important;
+}
+
+#elfinder .elfinder-workzone {
+    width: 100% !important;
+    height: calc(100% - 72px) !important;
+}
+
+#elfinder .elfinder-cwd {
+    overflow: auto;
+}
+
+/* Disable resize handle */
+#elfinder .ui-resizable-handle,
+#elfinder .elfinder-resize {
+    display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOOLBAR — dark strip matching CRM header
+   ═══════════════════════════════════════════════════════════════ */
+.elfinder .elfinder-toolbar {
+    background: #01060D !important;
+    border-bottom: 1px solid #142746 !important;
+    padding: 3px 20px !important;
+}
+
+.elfinder .elfinder-toolbar .elfinder-buttonset {
+    height: auto !important;
+    margin: 0 3px !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.elfinder .elfinder-toolbar .elfinder-button:not(.elfinder-button-search) {
+    padding: 6px 4px 3px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.elfinder .elfinder-toolbar .elfinder-button-icon,
+.elfinder .elfinder-toolbar .elfinder-button-icon:before {
+    background-image: none !important;
+    font-family: material, sans-serif !important;
+    font-size: 20px !important;
+}
+
+/* Toolbar icons → light so they're visible on dark bg */
+.elfinder .elfinder-toolbar .elfinder-button-icon,
+.elfinder .elfinder-toolbar .elfinder-button-icon:before {
+    color: #CBD1DB !important;
+}
+
+.elfinder .elfinder-toolbar .elfinder-button-text {
+    color: #A8B0BC !important;
+}
+
+/* Hover state → orange accent */
+.elfinder .elfinder-button:not(.elfinder-button-search).ui-state-hover .elfinder-button-icon,
+.elfinder .elfinder-button:not(.elfinder-button-search).ui-state-hover .elfinder-button-icon:before {
+    color: #FF6A00 !important;
+}
+
+.elfinder .elfinder-button:not(.elfinder-button-search).ui-state-hover {
+    background: rgba(255, 106, 0, 0.10) !important;
+    border-radius: 4px !important;
+}
+
+/* Disabled buttons */
+.elfinder .elfinder-button.ui-state-disabled .elfinder-button-icon {
+    color: #7F8EA5 !important;
+    opacity: 0.78 !important;
+}
+
+/* Search input */
+.elfinder .elfinder-button-search input[type=text] {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #CBD1DB !important;
+    border-radius: 4px !important;
+    border: 1px solid #3A3E47 !important;
+}
+
+.elfinder .elfinder-button-search .ui-icon {
+    color: rgba(203, 209, 219, 0.7) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVBAR (left tree panel) — matches CRM sidebar
+   ═══════════════════════════════════════════════════════════════ */
+.elfinder .elfinder-navbar {
+    background: #020A17 !important;
+    border-right: 0 !important;
+}
+
+.elfinder .elfinder-navbar-dir {
+    color: #A8B4C2 !important;
+    border-radius: 4px !important;
+    /* elFinder positions the arrow at 0px and the folder icon at 14px. */
+    padding: 4px 8px 4px 35px !important;
+    margin: 1px 4px !important;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.elfinder .elfinder-navbar-dir.ui-state-hover {
+    background: #07224F !important;
+    color: #C2D7F9 !important;
+    border: 0 !important;
+}
+
+.elfinder .elfinder-navbar-dir.ui-state-active {
+    background: #04142E !important;
+    color: #C2D7F9 !important;
+    border-left: 2px solid #367BEC !important;
+    padding-left: 33px !important;
+}
+
+/* Folder icons in tree */
+.elfinder .elfinder-navbar .elfinder-navbar-icon:before {
+    color: #7AA8E8 !important;
+}
+
+/* Tree arrows */
+.elfinder .elfinder-navbar .elfinder-navbar-arrow {
+    color: #93B8F5 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   WORKZONE / CWD — Material Dark Blue surface
+   ═══════════════════════════════════════════════════════════════ */
+.elfinder .elfinder-workzone {
+    background: #030E20 !important;
+}
+
+.elfinder .elfinder-cwd {
+    background: #030E20 !important;
+}
+
+/* File labels */
+.elfinder .elfinder-cwd-file,
+.elfinder .elfinder-cwd-file .elfinder-cwd-filename {
+    color: #C2D7F9 !important;
+}
+
+/* File hover */
+.elfinder .elfinder-cwd-file.ui-state-hover,
+.elfinder .elfinder-cwd-file.ui-selected.ui-state-hover {
+    background: #07224F !important;
+    border-radius: 0 !important;
+    color: #C2D7F9 !important;
+}
+
+/* File selected */
+.elfinder .elfinder-cwd-file.ui-selected {
+    background: #061C41 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+}
+
+.elfinder .elfinder-cwd-file.ui-selected .elfinder-cwd-filename {
+    color: #C2D7F9 !important;
+}
+
+/* ── Folder icon color → CRM orange accent ── */
+.elfinder .elfinder-cwd-icon.elfinder-cwd-icon-directory {
+    color: #7AA8E8 !important;
+}
+
+/* ── Selection rubber-band ── */
+.ui-selectable-helper {
+    background-color: rgba(255, 106, 0, 0.15) !important;
+    border: 1px solid #FF6A00 !important;
+}
+
+/* ── List view table header ── */
+.elfinder .elfinder-cwd table thead td {
+    background: #04142E !important;
+    color: #C2D7F9 !important;
+    border-bottom: 1px solid #142746 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   STATUS BAR
+   ═══════════════════════════════════════════════════════════════ */
+.elfinder .elfinder-statusbar {
+    background: #01060D !important;
+    border-top: 1px solid #142746 !important;
+    color: #C2D7F9 !important;
+    font-size: 0.75rem !important;
+}
+
+.elfinder .elfinder-statusbar a {
+    color: #FF6A00 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DIALOGS / MODALS
+   ═══════════════════════════════════════════════════════════════ */
+.elfinder .ui-dialog,
+.elfinder .elfinder-dialog {
+    background: #FFFFFF !important;
+    border: 1px solid #E0E2E7 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18) !important;
+}
+
+.elfinder .ui-dialog .ui-dialog-titlebar,
+.elfinder .elfinder-dialog .elfinder-dialog-title {
+    background: #17191C !important;
+    color: #FFFFFF !important;
+    border-radius: 7px 7px 0 0 !important;
+    padding: 10px 16px !important;
+}
+
+.elfinder .ui-dialog .ui-dialog-content {
+    background: #FFFFFF !important;
+    color: #17191C !important;
+}
+
+/* Dialog buttons → CRM accent */
+.elfinder .ui-dialog .elfinder-dialog-button,
+.elfinder .ui-button {
+    background: #17191C !important;
+    color: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    transition: background 0.15s ease !important;
+}
+
+.elfinder .ui-dialog .elfinder-dialog-button:hover,
+.elfinder .ui-button:hover {
+    background: #FF6A00 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTEXT MENU
+   ═══════════════════════════════════════════════════════════════ */
+.elfinder .elfinder-contextmenu {
+    background: #FFFFFF !important;
+    border: 1px solid #E0E2E7 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important;
+}
+
+.elfinder .elfinder-contextmenu-item {
+    color: #17191C !important;
+}
+
+.elfinder .elfinder-contextmenu-item:hover,
+.elfinder .elfinder-contextmenu-item.ui-state-hover {
+    background: rgba(255, 106, 0, 0.08) !important;
+    color: #FF6A00 !important;
+}
+
+.elfinder .elfinder-contextmenu .elfinder-contextmenu-separator {
+    border-color: #ECEEF1 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROGRESS / TOAST
+   ═══════════════════════════════════════════════════════════════ */
+.elfinder-notify-progress {
+    background-color: #FF6A00 !important;
+}
+
+.elfinder .elfinder-toast > .toast-info {
+    background-color: #17191C !important;
+}
+
+.elfinder .elfinder-toast > .toast-success {
+    background-color: #1b6e2f !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   QUICKLOOK
+   ═══════════════════════════════════════════════════════════════ */
+.elfinder-quicklook {
+    background: #17191C !important;
+    color: #CBD1DB !important;
+}
+
+.elfinder-quicklook-navbar {
+    background: #1E2025 !important;
+}

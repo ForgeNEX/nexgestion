@@ -1,0 +1,49 @@
+Persistencia host en docker/infra
+
+Objetivo
+- Evitar perder MariaDB, Redis o Store por borrar contenedores/volúmenes Docker.
+- Dejar los datos visibles y copiables desde el host.
+
+Nuevas rutas configurables
+- `MARIADB_DATA_PATH`
+- `REDIS_DATA_PATH`
+- `NPMPLUS_DATA_PATH`
+- `MODULE_STORE_DATA_PATH`
+
+Ejemplo recomendado en producción
+- `MARIADB_DATA_PATH=/opt/docker_nexgestion_crm/docker/infra/mariadb_data`
+- `REDIS_DATA_PATH=/opt/docker_nexgestion_crm/docker/infra/redis_data`
+- `NPMPLUS_DATA_PATH=/opt/docker_nexgestion_crm/docker/infra/npmplus_data`
+- `MODULE_STORE_DATA_PATH=/opt/docker_nexgestion_crm/docker/module_store/data`
+
+Si vienes de volúmenes Docker antiguos
+1. Levanta solo la infra vieja si aún existe y confirma nombres:
+   `docker volume ls`
+2. Crea las carpetas destino del host.
+3. Copia cada volumen al host con contenedor temporal.
+
+MariaDB
+`docker run --rm -v mariadb_data:/from -v /opt/docker_nexgestion_crm/docker/infra/mariadb_data:/to alpine sh -c "cd /from && cp -a . /to"`
+
+Redis
+`docker run --rm -v redis_data:/from -v /opt/docker_nexgestion_crm/docker/infra/redis_data:/to alpine sh -c "cd /from && cp -a . /to"`
+
+Permisos típicos
+- MariaDB suele necesitar propietario `999:999` o el usuario interno de la imagen.
+- Redis suele funcionar con permisos amplios del directorio.
+
+Comandos útiles
+- `mkdir -p /opt/docker_nexgestion_crm/docker/infra/mariadb_data /opt/docker_nexgestion_crm/docker/infra/redis_data`
+- `chown -R 999:999 /opt/docker_nexgestion_crm/docker/infra/mariadb_data`
+
+Tras migrar
+1. Ajusta `docker/infra/.env`
+2. `cd /opt/docker_nexgestion_crm/docker/infra`
+3. `docker compose up -d`
+4. Comprueba:
+   - `docker logs nexgestion_mariadb --tail 100`
+   - `docker logs nexgestion_redis --tail 100`
+
+Importante
+- No uses `docker compose down -v` salvo que quieras destruir datos.
+- Haz backup directo de estas carpetas host además del backup lógico SQL.

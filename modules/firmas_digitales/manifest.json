@@ -1,0 +1,46 @@
+{
+  "slug": "firmas_digitales",
+  "name": "Firmas digitales",
+  "description": "Base reutilizable para orquestar firma, validación y evidencias de documentos desde correo y móvil.",
+  "version": "0.2.0",
+  "icon": "signature",
+  "billing": {
+    "sale_enabled": false,
+    "type": "one_time",
+    "amount_cents": 0,
+    "currency": "EUR",
+    "channels": ["direct", "partner"],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": ["crm_core"],
+  "suggests": ["contracts"],
+  "conflicts_with": [],
+  "provides": ["crm.signatures.core"],
+  "consumes": [],
+  "views": [
+    {
+      "id": "firmas_digitales_core",
+      "title": "Firmas digitales · Capability",
+      "file": "core.php",
+      "menu": false,
+      "order": 900,
+      "permissions": ["ver", "crear", "gestionar"]
+    }
+  ],
+  "actions": [
+    { "id": "create_envelope", "view": "firmas_digitales_core", "file": "capability.php", "permission": "firmas_digitales_core.crear", "methods": ["POST"] },
+    { "id": "start_signing", "view": "firmas_digitales_core", "file": "capability.php", "permission": "firmas_digitales_core.gestionar", "methods": ["POST"] },
+    { "id": "get_status", "view": "firmas_digitales_core", "file": "capability.php", "permission": "firmas_digitales_core.ver", "methods": ["GET", "POST"] },
+    { "id": "validate_signature", "view": "firmas_digitales_core", "file": "capability.php", "permission": "firmas_digitales_core.ver", "methods": ["POST"] },
+    { "id": "get_evidence_package", "view": "firmas_digitales_core", "file": "capability.php", "permission": "firmas_digitales_core.ver", "methods": ["GET", "POST"] },
+    { "id": "cancel_envelope", "view": "firmas_digitales_core", "file": "capability.php", "permission": "firmas_digitales_core.gestionar", "methods": ["POST"] }
+  ],
+  "mounts": [],
+  "hooks": [],
+  "integration_points": []
+}

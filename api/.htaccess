@@ -1,0 +1,14 @@
+## PHP-FPM/FastCGI behind Apache does not always receive Authorization by
+## default. Preserve it as HTTP_AUTHORIZATION so the Bearer contract of the
+## API (including MCP) reaches App\Api\Auth.
+<IfModule mod_setenvif.c>
+    SetEnvIfNoCase ^Authorization$ "(.+)" HTTP_AUTHORIZATION=$1
+</IfModule>
+
+RewriteEngine On
+# Compatibility fallback for hosts where mod_setenvif is unavailable but
+# mod_rewrite may set per-request environment variables.
+RewriteCond %{HTTP:Authorization} .
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

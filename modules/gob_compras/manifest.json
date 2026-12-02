@@ -1,0 +1,401 @@
+{
+  "slug": "gob_compras",
+  "name": "NEX Obras · Compras y proveedores",
+  "description": "Proveedores, materiales, tarifas con historial, comparador de precios y pedidos de compra con máquina de estados e imputación de coste real de la suite NEX Obras. Las facturas de proveedor operan sobre gob_facturas (módulo Control financiero) con degradación si falta.",
+  "version": "1.2.0",
+  "icon": "cart",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 7900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core",
+    "gob_base"
+  ],
+  "suggests": [
+    "gob_obras",
+    "gob_finanzas",
+    "gob_presupuestos"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.compras.core"
+  ],
+  "consumes": [
+    "gob.base.core"
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gob/compras/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_compras_sidebar",
+      "point": "sidebar.main",
+      "title": "NEX Obras · Compras",
+      "file": "sidebar_link.php",
+      "order": 369,
+      "permission": "gobk_proveedores.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobk_proveedores",
+      "title": "Proveedores",
+      "file": "proveedores.php",
+      "menu": false,
+      "order": 369,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    },
+    {
+      "id": "gobk_proveedor_detalle",
+      "title": "Proveedor · Ficha",
+      "file": "proveedor_detalle.php",
+      "menu": false,
+      "order": 369.1,
+      "permissions": [
+        "ver",
+        "editar"
+      ]
+    },
+    {
+      "id": "gobk_tarifas",
+      "title": "Tarifas de materiales",
+      "file": "tarifas.php",
+      "menu": true,
+      "order": 369.2,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    },
+    {
+      "id": "gobk_comparador",
+      "title": "Comparador de precios",
+      "file": "comparador.php",
+      "menu": true,
+      "order": 369.3,
+      "permissions": [
+        "ver",
+        "editar",
+        "exportar"
+      ]
+    },
+    {
+      "id": "gobk_pedidos",
+      "title": "Pedidos de compra",
+      "file": "pedidos.php",
+      "menu": true,
+      "order": 369.4,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    },
+    {
+      "id": "gobk_pedido_detalle",
+      "title": "Pedido · Detalle",
+      "file": "pedido_detalle.php",
+      "menu": false,
+      "order": 369.5,
+      "permissions": [
+        "ver",
+        "editar",
+        "exportar"
+      ]
+    },
+    {
+      "id": "gobk_facturas_proveedor",
+      "title": "Facturas de proveedor",
+      "file": "facturas_proveedor.php",
+      "menu": true,
+      "order": 369.6,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobk_prov_save",
+      "view": "gobk_proveedores",
+      "file": "gobk_prov_save.php",
+      "permission": "gobk_proveedores.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_prov_delete",
+      "view": "gobk_proveedores",
+      "file": "gobk_prov_delete.php",
+      "permission": "gobk_proveedores.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_prov_estado",
+      "view": "gobk_proveedores",
+      "file": "gobk_prov_estado.php",
+      "permission": "gobk_proveedores.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_prov_bulk",
+      "view": "gobk_proveedores",
+      "file": "gobk_prov_bulk.php",
+      "permission": "gobk_proveedores.bulk",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_prov_export",
+      "view": "gobk_proveedores",
+      "file": "gobk_prov_export.php",
+      "permission": "gobk_proveedores.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_prov_eval_save",
+      "view": "gobk_proveedor_detalle",
+      "file": "gobk_prov_eval_save.php",
+      "permission": "gobk_proveedor_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_mat_save",
+      "view": "gobk_tarifas",
+      "file": "gobk_mat_save.php",
+      "permission": "gobk_tarifas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_tarifa_import",
+      "view": "gobk_tarifas",
+      "file": "gobk_tarifa_import.php",
+      "permission": "gobk_tarifas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_tarifa_bulk",
+      "view": "gobk_tarifas",
+      "file": "gobk_tarifa_bulk.php",
+      "permission": "gobk_tarifas.bulk",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_mat_delete",
+      "view": "gobk_tarifas",
+      "file": "gobk_mat_delete.php",
+      "permission": "gobk_tarifas.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_tarifa_save",
+      "view": "gobk_tarifas",
+      "file": "gobk_tarifa_save.php",
+      "permission": "gobk_tarifas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_tarifa_delete",
+      "view": "gobk_tarifas",
+      "file": "gobk_tarifa_delete.php",
+      "permission": "gobk_tarifas.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_tarifa_export",
+      "view": "gobk_tarifas",
+      "file": "gobk_tarifa_export.php",
+      "permission": "gobk_tarifas.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_comp_preferido",
+      "view": "gobk_comparador",
+      "file": "gobk_comp_preferido.php",
+      "permission": "gobk_comparador.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_comp_export",
+      "view": "gobk_comparador",
+      "file": "gobk_comp_export.php",
+      "permission": "gobk_comparador.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_ped_save",
+      "view": "gobk_pedidos",
+      "file": "gobk_ped_save.php",
+      "permission": "gobk_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_ped_delete",
+      "view": "gobk_pedidos",
+      "file": "gobk_ped_delete.php",
+      "permission": "gobk_pedidos.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_ped_estado",
+      "view": "gobk_pedidos",
+      "file": "gobk_ped_estado.php",
+      "permission": "gobk_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_ped_linea_save",
+      "view": "gobk_pedido_detalle",
+      "file": "gobk_ped_linea_save.php",
+      "permission": "gobk_pedido_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_ped_linea_delete",
+      "view": "gobk_pedido_detalle",
+      "file": "gobk_ped_linea_delete.php",
+      "permission": "gobk_pedido_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_ped_pdf",
+      "view": "gobk_pedidos",
+      "file": "gobk_ped_pdf.php",
+      "permission": "gobk_pedidos.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_ped_export",
+      "view": "gobk_pedidos",
+      "file": "gobk_ped_export.php",
+      "permission": "gobk_pedidos.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_facp_save",
+      "view": "gobk_facturas_proveedor",
+      "file": "gobk_facp_save.php",
+      "permission": "gobk_facturas_proveedor.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_facp_delete",
+      "view": "gobk_facturas_proveedor",
+      "file": "gobk_facp_delete.php",
+      "permission": "gobk_facturas_proveedor.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_facp_estado",
+      "view": "gobk_facturas_proveedor",
+      "file": "gobk_facp_estado.php",
+      "permission": "gobk_facturas_proveedor.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobk_facp_export",
+      "view": "gobk_facturas_proveedor",
+      "file": "gobk_facp_export.php",
+      "permission": "gobk_facturas_proveedor.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    }
+  ]
+}

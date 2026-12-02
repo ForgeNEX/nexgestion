@@ -1,0 +1,6 @@
+<button aria-label=Cerrar ayuda data-crm-help-close= type=button
+<button aria-controls=crm-help-legal aria-haspopup=dialog data-crm-help-legal-open= type=button
+<textarea aria-label=Pregunta para la ayuda del CRM data-crm-help-input= placeholder=Ej.: ¿Cómo creo un usuario? rows=1
+<button aria-label=Enviar pregunta data-crm-help-send= type=button
+<button aria-label=Volver al chat data-crm-help-legal-close= type=button
+<button data-crm-help-legal-close= type=button

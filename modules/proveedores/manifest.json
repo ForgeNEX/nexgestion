@@ -1,0 +1,888 @@
+{
+  "slug": "proveedores",
+  "name": "Proveedores",
+  "description": "Gestión completa de proveedores: datos maestros, catálogo de productos, comparativa de precios, pedidos (única fuente de verdad del ciclo de compra) y ajustes avanzados. El inventario vive exclusivamente en el módulo «Inventario».",
+  "version": "2.2.0",
+  "icon": "truck",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 3900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "migrate_sql_mysql": "db/migrate.mysql.sql",
+  "migrate_sql_sqlite": "db/migrate.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core"
+  ],
+  "suggests": [
+    "calendar",
+    "email_campaigns",
+    "erp_logistica_catalogo"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "proveedores.capability.gestion"
+  ],
+  "consumes": [
+    "crm_core.ai.context",
+    "crm_core.clients"
+  ],
+  "views": [
+    {
+      "id": "proveedores_panel",
+      "title": "Proveedores",
+      "file": "panel.php",
+      "menu": true,
+      "order": 60,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "proveedores_perfil",
+      "title": "Perfil Proveedor",
+      "file": "perfil.php",
+      "menu": false,
+      "order": 61,
+      "permissions": [
+        "ver",
+        "editar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "proveedores_productos",
+      "title": "Catálogo de Productos",
+      "file": "productos.php",
+      "menu": true,
+      "order": 62,
+      "permissions": [
+        "ver",
+        "editar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "proveedores_analisis",
+      "title": "Análisis Proveedores",
+      "file": "analisis.php",
+      "menu": true,
+      "order": 63,
+      "permissions": [
+        "ver",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "proveedores_pedidos",
+      "title": "Pedidos a Proveedores",
+      "file": "pedidos.php",
+      "menu": true,
+      "order": 64,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "proveedores_ajustes",
+      "title": "Ajustes Proveedores",
+      "file": "ajustes.php",
+      "menu": false,
+      "order": 65,
+      "permissions": [
+        "ver",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "proveedores_admin",
+      "title": "Proveedores · Admin",
+      "file": "admin.php",
+      "menu": false,
+      "order": 66,
+      "permissions": [
+        "ver",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "prov_section_settings",
+      "title": "Configuración de sección",
+      "file": "section_settings.php",
+      "menu": false,
+      "order": 67,
+      "permissions": [
+        "gestionar"
+      ]
+    },
+    {
+      "id": "proveedores_inventario",
+      "title": "Inventario (redirección al módulo Inventario)",
+      "file": "inventario.php",
+      "menu": false,
+      "order": 65,
+      "permissions": [
+        "ver",
+        "editar",
+        "gestionar"
+      ]
+    },
+    {
+      "id": "proveedores_inv_escanear",
+      "title": "Escáner (redirección al módulo Inventario)",
+      "file": "inventario_escanear.php",
+      "menu": false,
+      "order": 68,
+      "permissions": [
+        "ver",
+        "editar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "create",
+      "view": "proveedores_panel",
+      "file": "create.php",
+      "permission": "proveedores_panel.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update",
+      "view": "proveedores_perfil",
+      "file": "update.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "delete",
+      "view": "proveedores_panel",
+      "file": "delete.php",
+      "permission": "proveedores_panel.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "clone",
+      "view": "proveedores_panel",
+      "file": "clone.php",
+      "permission": "proveedores_panel.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "toggle_estado",
+      "view": "proveedores_panel",
+      "file": "toggle_estado.php",
+      "permission": "proveedores_panel.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "bulk_action",
+      "view": "proveedores_panel",
+      "file": "bulk_action.php",
+      "permission": "proveedores_panel.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "send_email",
+      "view": "proveedores_perfil",
+      "file": "send_email.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "export",
+      "view": "proveedores_panel",
+      "file": "export.php",
+      "permission": "proveedores_panel.exportar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "add_contacto",
+      "view": "proveedores_perfil",
+      "file": "add_contacto.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update_contacto",
+      "view": "proveedores_perfil",
+      "file": "update_contacto.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "delete_contacto",
+      "view": "proveedores_perfil",
+      "file": "delete_contacto.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "add_producto",
+      "view": "proveedores_productos",
+      "file": "add_producto.php",
+      "permission": "proveedores_productos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update_producto",
+      "view": "proveedores_productos",
+      "file": "update_producto.php",
+      "permission": "proveedores_productos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "delete_producto_rel",
+      "view": "proveedores_productos",
+      "file": "delete_producto_rel.php",
+      "permission": "proveedores_productos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "add_producto_perfil",
+      "view": "proveedores_perfil",
+      "file": "add_producto.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "delete_producto_rel_perfil",
+      "view": "proveedores_perfil",
+      "file": "delete_producto_rel.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "toggle_disponibilidad",
+      "view": "proveedores_productos",
+      "file": "toggle_disponibilidad.php",
+      "permission": "proveedores_productos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update_precio",
+      "view": "proveedores_productos",
+      "file": "update_precio.php",
+      "permission": "proveedores_productos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update_precio_perfil",
+      "view": "proveedores_perfil",
+      "file": "update_precio.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "search_productos",
+      "view": "proveedores_productos",
+      "file": "search_productos.php",
+      "permission": "proveedores_productos.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "upload_documento",
+      "view": "proveedores_perfil",
+      "file": "upload_documento.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "delete_documento",
+      "view": "proveedores_perfil",
+      "file": "delete_documento.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "ver_documento",
+      "view": "proveedores_perfil",
+      "file": "ver_documento.php",
+      "permission": "proveedores_perfil.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "create_nota",
+      "view": "proveedores_perfil",
+      "file": "create_nota.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "delete_nota",
+      "view": "proveedores_perfil",
+      "file": "delete_nota.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "add_evaluacion",
+      "view": "proveedores_perfil",
+      "file": "add_evaluacion.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "add_incidencia",
+      "view": "proveedores_perfil",
+      "file": "add_incidencia.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "create_pedido",
+      "view": "proveedores_pedidos",
+      "file": "create_pedido.php",
+      "permission": "proveedores_pedidos.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update_pedido",
+      "view": "proveedores_pedidos",
+      "file": "update_pedido.php",
+      "permission": "proveedores_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "delete_pedido",
+      "view": "proveedores_pedidos",
+      "file": "delete_pedido.php",
+      "permission": "proveedores_pedidos.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "add_linea_pedido",
+      "view": "proveedores_pedidos",
+      "file": "add_linea_pedido.php",
+      "permission": "proveedores_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "delete_linea_pedido",
+      "view": "proveedores_pedidos",
+      "file": "delete_linea_pedido.php",
+      "permission": "proveedores_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "search_proveedores",
+      "view": "proveedores_pedidos",
+      "file": "search_proveedores.php",
+      "permission": "proveedores_pedidos.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "custom_field_save",
+      "view": "proveedores_ajustes",
+      "file": "custom_field_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "custom_field_delete",
+      "view": "proveedores_ajustes",
+      "file": "custom_field_delete.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "custom_field_values_save",
+      "view": "proveedores_perfil",
+      "file": "custom_field_values_save.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "section_visibility_save",
+      "view": "proveedores_ajustes",
+      "file": "section_visibility_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "section_settings_save",
+      "view": "proveedores_ajustes",
+      "file": "section_settings_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "custom_section_save",
+      "view": "proveedores_ajustes",
+      "file": "custom_section_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "custom_section_delete",
+      "view": "proveedores_ajustes",
+      "file": "custom_section_delete.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "saved_filter_save",
+      "view": "proveedores_panel",
+      "file": "saved_filter_save.php",
+      "permission": "proveedores_panel.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "saved_filter_delete",
+      "view": "proveedores_panel",
+      "file": "saved_filter_delete.php",
+      "permission": "proveedores_panel.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "view_preference_save",
+      "view": "proveedores_panel",
+      "file": "view_preference_save.php",
+      "permission": "proveedores_panel.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "column_config_save",
+      "view": "proveedores_ajustes",
+      "file": "column_config_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "ping",
+      "view": "proveedores_panel",
+      "file": "ping.php",
+      "permission": "proveedores_panel.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "settings_estado_save",
+      "view": "proveedores_ajustes",
+      "file": "settings_estado_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "settings_tab_save",
+      "view": "proveedores_ajustes",
+      "file": "settings_tab_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "hist_settings_save",
+      "view": "proveedores_ajustes",
+      "file": "hist_settings_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "profile_section_visibility_save",
+      "view": "proveedores_ajustes",
+      "file": "profile_section_visibility_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "profile_field_settings_save",
+      "view": "prov_section_settings",
+      "file": "profile_field_settings_save.php",
+      "permission": "prov_section_settings.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "section_cf_save",
+      "view": "prov_section_settings",
+      "file": "section_cf_save.php",
+      "permission": "prov_section_settings.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "section_cf_delete",
+      "view": "prov_section_settings",
+      "file": "section_cf_delete.php",
+      "permission": "prov_section_settings.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "etiqueta_save",
+      "view": "proveedores_panel",
+      "file": "etiqueta_save.php",
+      "permission": "proveedores_panel.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "etiqueta_assign",
+      "view": "proveedores_perfil",
+      "file": "etiqueta_assign.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "etiqueta_remove",
+      "view": "proveedores_perfil",
+      "file": "etiqueta_remove.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "get_price_history",
+      "view": "proveedores_productos",
+      "file": "get_price_history.php",
+      "permission": "proveedores_productos.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "update_pedido_estado",
+      "view": "proveedores_pedidos",
+      "file": "update_pedido_estado.php",
+      "permission": "proveedores_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "registrar_recepcion",
+      "view": "proveedores_pedidos",
+      "file": "registrar_recepcion.php",
+      "permission": "proveedores_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "pdf_pedido",
+      "view": "proveedores_pedidos",
+      "file": "pdf_pedido.php",
+      "permission": "proveedores_pedidos.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "section_cf_settings_save",
+      "view": "prov_section_settings",
+      "file": "section_cf_settings_save.php",
+      "permission": "prov_section_settings.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "export_pedidos",
+      "view": "proveedores_pedidos",
+      "file": "export_pedidos.php",
+      "permission": "proveedores_pedidos.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "doctype_save",
+      "view": "proveedores_ajustes",
+      "file": "doctype_save.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "doctype_delete",
+      "view": "proveedores_ajustes",
+      "file": "doctype_delete.php",
+      "permission": "proveedores_ajustes.gestionar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "update_pedido_factura",
+      "view": "proveedores_pedidos",
+      "file": "update_pedido_factura.php",
+      "permission": "proveedores_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "pedido_etiquetas_save",
+      "view": "proveedores_pedidos",
+      "file": "pedido_etiquetas_save.php",
+      "permission": "proveedores_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "producto_etiquetas_save",
+      "view": "proveedores_productos",
+      "file": "producto_etiquetas_save.php",
+      "permission": "proveedores_productos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "export_productos",
+      "view": "proveedores_productos",
+      "file": "export_productos.php",
+      "permission": "proveedores_productos.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "toggle_disponibilidad_perfil",
+      "view": "proveedores_perfil",
+      "file": "toggle_disponibilidad.php",
+      "permission": "proveedores_perfil.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "etiqueta_save",
+      "view": "proveedores_productos",
+      "file": "etiqueta_save.php",
+      "permission": "proveedores_productos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "etiqueta_save",
+      "view": "proveedores_pedidos",
+      "file": "etiqueta_save.php",
+      "permission": "proveedores_pedidos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "saved_filter_save",
+      "view": "proveedores_productos",
+      "file": "saved_filter_save.php",
+      "permission": "proveedores_productos.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "saved_filter_save",
+      "view": "proveedores_pedidos",
+      "file": "saved_filter_save.php",
+      "permission": "proveedores_pedidos.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "saved_filter_delete",
+      "view": "proveedores_productos",
+      "file": "saved_filter_delete.php",
+      "permission": "proveedores_productos.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "saved_filter_delete",
+      "view": "proveedores_pedidos",
+      "file": "saved_filter_delete.php",
+      "permission": "proveedores_pedidos.ver",
+      "methods": [
+        "POST"
+      ]
+    }
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado módulo Proveedores",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "proveedores/status",
+      "iframe_enabled": false,
+      "iframe_height": 0
+    }
+  ],
+  "mounts": [
+    {
+      "id": "proveedores_dashboard",
+      "point": "dashboard.widgets",
+      "widget_id": "proveedores_widget",
+      "title": "Proveedores · KPI",
+      "file": "dashboard_widget.php",
+      "size": "small",
+      "order": 60,
+      "permission": "proveedores_panel.ver"
+    },
+    {
+      "id": "proveedores_settings",
+      "point": "admin.settings.modules",
+      "title": "Proveedores",
+      "file": "config_button.php",
+      "order": 60,
+      "permission": "proveedores_admin.ver"
+    },
+    {
+      "id": "proveedores_capability_widget",
+      "point": "layout.widgets",
+      "widget_id": "proveedores_capability",
+      "title": "Proveedores · Resumen",
+      "file": "capability_widget.php",
+      "size": "small",
+      "order": 61,
+      "permission": "proveedores_panel.ver"
+    }
+  ],
+  "hooks": [
+    {
+      "id": "proveedores_ai_supplier",
+      "anchor": "ai.context.customer",
+      "file": "ai_supplier_block.php",
+      "priority": 30
+    },
+    {
+      "id": "proveedores_dashboard_hook",
+      "anchor": "dashboard_widgets",
+      "file": "dashboard_hook.php",
+      "priority": 50
+    }
+  ],
+  "integration_points": []
+}

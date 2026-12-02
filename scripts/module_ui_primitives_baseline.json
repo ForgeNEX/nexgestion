@@ -1,0 +1,1159 @@
+{
+    "que_es": "Linea base de conformidad de UI por paquete de modules/. La escribe y la lee scripts/audit_module_ui_primitives.php con el criterio compartido de tests/lib/ui_handwritten_criteria.php.",
+    "como_se_usa": "php scripts/audit_module_ui_primitives.php --linea-base   compara y falla si algo empeora. La puerta la cruza scripts/validate_module_manifests.php.",
+    "como_se_actualiza": "php scripts/audit_module_ui_primitives.php --escribir-linea-base. Bajar un techo (un paquete que mejora) no pide nada; SUBIRLO exige --motivo=\"...\" y el motivo se graba en deuda_aceptada.",
+    "que_se_exige": "total = suma de los siete tipos, no puede crecer. roto = script + interpolacion (fallo vivo, no estetica), tampoco puede crecer y se vigila aparte. Un paquete que no figura aqui arranca con techo cero.",
+    "generado": "2026-09-09",
+    "paquetes": 82,
+    "total": 24872,
+    "modulos": {
+        "_plantilla": {
+            "total": 0,
+            "roto": 0,
+            "ficheros": 9,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 0,
+                "boton": 0,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 0
+            }
+        },
+        "blog": {
+            "total": 106,
+            "roto": 0,
+            "ficheros": 38,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 95,
+                "boton": 1,
+                "insignia": 0,
+                "seleccionado": 2,
+                "paleta": 8
+            }
+        },
+        "broker_hipotecario": {
+            "total": 284,
+            "roto": 1,
+            "ficheros": 39,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 1,
+                "campo": 84,
+                "boton": 35,
+                "insignia": 52,
+                "seleccionado": 2,
+                "paleta": 110
+            }
+        },
+        "captacion_vehiculos": {
+            "total": 1762,
+            "roto": 0,
+            "ficheros": 101,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 176,
+                "boton": 59,
+                "insignia": 96,
+                "seleccionado": 6,
+                "paleta": 1425
+            }
+        },
+        "chat_interno": {
+            "total": 7,
+            "roto": 0,
+            "ficheros": 15,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 1,
+                "boton": 1,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 5
+            }
+        },
+        "coaching": {
+            "total": 121,
+            "roto": 0,
+            "ficheros": 19,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 41,
+                "boton": 35,
+                "insignia": 10,
+                "seleccionado": 0,
+                "paleta": 35
+            }
+        },
+        "colaboradores": {
+            "total": 260,
+            "roto": 0,
+            "ficheros": 43,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 49,
+                "boton": 71,
+                "insignia": 65,
+                "seleccionado": 1,
+                "paleta": 74
+            }
+        },
+        "contracts": {
+            "total": 103,
+            "roto": 0,
+            "ficheros": 16,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 33,
+                "boton": 28,
+                "insignia": 5,
+                "seleccionado": 0,
+                "paleta": 37
+            }
+        },
+        "correduria_seguros": {
+            "total": 2604,
+            "roto": 0,
+            "ficheros": 197,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 424,
+                "boton": 100,
+                "insignia": 62,
+                "seleccionado": 9,
+                "paleta": 2009
+            }
+        },
+        "docuinmo": {
+            "total": 340,
+            "roto": 0,
+            "ficheros": 43,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 117,
+                "boton": 56,
+                "insignia": 40,
+                "seleccionado": 3,
+                "paleta": 124
+            }
+        },
+        "elearning": {
+            "total": 15,
+            "roto": 0,
+            "ficheros": 11,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 3,
+                "boton": 2,
+                "insignia": 1,
+                "seleccionado": 0,
+                "paleta": 9
+            }
+        },
+        "email_studio": {
+            "total": 191,
+            "roto": 0,
+            "ficheros": 15,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 72,
+                "boton": 31,
+                "insignia": 12,
+                "seleccionado": 20,
+                "paleta": 56
+            }
+        },
+        "energia": {
+            "total": 852,
+            "roto": 1,
+            "ficheros": 72,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 1,
+                "campo": 315,
+                "boton": 147,
+                "insignia": 63,
+                "seleccionado": 12,
+                "paleta": 314
+            }
+        },
+        "erp_logistica_almacenes": {
+            "total": 206,
+            "roto": 0,
+            "ficheros": 18,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 92,
+                "boton": 56,
+                "insignia": 14,
+                "seleccionado": 0,
+                "paleta": 44
+            }
+        },
+        "erp_logistica_catalogo": {
+            "total": 217,
+            "roto": 0,
+            "ficheros": 18,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 105,
+                "boton": 56,
+                "insignia": 8,
+                "seleccionado": 0,
+                "paleta": 48
+            }
+        },
+        "erp_logistica_compras": {
+            "total": 94,
+            "roto": 0,
+            "ficheros": 9,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 36,
+                "boton": 21,
+                "insignia": 10,
+                "seleccionado": 0,
+                "paleta": 27
+            }
+        },
+        "erp_logistica_envios": {
+            "total": 116,
+            "roto": 0,
+            "ficheros": 11,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 55,
+                "boton": 26,
+                "insignia": 4,
+                "seleccionado": 0,
+                "paleta": 31
+            }
+        },
+        "erp_logistica_pos": {
+            "total": 44,
+            "roto": 0,
+            "ficheros": 9,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 17,
+                "boton": 10,
+                "insignia": 4,
+                "seleccionado": 0,
+                "paleta": 13
+            }
+        },
+        "erp_logistica_recepcion": {
+            "total": 25,
+            "roto": 0,
+            "ficheros": 4,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 7,
+                "boton": 10,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 8
+            }
+        },
+        "erp_logistica_ventas": {
+            "total": 192,
+            "roto": 1,
+            "ficheros": 17,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 1,
+                "campo": 59,
+                "boton": 42,
+                "insignia": 10,
+                "seleccionado": 0,
+                "paleta": 80
+            }
+        },
+        "escuela_natacion": {
+            "total": 170,
+            "roto": 0,
+            "ficheros": 51,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 76,
+                "boton": 39,
+                "insignia": 12,
+                "seleccionado": 2,
+                "paleta": 41
+            }
+        },
+        "fichador": {
+            "total": 153,
+            "roto": 0,
+            "ficheros": 21,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 65,
+                "boton": 23,
+                "insignia": 24,
+                "seleccionado": 5,
+                "paleta": 36
+            }
+        },
+        "firmas_digitales": {
+            "total": 0,
+            "roto": 0,
+            "ficheros": 6,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 0,
+                "boton": 0,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 0
+            }
+        },
+        "flota": {
+            "total": 676,
+            "roto": 0,
+            "ficheros": 43,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 75,
+                "boton": 23,
+                "insignia": 37,
+                "seleccionado": 3,
+                "paleta": 538
+            }
+        },
+        "gastos": {
+            "total": 92,
+            "roto": 0,
+            "ficheros": 13,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 47,
+                "boton": 12,
+                "insignia": 1,
+                "seleccionado": 0,
+                "paleta": 32
+            }
+        },
+        "gestion_documental": {
+            "total": 328,
+            "roto": 0,
+            "ficheros": 43,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 105,
+                "boton": 56,
+                "insignia": 40,
+                "seleccionado": 3,
+                "paleta": 124
+            }
+        },
+        "gestion_obras": {
+            "total": 2666,
+            "roto": 0,
+            "ficheros": 234,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 417,
+                "boton": 88,
+                "insignia": 66,
+                "seleccionado": 6,
+                "paleta": 2089
+            }
+        },
+        "gestor_rrss": {
+            "total": 113,
+            "roto": 0,
+            "ficheros": 89,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 96,
+                "boton": 0,
+                "insignia": 16,
+                "seleccionado": 0,
+                "paleta": 1
+            }
+        },
+        "gob_base": {
+            "total": 285,
+            "roto": 0,
+            "ficheros": 22,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 36,
+                "boton": 4,
+                "insignia": 26,
+                "seleccionado": 1,
+                "paleta": 218
+            }
+        },
+        "gob_clientes360": {
+            "total": 137,
+            "roto": 0,
+            "ficheros": 12,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 12,
+                "boton": 3,
+                "insignia": 1,
+                "seleccionado": 0,
+                "paleta": 121
+            }
+        },
+        "gob_compras": {
+            "total": 529,
+            "roto": 0,
+            "ficheros": 37,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 70,
+                "boton": 22,
+                "insignia": 3,
+                "seleccionado": 0,
+                "paleta": 434
+            }
+        },
+        "gob_finanzas": {
+            "total": 476,
+            "roto": 0,
+            "ficheros": 48,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 70,
+                "boton": 16,
+                "insignia": 0,
+                "seleccionado": 1,
+                "paleta": 389
+            }
+        },
+        "gob_ia": {
+            "total": 143,
+            "roto": 0,
+            "ficheros": 21,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 20,
+                "boton": 2,
+                "insignia": 2,
+                "seleccionado": 0,
+                "paleta": 119
+            }
+        },
+        "gob_mercado_precios": {
+            "total": 293,
+            "roto": 0,
+            "ficheros": 30,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 54,
+                "boton": 5,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 234
+            }
+        },
+        "gob_obras": {
+            "total": 365,
+            "roto": 0,
+            "ficheros": 38,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 81,
+                "boton": 11,
+                "insignia": 2,
+                "seleccionado": 0,
+                "paleta": 271
+            }
+        },
+        "gob_postventa": {
+            "total": 158,
+            "roto": 0,
+            "ficheros": 20,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 33,
+                "boton": 5,
+                "insignia": 3,
+                "seleccionado": 0,
+                "paleta": 117
+            }
+        },
+        "gob_presupuestos": {
+            "total": 708,
+            "roto": 0,
+            "ficheros": 59,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 90,
+                "boton": 27,
+                "insignia": 9,
+                "seleccionado": 4,
+                "paleta": 578
+            }
+        },
+        "gob_reservas": {
+            "total": 85,
+            "roto": 0,
+            "ficheros": 12,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 12,
+                "boton": 4,
+                "insignia": 0,
+                "seleccionado": 1,
+                "paleta": 68
+            }
+        },
+        "gob_rrhh": {
+            "total": 674,
+            "roto": 0,
+            "ficheros": 48,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 85,
+                "boton": 28,
+                "insignia": 5,
+                "seleccionado": 0,
+                "paleta": 556
+            }
+        },
+        "gob_seguimientos": {
+            "total": 217,
+            "roto": 0,
+            "ficheros": 30,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 21,
+                "boton": 9,
+                "insignia": 18,
+                "seleccionado": 3,
+                "paleta": 166
+            }
+        },
+        "google_bussines": {
+            "total": 1310,
+            "roto": 0,
+            "ficheros": 86,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 127,
+                "boton": 53,
+                "insignia": 48,
+                "seleccionado": 6,
+                "paleta": 1076
+            }
+        },
+        "hestiacp": {
+            "total": 84,
+            "roto": 0,
+            "ficheros": 13,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 10,
+                "boton": 7,
+                "insignia": 12,
+                "seleccionado": 2,
+                "paleta": 53
+            }
+        },
+        "horeca": {
+            "total": 56,
+            "roto": 0,
+            "ficheros": 12,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 24,
+                "boton": 14,
+                "insignia": 0,
+                "seleccionado": 3,
+                "paleta": 15
+            }
+        },
+        "hospitality_ops": {
+            "total": 301,
+            "roto": 0,
+            "ficheros": 57,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 106,
+                "boton": 54,
+                "insignia": 7,
+                "seleccionado": 5,
+                "paleta": 129
+            }
+        },
+        "imprenta_ops": {
+            "total": 154,
+            "roto": 0,
+            "ficheros": 32,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 98,
+                "boton": 28,
+                "insignia": 11,
+                "seleccionado": 0,
+                "paleta": 17
+            }
+        },
+        "informatica_ti": {
+            "total": 181,
+            "roto": 0,
+            "ficheros": 54,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 68,
+                "boton": 43,
+                "insignia": 10,
+                "seleccionado": 0,
+                "paleta": 60
+            }
+        },
+        "inventario": {
+            "total": 227,
+            "roto": 0,
+            "ficheros": 36,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 41,
+                "boton": 38,
+                "insignia": 37,
+                "seleccionado": 7,
+                "paleta": 104
+            }
+        },
+        "inventory_sat": {
+            "total": 98,
+            "roto": 0,
+            "ficheros": 12,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 19,
+                "boton": 11,
+                "insignia": 7,
+                "seleccionado": 0,
+                "paleta": 61
+            }
+        },
+        "landing_builder": {
+            "total": 21,
+            "roto": 0,
+            "ficheros": 8,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 9,
+                "boton": 0,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 12
+            }
+        },
+        "mascotas": {
+            "total": 215,
+            "roto": 0,
+            "ficheros": 29,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 42,
+                "boton": 58,
+                "insignia": 18,
+                "seleccionado": 13,
+                "paleta": 84
+            }
+        },
+        "modulo-prueba": {
+            "total": 0,
+            "roto": 0,
+            "ficheros": 21,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 0,
+                "boton": 0,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 0
+            }
+        },
+        "ofta_agenda": {
+            "total": 145,
+            "roto": 0,
+            "ficheros": 52,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 101,
+                "boton": 6,
+                "insignia": 5,
+                "seleccionado": 15,
+                "paleta": 18
+            }
+        },
+        "ofta_core": {
+            "total": 157,
+            "roto": 0,
+            "ficheros": 52,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 110,
+                "boton": 5,
+                "insignia": 4,
+                "seleccionado": 2,
+                "paleta": 36
+            }
+        },
+        "ofta_estadisticas": {
+            "total": 52,
+            "roto": 0,
+            "ficheros": 20,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 35,
+                "boton": 0,
+                "insignia": 4,
+                "seleccionado": 0,
+                "paleta": 13
+            }
+        },
+        "ofta_exploraciones": {
+            "total": 223,
+            "roto": 0,
+            "ficheros": 84,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 168,
+                "boton": 1,
+                "insignia": 3,
+                "seleccionado": 16,
+                "paleta": 35
+            }
+        },
+        "ofta_informes": {
+            "total": 61,
+            "roto": 0,
+            "ficheros": 47,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 42,
+                "boton": 3,
+                "insignia": 4,
+                "seleccionado": 0,
+                "paleta": 12
+            }
+        },
+        "ofta_ingresos": {
+            "total": 150,
+            "roto": 0,
+            "ficheros": 50,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 114,
+                "boton": 1,
+                "insignia": 6,
+                "seleccionado": 6,
+                "paleta": 23
+            }
+        },
+        "ofta_refractiva": {
+            "total": 74,
+            "roto": 0,
+            "ficheros": 24,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 65,
+                "boton": 0,
+                "insignia": 4,
+                "seleccionado": 0,
+                "paleta": 5
+            }
+        },
+        "ofta_stock": {
+            "total": 158,
+            "roto": 0,
+            "ficheros": 51,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 123,
+                "boton": 0,
+                "insignia": 4,
+                "seleccionado": 17,
+                "paleta": 14
+            }
+        },
+        "ofta_tratamientos": {
+            "total": 184,
+            "roto": 0,
+            "ficheros": 62,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 162,
+                "boton": 0,
+                "insignia": 4,
+                "seleccionado": 14,
+                "paleta": 4
+            }
+        },
+        "ofta_urologia": {
+            "total": 27,
+            "roto": 0,
+            "ficheros": 21,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 14,
+                "boton": 0,
+                "insignia": 4,
+                "seleccionado": 2,
+                "paleta": 7
+            }
+        },
+        "ofta_utilidades": {
+            "total": 91,
+            "roto": 0,
+            "ficheros": 37,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 25,
+                "boton": 0,
+                "insignia": 6,
+                "seleccionado": 2,
+                "paleta": 58
+            }
+        },
+        "peluqueria_canina": {
+            "total": 57,
+            "roto": 0,
+            "ficheros": 17,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 22,
+                "boton": 11,
+                "insignia": 11,
+                "seleccionado": 0,
+                "paleta": 13
+            }
+        },
+        "proposals": {
+            "total": 36,
+            "roto": 0,
+            "ficheros": 10,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 19,
+                "boton": 0,
+                "insignia": 12,
+                "seleccionado": 0,
+                "paleta": 5
+            }
+        },
+        "proveedores": {
+            "total": 522,
+            "roto": 0,
+            "ficheros": 87,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 143,
+                "boton": 147,
+                "insignia": 63,
+                "seleccionado": 4,
+                "paleta": 165
+            }
+        },
+        "proyectos": {
+            "total": 996,
+            "roto": 0,
+            "ficheros": 83,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 129,
+                "boton": 31,
+                "insignia": 35,
+                "seleccionado": 1,
+                "paleta": 800
+            }
+        },
+        "real_estate": {
+            "total": 309,
+            "roto": 0,
+            "ficheros": 25,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 188,
+                "boton": 42,
+                "insignia": 25,
+                "seleccionado": 9,
+                "paleta": 45
+            }
+        },
+        "recursos_humanos": {
+            "total": 1185,
+            "roto": 5,
+            "ficheros": 41,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 5,
+                "campo": 97,
+                "boton": 36,
+                "insignia": 53,
+                "seleccionado": 7,
+                "paleta": 987
+            }
+        },
+        "servicios_recurrentes": {
+            "total": 86,
+            "roto": 0,
+            "ficheros": 17,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 21,
+                "boton": 16,
+                "insignia": 12,
+                "seleccionado": 0,
+                "paleta": 37
+            }
+        },
+        "sistema_seguimientos": {
+            "total": 703,
+            "roto": 3,
+            "ficheros": 129,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 3,
+                "campo": 186,
+                "boton": 94,
+                "insignia": 95,
+                "seleccionado": 13,
+                "paleta": 312
+            }
+        },
+        "store_builder": {
+            "total": 207,
+            "roto": 0,
+            "ficheros": 26,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 72,
+                "boton": 46,
+                "insignia": 17,
+                "seleccionado": 3,
+                "paleta": 69
+            }
+        },
+        "taller_reparaciones": {
+            "total": 380,
+            "roto": 8,
+            "ficheros": 48,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 8,
+                "campo": 130,
+                "boton": 71,
+                "insignia": 42,
+                "seleccionado": 5,
+                "paleta": 124
+            }
+        },
+        "tarjeta_presentacion": {
+            "total": 19,
+            "roto": 0,
+            "ficheros": 5,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 17,
+                "boton": 2,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 0
+            }
+        },
+        "time_tracker": {
+            "total": 88,
+            "roto": 0,
+            "ficheros": 12,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 18,
+                "boton": 13,
+                "insignia": 20,
+                "seleccionado": 3,
+                "paleta": 34
+            }
+        },
+        "transfers": {
+            "total": 75,
+            "roto": 0,
+            "ficheros": 16,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 42,
+                "boton": 16,
+                "insignia": 4,
+                "seleccionado": 0,
+                "paleta": 13
+            }
+        },
+        "voip_bridge": {
+            "total": 17,
+            "roto": 0,
+            "ficheros": 8,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 8,
+                "boton": 7,
+                "insignia": 1,
+                "seleccionado": 0,
+                "paleta": 1
+            }
+        },
+        "whatsapp_bridge": {
+            "total": 22,
+            "roto": 0,
+            "ficheros": 10,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 3,
+                "boton": 4,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 15
+            }
+        },
+        "whatsapp_cloud": {
+            "total": 210,
+            "roto": 0,
+            "ficheros": 56,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 101,
+                "boton": 1,
+                "insignia": 9,
+                "seleccionado": 0,
+                "paleta": 99
+            }
+        },
+        "work_reports": {
+            "total": 141,
+            "roto": 0,
+            "ficheros": 36,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 68,
+                "boton": 21,
+                "insignia": 21,
+                "seleccionado": 1,
+                "paleta": 30
+            }
+        },
+        "workflow-planner": {
+            "total": 2,
+            "roto": 0,
+            "ficheros": 10,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 1,
+                "boton": 1,
+                "insignia": 0,
+                "seleccionado": 0,
+                "paleta": 0
+            }
+        },
+        "wp_connector": {
+            "total": 30,
+            "roto": 0,
+            "ficheros": 12,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 11,
+                "boton": 3,
+                "insignia": 3,
+                "seleccionado": 0,
+                "paleta": 13
+            }
+        },
+        "zulip": {
+            "total": 11,
+            "roto": 0,
+            "ficheros": 5,
+            "tipos": {
+                "script": 0,
+                "interpolacion": 0,
+                "campo": 5,
+                "boton": 2,
+                "insignia": 2,
+                "seleccionado": 0,
+                "paleta": 2
+            }
+        }
+    }
+}

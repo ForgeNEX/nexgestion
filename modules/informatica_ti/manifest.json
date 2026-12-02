@@ -1,0 +1,479 @@
+{
+    "slug": "informatica_ti",
+    "name": "Informatica TI",
+    "description": "Modulo externo para operativa de proveedor TI: servicios, credenciales, documentacion y cobros.",
+    "version": "0.2.0",
+    "icon": "monitor",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 14900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "it_servicios",
+            "title": "IT Servicios",
+            "file": "servicios.php",
+            "menu": true,
+            "order": 260,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "it_mantenimiento",
+            "title": "IT Mantenimiento",
+            "file": "mantenimiento.php",
+            "menu": true,
+            "order": 261,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "it_companion",
+            "title": "IT Companion",
+            "file": "companion.php",
+            "menu": false,
+            "order": 264,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "it_licencias",
+            "title": "IT Licencias",
+            "file": "licencias.php",
+            "menu": true,
+            "order": 262,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "it_credenciales",
+            "title": "IT Credenciales",
+            "file": "credenciales.php",
+            "menu": true,
+            "order": 263,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "it_proveedores",
+            "title": "IT Proveedores",
+            "file": "proveedores.php",
+            "menu": true,
+            "order": 265,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "it_software",
+            "title": "IT Software",
+            "file": "software.php",
+            "menu": true,
+            "order": 266,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "it_documentos",
+            "title": "IT Documentos",
+            "file": "documentos.php",
+            "menu": true,
+            "order": 267,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "it_panel",
+            "title": "Informatica TI (Legacy)",
+            "file": "servicios.php",
+            "menu": false,
+            "order": 299,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "create_service",
+            "view": "it_servicios",
+            "file": "create_service.php",
+            "permission": "it_servicios.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_service",
+            "view": "it_servicios",
+            "file": "delete_service.php",
+            "permission": "it_servicios.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_access",
+            "view": "it_servicios",
+            "file": "create_access.php",
+            "permission": "it_servicios.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_access",
+            "view": "it_servicios",
+            "file": "delete_access.php",
+            "permission": "it_servicios.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_credential",
+            "view": "it_credenciales",
+            "file": "create_credential.php",
+            "permission": "it_credenciales.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_credential",
+            "view": "it_credenciales",
+            "file": "delete_credential.php",
+            "permission": "it_credenciales.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_license_provider",
+            "view": "it_licencias",
+            "file": "create_license_provider.php",
+            "permission": "it_licencias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_license_catalog",
+            "view": "it_licencias",
+            "file": "create_license_catalog.php",
+            "permission": "it_licencias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sell_license_to_client",
+            "view": "it_licencias",
+            "file": "sell_license_to_client.php",
+            "permission": "it_licencias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_asset",
+            "view": "it_mantenimiento",
+            "file": "create_asset.php",
+            "permission": "it_mantenimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_asset",
+            "view": "it_companion",
+            "file": "update_asset.php",
+            "permission": "it_companion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sync_asset_from_companion",
+            "view": "it_companion",
+            "file": "sync_asset_from_companion.php",
+            "permission": "it_companion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_maintenance_plan",
+            "view": "it_mantenimiento",
+            "file": "create_maintenance_plan.php",
+            "permission": "it_mantenimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_maintenance_log",
+            "view": "it_mantenimiento",
+            "file": "create_maintenance_log.php",
+            "permission": "it_mantenimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_incident",
+            "view": "it_mantenimiento",
+            "file": "create_incident.php",
+            "permission": "it_mantenimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_companion_pairing",
+            "view": "it_mantenimiento",
+            "file": "create_companion_pairing.php",
+            "permission": "it_mantenimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "revoke_companion",
+            "view": "it_companion",
+            "file": "revoke_companion.php",
+            "permission": "it_companion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "rotate_companion_pairing",
+            "view": "it_companion",
+            "file": "rotate_companion_pairing.php",
+            "permission": "it_companion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_incident_from_companion_alert",
+            "view": "it_companion",
+            "file": "create_incident_from_alert.php",
+            "permission": "it_companion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_task_from_companion_alert",
+            "view": "it_companion",
+            "file": "create_task_from_alert.php",
+            "permission": "it_companion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "export_companion_history",
+            "view": "it_companion",
+            "file": "export_companion_history.php",
+            "permission": "it_companion.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "create_supplier",
+            "view": "it_proveedores",
+            "file": "create_supplier.php",
+            "permission": "it_proveedores.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_supplier",
+            "view": "it_proveedores",
+            "file": "update_supplier.php",
+            "permission": "it_proveedores.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "toggle_supplier",
+            "view": "it_proveedores",
+            "file": "toggle_supplier.php",
+            "permission": "it_proveedores.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_software",
+            "view": "it_software",
+            "file": "create_software.php",
+            "permission": "it_software.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_software",
+            "view": "it_software",
+            "file": "update_software.php",
+            "permission": "it_software.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_software",
+            "view": "it_software",
+            "file": "delete_software.php",
+            "permission": "it_software.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_document",
+            "view": "it_documentos",
+            "file": "create_document.php",
+            "permission": "it_documentos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_document",
+            "view": "it_documentos",
+            "file": "update_document.php",
+            "permission": "it_documentos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_document",
+            "view": "it_documentos",
+            "file": "delete_document.php",
+            "permission": "it_documentos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "it_dashboard_kpis",
+            "point": "dashboard.widgets",
+            "widget_id": "it_dashboard_kpis",
+            "title": "IT KPIs",
+            "file": "dashboard_kpis.php",
+            "order": 340,
+            "size": "wide",
+            "permission": "it_servicios.ver"
+        },
+        {
+            "id": "it_dashboard_shortcuts",
+            "point": "dashboard.widgets",
+            "widget_id": "it_dashboard_shortcuts",
+            "title": "IT Accesos",
+            "file": "dashboard_shortcuts.php",
+            "order": 341,
+            "size": "small",
+            "permission": "it_servicios.ver"
+        },
+        {
+            "id": "it_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "it_services",
+            "title": "Informatica TI",
+            "file": "client_panel.php",
+            "order": 360,
+            "permission": "it_servicios.ver"
+        }
+    ],
+    "provides": [
+        "it.services.core",
+        "it.credentials.vault"
+    ],
+    "consumes": [
+        "crm.clients.core",
+        "crm.calendar.core",
+        "crm.media.core"
+    ],
+    "integration_points": [
+        {
+            "capability": "crm.automation.actions",
+            "register_hooks": [
+                {
+                    "id": "it_license_assigned_automation",
+                    "anchor": "it.license.assigned",
+                    "file": "license_assigned_automation.php",
+                    "priority": 20
+                },
+                {
+                    "id": "it_maintenance_plan_created_automation",
+                    "anchor": "it.maintenance.plan.created",
+                    "file": "maintenance_plan_created_automation.php",
+                    "priority": 20
+                },
+                {
+                    "id": "it_incident_created_automation",
+                    "anchor": "it.incident.created",
+                    "file": "incident_created_automation.php",
+                    "priority": 20
+                },
+                {
+                    "id": "it_lifecycle_collect",
+                    "anchor": "module.lifecycle.collect",
+                    "file": "lifecycle_collect.php",
+                    "priority": 20
+                }
+            ]
+        }
+    ],
+    "companion_api": {
+        "version": 1,
+        "adapter": "api/companion.php",
+        "operations": [
+            {"id": "enroll", "methods": ["POST"]},
+            {"id": "heartbeat", "methods": ["POST"]},
+            {"id": "identity", "methods": ["POST"]},
+            {"id": "telemetry", "methods": ["POST"]},
+            {"id": "inventory", "methods": ["POST"]},
+            {"id": "events", "methods": ["POST"]},
+            {"id": "config", "methods": ["GET"]}
+        ]
+    },
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "inventory_sat",
+        "time_tracker",
+        "work_reports"
+    ],
+    "conflicts_with": []
+}

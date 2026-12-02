@@ -1,0 +1,1166 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NEXGestion Staff API",
+    "version": "v1",
+    "description": "Contrato de operaciones de la aplicación staff."
+  },
+  "paths": {
+    "/staff/auth/login": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/auth/login",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/auth/me": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/auth/me",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/auth/heartbeat": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/auth/heartbeat",
+        "description": "Renueva la presencia de una sesión staff abierta desde la aplicación móvil.",
+        "responses": {
+          "200": {
+            "description": "Presencia móvil renovada"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/mobile-push/devices": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/mobile-push/devices",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "DELETE /staff/mobile-push/devices",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/modules": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/modules",
+        "responses": {
+          "200": {
+            "description": "Catálogo de módulos móviles autorizados para el usuario. Cada elemento incluye slug, versión de contrato, renderer, capacidades, operaciones declaradas que el grupo puede utilizar y, para list_v1/form_v1, un esquema ui cerrado de columnas/campos. workshop_v1 es un renderer nativo para flujos operativos de dominio. La API vuelve a comprobar permisos en cada operación."
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/members": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/members",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/tasks": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/tasks",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/tasks",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/tasks/{id}": {
+      "put": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "PUT /staff/tasks/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/tasks/{id}/complete": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/tasks/{id}/complete",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/tasks/{id}/step": {
+      "patch": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "PATCH /staff/tasks/{id}/step",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/notes": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/notes",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/notes",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/notes/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/notes/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "PUT /staff/notes/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/tickets": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/tickets",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/tickets/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/tickets/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/clients": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/clients",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": ["Staff"],
+        "summary": "POST /staff/clients",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": {"type": "string"},
+                  "client_type": {"type": "string", "enum": ["persona", "autonomo", "empresa"]},
+                  "dni": {"type": "string", "description": "Obligatorio junto a document_type=cif para empresa."},
+                  "document_type": {"type": "string", "enum": ["dni", "nie", "passport", "cif"], "description": "CIF sólo se admite para empresa; empresa exige CIF."},
+                  "nationality": {"type": "string", "description": "Obligatoria cuando document_type es nie."},
+                  "email": {"type": "string", "format": "email"},
+                  "phone": {"type": "string"},
+                  "address": {"type": "string"},
+                  "zip_code": {"type": "string"},
+                  "city": {"type": "string"},
+                  "province": {"type": "string"},
+                  "lead_source": {"type": "string"},
+                  "lead_notes": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {"description": "Cliente creado"},
+          "401": {"description": "Autenticación requerida"},
+          "403": {"description": "Sin permiso para crear clientes"},
+          "409": {"description": "Cliente duplicado"},
+          "422": {"description": "Datos inválidos"}
+        }
+      }
+    },
+    "/staff/clients/{id}/context": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/clients/{id}/context",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/clients/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/clients/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/prospects": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/prospects",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": ["Staff"],
+        "summary": "POST /staff/prospects",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": {"type": "string"},
+                  "prospect_type": {"type": "string", "enum": ["persona", "autonomo", "empresa"]},
+                  "dni": {"type": "string", "description": "Obligatorio junto a document_type=cif para empresa."},
+                  "document_type": {"type": "string", "enum": ["dni", "nie", "passport", "cif"], "description": "CIF sólo se admite para empresa; empresa exige CIF."},
+                  "nationality": {"type": "string", "description": "Obligatoria cuando document_type es nie."},
+                  "email": {"type": "string", "format": "email"},
+                  "phone": {"type": "string"},
+                  "address": {"type": "string"},
+                  "zip_code": {"type": "string"},
+                  "city": {"type": "string"},
+                  "province": {"type": "string"},
+                  "source": {"type": "string"},
+                  "notes": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {"description": "Prospecto creado"},
+          "401": {"description": "Autenticación requerida"},
+          "403": {"description": "Sin permiso para crear prospectos"},
+          "409": {"description": "Prospecto duplicado"},
+          "422": {"description": "Datos inválidos"}
+        }
+      }
+    },
+    "/staff/prospects/{id}/context": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/prospects/{id}/context",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/prospects/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/prospects/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/forms": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/forms",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/forms/{id}/submissions": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/forms/{id}/submissions",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/form-submissions/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/form-submissions/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/bookings": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/bookings",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/bookings/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/bookings/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/calendar": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/calendar",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/calendar",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/calendar/{type}/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/calendar/{type}/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/corechat/bootstrap": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/corechat/bootstrap",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/corechat/channels/{id}/topics": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/corechat/channels/{id}/topics",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/corechat/topics": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/corechat/topics",
+        "responses": {
+          "201": {
+            "description": "Conversación creada"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          },
+          "422": {
+            "description": "Validación fallida"
+          }
+        }
+      }
+    },
+    "/staff/corechat/topics/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/corechat/topics/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/corechat/topics/{id}/messages": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/corechat/topics/{id}/messages",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/corechat/references/{type}/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/corechat/references/{type}/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/commercial-documents": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/commercial-documents",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/commercial-documents",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/commercial-documents/{type}/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/commercial-documents/{type}/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "PUT /staff/commercial-documents/{type}/{id}",
+        "description": "Actualiza un documento comercial y recalcula sus líneas; para presupuestos móviles admite también la relación cliente/prospecto.",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/commercial-documents/{type}/{id}/pdf": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/commercial-documents/{type}/{id}/pdf",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/commercial-documents/{type}/{id}/send-email": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/commercial-documents/{type}/{id}/send-email",
+        "description": "Encola el PDF para envío; admite to_email y, opcionalmente, subject y message. Reutilizable para reenvío explícito.",
+        "responses": {
+          "202": {
+            "description": "Documento encolado para envío y actualizado a estado sent"
+          },
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/finance/composer/{type}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/finance/composer/{type}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/expenses": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/expenses",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/expenses",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/expenses/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/expenses/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "PUT /staff/expenses/{id}",
+        "description": "Actualiza el gasto y sus líneas; el CRM recalcula el importe total.",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "DELETE /staff/expenses/{id}",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/fiscal-invoices": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/fiscal-invoices",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/fiscal-invoices",
+        "description": "Crea un borrador; acepta client_id para enlazar el cliente canónico y recalcula los importes en el CRM.",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/fiscal-invoices/{id}": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "GET /staff/fiscal-invoices/{id}",
+        "description": "Devuelve el detalle de una factura del tenant, sus líneas y su desglose de IVA.",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          },
+          "404": {
+            "description": "Factura no encontrada"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "PUT /staff/fiscal-invoices/{id}",
+        "description": "Actualiza únicamente un borrador y recalcula sus importes. Acepta client_id para enlazar el cliente del CRM. En rectificativas conserva opcionalmente el motivo R1-R5 para revisión; las facturas emitidas son inmutables.",
+        "responses": {
+          "200": {
+            "description": "Borrador actualizado"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          },
+          "422": {
+            "description": "El documento no es editable o los datos no son válidos"
+          }
+        }
+      }
+    },
+    "/staff/fiscal-invoices/{id}/rectification-draft": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/fiscal-invoices/{id}/rectification-draft",
+        "description": "Abre un borrador rectificativo R4 por diferencias vinculado a una factura emitida.",
+        "responses": {
+          "201": {
+            "description": "Borrador rectificativo creado"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          },
+          "422": {
+            "description": "La factura no puede rectificarse en este estado"
+          }
+        }
+      }
+    },
+    "/staff/extractions/import": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/extractions/import",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    },
+    "/staff/extractions/upload-image": {
+      "post": {
+        "tags": [
+          "Staff"
+        ],
+        "summary": "POST /staff/extractions/upload-image",
+        "responses": {
+          "200": {
+            "description": "Respuesta correcta"
+          },
+          "401": {
+            "description": "Autenticación requerida"
+          },
+          "403": {
+            "description": "Acceso no autorizado"
+          }
+        }
+      }
+    }
+  }
+}

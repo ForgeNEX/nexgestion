@@ -1,0 +1,21 @@
+-- GOOGLE BUSINESS · desinstalación (SQLite)
+DROP TABLE IF EXISTS gb_cuentas;
+DROP TABLE IF EXISTS gb_sync_log;
+DROP TABLE IF EXISTS gb_listings;
+DROP TABLE IF EXISTS gb_historial;
+DROP TABLE IF EXISTS gb_horarios;
+DROP TABLE IF EXISTS gb_horarios_especiales;
+DROP TABLE IF EXISTS gb_posts;
+DROP TABLE IF EXISTS gb_fotos;
+DROP TABLE IF EXISTS gb_reviews;
+DROP TABLE IF EXISTS gb_preguntas;
+DROP TABLE IF EXISTS gb_keywords;
+DROP TABLE IF EXISTS gb_rankings;
+DROP TABLE IF EXISTS gb_competidores;
+DROP TABLE IF EXISTS gb_competidor_historial;
+DROP TABLE IF EXISTS gb_radar_config;
+DROP TABLE IF EXISTS gb_radar_runs;
+DROP TABLE IF EXISTS gb_alertas;
+DROP TABLE IF EXISTS gb_recomendaciones;
+DROP TABLE IF EXISTS gb_tareas;
+DROP TABLE IF EXISTS gb_metricas;

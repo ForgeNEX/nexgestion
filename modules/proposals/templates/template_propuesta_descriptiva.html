@@ -1,0 +1,73 @@
+<div style="background-color: #ffffff; color: #1e293b; font-family: 'Inter', Helvetica, Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 0; line-height: 1.6; border: 1px solid #e2e8f0;">
+
+    <!-- Header Elegante -->
+    <div style="padding: 40px; border-bottom: 4px solid #4f46e5; background-color: #f8fafc;">
+        <table style="width: 100%;">
+            <tr>
+                <td>
+                    <img src="templates/assets/logo.png" alt="ForgeNex" style="height: 45px; width: auto;">
+                </td>
+                <td style="text-align: right;">
+                    <div style="font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">Propuesta Comercial</div>
+                    <div style="font-size: 20px; font-weight: 800; color: #1e293b;">#{PROPOSAL_ID}</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div style="padding: 50px 60px;">
+        
+        <!-- Info Cliente & Fecha -->
+        <div style="margin-bottom: 40px; color: #64748b; font-size: 14px;">
+            <table style="width: 100%;">
+                <tr>
+                    <td>
+                        <strong>Preparado para:</strong><br>
+                        <span style="color: #1e293b; font-size: 16px; font-weight: 600;">{PROPOSAL_TO_INFO}</span>
+                    </td>
+                    <td style="text-align: right;">
+                        <strong>Fecha de emisión:</strong> {PROPOSAL_DATE}<br>
+                        <strong>Válido hasta:</strong> {PROPOSAL_EXPIRY_DATE}
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Descripción Persuasiva (IA) -->
+        <div style="margin-bottom: 40px;">
+            <div class="proposal-description" style="font-size: 16px; color: #334155;">
+                {PROPOSAL_DESCRIPTION}
+            </div>
+        </div>
+
+        <!-- Desglose Técnico y Precios (Tabla) -->
+        <div style="margin-bottom: 30px;">
+            <h2 style="font-size: 20px; font-weight: 800; color: #1e293b; margin-bottom: 20px; border-left: 4px solid #4f46e5; padding-left: 15px; text-transform: uppercase; letter-spacing: 1px;">Resumen de Inversión</h2>
+            <div class="proposal-items">
+                {PROPOSAL_ITEMS}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Pie de Página Informativo -->
+    <div style="background-color: #f1f5f9; padding: 40px 60px; border-top: 1px solid #e2e8f0;">
+        <h3 style="font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 15px;">¿Por qué confiar en ForgeNEX?</h3>
+        <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">
+            En ForgeNEX (Sevilla) integramos innovación, seguridad y eficiencia en cada proyecto. Como Partners de Microsoft, garantizamos soluciones robustas y escalables para potenciar su negocio mediante tecnología de vanguardia.
+        </p>
+        
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px; color: #94a3b8;">
+            <tr>
+                <td style="padding-top: 20px; border-top: 1px solid #cbd5e1;">
+                    {COMPANY_INFO}
+                </td>
+                <td style="text-align: right; padding-top: 20px; border-top: 1px solid #cbd5e1;">
+                    {COMPANY_WEBSITE}
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</div>

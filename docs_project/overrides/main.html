@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block header %}
+  <nav class="nx-utility-bar" aria-label="Enlaces corporativos">
+    <div class="nx-utility-bar__inner">
+      <span class="nx-utility-bar__context">Documentación NexGestión</span>
+      <div class="nx-utility-bar__links">
+        {% for link in config.extra.portal_links %}
+          <a href="{{ link.url }}"{% if link.label == "Contratar CRM" %} class="nx-utility-bar__cta"{% endif %}>{{ link.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </nav>
+  {{ super() }}
+{% endblock %}

@@ -1,0 +1,148 @@
+{
+    "slug": "colaboradores",
+    "name": "Colaboradores",
+    "description": "Gestión completa de colaboradores: empleados, freelances, proveedores, socios y comerciales. Contratos, evaluaciones, facturación y vinculación con clientes.",
+    "version": "1.2.0",
+    "icon": "users",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "migrate_sql_mysql": "db/migrate.mysql.sql",
+    "migrate_sql_sqlite": "db/migrate.sqlite.sql",
+    "depends_on": ["crm_core"],
+    "suggests": ["calendar", "email_campaigns"],
+    "conflicts_with": [],
+    "provides": ["colaboradores.capability.gestion"],
+    "consumes": ["crm_core.ai.context", "crm_core.clients"],
+    "views": [
+        {
+            "id": "colaboradores_panel",
+            "title": "Colaboradores",
+            "file": "panel.php",
+            "menu": false,
+            "order": 50,
+            "permissions": ["ver", "crear", "editar", "eliminar", "gestionar"]
+        },
+        {
+            "id": "colaboradores_perfil",
+            "title": "Perfil Colaborador",
+            "file": "perfil.php",
+            "menu": false,
+            "order": 51,
+            "permissions": ["ver", "editar", "gestionar"]
+        },
+        {
+            "id": "colaboradores_admin",
+            "title": "Colaboradores · Admin",
+            "file": "admin.php",
+            "menu": false,
+            "order": 52,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "col_section_settings",
+            "title": "Configuración de sección",
+            "file": "section_settings.php",
+            "menu": false,
+            "order": 53,
+            "permissions": ["gestionar"]
+        }
+    ],
+    "actions": [
+        {"id": "create",                   "view": "colaboradores_panel",       "file": "create.php",                    "permission": "colaboradores_panel.crear",      "methods": ["POST"]},
+        {"id": "update",                   "view": "colaboradores_perfil",      "file": "update.php",                    "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "delete",                   "view": "colaboradores_panel",       "file": "delete.php",                    "permission": "colaboradores_panel.eliminar",   "methods": ["POST"]},
+        {"id": "update_empresa",           "view": "colaboradores_perfil",      "file": "update_empresa.php",            "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "update_rol",               "view": "colaboradores_perfil",      "file": "update_rol.php",                "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "add_contrato",             "view": "colaboradores_perfil",      "file": "add_contrato.php",              "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "delete_contrato",          "view": "colaboradores_perfil",      "file": "delete_contrato.php",           "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "add_evaluacion",           "view": "colaboradores_perfil",      "file": "add_evaluacion.php",            "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "add_hito",                 "view": "colaboradores_perfil",      "file": "add_hito.php",                  "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "add_incidencia",           "view": "colaboradores_perfil",      "file": "add_incidencia.php",            "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "add_pago",                 "view": "colaboradores_perfil",      "file": "add_pago.php",                  "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "add_factura",              "view": "colaboradores_perfil",      "file": "add_factura.php",               "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "link_cliente",             "view": "colaboradores_perfil",      "file": "link_cliente.php",              "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "unlink_cliente",           "view": "colaboradores_perfil",      "file": "unlink_cliente.php",            "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "search_clientes",          "view": "colaboradores_perfil",      "file": "search_clientes.php",           "permission": "colaboradores_perfil.ver",       "methods": ["GET"]},
+        {"id": "ping",                     "view": "colaboradores_panel",       "file": "ping.php",                      "permission": "colaboradores_panel.ver",        "methods": ["GET"]},
+        {"id": "settings_tipo_save",       "view": "colaboradores_admin",       "file": "settings_tipo_save.php",        "permission": "colaboradores_admin.gestionar",  "methods": ["POST"]},
+        {"id": "settings_estado_save",     "view": "colaboradores_admin",       "file": "settings_estado_save.php",      "permission": "colaboradores_admin.gestionar",  "methods": ["POST"]},
+        {"id": "section_settings_save",    "view": "col_section_settings",      "file": "section_settings_save.php",     "permission": "col_section_settings.gestionar", "methods": ["POST"]},
+        {"id": "custom_field_save",        "view": "col_section_settings",      "file": "custom_field_save.php",         "permission": "col_section_settings.gestionar", "methods": ["POST"]},
+        {"id": "custom_field_delete",      "view": "col_section_settings",      "file": "custom_field_delete.php",       "permission": "col_section_settings.gestionar", "methods": ["POST"]},
+        {"id": "custom_field_values_save", "view": "colaboradores_perfil",      "file": "custom_field_values_save.php",  "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "media_foto_upload",        "view": "colaboradores_perfil",      "file": "media_foto_upload.php",         "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "media_contrato_upload",    "view": "colaboradores_perfil",      "file": "media_contrato_upload.php",     "permission": "colaboradores_perfil.editar",    "methods": ["POST"]},
+        {"id": "section_visibility_save",  "view": "colaboradores_admin",       "file": "section_visibility_save.php",   "permission": "colaboradores_admin.gestionar",  "methods": ["POST"]},
+        {"id": "custom_section_save",      "view": "colaboradores_admin",       "file": "custom_section_save.php",       "permission": "colaboradores_admin.gestionar",  "methods": ["POST"]},
+        {"id": "custom_section_delete",    "view": "colaboradores_admin",       "file": "custom_section_delete.php",     "permission": "colaboradores_admin.gestionar",  "methods": ["POST"]}
+    ],
+    "public_endpoints": [
+        {
+            "id": "landing",
+            "title": "Landing pública Colaboradores",
+            "file": "public/landing.php",
+            "methods": ["GET", "POST"],
+            "suggested_alias": "colaboradores/landing",
+            "iframe_enabled": true,
+            "iframe_height": 920
+        },
+        {
+            "id": "status",
+            "title": "Estado módulo Colaboradores",
+            "file": "public/status.php",
+            "methods": ["GET"],
+            "suggested_alias": "colaboradores/status",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        }
+    ],
+    "mounts": [
+        {
+            "id": "colaboradores_sidebar",
+            "point": "sidebar.main",
+            "title": "Colaboradores",
+            "file": "sidebar_link.php",
+            "order": 50,
+            "permission": "colaboradores_panel.ver"
+        },
+        {
+            "id": "colaboradores_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "colaboradores_widget",
+            "title": "Colaboradores · KPI",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 50,
+            "permission": "colaboradores_panel.ver"
+        },
+        {
+            "id": "colaboradores_settings",
+            "point": "admin.settings.modules",
+            "title": "Colaboradores",
+            "file": "config_button.php",
+            "order": 50,
+            "permission": "colaboradores_admin.ver"
+        },
+        {
+            "id": "colaboradores_client_panel",
+            "point": "client.profile.panels",
+            "title": "Colaboradores",
+            "file": "client_panel.php",
+            "order": 50,
+            "permission": "colaboradores_panel.ver"
+        }
+    ],
+    "hooks": [
+        {
+            "id": "colaboradores_ai_customer",
+            "anchor": "ai.context.customer",
+            "file": "ai_customer_block.php",
+            "priority": 25
+        }
+    ],
+    "integration_points": []
+}

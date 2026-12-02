@@ -1,0 +1,7 @@
+{
+  "views": [],
+  "actions": [
+    {"id": "ficha_guardar", "view": "hue_rrhh", "file": "ficha_guardar.php", "permission": "hue_rrhh.gestionar", "methods": ["POST"]}
+  ],
+  "mounts": []
+}

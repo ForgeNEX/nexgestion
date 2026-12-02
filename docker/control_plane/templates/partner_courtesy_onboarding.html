@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block title %}Mi CRM de cortesía - NEXGestion{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+  <a href="{{ url_for('partner_dashboard') }}" class="text-sm font-black uppercase text-slate-500 hover:text-[var(--fgx-red)]">← Volver a Partner</a>
+  <div class="mt-6 brutalist-card p-8 bg-white">
+    <div class="text-[10px] font-black uppercase tracking-[.18em] text-[var(--fgx-red)]">Beneficio Partner</div>
+    <h1 class="text-4xl font-extrabold uppercase mt-2">Crea tu CRM de cortesía</h1>
+    <p class="mt-4 text-sm font-semibold text-slate-500">Incluye un único CRM base mientras tu canal Partner esté activo. Los módulos opcionales y los CRM adicionales se gestionan desde tu cuenta cliente.</p>
+    {% if error %}<div class="mt-6 border-l-4 border-red-600 bg-red-50 p-4 text-sm font-bold text-red-800">{{ error }}</div>{% endif %}
+    <form method="post" class="mt-8 grid gap-5">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <div><label class="block text-xs font-black uppercase mb-2">Nombre del CRM</label><input class="form-input" name="business_name" required value="{{ form_data['business_name'] }}"></div>
+      <div><label class="block text-xs font-black uppercase mb-2">Dirección</label><div class="flex items-center gap-2"><input class="form-input" name="slug" required pattern="[a-z0-9-]+" value="{{ form_data['slug'] }}"><span class="text-sm font-bold text-slate-500">.{{ tenant_domain_suffix }}</span></div></div>
+      <div><label class="block text-xs font-black uppercase mb-2">Móvil de contacto</label><input class="form-input" name="contact_phone" required value="{{ form_data['contact_phone'] }}"></div>
+      <button class="btn-red w-full mt-2" type="submit">Crear mi CRM de cortesía</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

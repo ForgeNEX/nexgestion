@@ -1,0 +1,8 @@
+{
+  "title": "Chat Interno",
+  "items": [
+    { "title": "Abrir chat 1 a 1", "description": "En Personas conectadas, pulsa sobre un usuario para abrir una ventana de chat en la barra inferior." },
+    { "title": "Canales de equipo", "description": "Selecciona un canal de tu grupo y publica mensajes para trabajo colaborativo." },
+    { "title": "Board de anuncios", "description": "Publica anuncios en el board de tu grupo y recibe comentarios y likes del equipo." }
+  ]
+}

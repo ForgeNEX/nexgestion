@@ -1,0 +1,33 @@
+version: 1
+base_url: https://docs.nexgestion.es/
+external_links:
+  forgenex: https://forgenex.com/
+  nexgestion: https://nexgestion.es/
+zones:
+  crm:
+    label: CRM
+    path: crm/
+    items:
+      - { id: panel, label: Panel, path: crm/panel/ }
+      - { id: informes, label: Informes, path: crm/informes/ }
+      - { id: espacios, label: Espacios, path: crm/espacios/ }
+      - { id: clientes, label: Clientes, path: crm/clientes/ }
+      - { id: corechat, label: CoreChat, path: crm/corechat/ }
+      - { id: prospectos, label: Prospectos, path: crm/prospectos/ }
+      - { id: tareas, label: Tareas, path: crm/tareas/ }
+      - { id: calendario, label: Calendario, path: crm/calendario/ }
+      - { id: agenda, label: Agenda, path: crm/agenda/ }
+      - { id: tickets, label: Tickets, path: crm/tickets/ }
+      - { id: intranet, label: Intranet, path: crm/intranet/ }
+      - { id: pizarras, label: Pizarras, path: crm/pizarras/ }
+      - { id: notas, label: Notas, path: crm/notas/ }
+      - { id: formularios, label: Formularios, path: crm/formularios/ }
+      - { id: conocimiento, label: Conocimiento, path: crm/conocimiento/ }
+      - { id: automatizaciones, label: Automatizaciones, path: crm/automatizaciones/ }
+      - { id: medios, label: Medios, path: crm/medios/ }
+      - { id: temas, label: Temas, path: crm/temas/ }
+      - { id: gestion, label: Gestión, path: crm/gestion/ }
+  administracion: { label: Administración, path: administracion/ }
+  modulos: { label: Módulos externos, path: modulos/ }
+  integraciones: { label: Integraciones, path: integraciones/ }
+  novedades: { label: Novedades, path: novedades/ }

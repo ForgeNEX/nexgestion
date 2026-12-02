@@ -1,0 +1,105 @@
+<button data-notes-view-mode=lista hx-get=router.php?view=notas&modo=lista hx-target=#main-content type=button
+<button data-notes-view-mode=cuadricula hx-get=router.php?view=notas&modo=cuadricula hx-target=#main-content type=button
+<button data-note-category-manage-open=1 type=button
+<button data-note-action=create type=button
+<input name=view type=hidden value=notas
+<input name=modo type=hidden value=<?php echo s($mode); ?>
+<input name=page type=hidden value=1
+<input name=per_page type=hidden value=<?php echo (int) $perPage; ?>
+<input name=category type=hidden value=<?php echo s($categoryFilter); ?>
+<input name=tag placeholder=Etiqueta type=text value=<?php echo s($tagFilter); ?>
+<select data-core-select= data-core-select-placeholder=Origen name=origin options=[,notas*,tareas*,clientes*,prospectos*,externo*]
+<select data-core-select= data-core-select-placeholder=Asignado a name=assignee_id options=[0,<?php echo $uid; ?>*]
+<select data-core-select= data-core-select-placeholder=Cliente name=client_id options=[0,<?php echo $cid; ?>*]
+<select data-core-select= data-core-select-placeholder=Prospecto name=prospect_id options=[0,<?php echo $pid; ?>*]
+<select data-core-select= data-core-select-placeholder=Paginación data-core-select-search=false name=per_page options=[<?php echo $pp; ?>*]
+<button type=submit
+<input id=notes-bulk-ids-category name=note_ids type=hidden
+<input name=category placeholder=Categoría masiva type=text
+<button type=submit
+<input id=notes-bulk-ids-delete name=note_ids type=hidden
+<button type=submit
+<select data-core-select= data-core-select-placeholder=Orden data-core-select-search=false id=notes-grid-sort options=[created_desc*,title_asc*,origin_asc*,category_asc*]
+<button id=notes-grid-columns type=button
+<label
+<input data-col-toggle=fecha type=checkbox
+<label
+<input data-col-toggle=titulo type=checkbox
+<label
+<input data-col-toggle=categoria type=checkbox
+<label
+<input data-col-toggle=vinculo type=checkbox
+<label
+<input data-col-toggle=acciones type=checkbox
+<input id=notes-bulk-select-all type=checkbox
+<input type=checkbox value=<?php echo $itemId; ?>
+<button aria-haspopup=dialog data-note-title-preview=1 title=Abrir vista previa type=button
+<button data-core-hover-card=1 data-hover-entity-id=<?php echo (int) ($item['client_id'] ?? 0); ?> data-hover-entity-type=client hx-get=router.php?view=clientes&modo=detalle&id=<?php echo (int) ($item['client_id'] ?? 0); ?> hx-target=#main-content type=button
+<button data-core-hover-card=1 data-hover-entity-id=<?php echo (int) ($item['prospect_id'] ?? 0); ?> data-hover-entity-type=prospect hx-get=router.php?view=prospectos&modo=detalle&id=<?php echo (int) ($item['prospect_id'] ?? 0); ?> hx-target=#main-content type=button
+<button aria-label=Abrir medios de la nota data-core-media-entity-id=<?php echo $itemId; ?> data-core-media-entity-type=note data-core-media-picker-open=1 data-core-media-target-label=Archivos de la nota #<?php echo $itemId; ?> title=Medios type=button
+<button data-assignee-names=<?php echo s(notas_view_assignees_label((array) ($item['assignees'] ?? []))); ?> data-category=<?php echo s(notas_view_category_label((string) ($item['category'] ?? 'General'))); ?> data-category-raw=<?php echo s((string) ($item['category'] ?? 'General')); ?> data-content=<?php echo s((string) ($item['content'] ?? '')); ?> data-content-json=<?php echo s((string) ($item['content_json'] ?? '')); ?> data-created-at=<?php echo s((string) ($item['created_at'] ?? '')); ?> data-item-id=<?php echo $itemId; ?> data-item-type=<?php echo s($itemType); ?> data-media-ids=<?php echo s(implode(',', array_map('intval', $item['media_ids'] ?? []))); ?> data-note-action=view data-origin-label=<?php echo s((string) ($item['origin_label'] ?? 'Notas')); ?> data-title=<?php echo s((string) ($item['title'] ?? '')); ?> title=Vista previa type=button
+<button data-assignee-ids=<?php echo s($assigneeIdsCsv); ?> data-category=<?php echo s((string) ($item['category'] ?? 'General')); ?> data-client-id=<?php echo (int) ($item['client_id'] ?? 0); ?> data-content=<?php echo s((string) ($item['content'] ?? '')); ?> data-content-json=<?php echo s((string) ($item['content_json'] ?? '')); ?> data-editable=<?php echo (!empty($item['is_editable']) ? '1' : '0'); ?> data-item-id=<?php echo $itemId; ?> data-item-type=<?php echo s($itemType); ?> data-media-id=<?php echo (int) ($item['media_id'] ?? 0); ?> data-media-ids=<?php echo s(implode(',', array_map('intval', $item['media_ids'] ?? []))); ?> data-note-action=edit data-prospect-id=<?php echo (int) ($item['prospect_id'] ?? 0); ?> data-task-id=<?php echo (int) ($item['task_id'] ?? 0); ?> data-title=<?php echo s((string) ($item['title'] ?? '')); ?> title=Editar type=button
+<input name=id type=hidden value=<?php echo $itemId; ?>
+<button title=Eliminar type=submit
+<button data-assignee-names=<?php echo s(notas_view_assignees_label((array) ($item['assignees'] ?? []))); ?> data-category=<?php echo s(notas_view_category_label((string) ($item['category'] ?? 'General'))); ?> data-category-raw=<?php echo s((string) ($item['category'] ?? 'General')); ?> data-content=<?php echo s((string) ($item['content'] ?? '')); ?> data-content-json=<?php echo s((string) ($item['content_json'] ?? '')); ?> data-created-at=<?php echo s((string) ($item['created_at'] ?? '')); ?> data-item-id=<?php echo $itemId; ?> data-item-type=<?php echo s($itemType); ?> data-media-ids=<?php echo s(implode(',', array_map('intval', $item['media_ids'] ?? []))); ?> data-note-action=view data-origin-label=<?php echo s((string) ($item['origin_label'] ?? 'Notas')); ?> data-title=<?php echo s((string) ($item['title'] ?? '')); ?> title=Vista previa type=button
+<button data-assignee-ids=<?php echo s($assigneeIdsCsv); ?> data-category=<?php echo s((string) ($item['category'] ?? 'General')); ?> data-client-id=<?php echo (int) ($item['client_id'] ?? 0); ?> data-content=<?php echo s((string) ($item['content'] ?? '')); ?> data-content-json=<?php echo s((string) ($item['content_json'] ?? '')); ?> data-editable=<?php echo (!empty($item['is_editable']) ? '1' : '0'); ?> data-item-id=<?php echo $itemId; ?> data-item-type=<?php echo s($itemType); ?> data-media-id=<?php echo (int) ($item['media_id'] ?? 0); ?> data-media-ids=<?php echo s(implode(',', array_map('intval', $item['media_ids'] ?? []))); ?> data-note-action=edit data-prospect-id=<?php echo (int) ($item['prospect_id'] ?? 0); ?> data-task-id=<?php echo (int) ($item['task_id'] ?? 0); ?> data-title=<?php echo s((string) ($item['title'] ?? '')); ?> title=Editar type=button
+<input name=id type=hidden value=<?php echo $itemId; ?>
+<button title=Eliminar type=submit
+<button data-assignee-ids=<?php echo s($assigneeIdsCsv); ?> data-category=<?php echo s((string) ($item['category'] ?? 'General')); ?> data-client-id=<?php echo (int) ($item['client_id'] ?? 0); ?> data-content=<?php echo s((string) ($item['content'] ?? '')); ?> data-content-json=<?php echo s((string) ($item['content_json'] ?? '')); ?> data-editable=<?php echo (!empty($item['is_editable']) ? '1' : '0'); ?> data-item-id=<?php echo $itemId; ?> data-item-type=<?php echo s($itemType); ?> data-media-id=<?php echo (int) ($item['media_id'] ?? 0); ?> data-media-ids=<?php echo s(implode(',', array_map('intval', $item['media_ids'] ?? []))); ?> data-note-action=edit data-prospect-id=<?php echo (int) ($item['prospect_id'] ?? 0); ?> data-task-id=<?php echo (int) ($item['task_id'] ?? 0); ?> data-title=<?php echo s((string) ($item['title'] ?? '')); ?> type=button
+<button data-assignee-names=<?php echo s(notas_view_assignees_label((array) ($item['assignees'] ?? []))); ?> data-category=<?php echo s(notas_view_category_label((string) ($item['category'] ?? 'General'))); ?> data-category-raw=<?php echo s((string) ($item['category'] ?? 'General')); ?> data-content=<?php echo s((string) ($item['content'] ?? '')); ?> data-content-json=<?php echo s((string) ($item['content_json'] ?? '')); ?> data-created-at=<?php echo s((string) ($item['created_at'] ?? '')); ?> data-item-id=<?php echo $itemId; ?> data-item-type=<?php echo s($itemType); ?> data-media-ids=<?php echo s(implode(',', array_map('intval', $item['media_ids'] ?? []))); ?> data-note-action=view data-origin-label=<?php echo s((string) ($item['origin_label'] ?? 'Notas')); ?> data-title=<?php echo s((string) ($item['title'] ?? '')); ?> title=Vista previa type=button
+<button data-assignee-ids=<?php echo s($assigneeIdsCsv); ?> data-category=<?php echo s((string) ($item['category'] ?? 'General')); ?> data-client-id=<?php echo (int) ($item['client_id'] ?? 0); ?> data-content=<?php echo s((string) ($item['content'] ?? '')); ?> data-content-json=<?php echo s((string) ($item['content_json'] ?? '')); ?> data-editable=<?php echo (!empty($item['is_editable']) ? '1' : '0'); ?> data-item-id=<?php echo $itemId; ?> data-item-type=<?php echo s($itemType); ?> data-media-id=<?php echo (int) ($item['media_id'] ?? 0); ?> data-media-ids=<?php echo s(implode(',', array_map('intval', $item['media_ids'] ?? []))); ?> data-note-action=edit data-prospect-id=<?php echo (int) ($item['prospect_id'] ?? 0); ?> data-task-id=<?php echo (int) ($item['task_id'] ?? 0); ?> data-title=<?php echo s((string) ($item['title'] ?? '')); ?> title=Editar type=button
+<input name=id type=hidden value=<?php echo $itemId; ?>
+<button title=Eliminar type=submit
+<label
+<select hx-get=router.php?<?php echo s(http_build_query(['view' => 'notas', 'modo' => $mode, 'search' => $search, 'category' => $categoryFilter, 'tag' => $tagFilter, 'origin' => $originFilter, 'source_scope' => $sourceScope, 'client_id' => $clientFilter, 'prospect_id' => $prospectFilter, 'assignee_id' => $assigneeFilter])); ?> hx-target=#main-content hx-trigger=change hx-vals={"page":"1","cursor":"","cursor_dir":"next"} name=per_page options=[10*,25*,50*,100*]
+<button hx-get=router.php?<?php echo s(http_build_query(['view' => 'notas', 'modo' => $mode, 'search' => $search, 'category' => $categoryFilter, 'tag' => $tagFilter, 'origin' => $originFilter, 'source_scope' => $sourceScope, 'client_id' => $clientFilter, 'prospect_id' => $prospectFilter, 'assignee_id' => $assigneeFilter, 'per_page' => $perPage, 'page' => $cursorMode ? 1 : $prevPage, 'cursor' => $cursorMode ? $notesCursorPrev : '', 'cursor_dir' => $cursorMode ? 'prev' : 'next'])); ?> hx-target=#main-content
+<button hx-get=router.php?<?php echo s(http_build_query(['view' => 'notas', 'modo' => $mode, 'search' => $search, 'category' => $categoryFilter, 'tag' => $tagFilter, 'origin' => $originFilter, 'source_scope' => $sourceScope, 'client_id' => $clientFilter, 'prospect_id' => $prospectFilter, 'assignee_id' => $assigneeFilter, 'per_page' => $perPage, 'page' => $cursorMode ? 1 : $nextPage, 'cursor' => $notesCursorNext, 'cursor_dir' => 'next'])); ?> hx-target=#main-content
+<button data-note-category-manage-close=1 type=button
+<label
+<input maxlength=120 name=name placeholder=Nombre de la categoría required= type=text
+<label
+<input name=color type=color value=#F59E0B
+<button type=submit
+<input name=id type=hidden value=<?php echo (int) ($managedCategory['id'] ?? 0); ?>
+<input maxlength=120 name=name required= type=text value=<?php echo s($managedName); ?>
+<input name=color type=color value=<?php echo s($managedColor); ?>
+<input min=0 name=sort_order type=number value=<?php echo (int) ($managedCategory['sort_order'] ?? 0); ?>
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=is_active options=[1*,0*]
+<button type=submit
+<button hx-get=router.php?<?php echo s(http_build_query(['view' => 'notas', 'modo' => $mode, 'search' => $search, 'category' => $managedName, 'per_page' => $perPage, 'page' => 1, 'category_modal' => 1])); ?> hx-target=#main-content type=button
+<input name=id type=hidden value=<?php echo (int) ($managedCategory['id'] ?? 0); ?>
+<button type=submit
+<button aria-label=Cerrar nota data-core-pines-modal-close=1 id=note-modal-close type=button
+<input id=note-item-type name=item_type type=hidden value=core
+<input id=note-item-id name=item_id type=hidden value=
+<label for=note-title
+<input id=note-title name=title required= type=text
+<label for=note-category
+<select data-core-select= data-core-select-placeholder=Categoría data-core-select-search=false id=note-category name=category required= options=[*,<?php echo s((string) ($managedCategory['name'] ?? 'General')); ?>]
+<label for=note-assignee-search
+<input id=note-assignee-search placeholder=Buscar y añadir usuarios... type=text
+<select id=note-assignee-ids multiple= name=assignee_ids[] options=[<?php echo (int) ($user['id'] ?? 0); ?>]
+<label for=note-client-search
+<input id=note-client-search placeholder=Buscar cliente... type=text
+<select id=note-client-id name=client_id options=[0,<?php echo (int) ($client['id'] ?? 0); ?>]
+<label for=note-prospect-search
+<input id=note-prospect-search placeholder=Buscar prospecto... type=text
+<select id=note-prospect-id name=prospect_id options=[0,<?php echo (int) ($prospect['id'] ?? 0); ?>]
+<label for=note-task-search
+<input id=note-task-search placeholder=Buscar tarea... type=text
+<select id=note-task-id name=task_id options=[0,<?php echo (int) ($task['id'] ?? 0); ?>]
+<label for=note-media-pick
+<input id=note-media-id name=media_id type=hidden
+<button id=note-media-pick type=button
+<input id=note-media-ids name=media_ids type=hidden value=
+<label for=note-content-editor
+<input id=note-content name=content type=hidden value=
+<input id=note-content-json name=content_json type=hidden value=
+<textarea id=note-content-fallback placeholder=Escribe la nota... rows=7
+<button id=note-modal-cancel type=button
+<button id=note-submit-button type=submit
+<button aria-label=Cerrar vista previa de nota data-core-pines-modal-close=1 id=note-preview-close type=button
+<button id=note-preview-open-edit type=button
+<textarea id=note-thread-message maxlength=1200 placeholder=Escribe un mensaje... rows=2
+<button id=note-thread-send type=submit
+<input := checked= disabled= type=checkbox

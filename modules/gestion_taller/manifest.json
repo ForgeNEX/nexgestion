@@ -1,0 +1,2246 @@
+{
+    "slug": "gestion_taller",
+    "name": "Gestión de Taller",
+    "description": "MiniCRM de taller: recepción de vehículos, órdenes de trabajo, kanban operativo, tracking público y portal cliente. Incluye lista de espera de vehículos previa a la recepción. Ficha única de vehículo (coches, motos, bicis, patinetes…) con historial completo.",
+    "version": "1.8.0",
+    "icon": "wrench",
+    "billing": {
+        "sale_enabled": false,
+        "type": "one_time",
+        "amount_cents": 9900,
+        "currency": "EUR",
+        "channels": [
+            "direct",
+            "partner"
+        ],
+        "developer_share_percent": 0
+    },
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "gtlev_lista",
+            "title": "Lista de espera",
+            "file": "gtlev_lista.php",
+            "menu": true,
+            "order": 100,
+            "icon": "clock",
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gtlev_ficha",
+            "title": "Entrada",
+            "file": "gtlev_ficha.php",
+            "menu": false,
+            "order": 101,
+            "parent_view": "gtlev_lista",
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gtlev_ajustes",
+            "title": "Ajustes",
+            "file": "gtlev_ajustes.php",
+            "menu": false,
+            "order": 102,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ],
+            "parent_view": "gtlev_lista"
+        },
+        {
+            "id": "gt_recepcion",
+            "title": "Recepción",
+            "file": "recepcion.php",
+            "menu": true,
+            "order": 110,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar"
+            ],
+            "icon": "clipboard"
+        },
+        {
+            "id": "gt_panel",
+            "title": "Panel Taller",
+            "file": "panel.php",
+            "menu": true,
+            "order": 90,
+            "permissions": [
+                "ver"
+            ],
+            "icon": "gauge"
+        },
+        {
+            "id": "gtm_movil",
+            "title": "App móvil",
+            "file": "gtm_movil.php",
+            "menu": true,
+            "order": 230,
+            "icon": "smartphone",
+            "permissions": [
+                "ver",
+                "escanear",
+                "avance",
+                "fase",
+                "pausar",
+                "asignarse",
+                "tiempo",
+                "tareas",
+                "notas",
+                "cliente",
+                "diagnosis",
+                "fotos",
+                "piezas_anadir",
+                "piezas_pedir",
+                "piezas_montar",
+                "checklist",
+                "etiqueta"
+            ]
+        },
+        {
+            "id": "gtm_etiqueta",
+            "title": "Etiqueta QR del vehículo",
+            "file": "gtm_etiqueta.php",
+            "menu": false,
+            "order": 126,
+            "parent_view": "gtm_movil",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "gtot_flujo",
+            "title": "Flujo operativo",
+            "file": "gtot_flujo.php",
+            "menu": true,
+            "order": 145,
+            "icon": "workflow",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "gtot_orden",
+            "title": "Orden de trabajo",
+            "file": "gtot_orden.php",
+            "menu": false,
+            "order": 131,
+            "parent_view": "gtot_flujo",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtot_ajustes",
+            "title": "Flujo · Ajustes",
+            "file": "gtot_ajustes.php",
+            "menu": false,
+            "order": 132,
+            "parent_view": "gtot_flujo",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gt_kanban",
+            "title": "Estado Taller",
+            "file": "kanban.php",
+            "menu": false,
+            "order": 133,
+            "permissions": [
+                "ver",
+                "editar"
+            ],
+            "icon": "kanban",
+            "parent_view": "gtot_flujo"
+        },
+        {
+            "id": "gt_orden",
+            "title": "Orden",
+            "file": "orden.php",
+            "menu": false,
+            "order": 134,
+            "permissions": [
+                "ver",
+                "editar"
+            ],
+            "parent_view": "gtot_flujo"
+        },
+        {
+            "id": "gt_activos",
+            "title": "Órdenes Activas",
+            "file": "activos.php",
+            "menu": true,
+            "order": 140,
+            "permissions": [
+                "ver",
+                "editar"
+            ],
+            "icon": "list"
+        },
+        {
+            "id": "gt_agenda",
+            "title": "Agenda Taller",
+            "file": "agenda.php",
+            "menu": true,
+            "order": 150,
+            "permissions": [
+                "ver",
+                "editar"
+            ],
+            "icon": "calendar"
+        },
+        {
+            "id": "gtv_vehiculos",
+            "title": "Vehículos",
+            "file": "gtv_vehiculos.php",
+            "menu": true,
+            "order": 160,
+            "icon": "car",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "gtv_ficha",
+            "title": "Ficha del vehículo",
+            "file": "gtv_ficha.php",
+            "menu": false,
+            "order": 161,
+            "parent_view": "gtv_vehiculos",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtv_form",
+            "title": "Vehículo · alta y edición",
+            "file": "gtv_form.php",
+            "menu": false,
+            "order": 162,
+            "parent_view": "gtv_vehiculos",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtv_trabajos",
+            "title": "Trabajos habituales",
+            "file": "gtv_trabajos.php",
+            "menu": false,
+            "order": 163,
+            "parent_view": "gtv_vehiculos",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtsus_lista",
+            "title": "Sustitución coche",
+            "file": "gtsus_lista.php",
+            "menu": true,
+            "order": 165,
+            "icon": "key",
+            "permissions": [
+                "ver",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "gtsus_ficha",
+            "title": "Cesión de vehículo de sustitución",
+            "file": "gtsus_ficha.php",
+            "menu": false,
+            "order": 166,
+            "parent_view": "gtsus_lista",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtsus_ajustes",
+            "title": "Ajustes de la cesión",
+            "file": "gtsus_ajustes.php",
+            "menu": false,
+            "order": 167,
+            "parent_view": "gtsus_lista",
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "gtpa_piezas",
+            "title": "Piezas y almacén",
+            "file": "gtpa_piezas.php",
+            "menu": true,
+            "order": 170,
+            "icon": "package",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "gtcat_piezas",
+            "title": "Catálogo de piezas",
+            "file": "gtcat_piezas.php",
+            "menu": false,
+            "parent_view": "gtpa_piezas",
+            "order": 170,
+            "icon": "package",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtcat_ficha",
+            "title": "Ficha de la pieza",
+            "file": "gtcat_ficha.php",
+            "menu": false,
+            "order": 171,
+            "parent_view": "gtcat_piezas",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtcat_importar",
+            "title": "Importar catálogo",
+            "file": "gtcat_importar.php",
+            "menu": false,
+            "order": 172,
+            "parent_view": "gtcat_piezas",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtalm_almacen",
+            "title": "Almacén",
+            "file": "gtalm_almacen.php",
+            "menu": false,
+            "parent_view": "gtpa_piezas",
+            "order": 180,
+            "icon": "warehouse",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtalm_recuento",
+            "title": "Recuento de inventario",
+            "file": "gtalm_recuento.php",
+            "menu": false,
+            "order": 181,
+            "parent_view": "gtalm_almacen",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtcmp_pedidos",
+            "title": "Compras del taller",
+            "file": "gtcmp_pedidos.php",
+            "menu": false,
+            "parent_view": "gtpa_piezas",
+            "order": 190,
+            "icon": "truck",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtcmp_pedido",
+            "title": "Pedido de compra",
+            "file": "gtcmp_pedido.php",
+            "menu": false,
+            "order": 191,
+            "parent_view": "gtcmp_pedidos",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtcmp_proveedores",
+            "title": "Proveedores del taller",
+            "file": "gtcmp_proveedores.php",
+            "menu": false,
+            "order": 192,
+            "parent_view": "gtcmp_pedidos",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtcmp_proveedor",
+            "title": "Ficha del proveedor",
+            "file": "gtcmp_proveedor.php",
+            "menu": false,
+            "order": 193,
+            "parent_view": "gtcmp_proveedores",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtcmp_devoluciones",
+            "title": "Devoluciones a proveedor",
+            "file": "gtcmp_devoluciones.php",
+            "menu": false,
+            "order": 194,
+            "parent_view": "gtcmp_pedidos",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gt_pedidos",
+            "title": "Pedidos de piezas",
+            "file": "pedidos.php",
+            "menu": false,
+            "parent_view": "gtpa_piezas",
+            "order": 200,
+            "permissions": [
+                "ver",
+                "editar"
+            ],
+            "icon": "inbox"
+        },
+        {
+            "id": "gt_pedido_proveedor",
+            "title": "Pedido proveedor",
+            "file": "pedido_proveedor.php",
+            "menu": false,
+            "order": 201,
+            "permissions": [
+                "ver",
+                "editar"
+            ],
+            "parent_view": "gt_pedidos"
+        },
+        {
+            "id": "gtf_facturacion",
+            "title": "Facturación taller",
+            "file": "gtf_facturacion.php",
+            "menu": true,
+            "order": 210,
+            "icon": "receipt",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gtf_orden",
+            "title": "Preparar factura",
+            "file": "gtf_orden.php",
+            "menu": false,
+            "order": 211,
+            "parent_view": "gtf_facturacion",
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "gt_historial",
+            "title": "Historial",
+            "file": "historial.php",
+            "menu": true,
+            "order": 220,
+            "permissions": [
+                "ver"
+            ],
+            "icon": "history"
+        },
+        {
+            "id": "gt_analitica",
+            "title": "Analítica del taller",
+            "file": "gt_analitica.php",
+            "menu": false,
+            "order": 221,
+            "parent_view": "gt_historial",
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "gt_config",
+            "title": "Config Taller",
+            "file": "config.php",
+            "menu": true,
+            "order": 240,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ],
+            "icon": "settings"
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_order",
+            "view": "gt_recepcion",
+            "file": "save_order.php",
+            "permission": "gt_recepcion.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_order",
+            "view": "gt_activos",
+            "file": "update_order.php",
+            "permission": "gt_activos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_status",
+            "view": "gt_kanban",
+            "file": "update_status.php",
+            "permission": "gt_kanban.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_event",
+            "view": "gt_orden",
+            "file": "save_event.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_part",
+            "view": "gt_orden",
+            "file": "save_part.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_part",
+            "view": "gt_orden",
+            "file": "update_part.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_part",
+            "view": "gt_orden",
+            "file": "delete_part.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_labor",
+            "view": "gt_orden",
+            "file": "save_labor.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_labor",
+            "view": "gt_orden",
+            "file": "update_labor.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_labor",
+            "view": "gt_orden",
+            "file": "delete_labor.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_estimate",
+            "view": "gt_orden",
+            "file": "save_estimate.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_payment",
+            "view": "gt_orden",
+            "file": "save_payment.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_planning",
+            "view": "gt_orden",
+            "file": "update_planning.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_finding",
+            "view": "gt_orden",
+            "file": "save_finding.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_finding",
+            "view": "gt_orden",
+            "file": "delete_finding.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "vehicle_3d_bundle",
+            "view": "gt_orden",
+            "file": "vehicle_3d_bundle.php",
+            "permission": "gt_orden.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "delete_order",
+            "view": "gt_historial",
+            "file": "delete_order.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_config",
+            "view": "gt_config",
+            "file": "save_config.php",
+            "permission": "gt_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_supplier",
+            "view": "gt_config",
+            "file": "save_supplier.php",
+            "permission": "gt_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "toggle_supplier",
+            "view": "gt_config",
+            "file": "toggle_supplier.php",
+            "permission": "gt_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_part_supply",
+            "view": "gt_pedidos",
+            "file": "update_part_supply.php",
+            "permission": "gt_pedidos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_supplier_order",
+            "view": "gt_pedido_proveedor",
+            "file": "create_supplier_order.php",
+            "permission": "gt_pedido_proveedor.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_erp_purchase_orders",
+            "view": "gt_orden",
+            "file": "create_erp_purchase_orders.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "entrada_crear",
+            "view": "gtlev_lista",
+            "file": "gtlev_entrada_crear.php",
+            "permission": "gtlev_lista.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "entrada_actualizar",
+            "view": "gtlev_lista",
+            "file": "gtlev_entrada_actualizar.php",
+            "permission": "gtlev_lista.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "entrada_eliminar",
+            "view": "gtlev_lista",
+            "file": "gtlev_entrada_eliminar.php",
+            "permission": "gtlev_lista.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pasar_a_cliente",
+            "view": "gtlev_lista",
+            "file": "gtlev_pasar_a_cliente.php",
+            "permission": "gtlev_lista.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "marcar_taller",
+            "view": "gtlev_lista",
+            "file": "gtlev_marcar_taller.php",
+            "permission": "gtlev_lista.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "lev_devolver",
+            "view": "gtlev_lista",
+            "file": "gtlev_recepcion_devolver.php",
+            "permission": "gtlev_lista.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "lev_devolver",
+            "view": "gt_recepcion",
+            "file": "gtlev_recepcion_devolver.php",
+            "permission": "gt_recepcion.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "lev_latido",
+            "view": "gt_recepcion",
+            "file": "gtlev_recepcion_latido.php",
+            "permission": "gt_recepcion.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "adjunto_subir",
+            "view": "gtlev_ficha",
+            "file": "gtlev_adjunto_subir.php",
+            "permission": "gtlev_ficha.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "adjunto_eliminar",
+            "view": "gtlev_ficha",
+            "file": "gtlev_adjunto_eliminar.php",
+            "permission": "gtlev_ficha.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "guardar_ajustes",
+            "view": "gtlev_ajustes",
+            "file": "gtlev_guardar_ajustes.php",
+            "permission": "gtlev_ajustes.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_cambiar_fase",
+            "view": "gtot_orden",
+            "file": "gtot_cambiar_fase.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_pausar",
+            "view": "gtot_orden",
+            "file": "gtot_pausar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_reanudar",
+            "view": "gtot_orden",
+            "file": "gtot_reanudar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_cabecera_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_cabecera_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_nota_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_nota_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_solicitud_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_solicitud_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_tarea_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_tarea_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_tarea_estado",
+            "view": "gtot_orden",
+            "file": "gtot_tarea_estado.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_tarea_eliminar",
+            "view": "gtot_orden",
+            "file": "gtot_tarea_eliminar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_diagnosis_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_diagnosis_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_presupuesto_linea_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_presupuesto_linea_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_presupuesto_linea_eliminar",
+            "view": "gtot_orden",
+            "file": "gtot_presupuesto_linea_eliminar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_presupuesto_iva",
+            "view": "gtot_orden",
+            "file": "gtot_presupuesto_iva.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_presupuesto_version",
+            "view": "gtot_orden",
+            "file": "gtot_presupuesto_version.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_presupuesto_sincronizar",
+            "view": "gtot_orden",
+            "file": "gtot_presupuesto_sincronizar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_autorizacion_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_autorizacion_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_preautorizar",
+            "view": "gtot_orden",
+            "file": "gtot_preautorizar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_material_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_material_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_comunicacion_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_comunicacion_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_comunicacion_eliminar",
+            "view": "gtot_orden",
+            "file": "gtot_comunicacion_eliminar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_checklist_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_checklist_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_checklist_anadir",
+            "view": "gtot_orden",
+            "file": "gtot_checklist_anadir.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_checklist_eliminar",
+            "view": "gtot_orden",
+            "file": "gtot_checklist_eliminar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_cierre_guardar",
+            "view": "gtot_orden",
+            "file": "gtot_cierre_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_documento_subir",
+            "view": "gtot_orden",
+            "file": "gtot_documento_subir.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_documento_eliminar",
+            "view": "gtot_orden",
+            "file": "gtot_documento_eliminar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_fase_guardar",
+            "view": "gtot_ajustes",
+            "file": "gtot_fase_guardar.php",
+            "permission": "gtot_ajustes.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_fase_mover",
+            "view": "gtot_ajustes",
+            "file": "gtot_fase_mover.php",
+            "permission": "gtot_ajustes.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_fase_borrar",
+            "view": "gtot_ajustes",
+            "file": "gtot_fase_borrar.php",
+            "permission": "gtot_ajustes.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_fases_restablecer",
+            "view": "gtot_ajustes",
+            "file": "gtot_fases_restablecer.php",
+            "permission": "gtot_ajustes.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_ajustes_guardar",
+            "view": "gtot_ajustes",
+            "file": "gtot_ajustes_guardar.php",
+            "permission": "gtot_ajustes.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_guardar",
+            "view": "gtv_form",
+            "file": "gtv_veh_guardar.php",
+            "permission": "gtv_form.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_propietario",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_propietario.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_conductor_guardar",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_conductor_guardar.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_conductor_eliminar",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_conductor_eliminar.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_km_registrar",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_km_registrar.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_documento_subir",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_documento_subir.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_documento_eliminar",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_documento_eliminar.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_eliminar",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_eliminar.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_reco_guardar",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_reco_guardar.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_reco_estado",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_reco_estado.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "trab_aplicar",
+            "view": "gtv_ficha",
+            "file": "gtv_trab_aplicar.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "trab_repetir",
+            "view": "gtv_ficha",
+            "file": "gtv_trab_repetir.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "trab_desde_orden",
+            "view": "gtv_ficha",
+            "file": "gtv_trab_desde_orden.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "trab_guardar",
+            "view": "gtv_trabajos",
+            "file": "gtv_trab_guardar.php",
+            "permission": "gtv_trabajos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "trab_eliminar",
+            "view": "gtv_trabajos",
+            "file": "gtv_trab_eliminar.php",
+            "permission": "gtv_trabajos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fact_descripcion_guardar",
+            "view": "gtf_orden",
+            "file": "gtf_fact_descripcion_guardar.php",
+            "permission": "gtf_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fact_descripcion_generar",
+            "view": "gtf_orden",
+            "file": "gtf_fact_descripcion_generar.php",
+            "permission": "gtf_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fact_enviar",
+            "view": "gtf_orden",
+            "file": "gtf_fact_enviar.php",
+            "permission": "gtf_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fact_registrar",
+            "view": "gtf_orden",
+            "file": "gtf_fact_registrar.php",
+            "permission": "gtf_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fact_sin_factura",
+            "view": "gtf_orden",
+            "file": "gtf_fact_sin_factura.php",
+            "permission": "gtf_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fact_ajustes_guardar",
+            "view": "gtf_facturacion",
+            "file": "gtf_fact_ajustes_guardar.php",
+            "permission": "gtf_facturacion.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reopen_order",
+            "view": "gt_orden",
+            "file": "reopen_order.php",
+            "permission": "gt_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cat_guardar",
+            "view": "gtcat_ficha",
+            "file": "gtinv_cat_guardar.php",
+            "permission": "gtcat_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cat_estado",
+            "view": "gtcat_ficha",
+            "file": "gtinv_cat_estado.php",
+            "permission": "gtcat_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cat_eliminar",
+            "view": "gtcat_ficha",
+            "file": "gtinv_cat_eliminar.php",
+            "permission": "gtcat_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cat_precio_guardar",
+            "view": "gtcat_ficha",
+            "file": "gtinv_cat_precio_guardar.php",
+            "permission": "gtcat_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cat_precio_eliminar",
+            "view": "gtcat_ficha",
+            "file": "gtinv_cat_precio_eliminar.php",
+            "permission": "gtcat_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alm_movimiento",
+            "view": "gtcat_ficha",
+            "file": "gtinv_alm_movimiento.php",
+            "permission": "gtcat_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cat_importar",
+            "view": "gtcat_importar",
+            "file": "gtinv_cat_importar.php",
+            "permission": "gtcat_importar.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alm_movimiento",
+            "view": "gtalm_almacen",
+            "file": "gtinv_alm_movimiento.php",
+            "permission": "gtalm_almacen.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alm_ajustes",
+            "view": "gtalm_almacen",
+            "file": "gtinv_alm_ajustes.php",
+            "permission": "gtalm_almacen.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alm_recuento_nuevo",
+            "view": "gtalm_almacen",
+            "file": "gtinv_alm_recuento_nuevo.php",
+            "permission": "gtalm_almacen.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_reposicion",
+            "view": "gtalm_almacen",
+            "file": "gtinv_cmp_reposicion.php",
+            "permission": "gtalm_almacen.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alm_recuento_guardar",
+            "view": "gtalm_recuento",
+            "file": "gtinv_alm_recuento_guardar.php",
+            "permission": "gtalm_recuento.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alm_recuento_cerrar",
+            "view": "gtalm_recuento",
+            "file": "gtinv_alm_recuento_cerrar.php",
+            "permission": "gtalm_recuento.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "alm_recuento_anular",
+            "view": "gtalm_recuento",
+            "file": "gtinv_alm_recuento_anular.php",
+            "permission": "gtalm_recuento.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_pedido_nuevo",
+            "view": "gtcmp_pedidos",
+            "file": "gtinv_cmp_pedido_nuevo.php",
+            "permission": "gtcmp_pedidos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_pedido_guardar",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_pedido_guardar.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_linea_guardar",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_linea_guardar.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_linea_eliminar",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_linea_eliminar.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_enviar",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_enviar.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_email",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_email.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_recibir",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_recibir.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_cancelar",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_cancelar.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_eliminar",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_eliminar.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_documento_subir",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_documento_subir.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_documento_eliminar",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_documento_eliminar.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_factura",
+            "view": "gtcmp_pedido",
+            "file": "gtinv_cmp_factura.php",
+            "permission": "gtcmp_pedido.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_proveedor_guardar",
+            "view": "gtcmp_proveedores",
+            "file": "gtinv_cmp_proveedor_guardar.php",
+            "permission": "gtcmp_proveedores.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_proveedor_guardar",
+            "view": "gtcmp_proveedor",
+            "file": "gtinv_cmp_proveedor_guardar.php",
+            "permission": "gtcmp_proveedor.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_pedido_nuevo",
+            "view": "gtcmp_proveedor",
+            "file": "gtinv_cmp_pedido_nuevo.php",
+            "permission": "gtcmp_proveedor.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_devolucion_guardar",
+            "view": "gtcmp_devoluciones",
+            "file": "gtinv_cmp_devolucion_guardar.php",
+            "permission": "gtcmp_devoluciones.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_devolucion_estado",
+            "view": "gtcmp_devoluciones",
+            "file": "gtinv_cmp_devolucion_estado.php",
+            "permission": "gtcmp_devoluciones.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cmp_devolucion_eliminar",
+            "view": "gtcmp_devoluciones",
+            "file": "gtinv_cmp_devolucion_eliminar.php",
+            "permission": "gtcmp_devoluciones.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_part",
+            "view": "gtot_orden",
+            "file": "save_part.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_part",
+            "view": "gtot_orden",
+            "file": "update_part.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_part",
+            "view": "gtot_orden",
+            "file": "delete_part.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_labor",
+            "view": "gtot_orden",
+            "file": "save_labor.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_labor",
+            "view": "gtot_orden",
+            "file": "update_labor.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_labor",
+            "view": "gtot_orden",
+            "file": "delete_labor.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_finding",
+            "view": "gtot_orden",
+            "file": "save_finding.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_finding",
+            "view": "gtot_orden",
+            "file": "delete_finding.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "vehicle_3d_bundle",
+            "view": "gtot_orden",
+            "file": "vehicle_3d_bundle.php",
+            "permission": "gtot_orden.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "reopen_order",
+            "view": "gtot_orden",
+            "file": "reopen_order.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_erp_purchase_orders",
+            "view": "gtot_orden",
+            "file": "create_erp_purchase_orders.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ot_cambiar_fase",
+            "view": "gtot_flujo",
+            "file": "gtot_cambiar_fase.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cobro_guardar",
+            "view": "gtot_orden",
+            "file": "gtcob_cobro_guardar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cobro_eliminar",
+            "view": "gtot_orden",
+            "file": "gtcob_cobro_eliminar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cobro_sin_cobro",
+            "view": "gtot_orden",
+            "file": "gtcob_cobro_sin_cobro.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "presupuesto_enviar",
+            "view": "gtot_orden",
+            "file": "gtdoc_presupuesto_enviar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "entrada_descartar",
+            "view": "gtlev_lista",
+            "file": "gtlev_entrada_descartar.php",
+            "permission": "gtlev_lista.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_fase",
+            "view": "gtm_movil",
+            "file": "gtm_fase.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_pausar",
+            "view": "gtm_movil",
+            "file": "gtm_pausar.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_reanudar",
+            "view": "gtm_movil",
+            "file": "gtm_reanudar.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_asignarme",
+            "view": "gtm_movil",
+            "file": "gtm_asignarme.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_tiempo_iniciar",
+            "view": "gtm_movil",
+            "file": "gtm_tiempo_iniciar.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_tiempo_parar",
+            "view": "gtm_movil",
+            "file": "gtm_tiempo_parar.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_tarea_nueva",
+            "view": "gtm_movil",
+            "file": "gtm_tarea_nueva.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_tarea_estado",
+            "view": "gtm_movil",
+            "file": "gtm_tarea_estado.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_nota",
+            "view": "gtm_movil",
+            "file": "gtm_nota.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_cliente",
+            "view": "gtm_movil",
+            "file": "gtm_cliente.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_diagnosis",
+            "view": "gtm_movil",
+            "file": "gtm_diagnosis.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_foto",
+            "view": "gtm_movil",
+            "file": "gtm_foto.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_pieza_anadir",
+            "view": "gtm_movil",
+            "file": "gtm_pieza_anadir.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_pieza_pedir",
+            "view": "gtm_movil",
+            "file": "gtm_pieza_pedir.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_pieza_estado",
+            "view": "gtm_movil",
+            "file": "gtm_pieza_estado.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_checklist",
+            "view": "gtm_movil",
+            "file": "gtm_checklist.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "mov_lector_js",
+            "view": "gtm_movil",
+            "file": "gtm_lector_js.php",
+            "permission": "gtm_movil.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "etq_impresa",
+            "view": "gtm_etiqueta",
+            "file": "gtm_etiqueta_impresa.php",
+            "permission": "gtm_etiqueta.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sus_guardar",
+            "view": "gtsus_ficha",
+            "file": "gtsus_guardar.php",
+            "permission": "gtsus_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sus_devolver",
+            "view": "gtsus_ficha",
+            "file": "gtsus_devolver.php",
+            "permission": "gtsus_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sus_eliminar",
+            "view": "gtsus_lista",
+            "file": "gtsus_eliminar.php",
+            "permission": "gtsus_lista.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sus_ajustes_guardar",
+            "view": "gtsus_ajustes",
+            "file": "gtsus_ajustes_guardar.php",
+            "permission": "gtsus_ajustes.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "veh_sustitucion",
+            "view": "gtv_ficha",
+            "file": "gtv_veh_sustitucion.php",
+            "permission": "gtv_ficha.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sus_flota",
+            "view": "gtsus_lista",
+            "file": "gtsus_flota.php",
+            "permission": "gtsus_lista.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "resguardo_pdf",
+            "view": "gt_recepcion",
+            "file": "gt_resguardo_pdf.php",
+            "permission": "gt_recepcion.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "resguardo_pdf",
+            "view": "gtot_orden",
+            "file": "gt_resguardo_pdf.php",
+            "permission": "gtot_orden.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "resguardo_enviar",
+            "view": "gt_recepcion",
+            "file": "gt_resguardo_enviar.php",
+            "permission": "gt_recepcion.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "resguardo_enviar",
+            "view": "gtot_orden",
+            "file": "gt_resguardo_enviar.php",
+            "permission": "gtot_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "gt_tracking_public",
+            "title": "Seguimiento público de reparación",
+            "file": "public/track.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "gestion-taller-seguimiento",
+            "iframe_enabled": true,
+            "iframe_height": 860
+        },
+        {
+            "id": "gt_estimate_portal",
+            "title": "Aprobación de presupuesto",
+            "file": "public/estimate.php",
+            "methods": [
+                "GET",
+                "POST"
+            ],
+            "suggested_alias": "gestion-taller-presupuesto",
+            "iframe_enabled": true,
+            "iframe_height": 860
+        }
+    ],
+    "mounts": [
+        {
+            "id": "gt_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "gt_dashboard_widget",
+            "title": "Taller · Estado",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 88,
+            "permission": "gt_activos.ver"
+        },
+        {
+            "id": "gt_dashboard_week",
+            "point": "dashboard.widgets",
+            "widget_id": "gt_dashboard_week",
+            "title": "Taller · Semana",
+            "file": "dashboard_kpi_semana.php",
+            "size": "small",
+            "order": 89,
+            "permission": "gt_activos.ver"
+        },
+        {
+            "id": "gt_dashboard_month",
+            "point": "dashboard.widgets",
+            "widget_id": "gt_dashboard_month",
+            "title": "Taller · Mes",
+            "file": "dashboard_kpi_mes.php",
+            "size": "small",
+            "order": 90,
+            "permission": "gt_activos.ver"
+        },
+        {
+            "id": "gt_dashboard_cash",
+            "point": "dashboard.widgets",
+            "widget_id": "gt_dashboard_cash",
+            "title": "Taller · Cobros",
+            "file": "dashboard_kpi_cobros.php",
+            "size": "small",
+            "order": 91,
+            "permission": "gt_activos.ver"
+        },
+        {
+            "id": "gt_dashboard_times",
+            "point": "dashboard.widgets",
+            "widget_id": "gt_dashboard_times",
+            "title": "Taller · Tiempos",
+            "file": "dashboard_kpi_tiempos.php",
+            "size": "small",
+            "order": 92,
+            "permission": "gt_activos.ver"
+        },
+        {
+            "id": "gt_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "gestion_taller",
+            "title": "Mis Vehículos",
+            "file": "client_panel.php",
+            "order": 315,
+            "permission": "gt_activos.ver"
+        },
+        {
+            "id": "gtlev_dashboard",
+            "point": "dashboard.widgets",
+            "title": "Lista de espera",
+            "file": "gtlev_dashboard_widget.php",
+            "order": 140,
+            "permission": "gtlev_lista.ver"
+        },
+        {
+            "id": "gtlev_client_panel",
+            "point": "client.profile.panels",
+            "title": "Lista de espera",
+            "file": "gtlev_client_panel.php",
+            "order": 140,
+            "permission": "gtlev_lista.ver"
+        },
+        {
+            "id": "gtot_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "gtot_dashboard",
+            "title": "Taller · Flujo de órdenes",
+            "file": "gtot_dashboard_widget.php",
+            "size": "small",
+            "order": 87,
+            "permission": "gtot_flujo.ver"
+        }
+    ],
+    "suggests": [
+        "inventory_sat",
+        "time_tracker",
+        "work_reports"
+    ],
+    "provides": [
+        "gestion_taller.orders.core",
+        "gestion_taller.espera",
+        "gestion_taller.vehiculos",
+        "gestion_taller.facturacion"
+    ],
+    "consumes": [
+        "sat.inventory.core",
+        "crm_core.clients",
+        "crm_core.users"
+    ],
+    "integration_points": [
+        {
+            "capability": "sat.inventory.core",
+            "register_mounts": [
+                {
+                    "id": "gt_inventory_bridge",
+                    "point": "dashboard.widgets",
+                    "widget_id": "gt_inventory_bridge",
+                    "title": "Taller · Inventario SAT",
+                    "file": "inventory_bridge_widget.php",
+                    "size": "small",
+                    "order": 93,
+                    "permission": "gt_activos.ver"
+                }
+            ]
+        }
+    ],
+    "staff_mobile": {
+        "version": 1,
+        "title": "Taller",
+        "icon": "car_repair",
+        "order": 145,
+        "permission": "gt_activos.ver",
+        "screen_type": "workshop_v1",
+        "adapter": "api/staff_mobile.php",
+        "capabilities": [
+            "daily_board",
+            "order_detail",
+            "status_update",
+            "planning_update",
+            "order_notes",
+            "parts_tracking",
+            "reception_create",
+            "qr_scan",
+            "reception_photos"
+        ],
+        "operations": [
+            {
+                "id": "dashboard",
+                "permission": "gt_activos.ver",
+                "methods": [
+                    "GET"
+                ]
+            },
+            {
+                "id": "orders",
+                "permission": "gt_activos.ver",
+                "methods": [
+                    "GET"
+                ]
+            },
+            {
+                "id": "order",
+                "permission": "gt_orden.ver",
+                "methods": [
+                    "GET"
+                ]
+            },
+            {
+                "id": "scan",
+                "permission": "gt_orden.ver",
+                "methods": [
+                    "GET"
+                ]
+            },
+            {
+                "id": "reception_options",
+                "permission": "gt_recepcion.crear",
+                "methods": [
+                    "GET"
+                ]
+            },
+            {
+                "id": "create_reception",
+                "permission": "gt_recepcion.crear",
+                "methods": [
+                    "POST"
+                ]
+            },
+            {
+                "id": "reception_photos",
+                "permission": "gt_recepcion.crear",
+                "methods": [
+                    "POST"
+                ]
+            },
+            {
+                "id": "update_status",
+                "permission": "gt_kanban.editar",
+                "methods": [
+                    "POST"
+                ]
+            },
+            {
+                "id": "update_planning",
+                "permission": "gt_orden.editar",
+                "methods": [
+                    "POST"
+                ]
+            },
+            {
+                "id": "add_note",
+                "permission": "gt_orden.editar",
+                "methods": [
+                    "POST"
+                ]
+            },
+            {
+                "id": "update_part_supply",
+                "permission": "gt_pedidos.editar",
+                "methods": [
+                    "POST"
+                ]
+            }
+        ]
+    },
+    "depends_on": [
+        "crm_core"
+    ],
+    "conflicts_with": [],
+    "custom_field_surfaces": [
+        {
+            "entity_type": "gtlev_entrada",
+            "label": "Lista de espera (vehículos)",
+            "table": "gtlev_entradas",
+            "identity_column": "id",
+            "permission": "gtlev_lista.gestionar",
+            "renders_at": [
+                "gtlev_ficha"
+            ]
+        }
+    ]
+}

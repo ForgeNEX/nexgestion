@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alta CRM · NEXGestion</title>
+  {% if turnstile_enabled %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+  <style>
+    :root{--ink:#061832;--red:#c43830;--soft:#f4f7fb;--line:#cdd7e5}*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.45 Arial,sans-serif}.shell{max-width:960px;margin:auto;padding:32px 20px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--red);text-transform:uppercase}.title{font-size:clamp(28px,5vw,50px);line-height:1;margin:8px 0 14px;font-weight:900}.lead{max-width:720px;color:#52637b;font-weight:600}.panel{background:#fff;border:2px solid var(--ink);padding:24px;margin-top:24px;box-shadow:8px 8px 0 var(--ink)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.full{grid-column:1/-1}label{display:block;font-size:11px;font-weight:900;text-transform:uppercase;margin-bottom:5px}input{width:100%;border:2px solid var(--ink);padding:12px;font:inherit}.domain-preview{border:2px solid var(--line);background:#f8fafc;padding:12px;font-weight:900;color:#52637b}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.option{display:block;border:2px solid var(--line);background:#fff;padding:15px;text-align:left;color:var(--ink);cursor:pointer}.option.selected{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}.option[disabled]{opacity:.45;cursor:not-allowed}.price{color:var(--red);font-size:12px;font-weight:900;text-transform:uppercase;float:right}.muted{font-size:13px;color:#64748b}.error{border-left:5px solid var(--red);background:#fff1f1;padding:12px;font-weight:700}.submit{width:100%;border:2px solid var(--ink);background:var(--red);box-shadow:5px 5px 0 var(--ink);color:#fff;padding:15px;font-size:16px;font-weight:900;text-transform:uppercase;cursor:pointer}.note{font-size:12px;color:#64748b;font-weight:700}.switches{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.switch{border:2px solid var(--ink);padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:900;background:#fff}.switch.active{background:var(--ink);color:#fff}.hidden{display:none}@media(max-width:600px){.shell{padding:18px 12px}.panel{padding:18px}.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+  .submit:disabled{opacity:.55;cursor:not-allowed}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    {% if not embedded %}
+      <div class="eyebrow">NEXGestion · Alta online</div>
+      <h1 class="title">{% if checkout_mode == 'pay_now' %}Activa tu CRM{% else %}Prueba tu CRM {{ trial_days }} días{% endif %}</h1>
+      <p class="lead">{% if checkout_mode == 'pay_now' %}Completa tus datos y realiza el primer pago. Tu tenant quedará activo con el mismo subdominio desde el primer día.{% else %}Solicita una demo real con tu propio subdominio. No pedimos tarjeta; al terminar la prueba podrás pagar y conservarás el mismo CRM y todos sus datos.{% endif %}</p>
+    {% endif %}
+    <form method="post" class="panel" id="public-order-form">
+      <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="embed" value="{{ '1' if embedded else '0' }}"><input type="hidden" name="checkout_mode" value="{{ checkout_mode }}"><input type="hidden" name="profile" value="{{ profile }}"><input type="text" name="{{ honeypot_field }}" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+      {% if invitation %}<div class="eyebrow">Enlace de activación</div><p class="note">Esta invitación caduca {{ invitation['remaining_label'] }}. El email está vinculado al destinatario y el pago se realiza ahora.</p>{% endif %}
+      <div class="grid">
+        <div><label>Subdominio CRM</label><input name="slug" required value="{{ form_data['slug'] }}" placeholder="pepecrm" data-slug-input></div>
+        <div><label>URL asignada</label><div class="domain-preview" data-domain-preview>pepecrm.{{ tenant_domain_suffix }}</div></div>
+        <div><label>Nombre de empresa / CRM</label><input name="business_name" required value="{{ form_data['business_name'] }}" placeholder="Pepe CRM"></div>
+        <div><label>Teléfono de contacto</label><input name="contact_phone" type="tel" required value="{{ form_data['contact_phone'] }}" placeholder="+34 600 000 000"></div>
+        <div><label>Nombre administrador</label><input name="admin_name" required value="{{ form_data['admin_name'] }}"></div>
+        <div><label>Email administrador</label><input name="admin_email" type="email" required value="{{ form_data['admin_email'] }}" {% if invitation %}readonly{% endif %}></div>
+        {% if profile == 'tenant' %}
+          <div class="full"><label>Contraseña inicial</label><input name="admin_password" type="password" minlength="10" required autocomplete="new-password"><p class="note">Mínimo 10 caracteres. Este será el acceso que conservarás al pagar.</p></div>
+        {% else %}
+          <div class="full"><p class="note">Generaremos una contraseña aleatoria y te la enviaremos junto con el enlace de acceso cuando el CRM esté listo.</p></div>
+        {% endif %}
+      </div>
+      {% if invitation %}
+        <section><div class="eyebrow" style="margin-top:26px">1 · Servicio mensual</div><h2>Elige CRM base</h2><div class="options" id="offers"></div></section>
+        <section><div class="eyebrow" style="margin-top:26px">2 · Módulos</div><h2>Añade lo que necesites</h2><p class="note">Los módulos de pago único se cobran junto al primer pago tras la prueba.</p><div class="options" id="modules"></div></section>
+      {% else %}
+        <section><div class="eyebrow" style="margin-top:26px">CRM base incluido</div><h2>Empieza con lo esencial</h2><p class="note">Tu demo incluye el CRM base. Podrás añadir módulos más adelante desde la tienda interna.</p></section>
+      {% endif %}
+      {% if turnstile_enabled %}<div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" style="margin:22px 0"></div>{% endif %}
+      {% if checkout_mode == 'pay_now' %}<p class="note">Al continuar irás a Stripe para realizar el pago y activar el tenant.</p><button class="submit" type="submit" {% if not public_order_security_ready %}disabled{% endif %}>Pagar y activar CRM</button>{% else %}<p class="note">Hoy no se cobra nada. Tu demo incluye el CRM base durante {{ trial_days }} días. Al terminar, recibirás el enlace para continuar con el CRM.</p><button class="submit" type="submit" {% if not public_order_security_ready %}disabled{% endif %}>Crear mi CRM de prueba</button>{% endif %}
+    </form>
+  </main>
+  <script>
+  (()=>{const c={{ catalog|tojson }},f=document.querySelector('#public-order-form'),suffix={{ tenant_domain_suffix|tojson }},slugInput=document.querySelector('[data-slug-input]'),preview=document.querySelector('[data-domain-preview]'),offers=document.querySelector('#offers'),modules=document.querySelector('#modules'),money=(n,c='EUR')=>new Intl.NumberFormat('es-ES',{style:'currency',currency:c}).format((Number(n)||0)/100);let offer=c.offers[0]||null,chosen=new Set();const append=(n,v)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i)},paintDomain=()=>{const raw=(slugInput?.value||'pepecrm').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'')||'pepecrm';if(preview)preview.textContent=`${raw}.${suffix}`};const ro=()=>{if(!offers)return;offers.innerHTML=c.offers.map(o=>`<button type="button" class="option ${offer&&offer.id===o.id?'selected':''}" data-offer="${o.id}"><b>${o.name}</b><span class="price">${money(o.amount_cents,o.currency)} / mes</span><p class="muted">{{ trial_days }} días de prueba</p></button>`).join('')||'<p class="error">No hay una oferta disponible ahora mismo.</p>'};const rm=()=>{if(!modules)return;modules.innerHTML=c.modules.map(m=>`<button type="button" class="option ${chosen.has(m.slug)?'selected':''}" data-module="${m.slug}" ${m.available?'':'disabled'}><b>${m.name}</b><span class="price">${m.amount_cents?money(m.amount_cents,m.currency)+' única vez':'Gratis'}</span><p class="muted">${m.description||'Módulo disponible para tu CRM.'}</p></button>`).join('')};slugInput?.addEventListener('input',paintDomain);document.addEventListener('click',e=>{const o=e.target.closest('[data-offer]'),m=e.target.closest('[data-module]');if(o){offer=c.offers.find(x=>x.id===Number(o.dataset.offer));ro()}if(m){chosen.has(m.dataset.module)?chosen.delete(m.dataset.module):chosen.add(m.dataset.module);rm()}});f.addEventListener('submit',e=>{if(offers&&!offer){e.preventDefault();return}f.querySelectorAll('[data-contract]').forEach(x=>x.remove());if(offer)append('offer_id',offer.id);f.querySelectorAll('input[type=hidden]').forEach(i=>{if(i.name==='offer_id'||i.name==='module_slugs')i.dataset.contract='1'});chosen.forEach(s=>append('module_slugs',s));f.querySelectorAll('input[name=module_slugs]').forEach(i=>i.dataset.contract='1')});paintDomain();ro();rm()})();
+  </script>
+</body></html>

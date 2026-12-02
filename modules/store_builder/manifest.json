@@ -1,0 +1,264 @@
+{
+    "slug": "store_builder",
+    "name": "Store Builder",
+    "description": "Constructor visual de tienda online (fase landing demo).",
+    "version": "0.1.0",
+    "icon": "shopping-bag",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 5900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "store_builder_design",
+            "title": "Store Builder · Diseño",
+            "file": "editor.php",
+            "menu": true,
+            "order": 180,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "store_builder_editor",
+            "title": "Store Builder (Legacy URL)",
+            "file": "editor.php",
+            "menu": false,
+            "order": 180,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "store_builder_products",
+            "title": "Store Builder · Productos",
+            "file": "products.php",
+            "menu": false,
+            "order": 181,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "store_builder_categories",
+            "title": "Store Builder · Categorías",
+            "file": "categories.php",
+            "menu": false,
+            "order": 182,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "store_builder_catalog",
+            "title": "Store Builder · Catálogo",
+            "file": "catalog.php",
+            "menu": true,
+            "order": 181,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "store_builder_orders",
+            "title": "Store Builder · Pedidos",
+            "file": "orders.php",
+            "menu": true,
+            "order": 182,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "store_builder_landing",
+            "title": "Store Builder Legacy",
+            "file": "landing.php",
+            "menu": false,
+            "order": 183,
+            "permissions": [
+                "ver"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_project",
+            "view": "store_builder_design",
+            "file": "save_project.php",
+            "permission": "store_builder_design.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "list_products",
+            "view": "store_builder_catalog",
+            "file": "list_products.php",
+            "permission": "store_builder_catalog.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "save_product",
+            "view": "store_builder_catalog",
+            "file": "save_product.php",
+            "permission": "store_builder_catalog.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_product",
+            "view": "store_builder_catalog",
+            "file": "delete_product.php",
+            "permission": "store_builder_catalog.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "list_categories",
+            "view": "store_builder_catalog",
+            "file": "list_categories.php",
+            "permission": "store_builder_catalog.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "save_category",
+            "view": "store_builder_catalog",
+            "file": "save_category.php",
+            "permission": "store_builder_catalog.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_category",
+            "view": "store_builder_catalog",
+            "file": "delete_category.php",
+            "permission": "store_builder_catalog.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "list_settings",
+            "view": "store_builder_catalog",
+            "file": "list_settings.php",
+            "permission": "store_builder_catalog.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "save_settings",
+            "view": "store_builder_catalog",
+            "file": "save_settings.php",
+            "permission": "store_builder_catalog.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "list_orders",
+            "view": "store_builder_orders",
+            "file": "list_orders.php",
+            "permission": "store_builder_orders.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "save_order_staff",
+            "view": "store_builder_orders",
+            "file": "save_order_staff.php",
+            "permission": "store_builder_orders.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_section",
+            "view": "store_builder_landing",
+            "file": "save_section.php",
+            "permission": "store_builder_landing.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reset_demo",
+            "view": "store_builder_landing",
+            "file": "reset_demo.php",
+            "permission": "store_builder_landing.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reset_section",
+            "view": "store_builder_landing",
+            "file": "reset_section.php",
+            "permission": "store_builder_landing.ver",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "store_public",
+            "title": "Tienda pública",
+            "file": "public/store.php",
+            "methods": [
+                "GET",
+                "POST"
+            ],
+            "suggested_alias": "tienda",
+            "iframe_enabled": true,
+            "iframe_height": 1200
+        },
+        {
+            "id": "store_portal_orders",
+            "title": "Tienda · Mis pedidos",
+            "file": "public/account.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "tienda/pedidos",
+            "iframe_enabled": true,
+            "iframe_height": 1200
+        }
+    ],
+    "mounts": [
+        {
+            "id": "store_builder_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "store_builder_orders",
+            "title": "Tienda",
+            "file": "client_panel.php",
+            "order": 285,
+            "permission": "store_builder_orders.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "proposals",
+        "whatsapp_bridge"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "store_builder.landing"
+    ],
+    "consumes": [
+        "core.ui.pine"
+    ]
+}

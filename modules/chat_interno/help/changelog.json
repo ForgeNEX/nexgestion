@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "date": "2026-04-30",
+      "title": "Lanzamiento inicial de Chat Interno",
+      "summary": "Se habilita comunicacion interna para equipos con DM, canales y anuncios.",
+      "items": [
+        "Chat 1 a 1 con ventanas minimizables en barra inferior",
+        "Canales por grupo con envio de mensajes",
+        "Board de anuncios con comentarios y likes"
+      ]
+    }
+  ]
+}

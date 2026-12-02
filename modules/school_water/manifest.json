@@ -1,0 +1,423 @@
+{
+    "slug": "school_water",
+    "name": "School Water",
+    "description": "Módulo de gestión para escuelas de natación: alumnos, lista de espera, sesiones y finanzas.",
+    "version": "1.0.0",
+    "icon": "waves",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "water_coordinacion",
+            "title": "Coordinación",
+            "file": "dashboard.php",
+            "menu": true,
+            "order": 319,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "water_alumnos",
+            "title": "Alumnos",
+            "file": "alumnos.php",
+            "menu": true,
+            "order": 320,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "water_pool_tetris",
+            "title": "Pool Tetris",
+            "file": "pool_tetris.php",
+            "menu": true,
+            "order": 322,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "water_agenda",
+            "title": "Agenda semanal",
+            "file": "agenda.php",
+            "menu": true,
+            "order": 321,
+            "permissions": ["ver", "editar"]
+        },
+        {
+            "id": "water_sesion",
+            "title": "Pase de lista",
+            "file": "sesion.php",
+            "menu": false,
+            "order": 0,
+            "permissions": ["ver", "editar"]
+        },
+        {"id":"water_credenciales","title":"Credenciales QR","file":"credenciales.php","menu":true,"order":327,"permissions":["ver","editar"]},
+        {"id":"water_incidencias","title":"Incidencias operativas","file":"incidencias.php","menu":true,"order":328,"permissions":["ver","crear","editar"]},
+        {
+            "id": "water_grupos",
+            "title": "Grupos y sesiones",
+            "file": "grupos.php",
+            "menu": true,
+            "order": 323,
+            "permissions": ["ver", "crear", "editar"]
+        },
+        {
+            "id": "water_lista_espera",
+            "title": "Lista de Espera",
+            "file": "lista_espera.php",
+            "menu": true,
+            "order": 325,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "water_cribado",
+            "title": "Cribado (Pre-horario)",
+            "file": "cribado.php",
+            "menu": true,
+            "order": 324,
+            "permissions": [
+                "ver",
+                "ejecutar",
+                "consolidar"
+            ]
+        },
+        {
+            "id": "water_finanzas",
+            "title": "Finanzas",
+            "file": "finanzas.php",
+            "menu": true,
+            "order": 326,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        }
+    ],
+    "actions": [
+        {"id":"create_attendance_followup_task","view":"water_coordinacion","file":"create_attendance_followup_task.php","permission":"water_coordinacion.gestionar","methods":["POST"]},
+        {"id":"create_operational_incident","view":"water_incidencias","file":"create_operational_incident.php","permission":"water_incidencias.crear","methods":["POST"]},
+        {"id":"update_operational_incident","view":"water_incidencias","file":"update_operational_incident.php","permission":"water_incidencias.editar","methods":["POST"]},
+        {"id":"issue_qr_credential","view":"water_credenciales","file":"issue_qr_credential.php","permission":"water_credenciales.editar","methods":["POST"]},
+        {"id":"revoke_qr_credential","view":"water_credenciales","file":"revoke_qr_credential.php","permission":"water_credenciales.editar","methods":["POST"]},
+        {
+            "id": "register_session_attendance_from_roster",
+            "view": "water_sesion",
+            "file": "register_session_attendance.php",
+            "permission": "water_sesion.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "create_session_from_agenda",
+            "view": "water_agenda",
+            "file": "create_session.php",
+            "permission": "water_agenda.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "reassign_session_teacher",
+            "view": "water_agenda",
+            "file": "reassign_session_teacher.php",
+            "permission": "water_agenda.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "deactivate_teacher_availability",
+            "view": "water_agenda",
+            "file": "deactivate_teacher_availability.php",
+            "permission": "water_agenda.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "add_teacher_availability",
+            "view": "water_agenda",
+            "file": "add_teacher_availability.php",
+            "permission": "water_agenda.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "create_group",
+            "view": "water_grupos",
+            "file": "create_group.php",
+            "permission": "water_grupos.crear",
+            "methods": ["POST"]
+        },
+        {
+            "id": "enroll_student",
+            "view": "water_grupos",
+            "file": "enroll_student.php",
+            "permission": "water_grupos.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "verify_guardian",
+            "view": "water_grupos",
+            "file": "verify_guardian.php",
+            "permission": "water_grupos.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "create_session",
+            "view": "water_grupos",
+            "file": "create_session.php",
+            "permission": "water_grupos.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "register_session_attendance",
+            "view": "water_grupos",
+            "file": "register_session_attendance.php",
+            "permission": "water_grupos.editar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "create_student",
+            "view": "water_alumnos",
+            "file": "create_student.php",
+            "permission": "water_alumnos.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_student",
+            "view": "water_alumnos",
+            "file": "update_student.php",
+            "permission": "water_alumnos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_student",
+            "view": "water_alumnos",
+            "file": "delete_student.php",
+            "permission": "water_alumnos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "register_attendance",
+            "view": "water_alumnos",
+            "file": "register_attendance.php",
+            "permission": "water_alumnos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_pool_block",
+            "view": "water_pool_tetris",
+            "file": "create_pool_block.php",
+            "permission": "water_pool_tetris.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "move_pool_block",
+            "view": "water_pool_tetris",
+            "file": "move_pool_block.php",
+            "permission": "water_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "resize_pool_block",
+            "view": "water_pool_tetris",
+            "file": "resize_pool_block.php",
+            "permission": "water_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "reassign_pool_block",
+            "view": "water_pool_tetris",
+            "file": "reassign_pool_block.php",
+            "permission": "water_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "assign_student_block",
+            "view": "water_pool_tetris",
+            "file": "assign_student_block.php",
+            "permission": "water_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "unassign_student_block",
+            "view": "water_pool_tetris",
+            "file": "unassign_student_block.php",
+            "permission": "water_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "move_student_block",
+            "view": "water_pool_tetris",
+            "file": "move_student_block.php",
+            "permission": "water_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_pool_block",
+            "view": "water_pool_tetris",
+            "file": "delete_pool_block.php",
+            "permission": "water_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_pool_block_meta",
+            "view": "water_pool_tetris",
+            "file": "update_pool_block_meta.php",
+            "permission": "water_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "set_pool_policy",
+            "view": "water_pool_tetris",
+            "file": "set_pool_policy.php",
+            "permission": "water_pool_tetris.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "run_cribado",
+            "view": "water_cribado",
+            "file": "run_cribado.php",
+            "permission": "water_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {"id":"toggle_proposal_freeze","view":"water_cribado","file":"toggle_proposal_freeze.php","permission":"water_cribado.ejecutar","methods":["POST"]},
+        {
+            "id": "reassign_cribado_block",
+            "view": "water_cribado",
+            "file": "reassign_pool_block.php",
+            "permission": "water_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "add_sandbox_refuerzo",
+            "view": "water_cribado",
+            "file": "add_sandbox_refuerzo.php",
+            "permission": "water_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "commit_sandbox",
+            "view": "water_cribado",
+            "file": "commit_sandbox.php",
+            "permission": "water_cribado.consolidar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "assign_sandbox_student",
+            "view": "water_cribado",
+            "file": "assign_sandbox_student.php",
+            "permission": "water_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "unassign_sandbox_student",
+            "view": "water_cribado",
+            "file": "unassign_sandbox_student.php",
+            "permission": "water_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "import_csv_sandbox",
+            "view": "water_cribado",
+            "file": "import_csv_sandbox.php",
+            "permission": "water_cribado.ejecutar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_payment_status",
+            "view": "water_finanzas",
+            "file": "update_payment_status.php",
+            "permission": "water_finanzas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_waitlist_days",
+            "view": "water_lista_espera",
+            "file": "update_waitlist_days.php",
+            "permission": "water_lista_espera.editar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [{"id":"kiosco","title":"Kiosco de entrada supervisado","file":"public/kiosco.php","methods":["GET","POST"],"suggested_alias":"water/entrada","iframe_enabled":false}],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "booking",
+        "fichador",
+        "time_tracker"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": [
+        "crm_core.calendar",
+        "crm_core.clients",
+        "crm_core.notifications",
+        "crm_core.tasks"
+    ],
+    "integration_points": [
+        {
+            "capability": "crm.automation.actions",
+            "register_hooks": [
+                {
+                    "id": "school_water_lifecycle_collect",
+                    "anchor": "module.lifecycle.collect",
+                    "file": "lifecycle_collect.php",
+                    "priority": 30
+                }
+            ]
+        }
+    ]
+}

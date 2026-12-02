@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "title": "Guía del correo operativo",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Correo saliente e inbox son servicios distintos",
+      "text": "SMTP permite enviar notificaciones; IMAP permite leer y sincronizar un buzón. Puedes tener uno configurado sin el otro. Antes de activar automatizaciones o IA con correo, confirma qué dirección representa al tenant y quién debe recibir sus mensajes.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-correo-tab=\"dashboard\"]",
+      "title": "El dashboard confirma actividad, no credenciales",
+      "text": "Aquí revisas sincronizaciones e hilos recientes. Si no hay actividad, no cambies claves a ciegas: primero comprueba la conexión, la carpeta IMAP elegida y si el proveedor ha bloqueado el acceso por seguridad.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-correo-tab=\"configuracion\"]",
+      "title": "Configura y prueba antes de automatizar",
+      "text": "Guarda SMTP e IMAP con el mismo criterio de seguridad que una API: usuario dedicado, contraseña de aplicación cuando el proveedor lo exija y credenciales fuera de textos, tickets o capturas. Haz una prueba de envío y otra de lectura antes de depender de ellas.",
+      "side": "bottom"
+    }
+  ]
+}

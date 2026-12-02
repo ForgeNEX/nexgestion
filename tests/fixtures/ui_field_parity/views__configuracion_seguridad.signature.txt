@@ -1,0 +1,24 @@
+<button aria-controls=security-panel-policies aria-selected=<?php echo $defaultSecurityTab === 'policies' ? 'true' : 'false'; ?> data-core-pines-tab-trigger=1 id=security-tab-policies role=tab tabindex=<?php echo $defaultSecurityTab === 'policies' ? '0' : '-1'; ?> type=button
+<button aria-controls=security-panel-sessions aria-selected=<?php echo $defaultSecurityTab === 'sessions' ? 'true' : 'false'; ?> data-core-pines-tab-trigger=1 id=security-tab-sessions role=tab tabindex=<?php echo $defaultSecurityTab === 'sessions' ? '0' : '-1'; ?> type=button
+<button aria-controls=security-panel-access aria-selected=<?php echo $defaultSecurityTab === 'access' ? 'true' : 'false'; ?> data-core-pines-tab-trigger=1 id=security-tab-access role=tab tabindex=<?php echo $defaultSecurityTab === 'access' ? '0' : '-1'; ?> type=button
+<input name=_csrf type=hidden value=<?php echo s(app_csrf_token()); ?>
+<label
+<input name=security_advanced_enabled type=checkbox value=1
+<label
+<input name=security_idle_timeout_enabled type=checkbox value=1
+<label for=security-idle-timeout
+<input id=security-idle-timeout max=1440 min=1 name=security_idle_timeout_minutes required= type=number value=<?php echo (int) ($advancedSecurityPolicy['security_idle_timeout_minutes'] ?? 30); ?>
+<label for=security-idle-warning
+<input aria-describedby=security-idle-warning-help id=security-idle-warning max=300 min=15 name=security_idle_warning_seconds required= type=number value=<?php echo (int) ($advancedSecurityPolicy['security_idle_warning_seconds'] ?? 60); ?>
+<label
+<input name=security_force_staff_twofa type=checkbox value=1
+<button data-ds-accent=primary data-ds-accent-role=badge type=submit
+<button data-ds-accent=primary data-ds-accent-role=text type=submit
+<button data-ds-accent=warning data-ds-accent-role=text data-security-runtime-cache-open=1 type=button
+<input name=session_id type=hidden value=<?php echo s($rowSessionId); ?>
+<button data-ds-accent=danger data-ds-accent-role=text type=submit
+<button aria-label=Cerrar limpieza de caché data-core-pines-modal-close=1 type=button
+<input name=_csrf type=hidden value=<?php echo s(app_csrf_token()); ?>
+<input name=confirm_runtime_cache_clear type=hidden value=1
+<button data-core-pines-modal-close=1 type=button
+<button type=submit

@@ -1,0 +1,75 @@
+# Dependencias externas
+node_modules/
+vendor/
+
+# Salida y cachés de graphify
+graphify-out/
+
+# Entorno, secretos y ruido operativo
+.git/
+.codex/
+.claude/
+.cline/
+.continue/
+.gemini/
+.agent/
+.agents/
+.env
+.env.*
+!.env.example
+storage/cache/
+storage/logs/
+storage/uploads/
+uploads/
+tmp/
+docker/tenant/secrets/*
+!docker/tenant/secrets/README.md
+
+# Artefactos compilados / generados de frontend
+public/build/
+dist/
+build/
+coverage/
+*.min.js
+assets/js/*.bundle.js
+assets/js/*.min.js
+assets/js/vendor/
+assets/vendor/
+
+# Binarios, media y ficheros no útiles para discovery de framework
+media/
+designs/
+docs/
+help/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+*.pdf
+*.zip
+*.tar
+*.gz
+
+# Documentación histórica o de revisión que contamina las queries
+PROMPTS/archivo/
+PROMPTS/planes/revision/
+
+# Logs, snapshots, exports y metadatos auxiliares
+*.log
+*.cache
+*.bak
+*.tmp
+*.orig
+*.rej
+*update-*.json
+metadata.json
+mcp_config.json
+*.generated.*
+generated/
+
+# Caché Python / Windows
+__pycache__/
+*.pyc
+Thumbs.db

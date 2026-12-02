@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS data_erasure_requests (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    requester_client_id INT UNSIGNED NOT NULL,
+    target_client_id INT UNSIGNED NOT NULL,
+    requester_email VARCHAR(190) NOT NULL,
+    reason TEXT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    admin_notes TEXT NULL,
+    resolution_summary TEXT NULL,
+    resolved_by_user_id INT UNSIGNED NULL,
+    resolved_at DATETIME NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_der_requester FOREIGN KEY (requester_client_id) REFERENCES clients(id) ON DELETE CASCADE,
+    CONSTRAINT fk_der_target FOREIGN KEY (target_client_id) REFERENCES clients(id) ON DELETE CASCADE,
+    CONSTRAINT fk_der_resolved_by FOREIGN KEY (resolved_by_user_id) REFERENCES users(id) ON DELETE SET NULL,
+    INDEX idx_der_status_created (status, created_at),
+    INDEX idx_der_target (target_client_id),
+    INDEX idx_der_requester (requester_client_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

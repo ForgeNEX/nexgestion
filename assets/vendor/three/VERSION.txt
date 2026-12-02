@@ -1,0 +1,21 @@
+Three.js 0.185.1
+
+Source: npm package `three@0.185.1`.
+License: MIT (see LICENSE.txt).
+
+This is the framework-owned local vendor tree. It is consumed through the
+shared `CRMAssetLoader.load('three')` and `window.CoreThree.load()` contracts;
+modules must not copy this directory or import it directly from their own
+assets. The addon imports point to this shared local build, so no global import
+map or CDN is required.
+
+Included runtime:
+- build/three.core.js
+- build/three.module.js
+- examples/jsm/controls/OrbitControls.js
+- examples/jsm/loaders/GLTFLoader.js
+- examples/jsm/utils/BufferGeometryUtils.js
+- examples/jsm/utils/SkeletonUtils.js
+
+Consumers may ship a domain renderer bundle, but it must remain separate from
+this vendor tree and must resolve the runtime through `CoreThree.load()`.

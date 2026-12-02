@@ -1,0 +1,39 @@
+name: MCP public contracts
+
+on:
+  pull_request:
+    paths:
+      - 'api/**'
+      - 'src/Modulos/Developer/**'
+      - 'modules/**/*.md'
+      - 'scripts/audit_mcp_public_contracts.php'
+      - 'scripts/generate_mcp_developer_openapi.php'
+      - 'tests/mcp_*.php'
+      - 'tests/audit_mcp_public_contracts_test.php'
+      - 'composer.json'
+      - 'composer.lock'
+  push:
+    branches: [main]
+    paths:
+      - 'api/**'
+      - 'src/Modulos/Developer/**'
+      - 'modules/**/*.md'
+      - 'scripts/audit_mcp_public_contracts.php'
+      - 'scripts/generate_mcp_developer_openapi.php'
+      - 'tests/mcp_*.php'
+      - 'tests/audit_mcp_public_contracts_test.php'
+      - 'composer.json'
+      - 'composer.lock'
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer test:mcp

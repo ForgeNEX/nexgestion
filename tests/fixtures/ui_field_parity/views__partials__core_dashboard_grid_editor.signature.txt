@@ -1,0 +1,5 @@
+<button aria-label=Organizar widgets data-dashboard-grid-toggle=1 title=Organizar widgets type=button
+<button aria-label=Cerrar data-dashboard-grid-close=1 type=button
+<select data-dashboard-grid-breakpoint=1 options=[desktop,tablet,mobile]
+<button data-dashboard-grid-reset=1 type=button
+<button data-dashboard-grid-save=1 type=button

@@ -1,0 +1,524 @@
+{
+  "entries": [
+    {
+      "date": "2026-08-01",
+      "title": "Transiciones contractuales centralizadas",
+      "summary": "Ficha, tabla, Kanban, incidencias, acciones masivas y vencimientos aplican una única política operativa configurable.",
+      "items": [
+        "Los estados pueden exigir motivo, fecha operativa, prioridad urgente y reglas específicas para contratos ya pagados.",
+        "Los cambios generan cronología, resuelven o abren incidencias formales y disparan automatizaciones después de confirmar la transacción.",
+        "Las acciones rápidas delegan en la misma operación de dominio y bloquean estados que necesitan completar datos desde el expediente."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "CTA documental en timeline",
+      "summary": "La actividad documental del contrato deja de ser solo un apunte y puede abrir directamente los archivos recién cargados.",
+      "items": [
+        "El payload de `documentos_adjuntados` conserva ya una muestra `document_links` con etiqueta y ruta.",
+        "La timeline del contrato renderiza esos enlaces como CTA directos dentro del propio evento.",
+        "El seguimiento documental del expediente se vuelve así también accionable, no solo auditable."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Timeline documental del contrato",
+      "summary": "La capa documental del expediente deja ya traza operativa visible dentro del propio seguimiento del contrato.",
+      "items": [
+        "Adjuntar nuevos archivos en alta o edición genera ahora evento `documentos_adjuntados` en `mod_energia_eventos`.",
+        "La timeline del contrato ya reconoce ese evento con etiqueta y tono propios.",
+        "El seguimiento del expediente cubre así también actividad documental y no solo cambios comerciales o económicos."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Documentación del contrato sobre core_media",
+      "summary": "El expediente de Energía gana ya una capa documental real del CRM en vez de depender solo de rutas incrustadas.",
+      "items": [
+        "Los nuevos uploads de contrato se registran también en `core_media` con `entity_type=energia_contract`.",
+        "La ficha del contrato muestra ya una sección `Ficheros del contrato` leyendo primero `core_media` y con fallback legacy sobre `datos_json.documentos`.",
+        "Editar el contrato y añadir archivos nuevos ya no pisa los documentos legacy previos guardados en el expediente."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Navegación agregada en revisiones",
+      "summary": "El historial de revisiones ya no se limita a contar incidencias y puede reutilizar la navegación persistida del agregado.",
+      "items": [
+        "Cada revisión puede mostrar ya una muestra corta de `issue_resolution_summary.items` dentro del detalle de liquidación.",
+        "La muestra reabre contexto actual o anterior usando `current_context` y `previous_context` persistidos en el snapshot.",
+        "Revisiones y `Historial operativo` quedan así más alineados como experiencia de auditoría asistida."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Revisiones de integridad con summary snapshot",
+      "summary": "El historial persistido de revisiones deja de guardar solo preflight y se alinea con la capa auditable completa de liquidaciones.",
+      "items": [
+        "`save_liquidacion_integrity_review` persiste ya también `summary_snapshot_json` dentro de `mod_energia_liquidacion_revisiones`.",
+        "Cada revisión puede conservar así el agregado `issue_resolution_summary` con el estado de incidencias persistidas en el momento exacto de la anotación.",
+        "El detalle del período expone ahora también esos conteos de incidencias (`resueltas`, `asumidas`, `pendientes`) dentro del historial de revisiones."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Contexto embebido en agregado de resoluciones",
+      "summary": "El agregado auditable de incidencias persistidas deja de ser solo un conteo y pasa a transportar también navegación reutilizable.",
+      "items": [
+        "`issue_resolution_summary.items` incorpora ya `current_context` y `previous_context` en cada incidencia agregada.",
+        "Cada contexto conserva `label`, `url` y foco semántico (`focus_type`, `focus_value`, `focus_aux`) para que historial y export consuman navegación ya resuelta.",
+        "El snapshot runtime y el `.xls` estructurado comparten así un contrato más estable para auditoría de resoluciones persistidas."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Agregado de resoluciones en summary snapshot",
+      "summary": "La auditoría de liquidaciones gana una lectura compacta de incidencias resueltas/asumidas/pendientes sin depender de recalcular siempre desde tabla viva.",
+      "items": [
+        "`execution_summary` incorpora ya `issue_resolution_summary` con conteos agregados de resoluciones persistidas.",
+        "El `Historial operativo` reutiliza ese bloque para mostrar resumen de estados y una muestra corta de incidencias sin recalcular cada evento.",
+        "Esa muestra puede reabrir ya el contexto actual o histórico de cada incidencia regenerándolo desde el helper común.",
+        "El `.xls` estructurado queda alineado con esa misma capa agregada de auditoría."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Exportación de resoluciones persistidas",
+      "summary": "El resumen estructurado de liquidación incorpora ya también la capa de resolución operativa de incidencias.",
+      "items": [
+        "`export_liquidacion_resumen_xls` lista ahora las resoluciones persistidas de incidencia con estado, notas y contexto actual/anterior.",
+        "El bloque reutiliza el helper común de foco semántico para reconstruir navegación sin duplicar el mapeo dentro del export.",
+        "La trazabilidad del período se mantiene así más útil cuando el análisis sale del runtime del CRM y circula como fichero."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Auditoría de resoluciones de incidencia",
+      "summary": "Las decisiones sobre incidencias de liquidación pasan a quedar trazadas con el mismo contexto económico e histórico que el resto de eventos auditables.",
+      "items": [
+        "`save_liquidacion_issue_resolution` registra ya un evento en `mod_energia_liquidacion_ejecuciones` con actor, resultado, `preflight_snapshot` y `summary_snapshot`.",
+        "La traza conserva también el resumen histórico asistido por comercial, carrier y cuenta cuando existe cierre anterior comparable.",
+        "Cada evento persiste además `summary_snapshot.issue_resolution` con el estado exacto, `issue_code`, scope, etiqueta y contexto navegable de la incidencia, incluyendo la referencia alternativa al período anterior cuando existe.",
+        "La estructura guarda también el foco semántico asociado para regenerar navegación aunque cambie la URL renderizada.",
+        "Ese mapeo de incidencia a foco navegable vive ya en helpers comunes del módulo y no solo en la vista de detalle.",
+        "El `Historial operativo` del detalle muestra estas resoluciones con etiqueta propia, distingue ya entre estado `pendiente`, `asumida` o `resuelta` y puede reabrir tanto el foco actual como el histórico."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Detección autónoma del esquema",
+      "summary": "Energía reconoce correctamente las capacidades instaladas y deja de mostrar instrucciones técnicas de migración.",
+      "items": [
+        "La detección de columnas en MariaDB usa `information_schema` y parámetros compatibles.",
+        "Liquidaciones y Desbloqueos ya no muestran avisos para aplicar migraciones que el instalador gestiona automáticamente.",
+        "Se elimina del módulo la terminología heredada del sistema usado como referencia inicial."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Resumen histórico en exportación XLS",
+      "summary": "La exportación estructurada deja de perder la lectura asistida que ya existe en el detalle.",
+      "items": [
+        "`export_liquidacion_resumen_xls` añade un bloque de `Resumen historico asistido` con el principal desvío por comercial, carrier y cuenta frente a la liquidación materializada anterior.",
+        "El fichero se mantiene alineado con la lógica visible del detalle y evita que la conciliación histórica viva solo en runtime.",
+        "El `summary_snapshot` auditable de ejecuciones/exportes conserva ya también ese resumen histórico para trazabilidad posterior."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Incidencias con pista histórica",
+      "summary": "La resolución de incidencias en liquidaciones gana contexto histórico sin obligar a reconstruir el problema manualmente.",
+      "items": [
+        "Los bloques de incidencias de `recoveries`, `pending carrier`, cuentas pendientes y descuadre contable muestran ya una pista histórica cuando existe un foco especialmente desviado frente al cierre anterior.",
+        "La pista enlaza directamente al contexto actual o anterior por `line_owner`, `line_carrier` o `account_focus`."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Preflight guiado por desvíos históricos",
+      "summary": "El detalle ya no obliga a leer todas las comparativas para encontrar el problema principal frente al cierre anterior.",
+      "items": [
+        "El bloque de preflight destaca ya el mayor desvío histórico por `comercial`, `carrier` y `cuenta` respecto a la liquidación materializada anterior.",
+        "Cada foco detectado puede abrir directamente su contexto filtrado en el mismo detalle mediante `line_owner`, `line_carrier` o `account_focus`."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Comparativa por cuenta en el detalle",
+      "summary": "El preview de asientos gana una lectura histórica por cuenta para cerrar la conciliación entre cierres.",
+      "items": [
+        "`Energia · Liquidacion detalle` compara ya cada cuenta contable del preview actual frente a la liquidación materializada anterior con delta de balance y líneas.",
+        "Cada cuenta puede abrirse enfocada en el período actual o en el anterior mediante `account_focus`, sin sacar la revisión fuera del detalle."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Comparativa por comercializadora en el detalle",
+      "summary": "El detalle gana una lectura histórica también por carrier para explicar desvíos financieros entre cierres.",
+      "items": [
+        "`Energia · Liquidacion detalle` compara ya por comercializadora el período actual frente a la liquidación materializada anterior con delta de `neto`, `contracts`, `recoveries` y `pending carrier`.",
+        "Cada fila puede abrir la carrier filtrada en el período actual o en el anterior, y saltar a contratos pendientes cuando el cuello está en pagos carrier."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Comparativa por comercial en el detalle",
+      "summary": "El detalle de liquidación gana una lectura histórica inmediata por responsable sin abandonar el período actual.",
+      "items": [
+        "`Energia · Liquidacion detalle` compara ya por comercial el período actual frente a la liquidación materializada anterior con delta de `comercial`, `neto`, `recoveries` y líneas.",
+        "Cada fila puede abrir el comercial filtrado en el período actual o en el anterior, manteniendo la revisión dentro del propio módulo."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Detalle de liquidación con filtros contextuales",
+      "summary": "El propio detalle se vuelve más accionable sin abrir vistas paralelas para conciliar por comercial, carrier o cuenta.",
+      "items": [
+        "Los bloques `Resumen por comercial` y `Resumen contable por comercializadora` pueden filtrar ya las líneas del período sobre la misma `energia_liquidacion_detalle` mediante `line_owner`, `line_carrier` y `line_type=recuperacion`.",
+        "El preview de asientos reutiliza `account_focus` con CTA explícita por cuenta para revisar el cuadre contable sin salir del detalle."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Comparativa ampliada en liquidaciones",
+      "summary": "La comparación rápida del período abierto gana más lectura económica y operativa frente al último cierre del mismo scope.",
+      "items": [
+        "El bloque `Comparativa rápida` de `Energia · Liquidaciones` amplía ya el contraste contra la última liquidación materializada con `empresa`, `directores`, `gerentes`, `recuperación BA` y `pending carrier`.",
+        "La comparación sigue reutilizando el mismo recorte jerárquico y económico activo, sin abrir una vista contable paralela fuera del módulo.",
+        "Las métricas de recoveries pueden abrir directamente el detalle con foco en líneas `recuperacion`, y `pending carrier` puede saltar al listado actual de contratos pendientes cuando el período abierto aún no está materializado."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Preferencia personal de vista en liquidaciones",
+      "summary": "La bandeja de liquidaciones puede recordar ya cómo quiere leerla cada usuario.",
+      "items": [
+        "`Energia · Liquidaciones` persiste en `user_settings` la preferencia personal de `orden` y `por página` mediante `energia_liquidaciones_view_v1`.",
+        "La preferencia no guarda filtros de negocio; solo la forma de lectura de la bandeja para no obligar a reconfigurarla en cada entrada."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Orden configurable en liquidaciones",
+      "summary": "La bandeja de liquidaciones deja de depender solo del orden cronológico y gana orden operativo más cercano a contabilidad.",
+      "items": [
+        "`Energia · Liquidaciones` admite ya orden por período reciente/antiguo, mayor o menor bruto, mayor importe visible y mayor volumen de recoveries.",
+        "El orden preserva los filtros actuales, la paginación y el recálculo visible sobre la página renderizada."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Comparativa con última liquidación cerrada",
+      "summary": "La bandeja de liquidaciones añade una referencia inmediata contra el último período materializado del mismo scope.",
+      "items": [
+        "El preview del período abierto muestra ahora comparativa rápida frente a la última liquidación materializada anterior del mismo recorte jerárquico y económico.",
+        "La comparación resume `bruto`, `comerciales`, `contratos` y `recoveries`, con delta visible y acceso directo al detalle del período anterior."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "KPIs filtrados frente a página actual",
+      "summary": "La bandeja de liquidaciones deja de llamar \"visible\" a dos alcances distintos y separa mejor el conjunto filtrado de la página renderizada.",
+      "items": [
+        "`Energia · Liquidaciones` muestra ahora KPIs distintos para `filtradas / bruto filtrado` y para `página actual / bruto página`.",
+        "La UI evita así mezclar el total del dataset filtrado con el subtotal realmente renderizado cuando hay paginación activa."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Preview abierto coherente con filtros económicos",
+      "summary": "La previsión del período abierto deja de quedarse global cuando la bandeja de liquidaciones ya está segmentada por comercial o comercializadora.",
+      "items": [
+        "El preview del período actual hereda ahora `comercial` y `comercializadora` cuando esos filtros están activos en `Energia · Liquidaciones`.",
+        "La lectura previa de contratos, recoveries, neto por comercial y resumen por carrier permanece alineada con el mismo recorte económico de la lista inferior."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Filtros económicos por comercial y carrier",
+      "summary": "La bandeja de liquidaciones se acerca un poco más a `contabilidad.php` al permitir recorte económico por responsable y comercializadora.",
+      "items": [
+        "`Energia · Liquidaciones` admite ya filtros propios por `comercial` y `comercializadora` además de estado, preflight y período.",
+        "El filtro sigue respetando el scope jerárquico automático del módulo y la paginación, sin ampliar visibilidad fuera del contexto permitido.",
+        "El importe visible del período pendiente se recalcula también con esos filtros cuando aplica, para no mezclar lectura global y lectura filtrada."
+      ]
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Recalcular visibles acotado a la página",
+      "summary": "La bandeja de liquidaciones deja de recalcular registros fuera de la página actual cuando se trabaja con paginación.",
+      "items": [
+        "El lote `Recalcular visibles` pasa a construirse desde la página realmente renderizada y no desde todo el conjunto filtrado en memoria.",
+        "Se mantiene el mismo contrato de filtros, scope jerárquico y auditoría por liquidación, pero evitando recalculados fuera del contexto visible inmediato."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Alertas automáticas de renovación",
+      "summary": "Energía conecta ya sus vencimientos al cron modular del core para no depender solo de seguimiento manual.",
+      "items": [
+        "Nueva integración `module.lifecycle.collect` en el manifiesto del módulo para emitir deadlines de renovación desde `energia`.",
+        "Las alertas se apoyan en el monitor de vencimientos y solo actúan sobre contratos `pendientes de renovar`, evitando duplicados cuando ya existe renovación hija activa.",
+        "Admin permite configurar activación, ventana de aviso en días y creación automática de tarea además de notificación.",
+        "`Energia · Operaciones` incorpora además una bandeja rápida de renovaciones pendientes dentro de la ventana de alerta para no depender solo del monitor dedicado.",
+        "El widget principal de dashboard pasa a priorizar trabajo pendiente real y deja de mostrar bruto estimado a usuarios sin permiso `ver_comisiones`.",
+        "Cuando sí existe permiso económico, el dashboard añade además una mini lectura de liquidaciones pendientes por aprobar o pagar según el scope del usuario actual.",
+        "El scope sectorial por defecto queda centralizado y se aplica también en `Contratos`, `Vencimientos`, `Operaciones`, `Informes` y `Liquidaciones` cuando el usuario entra sin filtros manuales.",
+        "`Energia · Liquidaciones` suma además preview del período abierto actual con reparto estimado por comercial antes de materializar la liquidación.",
+        "`Energia · Liquidacion detalle` incorpora una lectura contable avanzada con neto por comercial, recuperaciones agregadas y resumen por comercializadora antes de exportar asientos.",
+        "La capa de liquidaciones muestra además calendario operativo del período (`corte` y `pago previsto`) configurado para el tercer viernes.",
+        "La previsión del período abierto se amplía con lectura neta por comercial y por comercializadora, incluyendo recoveries y contratos pendientes de pago por comercializadora.",
+        "El guardado de contratos puede disparar además automatización inmediata al crear contrato y al entrar en activación, baja/cancelación o cambio de estado, con notificación, acciones core opcionales y webhook saliente `energia.contract.*`.",
+        "El detalle de liquidación añade preview del asiento contable con cuadre `debe/haber` y agregado por cuenta reutilizando la misma lógica que la exportación CSV.",
+        "El detalle incorpora además controles de integridad que comparan cabecera, líneas y asiento para detectar descuadres y señales económicas pendientes dentro del período.",
+        "El preflight de cierre deja de mirar solo cobertura jerárquica y bloquea también descuadres económicos o asignaciones contables ausentes, manteniendo recoveries y pagos carrier pendientes como avisos operativos visibles.",
+        "Las liquidaciones pueden exportar ahora un resumen estructurado `.xls` con metadata de cálculo, lectura por comercial, detalle contractual, resumen por carrier e integridad contable.",
+        "El detalle de liquidación añade además búsqueda y paginación de líneas para revisar periodos grandes sin perder el resumen financiero global ni la integridad del dataset.",
+        "La liquidación puede registrar ya una revisión persistente de integridad con nota, usuario revisor y fecha, visible tanto en el detalle como en la exportación estructurada.",
+        "Esa revisión deja además historial dedicado por liquidación, con snapshot del preflight en el momento de cada anotación para no perder contexto operativo.",
+        "El detalle permite además resolver o asumir incidencias concretas de integridad (`blocking` / `warning`) con nota operativa por código de issue dentro de la propia liquidación.",
+        "La incidencia de cuadre contable puede ya enfocar una cuenta concreta dentro del propio detalle (`account_focus`) para revisar solo sus movimientos previstos antes de cerrar o exportar.",
+        "El ciclo de liquidaciones deja además historial auditable por transición relevante y por exportes principales (`close`, `approve`, `pay`, `recalculate`, `csv`, `asientos`, `resumen xls`), con actor, resultado, versión lógica, snapshot del preflight y resumen económico del dataset.",
+        "Las liquidaciones materializadas pueden recalcularse ya sobre el mismo registro, preservando estado y recoveries revisadas/aplicadas si el nuevo preflight sigue siendo consistente.",
+        "El listado incorpora además un recalculado global por lote sobre las liquidaciones visibles materializadas.",
+        "Nueva vista `Energia · Renovaciones` como bandeja específica de pendientes de renovar, con recorte por director, gerente o comercial y acceso directo al expediente o a la renovación guiada.",
+        "Nueva reapertura controlada de liquidaciones no pagadas: `cerrada -> borrador` y `aprobada -> cerrada`, auditada en el historial operativo del período.",
+        "`Energia · Liquidaciones` añade además filtros propios por estado, preflight y rango de período para acercar la bandeja modular al uso operativo de `contabilidad.php`.",
+        "La bandeja económica incorpora también paginación real dentro del propio módulo, manteniendo filtros, scope y recálculo sobre el subconjunto visible."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Vencimientos con estado de renovación",
+      "summary": "El monitor de vencimientos ya diferencia contratos pendientes de renovar frente a contratos que ya tienen renovación activa.",
+      "items": [
+        "La vista `Energia · Vencimientos` añade filtro y KPI de `ya renovados` frente a `pendientes de renovar`.",
+        "Cuando un contrato ya tiene renovación hija activa, la tabla muestra badge operativo y sustituye la acción `Renovar` por `Ver renovación`.",
+        "`Energia · Operaciones` y la cabecera de contratos reutilizan ahora el resumen de vencimientos para elevar ese trabajo a la superficie principal."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Cadena estructurada de renovaciones",
+      "summary": "Las renovaciones dejan de ser solo un prefill y pasan a quedar enlazadas en datos y expediente.",
+      "items": [
+        "Nueva columna `renewed_from_contract_id` para relacionar contratos renovados con su contrato origen.",
+        "Guardar una renovación registra eventos tanto en el contrato nuevo como en el contrato origen.",
+        "El expediente y el panel 360 del cliente ya distinguen contratos nacidos como renovación y muestran la cadena asociada."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Monitor de vencimientos y renovación guiada",
+      "summary": "Energía suma el seguimiento de contratos cuya retrocomisión ya venció o está a punto de vencer.",
+      "items": [
+        "Nueva vista `Energia · Vencimientos` con filtros por servicio, estado, comercializadora y jerarquía comercial.",
+        "El cálculo usa `retrocomision` y la fecha base del contrato para clasificar vencidos, vencimientos a 30 días y vencimientos a 60 días.",
+        "Cada vencimiento puede abrir una renovación nueva con `renew_from`, precargando titular, suministro y condiciones del contrato origen."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Relink manual con cliente CRM",
+      "summary": "Los contratos heredados o huérfanos ya pueden recuperar su vínculo con el 360 sin reabrir todo el alta.",
+      "items": [
+        "Nueva acción `sync_contract_client` para reintentar vinculación automática de un contrato activo con `clients`.",
+        "Lista, kanban y expediente señalan ahora cuándo falta `client_id` y exponen botón `Vincular cliente`.",
+        "La timeline registra el evento `Cliente CRM vinculado` cuando la relink manual resuelve o crea el cliente compatible."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Sincronización mínima con clientes CRM",
+      "summary": "Energía deja de guardar contratos nuevos totalmente huérfanos del 360 de cliente.",
+      "items": [
+        "Al guardar un contrato, el módulo intenta enlazar cliente existente por documento o nombre.",
+        "Si no existe coincidencia, crea un cliente CRM mínimo con nombre, documento y dirección básica compatible con el core.",
+        "La tabla y el expediente del contrato ya pueden abrir directamente la ficha 360 del cliente enlazado."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Papelera con purga segura",
+      "summary": "La papelera de Energía gana salida permanente sin comprometer liquidaciones históricas.",
+      "items": [
+        "Los contratos archivados pueden purgarse definitivamente desde papelera o expediente.",
+        "La purga queda bloqueada cuando el contrato ya participa en liquidaciones, evitando romper histórico económico por cascada."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Contador operativo de desbloqueos",
+      "summary": "La cola de duplicados deja de quedar escondida fuera del dashboard.",
+      "items": [
+        "La cabecera de `Energia · Contratos` muestra ya el número de desbloqueos pendientes.",
+        "`Energia · Operaciones` incorpora KPI y mini bandeja de revisiones pendientes con acceso directo a la cola.",
+        "La detección preventiva de duplicados amplía criterio y ya contempla también el `Documento titular` del contrato."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Bloqueo por duplicados y cola de desbloqueos",
+      "summary": "Energía incorpora el control de suministros duplicados.",
+      "items": [
+        "El alta de contrato nuevo detecta coincidencias activas por `CUPS luz` o `CUPS gas` y puede marcar el expediente como `bloqueado`.",
+        "Los contratos bloqueados generan una revisión en `Energia · Desbloqueos` para aprobar o rechazar el desbloqueo.",
+        "Lista, kanban y expediente muestran el estado de bloqueo y el motivo operativo asociado.",
+        "La edición de un contrato revalida duplicados cuando cambian los CUPS y puede bloquear o desbloquear automáticamente el expediente según el resultado."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Archivado lógico de contratos",
+      "summary": "Energía deja de borrar contratos físicamente y protege mejor su histórico económico.",
+      "items": [
+        "La acción de eliminar contrato pasa a marcar `deleted_at` en vez de hacer `DELETE` físico.",
+        "Listados, dashboards, cliente 360, informes, calculadora y nuevas liquidaciones excluyen contratos archivados.",
+        "El histórico de liquidaciones ya emitidas sigue pudiendo resolver sus contratos para no romper detalle ni exportaciones.",
+        "La bandeja principal incorpora ya una `Papelera` con restauración controlada de contratos archivados.",
+        "El expediente mantiene visibilidad del contrato archivado en solo lectura y la timeline muestra archivado/restauración con actor legible."
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Alta rápida por gerencia",
+      "summary": "Las gerencias de Energía ya pueden crecer equipo sin salir del módulo.",
+      "items": [
+        "El detalle de gerencia incorpora alta rápida de usuario con asignación inmediata como miembro o líder.",
+        "El grupo del nuevo usuario se preselecciona por frecuencia histórica dentro de la propia gerencia.",
+        "La acción queda restringida a gestores del módulo o responsables directos de esa gerencia."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Preflight de liquidaciones",
+      "summary": "El módulo ya bloquea cierres con cobertura comercial inconsistente.",
+      "items": [
+        "Cerrar una liquidación en borrador exige pasar un preflight con `comerciales_sin_cobertura` a cero.",
+        "El listado y el detalle muestran ahora estado de preflight, firma de dataset y versión lógica de cálculo.",
+        "La vista detalle expone además avisos de contratos sin gerencia/comercial y gerencias sin manager/director."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Split gerente en liquidaciones",
+      "summary": "La capa económica de Energía distingue ya la venta propia del gerente frente a la producción de su equipo.",
+      "items": [
+        "Las liquidaciones guardan un snapshot auditable de `gerente_scope`, `importe_gerente_venta_propia` e `importe_gerente_equipo`.",
+        "El listado, el detalle y los CSV reflejan ahora esa separación sin recalcularla fuera de la liquidación.",
+        "La nueva migración `000009` backfillea liquidaciones existentes para no perder trazabilidad histórica."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Filtros jerárquicos en contratos",
+      "summary": "La bandeja principal de Energía ya opera con la misma jerarquía comercial que el resto del módulo.",
+      "items": [
+        "La vista de contratos en lista y kanban permite filtrar por director, gerente o comercial.",
+        "Ambos listados aplican el mismo recorte jerárquico, también en contexto de cliente.",
+        "La bandeja muestra ya responsables visibles por contrato para trabajar sin saltar a operaciones."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Filtros y economía por responsable",
+      "summary": "Energía gana una primera lectura económica filtrable por capas del equipo.",
+      "items": [
+        "Operaciones e Informes permiten filtrar por director, gerente o comercial.",
+        "El módulo calcula ya tablas de bruto por director, gerente y comercial sin salir de la superficie sectorial.",
+        "La jerarquía comercial deja de ser solo organizativa y pasa a usarse también como eje de lectura económica."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Recoveries en operaciones y expediente",
+      "summary": "Las recuperaciones dejan de vivir aisladas dentro de la liquidación.",
+      "items": [
+        "El dashboard operativo muestra recoveries pendientes/aplicadas y una bandeja de recoveries auditadas.",
+        "La ficha del contrato incorpora un bloque específico de recoveries con acceso directo a la liquidación origen.",
+        "Cambiar o aplicar una recovery registra actividad visible en la timeline del contrato."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Detalle de liquidación y auditoría de recovery",
+      "summary": "La capa económica del módulo deja de ser una caja negra.",
+      "items": [
+        "Nueva vista de detalle por liquidación con líneas, jerarquía y resumen por comercial.",
+        "Las recuperaciones ya guardan estado `pendiente`, `aplicada` o `condonada` con notas y fecha de resolución.",
+        "El pago de una liquidación marca automáticamente como aplicadas las recuperaciones pendientes del periodo."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Liquidación avanzada y recuperaciones",
+      "summary": "Energía amplía su capa económica con liquidación avanzada y recuperaciones.",
+      "items": [
+        "Las liquidaciones ya distinguen empresa, gerencias, directores, gerentes y comerciales.",
+        "Se añaden líneas de `recuperacion` por baja anticipada cuando el contrato cae dentro de la ventana de retrocomisión.",
+        "CSV y exportación contable reflejan el nuevo reparto y las recuperaciones del período."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Jerarquía director-gerente",
+      "summary": "La organización comercial de Energía incorpora jerarquía entre dirección y gerencia.",
+      "items": [
+        "Las gerencias ya soportan director y gerente dedicados además de líderes y miembros.",
+        "La jerarquía queda visible en listas de gerencia, detalle y dashboard de operaciones.",
+        "La nueva columna `director_user_id` se entrega con migración específica para instancias existentes."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Dashboard operativo y bajas",
+      "summary": "Energía gana una primera superficie de operaciones y deja de tratar las bajas como dato oculto.",
+      "items": [
+        "Nueva vista `Energia · Operaciones` con KPIs, actividad, estados, servicios y ranking resumido por gerencia.",
+        "El formulario de contrato ya permite registrar `fecha_baja` además de cancelación.",
+        "El historial del contrato y la vista operativa reflejan ahora cambios de baja y contratos salidos/cancelados."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Timeline y calculadora energética",
+      "summary": "Energía gana seguimiento visible por contrato y una primera simulación modular de ahorro.",
+      "items": [
+        "Timeline de actividad integrada en la ficha del contrato con eventos recientes y cambios clave.",
+        "Nuevos eventos semánticos al guardar: estado, gerencia, activación, cancelación y pago de comercializadora.",
+        "Vista `Energia · Calculadora` configurable por JSON desde admin y reutilizable desde menú o expediente."
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Base avanzada de contratos",
+      "summary": "Energía deja de ser un módulo aislado y empieza a aterrizar dentro del CRM de clientes.",
+      "items": [
+        "Nueva integración en la ficha 360 del cliente con resumen y contratos energéticos.",
+        "Contratos ampliados para dual/CAES y referencias comerciales externas.",
+        "Formulario y listados adaptados a gas dual, CAES y trazabilidad de pago de comercializadora."
+      ]
+    },
+    {
+      "date": "2026-04-30",
+      "title": "Gerencias avanzadas",
+      "summary": "Nueva base de centro de control para equipos de venta.",
+      "items": [
+        "Vista lista + detalle de gerencia.",
+        "Alta/baja de miembros con rol líder o miembro.",
+        "KPIs por gerencia y rendimiento por miembro.",
+        "Configuración de tipo de pago, contratos mínimos y comercializadoras permitidas."
+      ]
+    },
+    {
+      "date": "2026-04-30",
+      "title": "Direcciones y formulario dinámico",
+      "summary": "Mejoras de usabilidad al crear contratos.",
+      "items": [
+        "Autocompletado de dirección con reparto en CP/ciudad/provincia.",
+        "Selector de países para sugerencias desde configuración.",
+        "Campos técnicos editables por tipo de contrato y métricas de completitud en informes."
+      ]
+    }
+  ]
+}

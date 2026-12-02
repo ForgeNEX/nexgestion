@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "title": "Guía de automatizaciones",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Una automatización decide y actúa",
+      "text": "Una regla une un disparador, condiciones y una o varias acciones. Puede ahorrar trabajo, pero también repetir errores rápidamente: define primero qué evento la inicia, qué casos debe ignorar y quién responde si falla.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-trigger-tab-btn=\"base\"]",
+      "title": "Empieza por las automatizaciones base",
+      "text": "Aquí revisas comportamientos preparados por el CRM. Activa solo los que entiendas y comprueba qué datos usan; una regla base puede crear tareas, avisos o seguimientos sin que alguien pulse un botón.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-trigger-tab-btn=\"personalizadas\"]",
+      "title": "Las personalizadas necesitan límites claros",
+      "text": "Antes de publicar una regla propia, prueba con un registro de ejemplo y una condición estrecha. Evita acciones que vuelvan a disparar el mismo evento sin una protección: los ciclos pueden generar tareas, correos o cambios duplicados.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-trigger-tab-btn=\"historial\"]",
+      "title": "El historial es tu comprobación",
+      "text": "Después de activar una regla, revisa sus ejecuciones. “Sin efecto” puede ser correcto si no se cumplía una condición; un fallo requiere revisar datos, permisos y el servicio externo antes de volver a ejecutarla.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-trigger-tab-btn=\"avanzado\"]",
+      "title": "Simula antes de ejecutar",
+      "text": "La simulación o dry-run evalúa la cadena sin realizar acciones reales. Úsala al cambiar condiciones, dependencias o acciones críticas, especialmente si la automatización toca clientes, ventas o comunicaciones.",
+      "side": "bottom"
+    }
+  ]
+}

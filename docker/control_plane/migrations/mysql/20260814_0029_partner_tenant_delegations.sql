@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS partner_tenant_delegations (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    tenant_id BIGINT UNSIGNED NOT NULL,
+    partner_id BIGINT UNSIGNED NOT NULL,
+    partner_user_id BIGINT UNSIGNED NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'active',
+    granted_by_user_id BIGINT UNSIGNED NULL,
+    granted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    revoked_by_user_id BIGINT UNSIGNED NULL,
+    revoked_at DATETIME NULL,
+    last_synced_at DATETIME NULL,
+    last_sync_error VARCHAR(2000) NULL,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_partner_tenant_delegation (tenant_id, partner_user_id),
+    KEY idx_partner_tenant_delegations_partner_status (partner_id, status),
+    CONSTRAINT fk_partner_tenant_delegations_tenant FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE,
+    CONSTRAINT fk_partner_tenant_delegations_partner FOREIGN KEY (partner_id) REFERENCES partners(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_partner_tenant_delegations_user FOREIGN KEY (partner_user_id) REFERENCES users(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_partner_tenant_delegations_granted_by FOREIGN KEY (granted_by_user_id) REFERENCES users(id) ON DELETE SET NULL,
+    CONSTRAINT fk_partner_tenant_delegations_revoked_by FOREIGN KEY (revoked_by_user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

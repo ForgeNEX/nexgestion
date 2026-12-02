@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "title": "Guía de inicio",
+  "steps": [
+    {"target":"#workspace-header","title":"Navegación principal","text":"CRM reúne las áreas comerciales; Módulos abre las extensiones disponibles para tu usuario; Acciones permite crear registros rápidamente. Sus opciones se adaptan a tus permisos.","side":"bottom"},
+    {"target":"#topbar-icons-container","title":"Accesos rápidos","text":"Aquí tienes utilidades persistentes como notificaciones, aplicaciones y ayuda. Úsalas para consultar trabajo pendiente o abrir herramientas sin abandonar la pantalla actual.","side":"bottom"},
+    {"target":"#sidebar-clickup-shell","title":"Barra lateral ClickUp","text":"Es tu acceso continuo a las áreas de trabajo. Puedes fijar, quitar o reordenar accesos personales; el menú sólo muestra lo que tienes permitido utilizar.","side":"right"},
+    {"target":"[data-dashboard-grid-toggle=\"1\"]","title":"Personaliza el dashboard","text":"Pulsa Personalizar para entrar en modo edición. Desde el panel puedes activar o desactivar widgets, elegir la composición para escritorio, tablet o móvil, compactar huecos y guardar tu distribución.","side":"bottom"},
+    {"target":"#dashboard-layout","title":"Widgets a tu medida","text":"En modo edición, arrastra cada tarjeta para reorganizarla y redimensionarla. La distribución se guarda para tu usuario y puedes restablecer la composición de fábrica cuando lo necesites.","side":"top"}
+  ]
+}

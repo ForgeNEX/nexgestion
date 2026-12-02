@@ -1,0 +1,12 @@
+# =====================================================
+# CRONTAB EXAMPLE - CRM NEXGESTION (UN SOLO ENTRYPOINT)
+# =====================================================
+#
+# Ajusta:
+# - ruta de php CLI
+# - ruta absoluta del proyecto
+# - usuario de ejecución (permisos a storage/)
+#
+# Recomendado: ejecutar cada minuto.
+
+* * * * * /usr/bin/php /var/www/crm/bin/cron_entry.php --max-jobs=60 --queue=default,email >> /var/www/crm/storage/logs/cron_entry.log 2>&1

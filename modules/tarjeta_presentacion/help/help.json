@@ -1,0 +1,17 @@
+{
+  "title": "Tarjeta de Presentacion",
+  "items": [
+    {
+      "title": "Editar desde Mi perfil",
+      "description": "Configura nombre, bio, enlaces y fotos desde el bloque Tarjeta de presentacion en tu perfil."
+    },
+    {
+      "title": "Compartir y QR",
+      "description": "El modulo genera una URL publica y un QR para imprimir o enviar por WhatsApp y email."
+    },
+    {
+      "title": "Landing publica",
+      "description": "La persona visitante ve una pagina moderna con tus datos de contacto y enlaces definidos."
+    }
+  ]
+}

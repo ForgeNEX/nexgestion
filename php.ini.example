@@ -1,0 +1,88 @@
+; =====================================================
+; PHP INI EXAMPLE - CRM NEXGESTION (PRODUCCIÓN)
+; Copiar como php.ini y ajustar rutas/valores por servidor.
+; =====================================================
+
+[PHP]
+engine = On
+short_open_tag = Off
+expose_php = Off
+default_charset = "UTF-8"
+max_execution_time = 120
+max_input_time = 120
+memory_limit = 512M
+post_max_size = 32M
+upload_max_filesize = 32M
+max_file_uploads = 30
+date.timezone = Europe/Madrid
+
+; Seguridad básica
+display_errors = Off
+display_startup_errors = Off
+log_errors = On
+error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT
+allow_url_fopen = On
+allow_url_include = Off
+cgi.fix_pathinfo = 0
+
+; Sesión
+session.use_strict_mode = 1
+session.use_only_cookies = 1
+session.cookie_httponly = 1
+session.cookie_samesite = Lax
+session.gc_maxlifetime = 7200
+
+; Si sirves el CRM solo bajo HTTPS, activar:
+; session.cookie_secure = 1
+
+; -------------------------------
+; Extensiones obligatorias
+; -------------------------------
+extension=openssl
+extension=pdo
+extension=pdo_mysql
+; extension=pdo_sqlite
+extension=mbstring
+extension=json
+extension=fileinfo
+extension=curl
+extension=dom
+extension=xml
+extension=ctype
+extension=filter
+extension=tokenizer
+extension=zip
+
+; Recomendadas para rendimiento/funcionalidad
+extension=intl
+extension=gd
+; extension=imagick
+; extension=redis
+
+; -------------------------------
+; OPcache (muy recomendado)
+; -------------------------------
+zend_extension=opcache
+opcache.enable=1
+opcache.enable_cli=1
+opcache.memory_consumption=256
+opcache.interned_strings_buffer=16
+opcache.max_accelerated_files=40000
+opcache.validate_timestamps=1
+opcache.revalidate_freq=2
+opcache.save_comments=1
+opcache.fast_shutdown=1
+
+; -------------------------------
+; Logging
+; -------------------------------
+; Ajusta ruta según tu servidor
+error_log = "/var/log/php/crm-error.log"
+
+; -------------------------------
+; Notas CRM
+; -------------------------------
+; - WebPush requiere OPENSSL habilitado también en CLI.
+; - Cron/worker usan CLI: valida con `php -m`.
+; - Si falla composer con TLS, normalmente falta `extension=openssl`.
+

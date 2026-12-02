@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "title": "Guía de pagos",
+  "steps": [
+    {
+      "target": "#config-seccion [data-ds-component=\"module-hero\"]",
+      "title": "Cobrar exige una configuración completa",
+      "text": "Esta consola conecta las pasarelas del CRM. Activar un proveedor no equivale a poder cobrar: necesita credenciales del mismo entorno, un endpoint de webhook accesible y una prueba controlada antes de enviar clientes a un checkout.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-payments-view-tab=\"dashboard\"]",
+      "title": "1. Revisa el motor global",
+      "text": "Aquí eliges si el runtime de pagos está activo y qué proveedor se usará por defecto. Déjalo pausado mientras configuras o cambias credenciales: así evitas que una pantalla del CRM intente iniciar cobros a medias.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-payments-view-tab=\"stripe\"]",
+      "title": "2. Stripe: entorno y webhook deben coincidir",
+      "text": "No mezcles claves test con un webhook live, ni al revés. La clave secreta no se muestra a clientes y el webhook es el que confirma al CRM que un pago realmente ocurrió; una redirección del navegador por sí sola no es una confirmación fiable.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-payments-view-tab=\"redsys\"]",
+      "title": "3. Redsys/Bizum es una configuración independiente",
+      "text": "Cada TPV tiene comercio, terminal, firma y modos propios. Configúralo y pruébalo por separado; que Stripe funcione no valida ninguna credencial bancaria ni el retorno de Redsys.",
+      "side": "bottom"
+    },
+    {
+      "target": "[data-payments-view-tab=\"paypal\"]",
+      "title": "4. Prueba antes de activar para clientes",
+      "text": "Guarda, usa la prueba del proveedor y revisa los eventos recibidos. Solo después deja el motor activo y el proveedor disponible al usuario final; conserva una vía de soporte para pagos pendientes o rechazados.",
+      "side": "bottom"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+site_name: NexGestión · Documentación
+site_description: Ayuda pública y documentación oficial para usuarios, clientes, administradores e integradores externos de NexGestión.
+site_url: https://docs.nexgestion.es/
+copyright: NexGestión by ForgeNEX
+
+docs_dir: content
+site_dir: site
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: es
+  logo: assets/images/logo.svg
+  favicon: assets/images/favicon.ico
+  font:
+    text: Inter
+    code: Roboto Mono
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Activar modo oscuro
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Activar modo claro
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - footnotes
+  - md_in_html
+  - pymdownx.blocks.caption
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist
+  - toc:
+      permalink: true
+
+exclude_docs: |
+  integraciones/modulo-prueba.zip
+
+extra:
+  homepage: https://nexgestion.es/
+  portal_links:
+    - label: ForgeNEX
+      url: https://forgenex.com/
+    - label: NexGestión
+      url: https://nexgestion.es/
+
+extra_css:
+  - assets/stylesheets/extra.css?v=20260817
+
+nav:
+  - Inicio:
+      - Bienvenida: index.md
+      - Identidad y Propuesta: general/identidad.md
+      - Catálogo Funcional: general/funcionalidades.md
+      - Precios y Licencias: general/precios.md
+  - Manual de Ayuda:
+      - Vista general: crm/index.md
+      - Guía de Usuario: crm/guia-usuario.md
+      - Módulos del CRM:
+          - Panel & Dashboard: crm/panel.md
+          - Clientes & Contactos: crm/clientes.md
+          - Prospectos & Captación: crm/prospectos.md
+          - Tareas y Recordatorios: crm/tareas.md
+          - Calendario y Agenda: crm/calendario.md
+          - Agenda: crm/agenda.md
+          - Tickets y Soporte: crm/tickets.md
+          - CoreChat & Comunicación: crm/corechat.md
+          - Espacios & Conocimiento: crm/espacios.md
+          - Informes & Analítica: crm/informes.md
+          - Pizarras: crm/pizarras.md
+          - Notas: crm/notas.md
+          - Intranet: crm/intranet.md
+          - Medios y Documentos: crm/medios.md
+          - Formularios: crm/formularios.md
+          - Conocimiento: crm/conocimiento.md
+          - Automatizaciones: crm/automatizaciones.md
+          - Temas & Aspecto: crm/temas.md
+          - Gestión: crm/gestion.md
+      - Portal de Clientes: portal/manual-cliente.md
+      - Asistente IA: ia/manual-asistente.md
+  - Soluciones:
+      - Servicios Técnicos & SAT:
+          - Taller de Reparaciones: soluciones/taller-reparaciones.md
+          - Repuestos y Stock SAT: soluciones/inventory-sat.md
+          - Imprenta y Artes Gráficas: soluciones/imprenta-ops.md
+          - Gestión de Flotas: soluciones/flota.md
+          - Servicios de Informática y TI: soluciones/servicios-ti.md
+      - Inmobiliaria, Obras & Proyectos:
+          - Inmobiliaria y Propiedades: soluciones/real-estate.md
+          - Gestión de Obras y Construcción: soluciones/gestion-obras.md
+          - Proyectos e Hitos: soluciones/proyectos.md
+      - RRHH, Control Horario & Firma:
+          - Control Horario y Fichaje: soluciones/fichador.md
+          - Firma Digital Remota: soluciones/firmas-digitales.md
+      - ERP, Comercio & Finanzas:
+          - ERP · Punto de Venta (POS): soluciones/erp-pos.md
+          - ERP · Almacenes y Stock: soluciones/erp-almacenes.md
+          - ERP · Compras, Catálogo y Envíos: soluciones/erp-compras-ventas.md
+          - Tienda Online (Store Builder): soluciones/store-builder.md
+          - Propuestas Comerciales: soluciones/proposals.md
+          - Gestión de Contratos: soluciones/contracts.md
+          - Control de Gastos y Dietas: soluciones/gastos.md
+          - Gestión de Proveedores: soluciones/proveedores.md
+          - Servicios Recurrentes: soluciones/servicios-recurrentes.md
+          - Gestión Documental: soluciones/gestion-documental.md
+      - Marketing, Web & RRSS:
+          - Constructor de Landings: soluciones/landing-builder.md
+          - Email Marketing: soluciones/email-studio.md
+          - Gestor de Redes Sociales: soluciones/gestor-rrss.md
+          - Google Business Profile: soluciones/google-business.md
+          - Conector WordPress: soluciones/wp-connector.md
+      - Comunicaciones & Colaboración:
+          - Integración WhatsApp: soluciones/whatsapp-bridge.md
+          - Telefonía IP / VoIP: soluciones/voip-bridge.md
+          - Chat Corporativo Interno: soluciones/chat-interno.md
+      - Soluciones Verticales:
+          - Veterinarias y Mascotas: soluciones/veterinaria-mascotas.md
+          - Academias y Formación: soluciones/academias-elearning.md
+          - Salud y Oftalmología: soluciones/salud-oftalmologia.md
+          - Seguros y Asesoría Hipotecaria: soluciones/seguros-financiero.md
+          - Hostelería y Restauración: soluciones/horeca-restauracion.md
+          - Coaching y Colaboradores: soluciones/coaching-colaboradores.md
+          - Gestión Energética: soluciones/gestion-energetica.md
+  - Administración:
+      - Vista general: administracion/index.md
+      - Ajustes Generales: administracion/general.md
+      - Sistema: administracion/sistema.md
+      - Usuarios y Permisos: administracion/usuarios.md
+      - Grupos y Roles: administracion/grupos.md
+      - Seguridad y 2FA: administracion/seguridad.md
+      - Campos personalizados: administracion/campos-personalizados.md
+      - Motor de Temas 2.0: administracion/temas.md
+      - Menú y Sidebar: administracion/barra-lateral.md
+      - Módulos del sistema: administracion/modulos.md
+      - Papelera (Soft delete): administracion/papelera.md
+      - Auditoría y Logs: administracion/auditoria.md
+      - Correo y Notificaciones: administracion/correo.md
+      - Agentes IA: administracion/agentes-ia.md
+      - Automatizaciones: administracion/automatizaciones.md
+      - Pagos y TPV: administracion/pagos.md
+      - Facturación Fiscal: administracion/facturacion.md
+      - Solicitudes RGPD: administracion/solicitudes-rgpd.md
+      - Portal de clientes: administracion/portal-clientes.md
+      - API & Webhooks: administracion/api-webhooks.md
+  - Desarrolladores & API:
+      - Módulos Externos:
+          - Primeros pasos: modulos/index.md
+          - Introducción: modulos/introduccion.md
+          - Estructura del paquete: modulos/estructura.md
+          - manifest.json: modulos/manifest.md
+          - Vistas y acciones: modulos/vistas-acciones.md
+          - Mounts y extensiones: modulos/mounts.md
+          - Endpoints públicos: modulos/endpoints-publicos.md
+          - Seguridad: modulos/seguridad.md
+          - HTMX y UI: modulos/htmx-ui.md
+          - IA y automatizaciones: modulos/ia-automatizaciones.md
+          - Publicar y mantener: modulos/publicar.md
+          - Plantilla de Módulo (modulo-prueba): modulos/plantilla-modulo.md
+      - API REST & Integraciones:
+          - Vista general API: integraciones/index.md
+          - Quickstart: integraciones/api-quickstart.md
+          - Autenticación y Scopes: integraciones/api-autenticacion.md
+          - Webhooks: integraciones/webhooks.md
+          - Errores e Idempotencia: integraciones/api-operacion.md
+          - Triggers y Hooks: integraciones/triggers.md
+          - Módulos, Hooks y Mounts: integraciones/modulos-hooks-mounts.md
+          - Temas Visuales y HTMX: integraciones/ui-themes-htmx.md
+          - Seguridad Guard: integraciones/seguridad-guard.md
+          - Playbook de Integración: integraciones/playbook.md
+          - Ejemplos de API: integraciones/api-ejemplos.md
+          - Módulo de prueba: integraciones/modulo-prueba.md
+  - Novedades:
+      - Historial de novedades: novedades/index.md
+      - Changelog completo: novedades/changelog_completo.md
+      - 2026-05-09: novedades/2026-05-09.md
+      - 2026-05-07: novedades/2026-05-07.md
+      - 2026-05-06: novedades/2026-05-06.md
+      - 2026-05-05: novedades/2026-05-05.md
+      - 2026-05-04: novedades/2026-05-04.md
+      - 2026-05-02: novedades/2026-05-02.md
+      - 2026-05-01: novedades/2026-05-01.md
+      - 2026-04-30: novedades/2026-04-30.md
+      - 2026-04-29: novedades/2026-04-29.md
+      - 2026-04-28: novedades/2026-04-28.md
+      - 2026-04-27: novedades/2026-04-27.md
+      - 2026-04-26: novedades/2026-04-26.md
+      - 2026-04-25: novedades/2026-04-25.md

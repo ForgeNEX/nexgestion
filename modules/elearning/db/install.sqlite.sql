@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS mod_elearning_courses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    author_id INTEGER NULL,
+    title TEXT NOT NULL,
+    description TEXT NULL,
+    price REAL NOT NULL DEFAULT 0.00,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE SET NULL
+);

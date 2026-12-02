@@ -1,0 +1,480 @@
+{
+    "slug": "taller_reparaciones",
+    "name": "Taller de Reparaciones",
+    "description": "MiniCRM de taller: recepción de vehículos, órdenes de trabajo, kanban operativo, tracking público y portal cliente.",
+    "version": "0.3.7",
+    "icon": "wrench",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "tr_panel",
+            "title": "Panel Taller",
+            "file": "panel.php",
+            "menu": true,
+            "order": 145,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "tr_recepcion",
+            "title": "Recepción",
+            "file": "recepcion.php",
+            "menu": true,
+            "order": 146,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "tr_activos",
+            "title": "Órdenes Activas",
+            "file": "activos.php",
+            "menu": true,
+            "order": 147,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "tr_kanban",
+            "title": "Estado Taller",
+            "file": "kanban.php",
+            "menu": true,
+            "order": 148,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "tr_agenda",
+            "title": "Agenda Taller",
+            "file": "agenda.php",
+            "menu": true,
+            "order": 149,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "tr_pedidos",
+            "title": "Pedidos Piezas",
+            "file": "pedidos.php",
+            "menu": true,
+            "order": 150,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "tr_historial",
+            "title": "Historial",
+            "file": "historial.php",
+            "menu": true,
+            "order": 151,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "tr_orden",
+            "title": "Orden",
+            "file": "orden.php",
+            "menu": false,
+            "order": 152,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "tr_pedido_proveedor",
+            "title": "Pedido proveedor",
+            "file": "pedido_proveedor.php",
+            "menu": false,
+            "order": 153,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "tr_config",
+            "title": "Config Taller",
+            "file": "config.php",
+            "menu": false,
+            "order": 154,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_order",
+            "view": "tr_recepcion",
+            "file": "save_order.php",
+            "permission": "tr_recepcion.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_order",
+            "view": "tr_activos",
+            "file": "update_order.php",
+            "permission": "tr_activos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_status",
+            "view": "tr_kanban",
+            "file": "update_status.php",
+            "permission": "tr_kanban.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_event",
+            "view": "tr_orden",
+            "file": "save_event.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_part",
+            "view": "tr_orden",
+            "file": "save_part.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_part",
+            "view": "tr_orden",
+            "file": "update_part.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_part",
+            "view": "tr_orden",
+            "file": "delete_part.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_labor",
+            "view": "tr_orden",
+            "file": "save_labor.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_labor",
+            "view": "tr_orden",
+            "file": "update_labor.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_labor",
+            "view": "tr_orden",
+            "file": "delete_labor.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_estimate",
+            "view": "tr_orden",
+            "file": "save_estimate.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_payment",
+            "view": "tr_orden",
+            "file": "save_payment.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_planning",
+            "view": "tr_orden",
+            "file": "update_planning.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_finding",
+            "view": "tr_orden",
+            "file": "save_finding.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_finding",
+            "view": "tr_orden",
+            "file": "delete_finding.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "vehicle_3d_bundle",
+            "view": "tr_orden",
+            "file": "vehicle_3d_bundle.php",
+            "permission": "tr_orden.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "delete_order",
+            "view": "tr_historial",
+            "file": "delete_order.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_config",
+            "view": "tr_config",
+            "file": "save_config.php",
+            "permission": "tr_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_supplier",
+            "view": "tr_config",
+            "file": "save_supplier.php",
+            "permission": "tr_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "toggle_supplier",
+            "view": "tr_config",
+            "file": "toggle_supplier.php",
+            "permission": "tr_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_part_supply",
+            "view": "tr_pedidos",
+            "file": "update_part_supply.php",
+            "permission": "tr_pedidos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_supplier_order",
+            "view": "tr_pedido_proveedor",
+            "file": "create_supplier_order.php",
+            "permission": "tr_pedido_proveedor.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_erp_purchase_orders",
+            "view": "tr_orden",
+            "file": "create_erp_purchase_orders.php",
+            "permission": "tr_orden.editar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "tr_tracking_public",
+            "title": "Seguimiento público de reparación",
+            "file": "public/track.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "seguimiento-taller",
+            "iframe_enabled": true,
+            "iframe_height": 860
+        },
+        {
+            "id": "tr_estimate_portal",
+            "title": "Aprobación de presupuesto",
+            "file": "public/estimate.php",
+            "methods": [
+                "GET",
+                "POST"
+            ],
+            "suggested_alias": "presupuesto-taller",
+            "iframe_enabled": true,
+            "iframe_height": 860
+        }
+    ],
+    "mounts": [
+        {
+            "id": "tr_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "tr_dashboard_widget",
+            "title": "Taller · Estado",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 88,
+            "permission": "tr_activos.ver"
+        },
+        {
+            "id": "tr_dashboard_week",
+            "point": "dashboard.widgets",
+            "widget_id": "tr_dashboard_week",
+            "title": "Taller · Semana",
+            "file": "dashboard_kpi_semana.php",
+            "size": "small",
+            "order": 89,
+            "permission": "tr_activos.ver"
+        },
+        {
+            "id": "tr_dashboard_month",
+            "point": "dashboard.widgets",
+            "widget_id": "tr_dashboard_month",
+            "title": "Taller · Mes",
+            "file": "dashboard_kpi_mes.php",
+            "size": "small",
+            "order": 90,
+            "permission": "tr_activos.ver"
+        },
+        {
+            "id": "tr_dashboard_cash",
+            "point": "dashboard.widgets",
+            "widget_id": "tr_dashboard_cash",
+            "title": "Taller · Cobros",
+            "file": "dashboard_kpi_cobros.php",
+            "size": "small",
+            "order": 91,
+            "permission": "tr_activos.ver"
+        },
+        {
+            "id": "tr_dashboard_times",
+            "point": "dashboard.widgets",
+            "widget_id": "tr_dashboard_times",
+            "title": "Taller · Tiempos",
+            "file": "dashboard_kpi_tiempos.php",
+            "size": "small",
+            "order": 92,
+            "permission": "tr_activos.ver"
+        },
+        {
+            "id": "tr_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "taller_reparaciones",
+            "title": "Mis Vehículos",
+            "file": "client_panel.php",
+            "order": 315,
+            "permission": "tr_activos.ver"
+        }
+    ],
+    "suggests": [
+        "inventory_sat",
+        "time_tracker",
+        "work_reports"
+    ],
+    "provides": [
+        "workshop.orders.core"
+    ],
+    "consumes": [
+        "sat.inventory.core"
+    ],
+    "integration_points": [
+        {
+            "capability": "sat.inventory.core",
+            "register_mounts": [
+                {
+                    "id": "tr_inventory_bridge",
+                    "point": "dashboard.widgets",
+                    "widget_id": "tr_inventory_bridge",
+                    "title": "Taller · Inventario SAT",
+                    "file": "inventory_bridge_widget.php",
+                    "size": "small",
+                    "order": 93,
+                    "permission": "tr_activos.ver"
+                }
+            ]
+        }
+    ],
+    "staff_mobile": {
+        "version": 1,
+        "title": "Taller",
+        "icon": "car_repair",
+        "order": 145,
+        "permission": "tr_activos.ver",
+        "screen_type": "workshop_v1",
+        "adapter": "api/staff_mobile.php",
+        "capabilities": [
+            "daily_board",
+            "order_detail",
+            "status_update",
+            "planning_update",
+            "order_notes",
+            "parts_tracking",
+            "reception_create"
+        ],
+        "operations": [
+            {"id": "dashboard", "permission": "tr_activos.ver", "methods": ["GET"]},
+            {"id": "orders", "permission": "tr_activos.ver", "methods": ["GET"]},
+            {"id": "order", "permission": "tr_orden.ver", "methods": ["GET"]},
+            {"id": "reception_options", "permission": "tr_recepcion.crear", "methods": ["GET"]},
+            {"id": "create_reception", "permission": "tr_recepcion.crear", "methods": ["POST"]},
+            {"id": "update_status", "permission": "tr_kanban.editar", "methods": ["POST"]},
+            {"id": "update_planning", "permission": "tr_orden.editar", "methods": ["POST"]},
+            {"id": "add_note", "permission": "tr_orden.editar", "methods": ["POST"]},
+            {"id": "update_part_supply", "permission": "tr_pedidos.editar", "methods": ["POST"]}
+        ]
+    },
+    "depends_on": [
+        "crm_core"
+    ],
+    "conflicts_with": []
+}

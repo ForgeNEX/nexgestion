@@ -1,0 +1,1 @@
+ALTER TABLE users ADD COLUMN forgenex_sso_only INTEGER NOT NULL DEFAULT 0;

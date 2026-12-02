@@ -1,0 +1,39 @@
+{
+  "app": "nexgestion",
+  "channel": "stable",
+  "version": "27.0",
+  "build": 27,
+  "minimum_build": 27,
+  "published_at": "2026-08-04T12:00:00Z",
+  "message": "Hay una nueva versión disponible.",
+  "android": {
+    "version": "27.0",
+    "build": 27,
+    "minimum_build": 27,
+    "store_url": "https://play.google.com/store/apps/details?id=com.forgenex.website"
+  },
+  "ios": {
+    "version": "27.0",
+    "build": 27,
+    "minimum_build": 27,
+    "store_url": "https://apps.apple.com/app/idREEMPLAZAR_APP_STORE_ID"
+  },
+  "windows": {
+    "version": "27.0",
+    "build": 27,
+    "minimum_build": 27,
+    "download_url": "https://www.nexgestion.es/apps/nexgestion-__VERSION__-windows.zip"
+  },
+  "macos": {
+    "version": "27.0",
+    "build": 27,
+    "minimum_build": 27,
+    "download_url": "https://www.nexgestion.es/apps/nexgestion-__VERSION__-macos.dmg"
+  },
+  "linux": {
+    "version": "27.0",
+    "build": 27,
+    "minimum_build": 27,
+    "download_url": "https://www.nexgestion.es/apps/nexgestion-__VERSION__-linux.AppImage"
+  }
+}

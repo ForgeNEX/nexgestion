@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "title": "Guía de tareas",
+  "steps": [
+    {"target":"[data-ds-component=\"module-hero\"]","title":"Trabajo pendiente","text":"Planifica y revisa las tareas de tu equipo desde esta pantalla.","side":"bottom"},
+    {"target":"#task-open-create","title":"Crear tarea","text":"Añade una tarea y asígnala para que nada se quede sin seguimiento.","side":"left"}
+  ]
+}

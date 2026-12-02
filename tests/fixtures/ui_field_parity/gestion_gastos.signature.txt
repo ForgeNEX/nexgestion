@@ -1,0 +1,49 @@
+<button data-expense-open-categories= type=button
+<button hx-get=router.php?view=gestion&section=gastos&mode=list hx-push-url=admin.php?view=gestion&section=gastos&mode=list hx-swap=innerHTML hx-target=#main-content type=button
+<button hx-get=router.php?view=gestion&section=gastos&mode=composer hx-push-url=admin.php?view=gestion&section=gastos&mode=composer hx-swap=innerHTML hx-target=#main-content type=button
+<button data-expense-pdf= data-expense-pdf-payload=<?php echo s((string) json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?> title=Descargar PDF type=button
+<button data-expense-open-files=<?php echo (int) $gastosRow['id']; ?> title=Ver archivos type=button
+<button hx-get=router.php?view=gestion&section=gastos&mode=composer&expense_id=<?php echo (int) $gastosRow['id']; ?> hx-push-url=admin.php?view=gestion&section=gastos&mode=composer&expense_id=<?php echo (int) $gastosRow['id']; ?> hx-swap=innerHTML hx-target=#main-content title=Editar gasto type=button
+<input name=id type=hidden value=<?php echo (int) $gastosRow['id']; ?>
+<button title=Eliminar gasto type=submit
+<label
+<select data-core-select= data-core-select-search=false name=expense_category options=[<?php echo s((string) $filterValue); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=expense_relation options=[<?php echo s($filterValue); ?>*]
+<label
+<input name=expense_tag placeholder=Ej. mensual type=text value=<?php echo s($gastosTagFilter); ?>
+<label
+<input name=expense_from type=date value=<?php echo s($gastosDateFrom); ?>
+<label
+<input name=expense_to type=date value=<?php echo s($gastosDateTo); ?>
+<input name=lines_json type=hidden value=
+<input name=draft_expense_id type=hidden value=
+<button data-expense-open-draft-files= type=button
+<button @click=optionsOpen = !optionsOpen; $nextTick(() => window.CoreSelect?.mount($el.closest('#expense-composer-dialog'))) type=button x-text=optionsOpen ? 'Cerrar opciones' : 'Opciones'
+<button data-expense-open-preview= type=button
+<button hx-get=router.php?view=gestion&section=gastos&mode=list hx-push-url=admin.php?view=gestion&section=gastos&mode=list hx-swap=innerHTML hx-target=#main-content type=button
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-append-to=#expense-composer-dialog data-core-datepicker-value-format=Y-m-d name=expense_date required= type=text value=<?php echo s(date('Y-m-d')); ?>
+<label
+<select data-core-select= data-core-select-options-count=12 data-core-select-placeholder=Buscar cliente name=client_id options=[,<?php echo (int) $client['id']; ?>]
+<label
+<select data-core-select= data-core-select-options-count=12 data-core-select-placeholder=Buscar prospecto name=prospect_id options=[,<?php echo (int) $prospect['id']; ?>]
+<label
+<input name=tags placeholder=proveedor, mensual
+<button data-expense-add-line= type=button
+<button hx-get=router.php?view=gestion&section=gastos&mode=list hx-push-url=admin.php?view=gestion&section=gastos&mode=list hx-swap=innerHTML hx-target=#main-content type=button
+<button type=submit
+<button aria-label=Cerrar gestión de categorías data-core-pines-modal-close=1 type=button
+<label
+<input @keydown.enter.prevent=addCategory() maxlength=80 placeholder=Ej. Suministros type=text x-model=newCategory
+<button @click=addCategory() type=button
+<input :value=categories.join('\n') name=categories type=hidden
+<input maxlength=80 type=text x-model=categories[index]
+<button :disabled=categories.length === 1 @click=removeCategory(index) aria-label=Eliminar categoría type=button
+<button data-core-pines-modal-close=1 type=button
+<button type=submit
+<input data-expense-line-title= maxlength=190 name=line_title[] placeholder=Concepto del gasto required=
+<select data-expense-line-category= name=line_category[] options=[]
+<input data-expense-line-amount= min=0.01 name=line_amount[] placeholder=0,00 required= step=0.01 type=number value=
+<select data-expense-line-currency= name=line_currency[] options=[EUR,USD,GBP]
+<button aria-label=Eliminar línea data-expense-remove-line= type=button

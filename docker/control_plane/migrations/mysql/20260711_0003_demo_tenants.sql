@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS demo_tenants (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    slot_slug VARCHAR(64) NOT NULL,
+    tenant_slug VARCHAR(64) NOT NULL,
+    tenant_domain VARCHAR(255) NOT NULL,
+    tenant_port VARCHAR(20) NOT NULL,
+    owner_user_id BIGINT UNSIGNED NOT NULL,
+    owner_role VARCHAR(40) NOT NULL,
+    partner_id BIGINT UNSIGNED NULL,
+    admin_email VARCHAR(190) NOT NULL,
+    admin_password VARCHAR(255) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'active',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    expires_at DATETIME NOT NULL,
+    purged_at DATETIME NULL,
+    last_error TEXT NULL,
+    KEY idx_demo_tenants_slot_slug (slot_slug),
+    KEY idx_demo_tenants_tenant_slug (tenant_slug),
+    KEY idx_demo_tenants_owner_user_id (owner_user_id),
+    KEY idx_demo_tenants_partner_id (partner_id),
+    KEY idx_demo_tenants_status_expires (status, expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

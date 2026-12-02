@@ -1,0 +1,31 @@
+<button hx-get=router.php?view=whiteboards&modo=editor hx-push-url=admin.php?view=whiteboards&modo=editor hx-swap=innerHTML hx-target=#main-content type=button
+<label
+<select data-core-select= data-core-select-engine=pines data-core-select-placeholder=Todos los clientes data-core-select-search=true name=client_id options=[,<?php echo $clientFilterId; ?>*]
+<label
+<select data-core-select= data-core-select-engine=pines data-core-select-placeholder=Todos los leads data-core-select-search=true name=prospect_id options=[,<?php echo $prospectFilterId; ?>*]
+<button aria-label=Abrir tablero hx-get=router.php?view=whiteboards&modo=editor&id=<?php echo $wid; ?> hx-swap=innerHTML hx-target=#main-content title=Abrir tablero type=button
+<input name=id type=hidden value=<?php echo $wid; ?>
+<button aria-label=Clonar tablero title=Clonar tablero type=submit
+<button aria-label=Editar metadatos data-client-id=<?php echo (int) ($row['client_id'] ?? 0); ?> data-description=<?php echo s((string) ($row['description'] ?? '')); ?> data-description-json=<?php echo s((string) ($row['description_json'] ?? '')); ?> data-id=<?php echo $wid; ?> data-participant-ids=<?php echo s(implode(',', array_map(static fn($p) => (string) ((int) ($p['user_id'] ?? 0)), $people))); ?> data-prospect-id=<?php echo (int) ($row['prospect_id'] ?? 0); ?> data-title=<?php echo s((string) ($row['title'] ?? '')); ?> data-wb-meta-open=1 title=Editar metadatos type=button
+<button aria-label=Copiar enlace público data-copy-link=<?php echo s($publicUrl); ?> title=Copiar enlace público type=button
+<input name=id type=hidden value=<?php echo $wid; ?>
+<button aria-label=<?php echo !empty($row['public_token']) ? 'Regenerar enlace público' : 'Crear enlace público'; ?> data-wb-share-create-btn=<?php echo $wid; ?> title=<?php echo !empty($row['public_token']) ? 'Regenerar enlace público' : 'Crear enlace público'; ?> type=submit
+<input name=id type=hidden value=<?php echo $wid; ?>
+<button aria-label=Revocar enlace público title=Revocar enlace público type=submit
+<input name=id type=hidden value=<?php echo $wid; ?>
+<button aria-label=Eliminar tablero title=Eliminar tablero type=submit
+<button id=wb-meta-close type=button
+<input id=wb-meta-id name=id type=hidden value=
+<input id=wb-meta-description-json name=description_json type=hidden value=
+<label
+<input id=wb-meta-title name=title required= type=text
+<label
+<select data-core-select= data-core-select-placeholder=Cliente id=wb-meta-client name=client_id options=[0,<?php echo (int) ($c['id'] ?? 0); ?>]
+<label
+<select data-core-select= data-core-select-placeholder=Lead id=wb-meta-prospect name=prospect_id options=[0,<?php echo (int) ($p['id'] ?? 0); ?>]
+<label
+<input id=wb-meta-participants-search placeholder=Buscar y añadir usuarios con acceso de edición... type=text
+<select id=wb-meta-participants multiple= name=participant_ids[] options=[<?php echo (int) ($u['id'] ?? 0); ?>]
+<textarea id=wb-meta-description name=description
+<button id=wb-meta-cancel type=button
+<button type=submit

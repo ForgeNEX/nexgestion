@@ -1,0 +1,135 @@
+{
+    "slug": "gastos",
+    "name": "Gestion de Gastos",
+    "description": "Modulo financiero para cuentas, categorias, transacciones y adjuntos.",
+    "version": "0.1.0",
+    "icon": "wallet",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 2900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "gastos_panel",
+            "title": "Gastos",
+            "file": "panel.php",
+            "menu": true,
+            "order": 240,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "gastos_admin",
+            "title": "Gastos · Admin",
+            "file": "admin.php",
+            "menu": false,
+            "order": 241,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_account",
+            "view": "gastos_admin",
+            "file": "save_account.php",
+            "permission": "gastos_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_category",
+            "view": "gastos_admin",
+            "file": "save_category.php",
+            "permission": "gastos_admin.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_transaction",
+            "view": "gastos_panel",
+            "file": "save_transaction.php",
+            "permission": "gastos_panel.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_transaction",
+            "view": "gastos_panel",
+            "file": "delete_transaction.php",
+            "permission": "gastos_panel.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "upload_transaction_file",
+            "view": "gastos_panel",
+            "file": "upload_transaction_file.php",
+            "permission": "gastos_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "remove_transaction_file",
+            "view": "gastos_panel",
+            "file": "remove_transaction_file.php",
+            "permission": "gastos_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "gastos_config",
+            "point": "admin.settings.modules",
+            "title": "Gestion de Gastos",
+            "file": "config_button.php",
+            "order": 240,
+            "permission": "gastos_admin.ver"
+        },
+        {
+            "id": "gastos_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "gastos_dashboard",
+            "title": "Gastos · Resumen",
+            "file": "dashboard_widget.php",
+            "size": "wide",
+            "order": 95,
+            "permission": "gastos_panel.ver"
+        },
+        {
+            "id": "gastos_cliente_panel",
+            "point": "client.profile.panels",
+            "tab_id": "gastos",
+            "title": "Gastos",
+            "file": "client_panel.php",
+            "order": 260,
+            "permission": "gastos_panel.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "servicios_recurrentes",
+        "energia",
+        "work_reports"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

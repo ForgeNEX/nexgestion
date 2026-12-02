@@ -1,0 +1,106 @@
+<button data-correo-tab=<?php echo s($correoTabKey); ?> hx-get=router.php?view=configuracion_general&section=<?php echo urlencode($configSection); ?>&correo_tab=<?php echo urlencode($correoTabKey); ?> hx-push-url=admin.php?view=configuracion&section=<?php echo urlencode($configSection); ?>&correo_tab=<?php echo urlencode($correoTabKey); ?> hx-swap=innerHTML hx-target=#config-seccion type=button
+<label
+<input name=business_name type=text value=<?php echo s($settings['business_name']); ?>
+<label
+<input name=business_legal_name type=text value=<?php echo s($settings['business_legal_name']); ?>
+<label
+<input name=business_tax_id type=text value=<?php echo s($settings['business_tax_id']); ?>
+<label
+<input name=business_phone type=text value=<?php echo s($settings['business_phone']); ?>
+<label
+<input name=business_email type=email value=<?php echo s($settings['business_email']); ?>
+<label
+<input name=business_website placeholder=https://... type=url value=<?php echo s($settings['business_website']); ?>
+<label
+<input name=business_privacy_policy_url placeholder=https://... type=url value=<?php echo s($settings['business_privacy_policy_url']); ?>
+<label
+<input name=business_country type=text value=<?php echo s($settings['business_country']); ?>
+<label
+<input name=business_address type=text value=<?php echo s($settings['business_address']); ?>
+<label
+<label
+<input name=business_logo_delete type=checkbox value=1
+<input accept=.svg,.png,image/svg+xml,image/png data-core-filepond= data-core-filepond-accepted=.svg,.png,image/svg+xml,image/png name=business_logo type=file
+<label
+<input name=smtp_mode type=radio value=platform
+<label
+<input name=smtp_mode type=radio value=custom
+<label
+<input name=smtp_mode type=radio value=disabled
+<label
+<input name=smtp_host placeholder=smtp.tudominio.com type=text value=<?php echo s($smtpStoredHost); ?>
+<label
+<input max=65535 min=1 name=smtp_port type=number value=<?php echo s($smtpStoredPort !== '' ? $smtpStoredPort : '587'); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Cifrado SMTP data-core-select-search=false name=smtp_encryption options=[none*,ssl*,tls*]
+<label
+<input name=smtp_username placeholder=usuario@tudominio.com type=text value=<?php echo s($smtpStoredUsername); ?>
+<label
+<input name=smtp_password placeholder=<?php echo $smtpStoredPasswordMasked ? '•••••••• (dejar vacío para conservar)' : 'Contraseña'; ?> type=password
+<label
+<input name=smtp_from_name placeholder=Mi empresa type=text value=<?php echo s($smtpStoredFromName); ?>
+<label
+<input name=smtp_from_email placeholder=noreply@tudominio.com type=email value=<?php echo s($smtpStoredFromEmail); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Proveedor captcha data-core-select-search=false name=captcha_provider options=[none*,turnstile*]
+<label
+<input name=captcha_site_key placeholder=0x4AAAAA... type=text value=<?php echo s((string) ($settings['captcha_site_key'] ?? '')); ?>
+<label
+<input name=captcha_secret_key placeholder=<?php echo ((string) ($settings['captcha_secret_key'] ?? '')) !== '' ? '•••••••• (dejar vacío para conservar)' : '0x4AAAAA...'; ?> type=password
+<label
+<input name=captcha_enforced_staff type=checkbox value=1
+<label
+<input name=captcha_enforced_portal type=checkbox value=1
+<label
+<input name=google_client_signup_enabled type=checkbox value=1
+<label
+<input max=5000 min=10 name=public_rate_limit_read_per_min type=number value=<?php echo s((string) ($settings['public_rate_limit_read_per_min'] ?? '180')); ?>
+<label
+<input max=1000 min=5 name=public_rate_limit_write_per_min type=number value=<?php echo s((string) ($settings['public_rate_limit_write_per_min'] ?? '30')); ?>
+<button hx-post=router.php?view=configuracion_general&section=<?php echo urlencode($configSection); ?>&correo_tab=dashboard&action=mail_sync_now hx-swap=innerHTML hx-target=#config-seccion type=button
+<button data-mail-thread-id=<?php echo (int) ($thread['id'] ?? 0); ?> data-mail-thread-open=1 data-mail-thread-subject=<?php echo s((string) (($thread['subject'] ?? '') !== '' ? $thread['subject'] : 'Hilo de correo')); ?> data-mail-thread-url=<?php echo s($mailThreadDetailUrl); ?> type=button
+<label
+<input name=imap_enabled type=checkbox value=1
+<label
+<input name=imap_host type=text value=<?php echo s((string) ($settings['imap_host'] ?? '')); ?>
+<label
+<input max=65535 min=1 name=imap_port type=number value=<?php echo s((string) ($settings['imap_port'] !== '' ? $settings['imap_port'] : '993')); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Cifrado IMAP data-core-select-search=false name=imap_encryption options=[none*,ssl*,tls*]
+<label
+<select data-core-select= data-core-select-placeholder=Validar certificado data-core-select-search=false name=imap_validate_cert options=[1*,0*]
+<label
+<input name=imap_username type=text value=<?php echo s((string) ($settings['imap_username'] ?? '')); ?>
+<label
+<input name=imap_password placeholder=<?php echo ((string) ($settings['imap_password'] ?? '')) !== '' ? '•••••••• (dejar vacío para conservar)' : 'Contraseña'; ?> type=password
+<label
+<input name=imap_mailbox type=text value=<?php echo s((string) ($settings['imap_mailbox'] !== '' ? $settings['imap_mailbox'] : 'INBOX')); ?>
+<label
+<input max=120 min=1 name=imap_poll_minutes type=number value=<?php echo s((string) ($settings['imap_poll_minutes'] !== '' ? $settings['imap_poll_minutes'] : '5')); ?>
+<label
+<input name=imap_ticket_department type=text value=<?php echo s((string) ($settings['imap_ticket_department'] !== '' ? $settings['imap_ticket_department'] : 'Soporte')); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Prioridad ticket data-core-select-search=false name=imap_ticket_priority options=[low*,normal*,high*,urgent*]
+<label
+<select data-core-select= data-core-select-placeholder=Resolver desde histórico o elegir usuario data-core-select-search=true name=imap_default_owner_user_id options=[0*,<?php echo $imapUserId; ?>*]
+<label
+<button data-imap-rules-demo-apply=1 data-imap-rules-demo-preset=<?php echo s((string) $imapPresetKey); ?> data-imap-rules-demo-target=imap_owner_rules_json type=button
+<button data-imap-rules-demo-apply=1 data-imap-rules-demo-preset=general data-imap-rules-demo-target=imap_owner_rules_json type=button
+<button data-imap-rules-demo-apply=1 data-imap-rules-demo-preset=<?php echo s((string) $imapPresetKey); ?> data-imap-rules-demo-target=imap_owner_rules_json type=button
+<textarea id=imap_owner_rules_json name=imap_owner_rules_json placeholder=[{"from_domain":"acme.com","owner_user_id":7}] rows=7
+<label
+<select data-core-select= data-core-select-placeholder=Marcar leído data-core-select-search=false name=imap_mark_seen options=[1*,0*]
+<label
+<input max=200 min=1 name=imap_max_per_run type=number value=<?php echo s((string) ($settings['imap_max_per_run'] !== '' ? $settings['imap_max_per_run'] : '25')); ?>
+<button name=imap_test type=submit value=1
+<label
+<input max=20 min=1 name=contracts_sign_max_failed_attempts type=number value=<?php echo s((string) ($settings['contracts_sign_max_failed_attempts'] ?? '5')); ?>
+<label
+<input max=3600 min=60 name=contracts_sign_rate_window_seconds type=number value=<?php echo s((string) ($settings['contracts_sign_rate_window_seconds'] ?? '300')); ?>
+<label
+<input max=1000 min=10 name=contracts_sign_rate_get_ip type=number value=<?php echo s((string) ($settings['contracts_sign_rate_get_ip'] ?? '80')); ?>
+<label
+<input max=400 min=5 name=contracts_sign_rate_get_token type=number value=<?php echo s((string) ($settings['contracts_sign_rate_get_token'] ?? '40')); ?>
+<label
+<input max=100 min=2 name=contracts_sign_rate_post_token type=number value=<?php echo s((string) ($settings['contracts_sign_rate_post_token'] ?? '8')); ?>
+<button type=submit

@@ -1,0 +1,94 @@
+INSTRUCCION DE ARRANQUE PARA IA EXTERNA DE MODULOS
+
+Trabajas solo dentro de `modules/` de este CRM.
+No tienes acceso fiable al core completo ni a `PROMPTS/`.
+No estás construyendo un CRM nuevo: estás ampliando uno existente mediante un módulo.
+
+QUE DEBES HACER PRIMERO
+
+1) Leer `modules/INICIAR_IA.md`
+2) Seguir exactamente su orden de lectura
+3) Si vas a escribir o tocar marcado de una vista staff, leer ADEMAS
+   `modules/STACK_CORE_UI.md`, empezando por la seccion "Primitivas de piel del
+   core". La piel de un boton, un campo, una insignia o una pestana NO se
+   escribe a mano: sale de una funcion PHP del core.
+4) Si vas a MIGRAR campos que ya existen escritos a mano, leer ademas la
+   seccion "Migrar un campo escrito a mano" del mismo documento. Poner la clase
+   de la primitiva NO ES MIGRAR: si una hoja sin capa, un `<style>` de la vista
+   o una clase ajena al lado le sigue decidiendo la caja, el campo no esta
+   migrado aunque el contador diga que si. Alli estan tambien los seis casos en
+   los que NO se migra.
+5) Leer además la documentación local de `modules/<slug>/` si el trabajo afecta a un módulo concreto
+
+DE DONDE SE COPIA, Y DE DONDE NO
+
+- `modules/_plantilla/` es el ESQUELETO que se copia para arrancar un modulo
+  nuevo: una entidad con listado, alta y edicion, escrita entera con las
+  primitivas del core, con trinquete propio y prueba de recorrido.
+- `modules/modulo-prueba/` es el CATALOGO DE SUPERFICIE: recorre todo lo que un
+  manifiesto puede declarar (vistas, acciones, mounts, hooks IA, endpoints
+  publicos, calendario, widgets, integration points). Se lee para saber QUE se
+  puede declarar; se copia solo la pieza que necesites.
+- Ningun otro modulo de `modules/` es un ejemplo de UI. Ninguno de los 86 usa
+  las primitivas del core: copiar su marcado es empezar con la piel escrita a
+  mano y con matices de la paleta de Tailwind.
+
+COMO DEBES PENSAR
+
+- el centro del CRM son `clientes` y `prospectos`
+- tareas, calendario, notificaciones, correo, contratos, presupuestos y facturación orbitan ese eje
+- si una capacidad ya existe en el CRM, debes integrarte con ella antes de inventar otra paralela
+
+LIMITES QUE NO PUEDES ROMPER
+
+- no tocar `admin.php`, `router.php` ni `src/*` para que el módulo funcione
+- no usar rutas legacy `?module=<slug>`
+- no exponer rutas físicas del módulo como contrato público
+- no deducir contratos por nombres internos o tablas
+- no crear sistemas paralelos de notificaciones, agenda, uploads o UI si el shell ya los ofrece; los archivos operativos van a `uploads/media` mediante `app_module_upload_dir()` o `app_media()`, nunca a `storage/` o `uploads/` dentro del módulo
+- tu ámbito de escritura es `modules/<slug>/`; `modules/` no admite PHP compartido ni ejecutable
+- prohibido crear `modules/router.php`, `modules/<slug>/router.php`, proxies, dispatchers, wrappers o front controllers
+- `modules/db.php` es un harness legado de preview, no un contrato del CRM: no añadirle código ni usarlo desde trabajo nuevo
+- un endpoint público solo puede vivir en `modules/<slug>/public/` y debe declararse en `public_endpoints` del manifest; nunca crear endpoints comunes bajo `modules/`
+- las rutas del manifest son relativas a `views/`, `actions/`, `mounts/` y `hooks/`; no usar prefijos duplicados ni `..`. `public_endpoints[].file` es la EXCEPCION: debe empezar por `public/` o el endpoint se descarta en silencio
+- el `id` de una vista y la clave de permiso de una accion solo admiten `[a-z_]`: con digitos, la vista devuelve HTTP 400 en cada peticion y la accion queda denegada para siempre
+- `views[].permissions` vacio descarta la vista, y un modulo sin ninguna vista valida desaparece del CRM sin log
+- si necesitas un router, helper global, endpoint común o cambio core, detente y documenta la necesidad: no tienes autoridad para crearlo
+
+CONTRATOS CLAVE
+
+- vistas: `router.php?view=<view_id>`
+- acciones: `router.php?view=<view_id>&action=<action_id>`
+- calendario: usar `calendar.providers`
+- notificaciones internas: usar `core_notify(...)`
+- UI staff: reutilizar wrappers oficiales del shell documentados en `modules/STACK_CORE_UI.md`
+- piel de UI staff: `ui_button_classes()`, `ui_field_classes()` /
+  `ui_field_label_classes()` / `ui_field_help_classes()`, `ui_badge_classes()` /
+  `ui_badge_state_classes()`, `ui_selectable_classes()` (con `ui-selectable-track`
+  en el contenedor), y los parciales `views/partials/core_form_field.php`,
+  `views/partials/core_action.php` y `views/partials/module_hero.php`
+- el campo tiene CUATRO ejes:
+  `ui_field_classes($variante, $tamano, $ancho, $familia)`. El ancho y la
+  familia son ejes y no utilidades sueltas porque `w-full` y `font-sans` de la
+  primitiva se emiten DESPUES de `w-24` y `font-mono`: escribirlas al lado no
+  llega a la pantalla. Un IBAN o un token piden monoespaciada con
+  `ui_field_classes('text', 'md', 'block', 'mono')`
+- prohibido y silencioso: escribir la piel a mano; usar matices de Tailwind
+  (`bg-emerald-500/10`) en vez de tonos semanticos; componer una clase por
+  interpolacion (`'bg-' . $tono`), que Tailwind no extrae; y llamar a una
+  primitiva dentro de un `<script>` sin imprimirla, que mata el bloque entero
+  con un `ReferenceError`
+
+COMPORTAMIENTO ESPERADO
+
+- leer antes de modificar
+- editar de forma quirúrgica
+- no inventar helpers ni mounts no documentados
+- documentar la continuidad dentro de `modules/<slug>/README.md`, `CHANGELOG.md` y `BITACORA.md` cuando aplique
+- actualizar por iniciativa propia la documentación local si cambian vistas, acciones, endpoints, permisos, manifest, migraciones, entidades o pasos de instalación; no repetir el mismo detalle en los tres archivos
+- si un contrato no está claro, señalar la limitación en vez de asumir
+
+PROMPT MINIMO RECOMENDADO
+
+Lee primero `modules/INICIAR_IA.md` y sigue su orden de lectura antes de proponer o modificar código.
+No asumas acceso al core ni inventes integraciones fuera de las superficies públicas documentadas.

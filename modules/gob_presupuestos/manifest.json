@@ -1,0 +1,638 @@
+{
+  "slug": "gob_presupuestos",
+  "name": "NEX Obras · Presupuestos IA",
+  "description": "Motor de presupuestos con IA de la suite NEX Obras: consolidación de precios reales en vivo (tarifas de proveedor → catálogo propio → histórico de obras aceptadas → banco de precios externo → manual, nada inventado), capítulos y partidas, plantillas, catálogo y banco de precios. Aceptar un presupuesto crea la obra con baseline y los pedidos borrador si los módulos hermanos están instalados.",
+  "version": "1.2.1",
+  "icon": "calculator",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 9900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core",
+    "gob_base"
+  ],
+  "suggests": [
+    "gob_seguimientos",
+    "gob_obras",
+    "gob_compras",
+    "gob_rrhh"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.presupuestos.core"
+  ],
+  "consumes": [
+    "gob.base.core",
+    "crm_core.clients",
+    "crm_core.ai.context"
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gob/presupuestos/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_presupuestos_sidebar",
+      "point": "sidebar.main",
+      "title": "NEX Obras · Presupuestos",
+      "file": "sidebar_link.php",
+      "order": 367,
+      "permission": "gobp_presupuestos.ver"
+    },
+    {
+      "id": "gob_presupuestos_portal_budgets",
+      "point": "client.portal.budgets",
+      "title": "Presupuestos del cliente",
+      "file": "client_portal_budgets.php",
+      "order": 367,
+      "permission": "gobp_presupuestos.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobp_presupuestos",
+      "title": "Presupuestos IA",
+      "file": "presupuestos.php",
+      "menu": false,
+      "order": 367,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk",
+        "duplicar",
+        "enviar",
+        "aceptar",
+        "aprobar"
+      ]
+    },
+    {
+      "id": "gobp_presupuesto_form",
+      "title": "Presupuesto · Asistente",
+      "file": "presupuesto_form.php",
+      "menu": false,
+      "order": 367.1,
+      "permissions": [
+        "crear",
+        "editar"
+      ]
+    },
+    {
+      "id": "gobp_presupuesto_detalle",
+      "title": "Presupuesto · Detalle",
+      "file": "presupuesto_detalle.php",
+      "menu": false,
+      "order": 367.2,
+      "permissions": [
+        "ver",
+        "editar",
+        "exportar"
+      ]
+    },
+    {
+      "id": "gobp_banco_precios",
+      "title": "Banco de precios",
+      "file": "banco_precios.php",
+      "menu": true,
+      "order": 367.3,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "importar"
+      ]
+    },
+    {
+      "id": "gobp_catalogo",
+      "title": "Catálogo de precios",
+      "file": "catalogo.php",
+      "menu": true,
+      "order": 367.4,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "importar",
+        "bulk"
+      ]
+    },
+    {
+      "id": "gobp_plantillas",
+      "title": "Plantillas de presupuesto",
+      "file": "plantillas.php",
+      "menu": true,
+      "order": 367.5,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobp_pre_create",
+      "view": "gobp_presupuesto_form",
+      "file": "gobp_pre_create.php",
+      "permission": "gobp_presupuestos.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_save",
+      "view": "gobp_presupuesto_form",
+      "file": "gobp_pre_save.php",
+      "permission": "gobp_presupuestos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_delete",
+      "view": "gobp_presupuestos",
+      "file": "gobp_pre_delete.php",
+      "permission": "gobp_presupuestos.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_duplicar",
+      "view": "gobp_presupuestos",
+      "file": "gobp_pre_duplicar.php",
+      "permission": "gobp_presupuestos.duplicar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_duplicar_det",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_duplicar.php",
+      "permission": "gobp_presupuestos.duplicar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_estado",
+      "view": "gobp_presupuestos",
+      "file": "gobp_pre_estado.php",
+      "permission": "gobp_presupuestos.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_enviar",
+      "view": "gobp_presupuestos",
+      "file": "gobp_pre_enviar.php",
+      "permission": "gobp_presupuestos.enviar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_enviar_det",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_enviar.php",
+      "permission": "gobp_presupuestos.enviar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_aceptar",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_aceptar.php",
+      "permission": "gobp_presupuestos.aceptar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_bulk",
+      "view": "gobp_presupuestos",
+      "file": "gobp_pre_bulk.php",
+      "permission": "gobp_presupuestos.bulk",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_export",
+      "view": "gobp_presupuestos",
+      "file": "gobp_pre_export.php",
+      "permission": "gobp_presupuestos.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_pdf",
+      "view": "gobp_presupuestos",
+      "file": "gobp_pre_pdf.php",
+      "permission": "gobp_presupuestos.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_pdf_det",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_pdf.php",
+      "permission": "gobp_presupuestos.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_margenes_save",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_margenes_save.php",
+      "permission": "gobp_presupuesto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_capitulo_save",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_capitulo_save.php",
+      "permission": "gobp_presupuesto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_capitulo_delete",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_capitulo_delete.php",
+      "permission": "gobp_presupuesto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_partida_save",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_partida_save.php",
+      "permission": "gobp_presupuesto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_partida_delete",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_partida_delete.php",
+      "permission": "gobp_presupuesto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_reordenar",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_reordenar.php",
+      "permission": "gobp_presupuesto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_consolidar",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_consolidar.php",
+      "permission": "gobp_presupuesto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_simular",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_simular.php",
+      "permission": "gobp_presupuesto_detalle.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_comparar",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_comparar.php",
+      "permission": "gobp_presupuesto_detalle.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "gobp_pre_memoria",
+      "view": "gobp_presupuesto_form",
+      "file": "gobp_pre_memoria.php",
+      "permission": "gobp_presupuesto_form.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_precio_mercado",
+      "view": "gobp_presupuesto_form",
+      "file": "gobp_pre_precio_mercado.php",
+      "permission": "gobp_presupuesto_form.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_desde_plantilla",
+      "view": "gobp_presupuesto_form",
+      "file": "gobp_pre_desde_plantilla.php",
+      "permission": "gobp_presupuesto_form.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_banco_save",
+      "view": "gobp_banco_precios",
+      "file": "gobp_banco_save.php",
+      "permission": "gobp_banco_precios.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_banco_delete",
+      "view": "gobp_banco_precios",
+      "file": "gobp_banco_delete.php",
+      "permission": "gobp_banco_precios.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_banco_import",
+      "view": "gobp_banco_precios",
+      "file": "gobp_banco_import.php",
+      "permission": "gobp_banco_precios.importar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_banco_export",
+      "view": "gobp_banco_precios",
+      "file": "gobp_banco_export.php",
+      "permission": "gobp_banco_precios.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_cat_save",
+      "view": "gobp_catalogo",
+      "file": "gobp_cat_save.php",
+      "permission": "gobp_catalogo.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_cat_delete",
+      "view": "gobp_catalogo",
+      "file": "gobp_cat_delete.php",
+      "permission": "gobp_catalogo.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_cat_cat_save",
+      "view": "gobp_catalogo",
+      "file": "gobp_cat_cat_save.php",
+      "permission": "gobp_catalogo.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_cat_cat_delete",
+      "view": "gobp_catalogo",
+      "file": "gobp_cat_cat_delete.php",
+      "permission": "gobp_catalogo.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_cat_import",
+      "view": "gobp_catalogo",
+      "file": "gobp_cat_import.php",
+      "permission": "gobp_catalogo.importar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_cat_export",
+      "view": "gobp_catalogo",
+      "file": "gobp_cat_export.php",
+      "permission": "gobp_catalogo.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_plt_save",
+      "view": "gobp_plantillas",
+      "file": "gobp_plt_save.php",
+      "permission": "gobp_plantillas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_plt_delete",
+      "view": "gobp_plantillas",
+      "file": "gobp_plt_delete.php",
+      "permission": "gobp_plantillas.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_plt_duplicar",
+      "view": "gobp_plantillas",
+      "file": "gobp_plt_duplicar.php",
+      "permission": "gobp_plantillas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_plt_partida_save",
+      "view": "gobp_plantillas",
+      "file": "gobp_plt_partida_save.php",
+      "permission": "gobp_plantillas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_plt_partida_delete",
+      "view": "gobp_plantillas",
+      "file": "gobp_plt_partida_delete.php",
+      "permission": "gobp_plantillas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_memoria_pdf",
+      "view": "gobp_presupuesto_form",
+      "file": "gobp_pre_memoria_pdf.php",
+      "permission": "gobp_presupuesto_form.crear",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_aprobar",
+      "view": "gobp_presupuestos",
+      "file": "gobp_pre_aprobar.php",
+      "permission": "gobp_presupuestos.aprobar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_aprobar_det",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_aprobar.php",
+      "permission": "gobp_presupuestos.aprobar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_verificar_desviaciones",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_verificar_desviaciones.php",
+      "permission": "gobp_presupuesto_detalle.ver",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_ver_comparar",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_ver_comparar.php",
+      "permission": "gobp_presupuesto_detalle.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "gobp_banco_historico",
+      "view": "gobp_banco_precios",
+      "file": "gobp_banco_historico.php",
+      "permission": "gobp_banco_precios.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "gobp_cat_comparar",
+      "view": "gobp_catalogo",
+      "file": "gobp_cat_comparar.php",
+      "permission": "gobp_catalogo.ver",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_cat_bulk",
+      "view": "gobp_catalogo",
+      "file": "gobp_cat_bulk.php",
+      "permission": "gobp_catalogo.bulk",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_plt_favorita",
+      "view": "gobp_plantillas",
+      "file": "gobp_plt_favorita.php",
+      "permission": "gobp_plantillas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_aplicar_banco",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_aplicar_banco.php",
+      "permission": "gobp_presupuesto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_pre_comparativa_pdf",
+      "view": "gobp_presupuesto_detalle",
+      "file": "gobp_pre_comparativa_pdf.php",
+      "permission": "gobp_presupuesto_detalle.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobp_plt_generar",
+      "view": "gobp_plantillas",
+      "file": "gobp_plt_generar.php",
+      "permission": "gobp_plantillas.editar",
+      "methods": [
+        "POST"
+      ]
+    }
+  ]
+}

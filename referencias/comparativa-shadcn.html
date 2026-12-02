@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="es" data-ds-v2="1" data-ds-appearance="light" data-ds-preset="enterprise" data-ds-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparativa: componentes actuales vs shadcn-htmx</title>
+
+<!--
+  PAGINA DESECHABLE. No esta enrutada, no esta en el menu, no la importa nadie.
+  Para borrarla sin dejar rastro: rm referencias/comparativa-shadcn.html
+  Vive en referencias/ a proposito: ese directorio NO esta en los @source de
+  assets/css/src/app.css, asi que sus clases nunca entraran en compiled.css
+  aunque alguien ejecute `npm run css:build`.
+-->
+
+<!-- CSS REAL DE LA APLICACION, en el mismo orden que admin.php (lineas 597-599). -->
+<link rel="stylesheet" href="../assets/css/compiled.css">
+<link rel="stylesheet" href="../assets/css/theme-runtime-v2.css">
+
+<style id="ds-tokens">
+/*
+  Los --ds-* los escribe PHP en tiempo de ejecucion
+  (src/Themes/ThemeCompiler::compileCss, invocado desde ThemeManager).
+  Aqui se reproducen los valores EXACTOS del preset 'legacy-default'
+  de src/Themes/ThemeSchema.php (lineas 14-135), resueltos a mano.
+  No se inventa ningun valor.
+*/
+:root {
+  /* primitive.colors */
+  --ds-primitive-colors-primary:    #17191C;
+  --ds-primitive-colors-secondary:  #636870;
+  --ds-primitive-colors-tertiary:   #FF6A00;
+  --ds-primitive-colors-neutral:    #F2F3F5;
+  --ds-primitive-colors-surface:    #FFFFFF;
+  --ds-primitive-colors-on-primary: #FFFFFF;
+
+  /* primitive.rounded */
+  --ds-primitive-rounded-none: 0px;
+  --ds-primitive-rounded-xs:   2px;
+  --ds-primitive-rounded-sm:   3px;
+  --ds-primitive-rounded-md:   6px;
+  --ds-primitive-rounded-lg:   10px;
+  --ds-primitive-rounded-xl:   16px;
+
+  /* primitive.shadow */
+  --ds-primitive-shadow-xs:    0 1px 2px rgba(15, 23, 42, 0.05);
+  --ds-primitive-shadow-sm:    0 1px 2px rgba(15, 23, 42, 0.08);
+  --ds-primitive-shadow-md:    0 12px 30px rgba(15, 23, 42, 0.10);
+  --ds-primitive-shadow-lg:    0 24px 60px rgba(15, 23, 42, 0.16);
+  --ds-primitive-shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.20);
+
+  /* primitive.typography */
+  --ds-primitive-typography-display-fontfamily: 'Space Grotesk';
+  --ds-primitive-typography-body-fontfamily:    'Inter';
+  --ds-primitive-typography-label-fontfamily:   'IBM Plex Mono';
+
+  /* semantic.surface */
+  --ds-semantic-surface-canvas:   var(--ds-primitive-colors-neutral);
+  --ds-semantic-surface-card:     var(--ds-primitive-colors-surface);
+  --ds-semantic-surface-elevated: var(--ds-primitive-colors-surface);
+  --ds-semantic-surface-sunken:   var(--ds-primitive-colors-neutral);
+  --ds-semantic-surface-selected: var(--ds-primitive-colors-neutral);
+
+  /* semantic.content */
+  --ds-semantic-content-primary:   var(--ds-primitive-colors-primary);
+  --ds-semantic-content-secondary: var(--ds-primitive-colors-secondary);
+  --ds-semantic-content-muted:     var(--ds-primitive-colors-secondary);
+  --ds-semantic-content-inverse:   var(--ds-primitive-colors-on-primary);
+
+  /* semantic.action */
+  --ds-semantic-action-primary:         var(--ds-primitive-colors-tertiary);
+  --ds-semantic-action-primary-hover:   var(--ds-primitive-colors-primary);
+  --ds-semantic-action-secondary:       var(--ds-primitive-colors-surface);
+  --ds-semantic-action-secondary-hover: var(--ds-primitive-colors-neutral);
+  --ds-semantic-action-destructive:     #B42318;
+  --ds-semantic-action-focus:           var(--ds-primitive-colors-tertiary);
+
+  /* semantic.border */
+  --ds-semantic-border-subtle:      var(--ds-primitive-colors-neutral);
+  --ds-semantic-border-default:     var(--ds-primitive-colors-secondary);
+  --ds-semantic-border-interactive: var(--ds-primitive-colors-tertiary);
+
+  /* semantic.status */
+  --ds-semantic-status-success:        #067647;
+  --ds-semantic-status-success-surface:#ECFDF3;
+  --ds-semantic-status-success-border: #ABEFC6;
+  --ds-semantic-status-warning:        #B54708;
+  --ds-semantic-status-warning-surface:#FFFAEB;
+  --ds-semantic-status-warning-border: #FEDF89;
+  --ds-semantic-status-danger:         var(--ds-semantic-action-destructive);
+  --ds-semantic-status-danger-surface: #FEF3F2;
+  --ds-semantic-status-danger-border:  #FECDCA;
+  --ds-semantic-status-info:           var(--ds-semantic-action-primary);
+  --ds-semantic-status-info-surface:   var(--ds-primitive-colors-neutral);
+  --ds-semantic-status-info-border:    var(--ds-semantic-border-default);
+  --ds-semantic-status-special:        #6941C6;
+  --ds-semantic-status-special-surface:#F9F5FF;
+  --ds-semantic-status-special-border: #E9D7FE;
+
+  /* semantic.interaction */
+  --ds-semantic-interaction-focus-ring: var(--ds-primitive-shadow-focus);
+}
+</style>
+
+<style id="shadcn-bridge">
+/*
+  ==========================================================================
+  EL PUENTE. Esto es la pieza que hay que evaluar.
+  Dos partes bien distintas, y solo una de ellas cuesta dinero.
+  ==========================================================================
+*/
+
+/* -- PARTE 1: mapeo de variables. 18 de 18, ninguna inventada. -------------
+   Cada nombre de shadcn se resuelve a un token --ds-semantic-* que YA
+   existe en src/Themes/ThemeSchema.php. No hay que anadir tokens, no hay
+   que renombrar nada, no hay que tocar theme-runtime-v2.css.
+   Este bloque es literalmente todo el coste de tokens de adoptar shadcn. */
+:root {
+  --background:           var(--ds-semantic-surface-canvas);
+  --foreground:           var(--ds-semantic-content-primary);
+  --card:                 var(--ds-semantic-surface-card);
+  --card-foreground:      var(--ds-semantic-content-primary);
+  --popover:              var(--ds-semantic-surface-elevated);
+  --popover-foreground:   var(--ds-semantic-content-primary);
+  --primary:              var(--ds-semantic-action-primary);
+  --primary-foreground:   var(--ds-semantic-content-inverse);
+  --secondary:            var(--ds-semantic-action-secondary);
+  --secondary-foreground: var(--ds-semantic-content-primary);
+  --muted:                var(--ds-semantic-surface-sunken);
+  --muted-foreground:     var(--ds-semantic-content-secondary);
+  --accent:               var(--ds-semantic-surface-selected);
+  --accent-foreground:    var(--ds-semantic-content-primary);
+  --destructive:          var(--ds-semantic-action-destructive);
+  --border:               var(--ds-semantic-border-subtle);
+  --input:                var(--ds-semantic-border-default);
+  --ring:                 var(--ds-semantic-action-focus);
+  --radius:               var(--ds-primitive-rounded-lg);
+}
+
+/* -- PARTE 2: las utilidades que nuestro compiled.css NO emite. ------------
+   52 de las 117 clases que usan los componentes shadcn no existen hoy en
+   assets/css/compiled.css. Se escriben aqui A MANO, dentro de .sx, solo
+   para que esta pagina pueda renderizarse sin recompilar Tailwind.
+   En una adopcion real la mayoria las generaria `npm run css:build` sola.
+   Las que NO puede generar sola estan marcadas con  /* !TOKEN */  abajo:
+   necesitan una clave nueva en el @theme de assets/css/src/app.css. */
+
+.sx { color: var(--foreground); }
+
+/* --- estructura: Tailwind las generaria sola en el proximo build --- */
+.sx .size-9   { width: 2.25rem; height: 2.25rem; }
+.sx .size-8   { width: 2rem; height: 2rem; }
+.sx .size-4   { width: 1rem; height: 1rem; }
+.sx .size-3   { width: .75rem; height: .75rem; }
+.sx .gap-1\.5 { gap: .375rem; }
+.sx .py-0\.5  { padding-top: .125rem; padding-bottom: .125rem; }
+.sx .auto-rows-min { grid-auto-rows: min-content; }
+.sx .row-start-1 { grid-row-start: 1; }
+.sx .row-span-2  { grid-row: span 2 / span 2; }
+.sx .col-start-2 { grid-column-start: 2; }
+.sx .transition-\[color\2c box-shadow\] { transition-property: color, box-shadow; transition-duration: .15s; }
+.sx [data-slot="card-header"] { grid-template-rows: auto auto; }
+.sx [data-slot="card-header"]:has([data-slot="card-action"]) { grid-template-columns: 1fr auto; }
+.sx svg { pointer-events: none; flex-shrink: 0; }
+.sx [data-slot="table-header"] tr { border-bottom: 1px solid var(--border); }
+.sx [data-slot="table-body"] tr:last-child { border-bottom: 0; }
+
+/* --- color: AQUI esta el problema. --- */
+
+/* !TOKEN — nombres que hoy no existen en nuestro @theme. Anadirlos es aditivo
+   y no rompe nada: no hay ningun `bg-background`, `text-foreground`,
+   `border-input`, `ring-ring` ni `*-accent` en el marcado actual. */
+.sx .bg-background            { background-color: var(--background); }
+.sx .text-foreground          { color: var(--foreground); }
+.sx .text-card-foreground     { color: var(--card-foreground); }
+.sx .text-muted-foreground    { color: var(--muted-foreground); }
+.sx .text-primary-foreground  { color: var(--primary-foreground); }
+.sx .text-secondary-foreground{ color: var(--secondary-foreground); }
+.sx .bg-destructive           { background-color: var(--destructive); }
+.sx .border-border            { border-color: var(--border); }
+.sx .border-input             { border-color: var(--input); }
+.sx .hover\:bg-accent:hover           { background-color: var(--accent); }
+.sx .hover\:text-accent-foreground:hover { color: var(--accent-foreground); }
+.sx .hover\:text-foreground:hover     { color: var(--foreground); }
+.sx .hover\:bg-destructive\/90:hover  { background-color: color-mix(in srgb, var(--destructive) 90%, transparent); }
+.sx .placeholder\:text-muted-foreground::placeholder { color: var(--muted-foreground); }
+.sx .selection\:bg-primary::selection { background-color: var(--primary); }
+.sx .focus-visible\:border-ring:focus-visible { border-color: var(--ring); }
+.sx .focus-visible\:ring-\[3px\]:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent); }
+.sx .focus-visible\:outline-none:focus-visible { outline: none; }
+.sx .aria-invalid\:border-destructive[aria-invalid="true"] { border-color: var(--destructive); }
+.sx .aria-invalid\:ring-destructive\/20[aria-invalid="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--destructive) 20%, transparent); }
+
+/* !COLISION — estas cuatro clases YA EXISTEN en compiled.css con OTRO
+   significado. Se reescriben aqui dentro de .sx (mayor especificidad) para
+   que el lado shadcn de esta pagina se vea como shadcn.
+   Fuera de .sx siguen valiendo lo que valen hoy en toda la aplicacion.
+   Esta es la unica razon por la que esta pagina necesita el envoltorio .sx,
+   y es exactamente el motivo por el que la adopcion no es un copiar y pegar. */
+.sx .bg-primary   { background-color: var(--primary); }          /* hoy: #17191C, texto */
+.sx .text-primary { color: var(--primary); }                     /* hoy: #17191C, texto */
+.sx .bg-secondary { background-color: var(--secondary); }         /* hoy: #636870, texto */
+.sx .bg-muted     { background-color: var(--muted); }             /* hoy: #636870, texto */
+.sx .hover\:bg-primary\/90:hover   { background-color: color-mix(in srgb, var(--primary) 90%, transparent); }
+.sx .hover\:bg-secondary\/80:hover { background-color: color-mix(in srgb, var(--secondary) 80%, transparent); }
+.sx .hover\:bg-muted:hover         { background-color: var(--muted); }
+.sx tr.hover\:bg-muted\/50:hover   { background-color: color-mix(in srgb, var(--muted) 50%, transparent); }
+
+/* radio: shadcn usa rounded-md/xl sobre --radius; nuestros radios ya mandan */
+.sx .rounded-xl { border-radius: var(--ds-primitive-rounded-xl); }
+</style>
+
+<style id="pagina">
+/* Cromo de la propia pagina de comparacion. Nada de esto es un componente. */
+body {
+  margin: 0;
+  background: var(--ds-semantic-surface-canvas);
+  color: var(--ds-semantic-content-primary);
+  font-family: var(--ds-primitive-typography-body-fontfamily), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 96px; }
+h1 { font-family: var(--ds-primitive-typography-display-fontfamily), system-ui, sans-serif; font-size: 30px; letter-spacing: -.02em; margin: 0 0 8px; }
+h2 { font-family: var(--ds-primitive-typography-display-fontfamily), system-ui, sans-serif; font-size: 19px; letter-spacing: -.01em; margin: 0; }
+.lead { color: var(--ds-semantic-content-secondary); max-width: 70ch; margin: 0 0 4px; }
+.sec { margin-top: 56px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.sec-n { font-family: var(--ds-primitive-typography-label-fontfamily), monospace; font-size: 11px; color: var(--ds-semantic-content-secondary); }
+.sec-note { color: var(--ds-semantic-content-secondary); margin: 6px 0 20px; max-width: 78ch; }
+.cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.pane { background: var(--ds-semantic-surface-card); border: 1px solid var(--ds-semantic-border-subtle); border-radius: 14px; overflow: hidden; }
+.pane-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--ds-semantic-border-subtle); }
+.pane-t { font-family: var(--ds-primitive-typography-label-fontfamily), monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ds-semantic-content-secondary); }
+.tag { font-family: var(--ds-primitive-typography-label-fontfamily), monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; }
+.tag-hoy { background: color-mix(in srgb, var(--ds-semantic-content-secondary) 10%, transparent); color: var(--ds-semantic-content-secondary); }
+.tag-sx  { background: color-mix(in srgb, var(--ds-semantic-action-primary) 12%, transparent); color: var(--ds-semantic-action-primary); }
+.tag-ref { background: color-mix(in srgb, var(--ds-semantic-status-special) 12%, transparent); color: var(--ds-semantic-status-special); }
+.pane-b { padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pane-b.stack { flex-direction: column; align-items: stretch; }
+.pane-b.flush { padding: 0; display: block; }
+.src { border-top: 1px solid var(--ds-semantic-border-subtle); padding: 8px 16px; font-family: var(--ds-primitive-typography-label-fontfamily), monospace; font-size: 10px; color: var(--ds-semantic-content-secondary); overflow-wrap: anywhere; line-height: 1.55; }
+.src b { font-weight: 600; color: var(--ds-semantic-content-primary); }
+.verdict { border: 1px solid var(--ds-semantic-border-subtle); border-radius: 14px; background: var(--ds-semantic-surface-card); padding: 22px 24px; }
+table.ev { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.ev th { text-align: left; font-family: var(--ds-primitive-typography-label-fontfamily), monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ds-semantic-content-secondary); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--ds-semantic-border-subtle); }
+table.ev td { padding: 7px 10px; border-bottom: 1px solid color-mix(in srgb, var(--ds-semantic-border-subtle) 60%, transparent); vertical-align: top; }
+table.ev tr:last-child td { border-bottom: 0; }
+table.ev code { font-family: var(--ds-primitive-typography-label-fontfamily), monospace; font-size: 11.5px; }
+.ok   { color: var(--ds-semantic-status-success); }
+.warn { color: var(--ds-semantic-status-warning); }
+.bad  { color: var(--ds-semantic-status-danger); }
+.num  { font-variant-numeric: tabular-nums; text-align: right; }
+.chipline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.swatches { display: flex; gap: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--ds-semantic-border-subtle); }
+.sw { flex: 1; height: 54px; display: flex; align-items: flex-end; padding: 6px; font-family: var(--ds-primitive-typography-label-fontfamily), monospace; font-size: 9px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Componentes de hoy, al lado de shadcn</h1>
+  <p class="lead">
+    Misma pagina, mismo CSS, mismo tema. La columna izquierda es marcado copiado literalmente
+    de las vistas del CRM; la derecha son las cadenas de clases de shadcn-htmx tal cual las
+    publica su documentacion, alimentadas con nuestros tokens. Donde las referencias del
+    usuario no coinciden con shadcn de serie, hay una tercera columna.
+  </p>
+  <p class="lead" style="margin-top:10px">
+    Pagina desechable: <code>referencias/comparativa-shadcn.html</code>. Sin ruta, sin menu,
+    sin importaciones. <code>rm</code> y no queda rastro.
+  </p>
+</header>
+
+<section class="sec" id="veredicto">
+  <div class="sec-head"><span class="sec-n">00</span><h2>El mapeo de variables</h2></div>
+  <p class="sec-note">
+    Las 18 variables que usan todos los componentes de shadcn resuelven a un token
+    <code>--ds-semantic-*</code> que ya existe en <code>src/Themes/ThemeSchema.php</code>.
+    No hay que inventar tokens ni tocar el runtime de temas. Ese lado es limpio.
+    Lo que no es limpio es el <em>espacio de nombres de utilidades</em>: shadcn quiere
+    <code>bg-primary</code> para el color de marca, y en este CRM
+    <code>bg-primary</code> ya significa el color de texto casi negro.
+  </p>
+  <div class="verdict">
+    <table class="ev">
+      <thead><tr><th style="width:22%">shadcn</th><th style="width:38%">nuestro token</th><th style="width:14%">valor</th><th>estado</th></tr></thead>
+      <tbody>
+        <tr><td><code>--background</code></td><td><code>--ds-semantic-surface-canvas</code></td><td><code>#F2F3F5</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--foreground</code></td><td><code>--ds-semantic-content-primary</code></td><td><code>#17191C</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--card</code></td><td><code>--ds-semantic-surface-card</code></td><td><code>#FFFFFF</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--card-foreground</code></td><td><code>--ds-semantic-content-primary</code></td><td><code>#17191C</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--popover</code></td><td><code>--ds-semantic-surface-elevated</code></td><td><code>#FFFFFF</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--primary</code></td><td><code>--ds-semantic-action-primary</code></td><td><code>#FF6A00</code></td><td class="bad">colision de utilidad</td></tr>
+        <tr><td><code>--primary-foreground</code></td><td><code>--ds-semantic-content-inverse</code></td><td><code>#FFFFFF</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--secondary</code></td><td><code>--ds-semantic-action-secondary</code></td><td><code>#FFFFFF</code></td><td class="bad">colision de utilidad</td></tr>
+        <tr><td><code>--secondary-foreground</code></td><td><code>--ds-semantic-content-primary</code></td><td><code>#17191C</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--muted</code></td><td><code>--ds-semantic-surface-sunken</code></td><td><code>#F2F3F5</code></td><td class="bad">colision de utilidad</td></tr>
+        <tr><td><code>--muted-foreground</code></td><td><code>--ds-semantic-content-secondary</code></td><td><code>#636870</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--accent</code></td><td><code>--ds-semantic-surface-selected</code></td><td><code>#F2F3F5</code></td><td class="warn">colapsa (ver abajo)</td></tr>
+        <tr><td><code>--accent-foreground</code></td><td><code>--ds-semantic-content-primary</code></td><td><code>#17191C</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--destructive</code></td><td><code>--ds-semantic-action-destructive</code></td><td><code>#B42318</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--border</code></td><td><code>--ds-semantic-border-subtle</code></td><td><code>#F2F3F5</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--input</code></td><td><code>--ds-semantic-border-default</code></td><td><code>#636870</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--ring</code></td><td><code>--ds-semantic-action-focus</code></td><td><code>#FF6A00</code></td><td class="ok">exacto</td></tr>
+        <tr><td><code>--radius</code></td><td><code>--ds-primitive-rounded-lg</code></td><td><code>10px</code></td><td class="ok">exacto</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sec-note" style="margin-top:24px">
+    <b>Lo que no encaja, dicho sin adornos.</b> Nuestra capa semantica es mas plana que la de
+    shadcn: tres superficies distintas de shadcn resuelven al mismo gris, y su
+    <code>secondary</code> resuelve a blanco, el mismo del <code>outline</code>.
+    Los botones <code>secondary</code> y <code>ghost</code> de shadcn son indistinguibles
+    con nuestro tema por defecto hasta que alguien decida esos valores.
+  </p>
+  <div class="swatches">
+    <div class="sw" style="background:var(--background)">--background<br>#F2F3F5</div>
+    <div class="sw" style="background:var(--muted)">--muted<br>#F2F3F5</div>
+    <div class="sw" style="background:var(--accent)">--accent<br>#F2F3F5</div>
+    <div class="sw" style="background:var(--border)">--border<br>#F2F3F5</div>
+    <div class="sw" style="background:var(--card)">--card<br>#FFFFFF</div>
+    <div class="sw" style="background:var(--secondary)">--secondary<br>#FFFFFF</div>
+    <div class="sw" style="background:var(--primary);color:#fff">--primary<br>#FF6A00</div>
+    <div class="sw" style="background:var(--destructive);color:#fff">--destructive<br>#B42318</div>
+  </div>
+</section>
+
+<section class="sec" id="boton">
+  <div class="sec-head"><span class="sec-n">01</span><h2>Boton</h2></div>
+  <p class="sec-note">
+    Izquierda: cadenas copiadas de <code>views/prospectos.php</code>, <code>views/tareas.php</code> y
+    <code>views/partials/clientes/lista.php</code>. No hay una clase de boton compartida: cada sitio
+    reescribe la cadena entera, y por eso el mismo boton primario aparece como <code>w-10 h-10</code>
+    en un sitio y <code>px-5 h-9</code> en otro. Derecha: las variantes de shadcn, mismas cadenas que
+    publica su documentacion.
+  </p>
+  <div class="cols">
+
+    <div class="pane">
+      <div class="pane-h"><span class="pane-t">Hoy</span><span class="tag tag-hoy">marcado real</span></div>
+      <div class="pane-b">
+        <button type="button" title="Nuevo prospecto" class="bg-tertiary w-10 h-10 rounded-md font-display font-bold text-white shadow-xs hover:brightness-110 active:scale-95 transition-colors focus-visible:ring-2 focus-visible:ring-tertiary/40 flex items-center justify-center uppercase text-sm tracking-tight">
+          <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+        </button>
+        <button type="button" class="bg-tertiary px-5 h-9 rounded-md font-display font-bold text-white shadow-xs hover:brightness-110 active:scale-95 transition-all uppercase text-sm tracking-tight whitespace-nowrap">Anadir</button>
+        <button type="button" class="px-5 py-2.5 rounded-md border border-secondary/20 text-secondary label-mono text-[10px] hover:text-primary transition-all">Cancelar</button>
+        <button type="button" class="bg-neutral px-4 h-9 rounded-md label-mono text-[10px] text-primary border border-secondary/20 hover:text-tertiary hover:border-tertiary/30 transition-all whitespace-nowrap">Google Ads</button>
+        <button type="button" class="px-3 py-2 rounded-md border border-red-500/30 bg-red-500/10 label-mono text-[9px] text-red-700 hover:brightness-110 transition-all">Eliminar seleccionados</button>
+        <button type="button" class="p-2 bg-neutral rounded-xs text-secondary hover:text-tertiary border border-secondary/10 transition-all" title="Eliminar">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        </button>
+      </div>
+      <div class="src">
+        <b>prospectos.php:3171</b> · <b>tareas.php:1845</b> · <b>tareas.php:3040</b> · <b>prospectos.php:600</b> · <b>clientes/lista.php:363</b> · <b>prospectos.php:3767</b><br>
+        Seis cadenas distintas, ninguna reutilizada. Cinco alturas distintas: 40px, 36px, 38px, 36px, 34px, 32px.
+      </div>
+    </div>
+
+    <div class="pane sx">
+      <div class="pane-h"><span class="pane-t">shadcn</span><span class="tag tag-sx">clases verbatim</span></div>
+      <div class="pane-b">
+        <button class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 size-9" aria-label="Nuevo">
+          <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+        </button>
+        <button class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-9 px-4 py-2">Anadir</button>
+        <button class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] border border-border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">Cancelar</button>
+        <button class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2">Google Ads</button>
+        <button class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] bg-destructive text-white hover:bg-destructive/90 h-9 px-4 py-2">Eliminar seleccionados</button>
+        <button class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] hover:bg-accent hover:text-accent-foreground size-8" aria-label="Eliminar">
+          <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        </button>
+      </div>
+      <div class="src">
+        Una base compartida + una variante + un tamano. Alturas: 36, 36, 36, 36, 36, 32.
+        <b>Pero</b>: <code>bg-primary</code> aqui vale <code>#FF6A00</code> solo porque
+        <code>.sx</code> lo reescribe. Fuera de <code>.sx</code>, en toda la aplicacion,
+        <code>bg-primary</code> vale <code>#17191C</code>.
+      </div>
+    </div>
+
+    <div class="pane sx">
+      <div class="pane-h"><span class="pane-t">Que se ve mal aqui</span><span class="tag tag-ref">honestidad</span></div>
+      <div class="pane-b stack" style="gap:14px">
+        <div>
+          <p style="margin:0 0 8px;color:var(--muted-foreground);font-size:12px">
+            <code>secondary</code>, <code>outline</code> y <code>ghost</code> con nuestros
+            tokens. Nuestro <code>action.secondary</code> y <code>surface.card</code> son ambos
+            <code>#FFFFFF</code>, y <code>surface.selected</code> es <code>#F2F3F5</code>:
+            las tres variantes colapsan casi en la misma cosa.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium h-9 px-4 py-2 bg-secondary text-secondary-foreground hover:bg-secondary/80">secondary</button>
+            <button class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium h-9 px-4 py-2 border border-border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground">outline</button>
+            <button class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium h-9 px-4 py-2 hover:bg-accent hover:text-accent-foreground">ghost</button>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0 0 8px;color:var(--muted-foreground);font-size:12px">
+            Y el foco: shadcn usa <code>ring-ring/50</code> = naranja de marca.
+            Nuestro <code>--ds-primitive-shadow-focus</code> es azul
+            (<code>rgba(37,99,235,.20)</code>), que es lo que ve hoy el usuario en los
+            inputs de <code>core-pines.css</code>. Dos focos distintos conviviendo.
+          </p>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="inline-flex items-center justify-center rounded-md text-sm font-medium h-9 px-4 py-2 bg-primary text-primary-foreground" style="box-shadow:0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent)">foco shadcn</button>
+            <button class="inline-flex items-center justify-center rounded-md text-sm font-medium h-9 px-4 py-2 border border-border bg-background" style="box-shadow:var(--ds-primitive-shadow-focus)">foco nuestro</button>
+          </div>
+        </div>
+      </div>
+      <div class="src"><b>Conclusion del boton:</b> shadcn gana en consistencia, no en aspecto. Lo que arregla no es el color: es que hoy hay seis cadenas donde deberia haber una.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="chip">
+  <div class="sec-head"><span class="sec-n">02</span><h2>Chip / insignia</h2></div>
+  <p class="sec-note">
+    Tres dialectos de insignia conviven hoy en el CRM y no se parecen entre si: el helper
+    <code>ui_badge_classes()</code> (<code>rounded-md</code> + borde), las pildoras a mano de
+    prospectos y tareas (<code>rounded-xs</code>, sin borde) y las de clientes
+    (opacidades <code>/15</code> y <code>/40</code>, <code>font-semibold</code>).
+    Y encima estan las etiquetas de usuario, que pintan un hex solido con <code>style=""</code>:
+    esas son las rojas chillonas.
+  </p>
+  <div class="cols">
+
+    <div class="pane">
+      <div class="pane-h"><span class="pane-t">Hoy</span><span class="tag tag-hoy">marcado real</span></div>
+      <div class="pane-b stack" style="gap:16px">
+        <div>
+          <p class="label-mono" style="font-size:9px;color:var(--ds-semantic-content-secondary);margin:0 0 8px">Etiqueta de usuario &mdash; hex solido en style=""</p>
+          <div class="chipline">
+            <span class="inline-flex items-center rounded-xs overflow-hidden">
+              <button type="button" class="inline-flex px-2 py-0.5 text-[9px] font-bold text-white" style="background-color: #DC2626">Alta prioridad</button>
+              <button type="button" class="px-1 py-0.5 text-[9px] font-bold text-white" style="background-color: #DC2626">&times;</button>
+            </span>
+            <span class="inline-flex items-center rounded-xs overflow-hidden">
+              <button type="button" class="inline-flex px-2 py-0.5 text-[9px] font-bold text-white" style="background-color: #2563EB">Visita pendiente</button>
+            </span>
+            <span class="inline-flex items-center rounded-xs overflow-hidden">
+              <button type="button" class="inline-flex px-2 py-0.5 text-[9px] font-bold text-white" style="background-color: #7C3AED">Inversion</button>
+            </span>
+          </div>
+        </div>
+        <div>
+          <p class="label-mono" style="font-size:9px;color:var(--ds-semantic-content-secondary);margin:0 0 8px">Estado de prospecto &mdash; rounded-xs, sin borde</p>
+          <div class="chipline">
+            <span class="inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-neutral text-secondary">Nuevo</span>
+            <span class="inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-blue-500/10 text-blue-700">Contactado</span>
+            <span class="inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-emerald-500/10 text-emerald-700">Calificado</span>
+            <span class="inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-red-500/10 text-red-700">Descartado</span>
+            <span class="inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-tertiary/10 text-tertiary">Convertido</span>
+          </div>
+        </div>
+        <div>
+          <p class="label-mono" style="font-size:9px;color:var(--ds-semantic-content-secondary);margin:0 0 8px">ui_badge_classes() &mdash; rounded-md, con borde</p>
+          <div class="chipline">
+            <span class="inline-flex items-center justify-center font-semibold label-mono uppercase px-2 py-0.5 text-[9px] rounded-md bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">Nuevo</span>
+            <span class="inline-flex items-center justify-center font-semibold label-mono uppercase px-2 py-0.5 text-[9px] rounded-md bg-amber-500/10 text-amber-700 border border-amber-500/20">Respondio cliente</span>
+            <span class="inline-flex items-center justify-center font-semibold label-mono uppercase px-2 py-0.5 text-[9px] rounded-md bg-indigo-500/10 text-indigo-700 border border-indigo-500/20">Respondido</span>
+            <span class="inline-flex items-center justify-center font-semibold label-mono uppercase px-2 py-0.5 text-[9px] rounded-md bg-slate-500/10 text-slate-700 border border-slate-500/20">Cerrado</span>
+          </div>
+        </div>
+        <div>
+          <p class="label-mono" style="font-size:9px;color:var(--ds-semantic-content-secondary);margin:0 0 8px">Insignias de cliente &mdash; /15 y /40, otra escala</p>
+          <div class="chipline">
+            <span class="label-mono text-[8px] px-2 py-0.5 rounded-md border bg-red-500/15 text-red-800 border-red-500/40 font-semibold">TAREA VENCIDA</span>
+            <span class="label-mono text-[8px] px-2 py-0.5 rounded-md border bg-amber-500/15 text-amber-800 border-amber-500/40 font-semibold">SIN CONTACTO 14D</span>
+            <span class="label-mono text-[8px] px-2 py-0.5 rounded-md border bg-emerald-500/15 text-emerald-800 border-emerald-500/40 font-semibold">SALUD ALTA</span>
+          </div>
+        </div>
+      </div>
+      <div class="src">
+        <b>prospectos.php:3670</b> (hex de <b>scripts/seed_demo_inmobiliaria.php:115</b>) · <b>prospectos.php:3700 + 3587</b> ·
+        <b>helpers.php:54</b> via <b>tickets.php:616</b> · <b>clientes.php:36</b> via <b>clientes/lista.php:518</b><br>
+        Cuatro tamanos de texto (8, 9, 9, 9px), tres radios, dos con borde y dos sin, dos con
+        mayusculas forzadas y dos sin. Ninguno usa un token del tema salvo el verde de convertido.
+      </div>
+    </div>
+
+    <div class="pane sx">
+      <div class="pane-h"><span class="pane-t">shadcn, de serie</span><span class="tag tag-sx">clases verbatim</span></div>
+      <div class="pane-b stack" style="gap:16px">
+        <div>
+          <p style="margin:0 0 8px;color:var(--muted-foreground);font-size:12px">Las cuatro variantes que trae. Solo cuatro.</p>
+          <div class="chipline">
+            <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap bg-primary text-primary-foreground">default</span>
+            <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap bg-secondary text-secondary-foreground">secondary</span>
+            <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap bg-destructive text-white">destructive</span>
+            <span class="inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap border-border text-foreground">outline</span>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0 0 8px;color:var(--muted-foreground);font-size:12px">
+            Los cinco estados de prospecto forzados a esas cuatro variantes. No caben:
+            shadcn no tiene una escala de estado, tiene marca / neutro / error.
+          </p>
+          <div class="chipline">
+            <span class="inline-flex w-fit items-center rounded-full border px-2 py-0.5 text-xs font-medium border-border text-foreground">Nuevo</span>
+            <span class="inline-flex w-fit items-center rounded-full border border-transparent px-2 py-0.5 text-xs font-medium bg-secondary text-secondary-foreground">Contactado</span>
+            <span class="inline-flex w-fit items-center rounded-full border border-transparent px-2 py-0.5 text-xs font-medium bg-secondary text-secondary-foreground">Calificado</span>
+            <span class="inline-flex w-fit items-center rounded-full border border-transparent px-2 py-0.5 text-xs font-medium bg-destructive text-white">Descartado</span>
+            <span class="inline-flex w-fit items-center rounded-full border border-transparent px-2 py-0.5 text-xs font-medium bg-primary text-primary-foreground">Convertido</span>
+          </div>
+        </div>
+      </div>
+      <div class="src">
+        <b>Aqui shadcn NO da lo que pide el usuario.</b> Su insignia por defecto es una pildora
+        rellena, exactamente el problema que se quiere quitar. Y sus cuatro variantes no cubren
+        los cinco estados de prospecto, ni los cuatro de ticket, ni los seis de tarea.
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="pane-h"><span class="pane-t">Lo que piden las referencias</span><span class="tag tag-ref">voktty / kravio</span></div>
+      <div class="pane-b stack" style="gap:16px">
+        <div>
+          <p style="margin:0 0 8px;color:var(--ds-semantic-content-secondary);font-size:12px">
+            Chip de texto: punto de color, texto casi negro, sin relleno. El color informa,
+            no grita. Es lo que hace <code>voktty</code> con <code>+141 &minus;22</code>.
+          </p>
+          <div class="chipline" style="gap:14px">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ds-semantic-content-primary)"><i style="width:6px;height:6px;border-radius:99px;background:var(--ds-semantic-content-secondary)"></i>Nuevo</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ds-semantic-content-primary)"><i style="width:6px;height:6px;border-radius:99px;background:var(--ds-semantic-status-info)"></i>Contactado</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ds-semantic-content-primary)"><i style="width:6px;height:6px;border-radius:99px;background:var(--ds-semantic-status-success)"></i>Calificado</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ds-semantic-content-primary)"><i style="width:6px;height:6px;border-radius:99px;background:var(--ds-semantic-status-danger)"></i>Descartado</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ds-semantic-content-primary)"><i style="width:6px;height:6px;border-radius:99px;background:var(--ds-semantic-action-primary)"></i>Convertido</span>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0 0 8px;color:var(--ds-semantic-content-secondary);font-size:12px">
+            Pildora sobria: superficie de estado del tema, borde de estado, texto del estado.
+            Radio generoso. Estos seis tokens <b>ya existen</b> en ThemeSchema y hoy no los usa
+            ninguna insignia.
+          </p>
+          <div class="chipline">
+            <span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--ds-semantic-status-success-surface);border:1px solid var(--ds-semantic-status-success-border);color:var(--ds-semantic-status-success)">Resuelto</span>
+            <span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--ds-semantic-status-warning-surface);border:1px solid var(--ds-semantic-status-warning-border);color:var(--ds-semantic-status-warning)">En curso</span>
+            <span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--ds-semantic-status-danger-surface);border:1px solid var(--ds-semantic-status-danger-border);color:var(--ds-semantic-status-danger)">Vencida</span>
+            <span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--ds-semantic-status-special-surface);border:1px solid var(--ds-semantic-status-special-border);color:var(--ds-semantic-status-special)">Revision</span>
+            <span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--ds-semantic-surface-sunken);border:1px solid var(--ds-semantic-border-subtle);color:var(--ds-semantic-content-secondary)">Cerrado</span>
+          </div>
+        </div>
+      </div>
+      <div class="src">
+        <b>Esto no viene de shadcn.</b> Sale de anadir dos variantes (<code>dot</code>, <code>soft</code>)
+        y una escala de estado a <code>ui_badge_classes()</code>, apoyandose en
+        <code>--ds-semantic-status-*-surface/-border</code>, que ya estan definidos en
+        <b>src/Themes/ThemeSchema.php:98-113</b> y hoy no se usan en ninguna insignia.
+        Es una funcion de PHP, no una libreria.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="campo">
+  <div class="sec-head"><span class="sec-n">03</span><h2>Campo de formulario y su foco</h2></div>
+  <p class="sec-note">
+    Hay dos sistemas de campo funcionando a la vez. El de utilidades inline domina las vistas
+    (<code>w-full bg-neutral px-4 py-3 rounded-md text-sm border border-secondary/20
+    focus:border-tertiary outline-hidden</code>) y el de clases CSS
+    (<code>.core-form-control</code>, <code>core-pines.css:1391</code>) domina los modales. Tienen
+    altura, fondo y foco distintos. Pon el cursor en cada uno.
+  </p>
+  <div class="cols">
+    <div class="pane">
+      <div class="pane-h"><span class="pane-t">Hoy &mdash; utilidades inline</span><span class="tag tag-hoy">marcado real</span></div>
+      <div class="pane-b stack">
+        <label class="label-mono text-[10px] text-secondary block mb-2">Nombre</label>
+        <input type="text" placeholder="Nombre del prospecto" class="w-full bg-neutral px-4 py-3 rounded-md text-sm border border-secondary/20 focus:border-tertiary outline-hidden">
+        <select class="w-full bg-neutral px-3 py-2 rounded-md text-sm border border-secondary/20 focus:border-tertiary outline-hidden" style="margin-top:10px"><option>Manual</option><option>IA</option></select>
+        <textarea rows="2" placeholder="Detalle de la conversacion..." class="w-full bg-neutral px-3 py-2 rounded-md text-sm border border-secondary/20 focus:border-tertiary outline-hidden" style="margin-top:10px"></textarea>
+      </div>
+      <div class="src"><b>tareas.php:1667</b> · <b>prospectos.php:1881</b> · <b>prospectos.php:1869</b><br>Foco = solo cambia el color del borde. Sin halo. <code>outline-hidden</code> mata el foco del navegador.</div>
+    </div>
+
+    <div class="pane">
+      <div class="pane-h"><span class="pane-t">Hoy &mdash; .core-form-control</span><span class="tag tag-hoy">marcado real</span></div>
+      <div class="pane-b stack">
+        <label class="label-mono text-[10px] text-secondary block mb-2">Ciudad</label>
+        <input type="text" placeholder="Ciudad" style="box-sizing:border-box;width:100%;min-height:2.75rem;padding:.625rem 1rem;border:1px solid rgba(148,163,184,.42);border-radius:.5rem;background:var(--color-neutral,#f8fafc);color:var(--color-primary);box-shadow:var(--ds-primitive-shadow-xs);font-size:.875rem;line-height:1.25rem;outline:none;transition:border-color .15s ease, box-shadow .15s ease" onfocus="this.style.borderColor='var(--color-tertiary)';this.style.boxShadow='var(--ds-primitive-shadow-focus)'" onblur="this.style.borderColor='rgba(148,163,184,.42)';this.style.boxShadow='var(--ds-primitive-shadow-xs)'">
+        <p style="margin:10px 0 0;color:var(--ds-semantic-content-secondary);font-size:12px">
+          Mas alto (44px vs 46/38px), radio distinto (8px vs 6px), y su foco SI tiene halo,
+          pero <b>azul</b>: <code>rgba(37,99,235,.16)</code>, que no es el naranja de marca.
+        </p>
+      </div>
+      <div class="src"><b>views/partials/core_form_field.php:88</b> · estilos en <b>assets/css/core-pines.css:1391-1436</b></div>
+    </div>
+
+    <div class="pane sx">
+      <div class="pane-h"><span class="pane-t">shadcn</span><span class="tag tag-sx">clases verbatim</span></div>
+      <div class="pane-b stack">
+        <label class="text-sm font-medium" style="margin-bottom:8px;display:block">Nombre</label>
+        <input type="text" placeholder="Nombre del prospecto" class="flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-[3px]">
+        <input type="text" value="correo-invalido" aria-invalid="true" class="flex h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground md:text-sm focus-visible:border-ring focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20" style="margin-top:10px">
+        <p class="text-sm text-muted-foreground" style="margin:10px 0 0">
+          Un solo campo, un solo foco, y un estado de error que hoy no existe en ninguno de
+          nuestros dos sistemas.
+        </p>
+      </div>
+      <div class="src">
+        <b>Aqui shadcn gana claro.</b> El estado invalido via <code>aria-invalid</code> es
+        accesible y no necesita PHP: el mismo atributo que lee el lector de pantalla pinta el
+        borde. Hoy no hay ningun <code>aria-invalid</code> con estilo en el CRM.
+        Contra: <code>border-input</code> resuelve a <code>#636870</code>, un gris de texto
+        demasiado oscuro para un borde de campo. Ese token esta mal elegido en nuestro esquema,
+        no en shadcn.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tarjeta">
+  <div class="sec-head"><span class="sec-n">04</span><h2>Tarjeta y tarjeta KPI</h2></div>
+  <p class="sec-note">
+    La tarjeta KPI ya tiene un partial propio, <code>views/partials/core_kpi_card.php</code>,
+    con label, valor, unidad, sparkline y linea de comparacion. La estructura que piden las
+    referencias <b>ya esta construida</b>. Lo que pasa es que casi nadie la usa: solo tres
+    inclusiones en todo el repositorio, y el resto de metricas son <code>article</code>
+    escritos a mano con un numero suelto.
+  </p>
+  <div class="cols">
+    <div class="pane">
+      <div class="pane-h"><span class="pane-t">Hoy &mdash; metrica a mano</span><span class="tag tag-hoy">marcado real</span></div>
+      <div class="pane-b flush">
+        <div style="padding:16px">
+          <article class="rounded-xl border border-secondary/10 bg-surface p-4">
+            <p class="label-mono text-[10px] uppercase text-secondary">Registros encadenados</p>
+            <p class="mt-2 text-3xl font-display font-bold text-primary">81</p>
+            <p class="mt-2 text-sm text-secondary">Altas fiscales preservadas en el ledger.</p>
+          </article>
+        </div>
+      </div>
+      <div class="src"><b>views/partials/gestion_facturacion.php:1450</b><br>Un numero suelto. No dice de que se compone ni si sube o baja.</div>
+    </div>
+
+    <div class="pane">
+      <div class="pane-h"><span class="pane-t">Hoy &mdash; core_kpi_card.php</span><span class="tag tag-hoy">marcado real</span></div>
+      <div class="pane-b flush">
+        <div style="padding:16px">
+          <article data-ds-widget-kind="kpi" data-ds-layout-profile="kpi" data-ds-accent="neutral" data-ds-surface="card" style="background:var(--ds-semantic-surface-card);border:1px solid var(--ds-semantic-border-subtle);border-radius:14px;padding:16px 18px;container-type:inline-size">
+            <div data-core-kpi-card="1" data-ds-component="kpi-card" data-ds-accent="neutral">
+              <div class="core-kpi-card__action">
+                <p data-core-kpi-card-region="label" class="core-kpi-card__label">Asignaciones</p>
+                <div class="core-kpi-card__metric-row">
+                  <p data-core-kpi-card-region="value" class="core-kpi-card__value">81</p>
+                </div>
+                <p data-core-kpi-card-region="comparison" class="core-kpi-card__comparison"><span data-ds-accent="success">+2.8%</span> vs mes anterior</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="src">
+        <b>views/partials/core_kpi_card.php:107</b> · estilos en <b>theme-runtime-v2.css:362-404</b><br>
+        Ya soporta label + valor + tendencia + comparacion + sparkline. Solo 3 inclusiones
+        (<code>rg -o core_kpi_card views/ modules/ src/</code>). El resto de metricas del CRM
+        no pasan por aqui.
+      </div>
+    </div>
+
+    <div class="pane sx">
+      <div class="pane-h"><span class="pane-t">shadcn Card + linea de composicion</span><span class="tag tag-sx">clases verbatim</span></div>
+      <div class="pane-b flush">
+        <div style="padding:16px">
+          <div data-slot="card" class="flex flex-col gap-6 rounded-xl border border-border bg-card py-6 text-card-foreground shadow-sm" style="gap:.75rem;padding-top:1.25rem;padding-bottom:1.25rem">
+            <div data-slot="card-header" class="grid auto-rows-min items-start gap-2 px-6" style="padding-left:1.25rem;padding-right:1.25rem">
+              <div data-slot="card-description" class="text-sm text-muted-foreground">Asignaciones</div>
+              <div data-slot="card-action" class="col-start-2 row-span-2 row-start-1 self-start justify-self-end">
+                <span class="inline-flex w-fit items-center gap-1 rounded-full border border-transparent px-2 py-0.5 text-xs font-medium" style="background:var(--ds-semantic-status-success-surface);color:var(--ds-semantic-status-success)">&uarr; 2.8%</span>
+              </div>
+            </div>
+            <div data-slot="card-content" class="px-6" style="padding-left:1.25rem;padding-right:1.25rem">
+              <div style="font-family:var(--font-display),system-ui;font-size:2rem;font-weight:650;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums">81</div>
+              <p class="text-sm text-muted-foreground" style="margin:.5rem 0 0">63 pendientes &middot; 18 vencidas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="src">
+        La linea de composicion (<code>63 pendientes &middot; 18 vencidas</code>) y la pildora de
+        variacion no vienen de shadcn: son <code>card-description</code> y
+        <code>card-action</code>, dos huecos que shadcn deja y que
+        <code>core_kpi_card.php</code> tambien tiene (<code>comparison</code> y <code>trend</code>).
+        <b>Aqui no gana nadie: gana rellenar el partial que ya tenemos.</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fila">
+  <div class="sec-head"><span class="sec-n">05</span><h2>Fila de tabla con estado y prioridad</h2></div>
+  <p class="sec-note">
+    Cada listado escribe su propia fila. <code>prospectos</code> usa
+    <code>group bg-surface hover:bg-neutral/20</code> con celdas <code>px-6 py-4</code>;
+    <code>tareas</code> usa <code>group hover:bg-neutral/30</code> con <code>px-4 py-3</code>;
+    <code>tickets</code> no pone clase en el <code>&lt;tr&gt;</code> y hereda de
+    <code>[data-core-list-contract="v2"]</code>. Tres tablas, tres densidades, tres hovers.
+  </p>
+  <div class="cols" style="grid-template-columns:1fr">
+    <div class="pane">
+      <div class="pane-h"><span class="pane-t">Hoy &mdash; views/tareas.php</span><span class="tag tag-hoy">marcado real</span></div>
+      <div class="pane-b flush">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead><tr><th class="px-4 py-3 label-mono text-[9px] text-secondary" style="text-align:left">ID</th><th class="px-4 py-3 label-mono text-[9px] text-secondary" style="text-align:left">Titulo</th><th class="px-4 py-3 label-mono text-[9px] text-secondary" style="text-align:left">Proceso</th><th class="px-4 py-3 label-mono text-[9px] text-secondary" style="text-align:left">Estado</th></tr></thead>
+          <tbody>
+            <tr class="group hover:bg-neutral/30 transition-all duration-200">
+              <td class="px-4 py-3 text-secondary">2319</td>
+              <td class="px-4 py-3"><p class="text-primary">Pago fallido en generacion de factura</p><div class="mt-1 flex flex-wrap gap-1"><span class="inline-flex px-2 py-0.5 rounded-xs label-mono text-[9px]" style="background-color:#2563EB1A;color:#2563EB;border:1px solid #2563EB55;">Facturacion</span></div></td>
+              <td class="px-4 py-3"><span class="inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-red-500/10 text-red-700">Alta</span></td>
+              <td class="px-4 py-3"><span class="appearance-none inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-fuchsia-500/10 text-fuchsia-700">En Progreso</span></td>
+            </tr>
+            <tr class="group hover:bg-neutral/30 transition-all duration-200">
+              <td class="px-4 py-3 text-secondary">2320</td>
+              <td class="px-4 py-3"><p class="text-primary">Problema de acceso al panel</p></td>
+              <td class="px-4 py-3"><span class="inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-emerald-500/10 text-emerald-700">Baja</span></td>
+              <td class="px-4 py-3"><span class="appearance-none inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-emerald-500/10 text-emerald-700">Realizada</span></td>
+            </tr>
+            <tr class="group hover:bg-neutral/30 transition-all duration-200">
+              <td class="px-4 py-3 text-secondary">2321</td>
+              <td class="px-4 py-3"><p class="text-primary">Exportar datos a CSV</p></td>
+              <td class="px-4 py-3"><span class="inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-amber-500/10 text-amber-700">Media</span></td>
+              <td class="px-4 py-3"><span class="appearance-none inline-flex px-2 py-1 rounded-xs label-mono text-[9px] bg-indigo-500/10 text-indigo-700">Por Hacer</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="src"><b>views/tareas.php:2212-2317</b> · mapa de chips en <b>tareas.php:280-307</b> · prioridad en <b>tareas.php:2253</b><br>Dos columnas de pildoras rellenas compitiendo. La prioridad y el estado usan el mismo verde y el mismo ambar, asi que a un golpe de vista no se distinguen.</div>
+    </div>
+
+    <div class="pane sx">
+      <div class="pane-h"><span class="pane-t">shadcn Table + la lectura de las referencias</span><span class="tag tag-sx">clases verbatim</span></div>
+      <div class="pane-b flush">
+        <div class="relative w-full overflow-auto">
+          <table data-slot="table" class="w-full caption-bottom text-sm">
+            <thead data-slot="table-header">
+              <tr data-slot="table-row" class="border-b border-border">
+                <th class="h-10 px-2 text-left align-middle font-medium text-muted-foreground">ID</th>
+                <th class="h-10 px-2 text-left align-middle font-medium text-muted-foreground">Titulo</th>
+                <th class="h-10 px-2 text-left align-middle font-medium text-muted-foreground">Prioridad</th>
+                <th class="h-10 px-2 text-left align-middle font-medium text-muted-foreground">Estado</th>
+              </tr>
+            </thead>
+            <tbody data-slot="table-body">
+              <tr data-slot="table-row" class="border-b border-border transition-colors hover:bg-muted/50">
+                <td class="p-2 align-middle text-muted-foreground">2319</td>
+                <td class="p-2 align-middle">Pago fallido en generacion de factura</td>
+                <td class="p-2 align-middle"><span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:3px;height:12px;border-radius:2px;background:var(--ds-semantic-status-danger)"></i>Alta</span></td>
+                <td class="p-2 align-middle"><span style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;background:var(--ds-semantic-status-special-surface);border:1px solid var(--ds-semantic-status-special-border);color:var(--ds-semantic-status-special)">En progreso</span></td>
+              </tr>
+              <tr data-slot="table-row" class="border-b border-border transition-colors hover:bg-muted/50">
+                <td class="p-2 align-middle text-muted-foreground">2320</td>
+                <td class="p-2 align-middle">Problema de acceso al panel</td>
+                <td class="p-2 align-middle"><span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:3px;height:12px;border-radius:2px;background:var(--ds-semantic-status-success)"></i>Baja</span></td>
+                <td class="p-2 align-middle"><span style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;background:var(--ds-semantic-status-success-surface);border:1px solid var(--ds-semantic-status-success-border);color:var(--ds-semantic-status-success)">Realizada</span></td>
+              </tr>
+              <tr data-slot="table-row" class="transition-colors hover:bg-muted/50">
+                <td class="p-2 align-middle text-muted-foreground">2321</td>
+                <td class="p-2 align-middle">Exportar datos a CSV</td>
+                <td class="p-2 align-middle"><span style="display:inline-flex;align-items:center;gap:6px"><i style="display:inline-block;width:3px;height:12px;border-radius:2px;background:var(--ds-semantic-status-warning)"></i>Media</span></td>
+                <td class="p-2 align-middle"><span style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;background:var(--ds-semantic-surface-sunken);border:1px solid var(--ds-semantic-border-subtle);color:var(--ds-semantic-content-secondary)">Por hacer</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="src">
+        La tabla es de shadcn (<code>border-b</code>, <code>hover:bg-muted/50</code>,
+        <code>text-muted-foreground</code> en cabecera). La prioridad como barra de color +
+        texto negro y el estado como pildora sobria vienen de <code>kravio</code>, no de shadcn.
+        <b>Un solo acento por fila.</b> La densidad de shadcn (<code>p-2</code>, cabecera
+        <code>h-10</code>) es mas apretada que nuestro <code>px-4 py-3</code>: seria un cambio
+        de densidad en todos los listados, no solo un cambio de color.
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="coste">
+  <div class="sec-head"><span class="sec-n">06</span><h2>Coste medido, no estimado</h2></div>
+  <p class="sec-note">
+    Todo lo de esta tabla sale de <code>rg</code> sobre <code>views/ modules/ src/ assets/js/</code>.
+    La columna que decide es la ultima: cuantos sitios hay que abrir.
+  </p>
+  <div class="verdict">
+    <table class="ev">
+      <thead><tr><th>Componente</th><th>Punto unico hoy</th><th class="num">Sitios a mano</th><th class="num">Archivos</th><th>Coste real</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Insignia</b></td>
+          <td><code>helpers.php:54 ui_badge_classes()</code></td>
+          <td class="num">80 via helper<br>+152 pildoras inline</td>
+          <td class="num">37</td>
+          <td class="ok">Barato. Reescribir la funcion cambia 80 sitios de golpe. Los 152 inline se migran despues, uno a uno, sin prisa.</td>
+        </tr>
+        <tr>
+          <td><b>Boton</b></td>
+          <td>Ninguno</td>
+          <td class="num">1.155 <code>&lt;button&gt;</code><br>233 con <code>bg-tertiary</code></td>
+          <td class="num">52 primarios<br>de 1.155 totales</td>
+          <td class="warn">Medio. Hay que crear el punto unico primero. Los 233 primarios son mecanicos; el resto son botones de una sola vez.</td>
+        </tr>
+        <tr>
+          <td><b>Campo</b></td>
+          <td><code>core_form_field.php</code> (6 usos)<br><code>.core-form-control</code> (CSS)</td>
+          <td class="num">328 <code>&lt;input&gt;</code> con clase<br>309 <code>&lt;select&gt;</code>, 87 <code>&lt;textarea&gt;</code></td>
+          <td class="num">40</td>
+          <td class="bad">Caro y arriesgado. Cada input es un <code>name</code> que viaja a PHP o a HTMX. Y hay dos sistemas que unificar antes de tocar nada.</td>
+        </tr>
+        <tr>
+          <td><b>Tarjeta KPI</b></td>
+          <td><code>core_kpi_card.php</code></td>
+          <td class="num">3 inclusiones</td>
+          <td class="num">3</td>
+          <td class="ok">Casi gratis. El partial ya soporta comparacion y tendencia. El trabajo no es cambiar el componente: es pasarle los datos que ya calcula cada vista.</td>
+        </tr>
+        <tr>
+          <td><b>Tabla</b></td>
+          <td><code>core_table.php</code> (2 usos)<br><code>[data-core-list-contract="v2"]</code></td>
+          <td class="num">40 <code>&lt;table&gt;</code>, 118 <code>&lt;tr&gt;</code></td>
+          <td class="num">&mdash;</td>
+          <td class="warn">Medio, pero es cambio de densidad. Adoptar <code>p-2</code>/<code>h-10</code> altera todos los listados a la vez. Es una decision de producto, no de CSS.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="sec-note" style="margin-top:26px">
+    <b>Y el coste que no se ve: el espacio de nombres.</b> Estas cuatro utilidades ya existen en
+    <code>assets/css/compiled.css</code> con un significado distinto al de shadcn. Renombrar nuestra
+    capa para dejarle sitio a shadcn significa abrir esto:
+  </p>
+  <div class="verdict">
+    <table class="ev">
+      <thead><tr><th>Utilidad</th><th>Hoy significa</th><th>shadcn quiere</th><th class="num">Ocurrencias</th><th class="num">Archivos</th></tr></thead>
+      <tbody>
+        <tr><td><code>text-secondary</code></td><td>gris de texto <code>#636870</code></td><td>texto sobre superficie neutra</td><td class="num">11.754</td><td class="num">751</td></tr>
+        <tr><td><code>border-secondary</code></td><td>borde gris <code>#636870</code></td><td>&mdash;</td><td class="num">8.823</td><td class="num">546</td></tr>
+        <tr><td><code>text-primary</code></td><td>negro de texto <code>#17191C</code></td><td>naranja de marca <code>#FF6A00</code></td><td class="num">6.665</td><td class="num">742</td></tr>
+        <tr><td><code>bg-primary</code></td><td>negro de texto como fondo</td><td>fondo de marca <code>#FF6A00</code></td><td class="num">207</td><td class="num">73</td></tr>
+        <tr><td><code>bg-secondary</code></td><td>gris de texto como fondo</td><td>superficie neutra</td><td class="num">125</td><td class="num">57</td></tr>
+        <tr><td><code>bg-muted</code></td><td>gris de texto como fondo</td><td>superficie hundida</td><td class="num">11</td><td class="num">5</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:16px 0 0;color:var(--ds-semantic-content-secondary)">
+      <b>27.585 ocurrencias en 751 archivos.</b> Renombrar la capa esta descartado.
+      La unica adopcion viable es la que <em>no</em> toca estos nombres: anadir las 13 variables
+      que no colisionan (<code>--foreground</code>, <code>--muted-foreground</code>,
+      <code>--accent</code>, <code>--ring</code>, <code>--input</code>, <code>--border</code>,
+      <code>--destructive</code>, los <code>*-foreground</code>&hellip;) y traducir a mano
+      <code>bg-primary</code> &rarr; <code>bg-tertiary</code>,
+      <code>bg-secondary</code>/<code>bg-muted</code> &rarr; <code>bg-neutral</code>
+      al pegar cada componente. Son tres sustituciones por cadena.
+    </p>
+  </div>
+</section>
+
+<section class="sec" id="conclusion">
+  <div class="sec-head"><span class="sec-n">07</span><h2>Lo que se decide antes de empezar</h2></div>
+  <div class="verdict">
+    <ol style="margin:0;padding-left:20px;line-height:1.75">
+      <li><b>Los tres grises.</b> <code>surface.canvas</code>, <code>surface.sunken</code> y
+      <code>surface.selected</code> valen los tres <code>#F2F3F5</code>. Mientras sea asi,
+      <code>ghost</code>, <code>outline</code> y <code>secondary</code> son el mismo boton y
+      el <code>hover</code> de fila es invisible. Hay que darles tres valores.</li>
+      <li><b>El color del foco.</b> Hoy hay dos: naranja de marca en los botones
+      (<code>focus-visible:ring-tertiary/40</code>) y azul en los campos
+      (<code>--ds-primitive-shadow-focus</code>, <code>rgba(37,99,235,.20)</code>). Elegir uno.</li>
+      <li><b>El borde de campo.</b> <code>--ds-semantic-border-default</code> es
+      <code>#636870</code>, gris de texto. Como borde de input es demasiado oscuro. O se
+      cambia ese token o los campos de shadcn se veran mas duros que los de hoy.</li>
+      <li><b>La escala de estado.</b> shadcn tiene marca / neutro / error. El CRM tiene cinco
+      estados de prospecto, cuatro de ticket, cuatro de tarea, seis de insignia de cliente.
+      Eso no lo resuelve shadcn: lo resuelve anadir una escala de estado a
+      <code>ui_badge_classes()</code> apoyada en los
+      <code>--ds-semantic-status-*-surface/-border</code> que ya existen y hoy nadie usa.</li>
+      <li><b>La densidad de tabla.</b> shadcn usa <code>p-2</code> y cabecera <code>h-10</code>;
+      nosotros <code>px-4 py-3</code> y <code>px-6 py-4</code>. Adoptarlo cambia la densidad de
+      todos los listados de golpe.</li>
+      <li><b>Quien es el punto unico del boton.</b> No existe. Antes de pegar una sola cadena de
+      shadcn hay que decidir si es un <code>ui_button_classes()</code> junto a
+      <code>ui_badge_classes()</code>, un partial como <code>core_action.php</code> (47 usos ya),
+      o clases CSS como <code>.core-pines-modal__primary-action</code>.</li>
+    </ol>
+  </div>
+  <p class="sec-note" style="margin-top:24px">
+    Esta pagina no toca nada. No hay ruta, no hay menu, no hay <code>include</code>.
+    <code>rm referencias/comparativa-shadcn.html</code> y se acabo.
+  </p>
+</section>
+
+</div>
+
+<style>
+/* .label-mono vive en el <style> inline de admin.php (lineas 1172-1177), no en
+   ningun archivo CSS enlazable. Se reproduce aqui para que la columna "hoy"
+   se vea exactamente como se ve en la aplicacion. */
+.label-mono {
+  font-family: var(--font-label), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+</style>
+</body>
+</html>

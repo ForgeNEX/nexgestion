@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS email_campaign_delivery_events (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    delivery_id BIGINT UNSIGNED NULL,
+    campaign_id INT UNSIGNED NOT NULL,
+    recipient_email VARCHAR(190) NOT NULL,
+    provider_key VARCHAR(40) NOT NULL DEFAULT 'brevo',
+    provider_message_id VARCHAR(190) NULL,
+    event_key VARCHAR(64) NOT NULL,
+    event_fingerprint VARCHAR(64) NOT NULL,
+    event_at DATETIME NULL,
+    payload_json LONGTEXT NULL,
+    summary VARCHAR(255) NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_ecde_delivery FOREIGN KEY (delivery_id) REFERENCES email_campaign_deliveries(id) ON DELETE SET NULL,
+    CONSTRAINT fk_ecde_campaign FOREIGN KEY (campaign_id) REFERENCES email_campaigns(id) ON DELETE CASCADE,
+    UNIQUE KEY uq_ecde_fingerprint (event_fingerprint),
+    INDEX idx_ecde_delivery (delivery_id),
+    INDEX idx_ecde_campaign (campaign_id),
+    INDEX idx_ecde_provider_message (provider_message_id),
+    INDEX idx_ecde_event_key (event_key),
+    INDEX idx_ecde_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

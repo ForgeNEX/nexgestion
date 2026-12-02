@@ -1,0 +1,136 @@
+{
+    "slug": "horeca",
+    "name": "HORECA - Carta Digital",
+    "description": "Gestor integral de carta digital y menú QR para restaurantes y cafeterías.",
+    "version": "0.1.0",
+    "icon": "utensils",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 4900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "horeca_panel",
+            "title": "Carta Digital",
+            "file": "panel.php",
+            "menu": true,
+            "order": 110,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_category",
+            "view": "horeca_panel",
+            "file": "save_category.php",
+            "permission": "horeca_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_item",
+            "view": "horeca_panel",
+            "file": "save_item.php",
+            "permission": "horeca_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_category",
+            "view": "horeca_panel",
+            "file": "delete_category.php",
+            "permission": "horeca_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_item",
+            "view": "horeca_panel",
+            "file": "delete_item.php",
+            "permission": "horeca_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_payment_checkout",
+            "view": "horeca_panel",
+            "file": "create_payment_checkout.php",
+            "permission": "horeca_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_settings",
+            "view": "horeca_panel",
+            "file": "save_settings.php",
+            "permission": "horeca_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_menu",
+            "view": "horeca_panel",
+            "file": "save_menu.php",
+            "permission": "horeca_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_menu",
+            "view": "horeca_panel",
+            "file": "delete_menu.php",
+            "permission": "horeca_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "horeca_menu",
+            "title": "Carta pública",
+            "file": "public/menu.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "menu",
+            "iframe_enabled": true,
+            "iframe_height": 920
+        }
+    ],
+    "mounts": [
+        {
+            "id": "horeca_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "horeca_dashboard",
+            "title": "HORECA · Mi Carta",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 70,
+            "permission": "horeca_panel.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "booking",
+        "erp_logistica_catalogo",
+        "erp_logistica_pos"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

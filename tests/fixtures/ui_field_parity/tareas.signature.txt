@@ -1,0 +1,142 @@
+<button data-tasks-import-open=1 title=Importar CSV type=button
+<button hx-get=router.php?<?php echo s(http_build_query(['view' => 'tareas', 'modo' => 'lista', 'search' => $search, 'status' => $statusFilter, 'start_date' => $startDateFilter, 'due_date' => $dueDateFilter, 'label_id' => $labelFilter > 0 ? $labelFilter : '', 'assignee_id' => $assigneeFilter > 0 ? $assigneeFilter : '', 'category_id' => $categoryFilter > 0 ? $categoryFilter : '', 'prospect_id' => $prospectFilter > 0 ? $prospectFilter : ''])); ?> hx-target=#main-content
+<button hx-get=router.php?<?php echo s(http_build_query(['view' => 'tareas', 'modo' => 'kanban', 'search' => $search, 'status' => $statusFilter, 'start_date' => $startDateFilter, 'due_date' => $dueDateFilter, 'label_id' => $labelFilter > 0 ? $labelFilter : '', 'assignee_id' => $assigneeFilter > 0 ? $assigneeFilter : '', 'category_id' => $categoryFilter > 0 ? $categoryFilter : '', 'prospect_id' => $prospectFilter > 0 ? $prospectFilter : ''])); ?> hx-target=#main-content
+<button hx-get=router.php?<?php echo s(http_build_query(['view' => 'tareas', 'modo' => 'plan', 'search' => $search, 'status' => $statusFilter, 'start_date' => $startDateFilter, 'due_date' => $dueDateFilter, 'label_id' => $labelFilter > 0 ? $labelFilter : '', 'assignee_id' => $assigneeFilter > 0 ? $assigneeFilter : '', 'category_id' => $categoryFilter > 0 ? $categoryFilter : '', 'prospect_id' => $prospectFilter > 0 ? $prospectFilter : ''])); ?> hx-target=#main-content
+<button id=task-open-labels type=button
+<button id=task-open-flow type=button
+<button hx-get=router.php?view=calendario hx-target=#main-content
+<button id=task-open-create type=button
+<input name=modo type=hidden value=<?php echo s($modo); ?>
+<input hx-get=router.php?view=tareas hx-include=#tasks-filters hx-target=#main-content hx-trigger=keyup changed delay:350ms name=search placeholder=Buscar por título, proceso o relación... type=text value=<?php echo s($search); ?>
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-placeholder=Fecha inicio data-core-datepicker-value-format=Y-m-d hx-get=router.php?view=tareas hx-include=#tasks-filters hx-target=#main-content hx-trigger=change name=start_date title=Fecha inicio type=text value=<?php echo s($startDateFilter); ?>
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-placeholder=Fecha límite data-core-datepicker-value-format=Y-m-d hx-get=router.php?view=tareas hx-include=#tasks-filters hx-target=#main-content hx-trigger=change name=due_date title=Fecha limite type=text value=<?php echo s($dueDateFilter); ?>
+<button hx-get=router.php?view=tareas&modo=<?php echo s($modo); ?>&search=&status=&start_date=&due_date=&label_id=0&assignee_id=0&category_id=0&cursor=&cursor_dir=next hx-target=#main-content
+<button hx-get=router.php?view=tareas&modo=lista&reset_view=1&search=&status=&start_date=&due_date=&label_id=0&assignee_id=0&category_id=0&cursor=&cursor_dir=next hx-target=#main-content
+<button hx-get=router.php?view=tareas&modo=lista&reset_view=1&search=&status=&start_date=&due_date=&label_id=0&assignee_id=0&category_id=0&cursor=&cursor_dir=next hx-push-url=admin.php?view=tareas&modo=lista&reset_view=1 hx-target=#main-content type=button
+<input aria-label=Seleccionar tarea <?php echo $taskId; ?> data-core-list-bulk-select= type=checkbox value=<?php echo $taskId; ?>
+<button data-core-hover-card=1 data-hover-entity-id=<?php echo (int) $relatedEntityId; ?> data-hover-entity-type=<?php echo s($relatedEntityType); ?> hx-get=<?php echo s($relatedUrl); ?> hx-target=#main-content title=Abrir ficha relacionada type=button
+<select hx-post=router.php?view=tareas&action=update_status hx-target=#main-content hx-trigger=change hx-vals={"id": "<?php echo $taskId; ?>"} name=status title=Cambiar estado options=[<?php echo s($stKey); ?>*]
+<button data-task-id=<?php echo $taskId; ?> data-task-labels-btn=1 title=Etiquetas type=button
+<button data-task-media-id=<?php echo (int) ($task['media_id'] ?? 0); ?> data-task-media-open=<?php echo $taskId; ?> title=Archivos de la tarea type=button
+<button data-assignee-ids=<?php echo s(implode(',', array_map('intval', $task['manual_assignee_ids'] ?? []))); ?> data-assignee-names=<?php echo s(implode('|', $taskAssigneeNames)); ?> data-assignees-json=<?php echo s($taskAssigneeDetailJson); ?> data-can-operate=<?php echo !empty($task['can_operate']) ? '1' : '0'; ?> data-category-id=<?php echo (int) ($task['category_id'] ?? 0); ?> data-client-id=<?php echo (int) ($task['client_id'] ?? 0); ?> data-client-name=<?php echo s((string) ($task['client_name'] ?? '')); ?> data-creator-name=<?php echo s((string) ($task['creator_name'] ?? '')); ?> data-description=<?php echo s((string) ($task['description'] ?? '')); ?> data-due-at=<?php echo s($dueAtInput); ?> data-group-ids=<?php echo s(implode(',', array_map('intval', $task['group_ids'] ?? []))); ?> data-id=<?php echo $taskId; ?> data-label-ids=<?php echo s(implode(',', array_map('intval', $task['label_ids'] ?? []))); ?> data-label-names=<?php echo s(implode('|', $taskLabelNames)); ?> data-media-id=<?php echo (int) ($task['media_id'] ?? 0); ?> data-priority=<?php echo s($priority); ?> data-progress-percent=<?php echo (int) $progressPercent; ?> data-prospect-id=<?php echo (int) ($task['prospect_id'] ?? 0); ?> data-prospect-name=<?php echo s((string) ($task['prospect_name'] ?? '')); ?> data-related-client-name=<?php echo s((string) ($task['related_client_name'] ?? '')); ?> data-related-prospect-name=<?php echo s((string) ($task['related_prospect_name'] ?? '')); ?> data-reminder-policy=<?php echo s($reminderPolicy); ?> data-reminder-targets=<?php echo s($reminderTargets); ?> data-reminder-windows=<?php echo s($reminderWindows); ?> data-start-at=<?php echo s($startAtInput); ?> data-status=<?php echo s($status); ?> data-subtasks-done=<?php echo (int) $subtasksDone; ?> data-subtasks-total=<?php echo (int) $subtasksTotal; ?> data-task-action=edit data-task-kind=<?php echo s($taskKind); ?> data-title=<?php echo s((string) ($task['title'] ?? '')); ?> title=Editar type=button
+<input name=id type=hidden value=<?php echo $taskId; ?>
+<button title=Eliminar type=submit
+<label
+<select data-core-select= data-core-select-search=false name=status options=[,<?php echo s($statusKey); ?>*]
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Fecha inicio data-core-datepicker-value-format=Y-m-d name=start_date type=text value=<?php echo s($startDateFilter); ?>
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Fecha límite data-core-datepicker-value-format=Y-m-d name=due_date type=text value=<?php echo s($dueDateFilter); ?>
+<label
+<select data-core-select= name=label_id options=[,<?php echo $taskLabelId; ?>*]
+<label
+<select data-core-select= name=assignee_id options=[,<?php echo $taskUserId; ?>*]
+<label
+<select data-core-select= name=category_id options=[,<?php echo $taskCategoryId; ?>*]
+<label
+<input data-core-list-bulk-select-all= type=checkbox
+<label
+<select name=status required= options=[,<?php echo s($statusKey); ?>]
+<button type=submit
+<button data-assignee-ids=<?php echo s(implode(',', array_map('intval', $task['manual_assignee_ids'] ?? []))); ?> data-assignee-names=<?php echo s(implode('|', $taskAssigneeNames)); ?> data-assignees-json=<?php echo s($taskAssigneeDetailJson); ?> data-can-operate=<?php echo !empty($task['can_operate']) ? '1' : '0'; ?> data-category-id=<?php echo (int) ($task['category_id'] ?? 0); ?> data-client-id=<?php echo (int) ($task['client_id'] ?? 0); ?> data-client-name=<?php echo s((string) ($task['client_name'] ?? '')); ?> data-creator-name=<?php echo s((string) ($task['creator_name'] ?? '')); ?> data-description=<?php echo s((string) ($task['description'] ?? '')); ?> data-due-at=<?php echo s($dueAtInput); ?> data-group-ids=<?php echo s(implode(',', array_map('intval', $task['group_ids'] ?? []))); ?> data-id=<?php echo $taskId; ?> data-label-ids=<?php echo s(implode(',', array_map('intval', $task['label_ids'] ?? []))); ?> data-label-names=<?php echo s(implode('|', $taskLabelNames)); ?> data-media-id=<?php echo (int) ($task['media_id'] ?? 0); ?> data-priority=<?php echo s($priority); ?> data-progress-percent=<?php echo (int) $progressPercent; ?> data-prospect-id=<?php echo (int) ($task['prospect_id'] ?? 0); ?> data-prospect-name=<?php echo s((string) ($task['prospect_name'] ?? '')); ?> data-related-client-name=<?php echo s((string) ($task['related_client_name'] ?? '')); ?> data-related-prospect-name=<?php echo s((string) ($task['related_prospect_name'] ?? '')); ?> data-reminder-policy=<?php echo s($reminderPolicy); ?> data-reminder-targets=<?php echo s($reminderTargets); ?> data-reminder-windows=<?php echo s($reminderWindows); ?> data-start-at=<?php echo s($startAtInput); ?> data-status=<?php echo s((string) ($task['status'] ?? 'por_hacer')); ?> data-subtasks-done=<?php echo (int) $subtasksDone; ?> data-subtasks-total=<?php echo (int) $subtasksTotal; ?> data-task-action=edit data-task-kind=<?php echo s($taskKind); ?> data-title=<?php echo s((string) ($task['title'] ?? '')); ?> title=Editar type=button
+<input name=id type=hidden value=<?php echo $taskId; ?>
+<button title=Eliminar type=submit
+<input id=task-media-quick-id type=hidden value=
+<button id=task-modal-close type=button
+<button id=task-view-related-open type=button
+<input id=task-subtask-title maxlength=255 placeholder=Añadir subtarea... type=text
+<button type=submit
+<button id=task-view-complete type=button
+<textarea id=task-thread-message maxlength=1200 placeholder=Escribe un mensaje para el equipo... rows=2
+<button id=task-thread-send type=submit
+<input id=task-id name=id type=hidden
+<input id=task-category-id name=category_id type=hidden value=0
+<label
+<input id=task-title name=title required= type=text
+<label
+<input id=task-description name=description type=hidden value=
+<input id=task-description-json type=hidden value=
+<textarea id=task-description-fallback placeholder=Describe la tarea... rows=4
+<label
+<input id=task-media-id name=media_id type=hidden
+<button id=task-media-pick type=button
+<button id=task-media-clear type=button
+<label
+<select data-core-select= data-core-select-placeholder=Tipo de tarea id=task-kind name=task_kind options=[standard,project]
+<label
+<select data-core-select= data-core-select-engine=native id=task-status name=status options=[<?php echo s($statusKey); ?>]
+<label
+<select data-core-select= data-core-select-placeholder=Prioridad id=task-priority name=priority options=[baja,media*,alta]
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y H:i data-core-datepicker-compact=true data-core-datepicker-enable-time=true data-core-datepicker-placeholder=Inicio data-core-datepicker-presets=now,+1h,+1d,clear data-core-datepicker-value-format=Y-m-d\TH:i id=task-start-at name=start_at type=text
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y H:i data-core-datepicker-compact=true data-core-datepicker-enable-time=true data-core-datepicker-placeholder=Vence data-core-datepicker-presets=+1h,+1d,+7d,clear data-core-datepicker-value-format=Y-m-d\TH:i id=task-due-at name=due_at type=text
+<label
+<select data-core-select= data-core-select-placeholder=Recordatorios id=task-reminder-policy name=reminder_policy options=[inherit,custom,none]
+<label
+<input id=task-reminder-windows name=reminder_windows placeholder=1d,1h,30m type=text
+<label
+<input id=task-reminder-targets-search placeholder=Buscar y añadir destinatarios... type=text
+<select id=task-reminder-targets multiple= name=reminder_targets[] options=[assignees,creator,client_staff]
+<label
+<input id=task-prospect-id name=prospect_id type=hidden
+<input id=task-related-prospect-name name=related_prospect_name type=hidden
+<input autocomplete=off id=task-prospect-search list=task-prospect-suggestions placeholder=Buscar o escribir lead... type=text
+<label
+<input id=task-client-id name=client_id type=hidden
+<input id=task-related-client-name name=related_client_name type=hidden
+<input autocomplete=off id=task-client-search list=task-client-suggestions placeholder=Buscar o escribir cliente... type=text
+<label
+<input id=task-label-search placeholder=Buscar y añadir etiquetas... type=text
+<select id=task-label-ids multiple= name=label_ids[] options=[<?php echo (int) ($label['id'] ?? 0); ?>]
+<button id=task-open-labels-from-task type=button
+<label
+<input id=task-assignee-search placeholder=Buscar y añadir staff... type=text
+<select id=task-assignee-ids multiple= name=assignee_ids[] options=[<?php echo (int) ($user['id'] ?? 0); ?>]
+<label
+<select data-core-select= data-core-select-engine=native id=task-group-ids multiple= name=group_ids[] size=4 options=[<?php echo (int) ($group['id'] ?? 0); ?>]
+<input id=task-new-labels name=new_labels type=hidden value=
+<button id=task-modal-cancel type=button
+<button id=task-submit-button type=submit
+<button id=tasks-import-close type=button
+<input accept=.csv,text/csv data-core-filepond= data-core-filepond-allow-image-preview=false data-core-filepond-expected-types=Solo CSV data-core-filepond-label-idle=Arrastra el CSV de tareas o <span class=&quot;filepond--label-action&quot;>explora tu equipo</span> data-core-filepond-max-file-size=16MB data-core-filepond-max-files=1 data-core-filepond-multiple=false data-core-filepond-store-as-file=true id=tasks-dataport-file name=file required= type=file
+<label
+<input name=dry_run type=checkbox value=1
+<button id=tasks-import-cancel type=button
+<button type=submit
+<button data-task-labels-close=1 type=button
+<label
+<input maxlength=80 name=name placeholder=Nombre de etiqueta required= type=text
+<label
+<input name=color type=color value=#2563EB
+<button type=submit
+<input name=id type=hidden value=<?php echo $labelId; ?>
+<input maxlength=80 name=name required= type=text value=<?php echo s($labelName); ?>
+<input name=color type=color value=<?php echo s($labelColor); ?>
+<button type=submit
+<input name=id type=hidden value=<?php echo $labelId; ?>
+<button type=submit
+<button data-task-flow-close=1 type=button
+<input maxlength=80 name=name placeholder=Nueva categoría required= type=text
+<button type=submit
+<input name=id type=hidden value=<?php echo (int) ($category['id'] ?? 0); ?>
+<input maxlength=80 name=name required= type=text value=<?php echo s((string) ($category['name'] ?? '')); ?>
+<input min=0 name=sort_order type=number value=<?php echo (int) ($category['sort_order'] ?? 0); ?>
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=is_active options=[1*,0*]
+<button type=submit
+<button hx-confirm=¿Eliminar categoría? hx-post=router.php?<?php echo s($labelManagerQuery); ?>&action=delete_category hx-swap=innerHTML hx-target=#main-content name=id type=submit value=<?php echo (int) ($category['id'] ?? 0); ?>
+<button id=task-step-add type=button
+<button form=task-steps-flow-form type=submit
+<input id=task-steps-flow-json name=steps_json type=hidden value=
+<input data-step-id=1 type=hidden value=<?php echo (int) ($step['id'] ?? 0); ?>
+<input data-step-slug=1 type=hidden value=<?php echo s((string) ($step['slug'] ?? '')); ?>
+<input data-step-active=1 type=hidden value=1
+<input data-step-name=1 maxlength=80 placeholder=Nombre paso required= type=text value=<?php echo s((string) ($step['name'] ?? '')); ?>
+<button data-step-remove=1 type=button
+<input data-step-id=1 type=hidden value=0
+<input data-step-slug=1 type=hidden value=
+<input data-step-active=1 type=hidden value=1
+<input data-step-name=1 maxlength=80 placeholder=Nombre paso required= type=text value=
+<button data-step-remove=1 type=button
+<input := checked= data-subtask-id=${Number(item.id || 0)} data-subtask-toggle=1 type=checkbox
+<button data-subtask-delete=1 data-subtask-id=${Number(item.id || 0)} type=button

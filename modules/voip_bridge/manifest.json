@@ -1,0 +1,68 @@
+{
+  "slug": "voip_bridge",
+  "name": "VoIP Bridge",
+  "icon": "phone",
+  "description": "Softphone WebRTC por usuario para Asterisk (SIP/WSS).",
+    "version": "0.1.0",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "views": [
+    {
+      "id": "voip_panel",
+      "title": "VoIP",
+      "file": "panel.php",
+      "menu": true,
+      "order": 170,
+      "permissions": ["ver", "usar", "configurar"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "save_account",
+      "view": "voip_panel",
+      "file": "save_account.php",
+      "permission": "voip_panel.configurar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "test_account",
+      "view": "voip_panel",
+      "file": "test_account.php",
+      "permission": "voip_panel.configurar",
+      "methods": ["POST"]
+    },
+    {
+      "id": "lookup_number",
+      "view": "voip_panel",
+      "file": "lookup_number.php",
+      "permission": "voip_panel.usar",
+      "methods": ["GET"]
+    },
+    {
+      "id": "log_call_event",
+      "view": "voip_panel",
+      "file": "log_call_event.php",
+      "permission": "voip_panel.usar",
+      "methods": ["POST"]
+    }
+  ],
+  "mounts": [
+    {
+      "id": "voip_topbar",
+      "point": "topbar.icons",
+      "title": "VoIP",
+      "file": "topbar_voip.php",
+      "order": 42,
+      "permission": "voip_panel.usar"
+    }
+  ],
+  "depends_on": ["crm_core"],
+  "suggests": ["whatsapp_bridge", "chat_interno"],
+  "conflicts_with": [],
+  "provides": [],
+  "consumes": []
+}

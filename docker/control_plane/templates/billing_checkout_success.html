@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}Checkout Confirmado - NEXGestion{% endblock %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[60vh]">
+  <div class="brutalist-card p-8 bg-white max-w-[50ch] w-full">
+    <div class="mb-6">
+      <span class="bg-[var(--fgx-red)] text-white px-2 py-1 text-xs font-black uppercase tracking-widest">Checkout</span>
+      <h1 class="text-4xl font-extrabold uppercase mt-2 leading-none">Pago configurado</h1>
+      <p class="mt-4 text-sm text-slate-500 font-semibold">Stripe ya recibió tu confirmación. En cuanto valide el evento, el tenant entrará en prueba o el módulo quedará asociado a tu CRM.</p>
+    </div>
+    <div class="space-y-4">
+      <a href="{{ customer_access_url }}" class="w-full btn-red">Ver historial y facturación</a>
+      <p class="text-xs font-bold text-slate-400 uppercase leading-tight">Si todavía no ves datos, espera la confirmación del webhook y solicita tu enlace temporal desde el área cliente.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

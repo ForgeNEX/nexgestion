@@ -1,0 +1,1161 @@
+{
+    "format": "nexgestion-mcp-public-capability-coverage/v1",
+    "contracts": {
+        "module.agent-runtime": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.agent-runtime",
+            "schema_sha256": "dab3f083396095ef2efb61e0a4ca3ca7a0fedd4f4fce11be317dd7db890cbb2b"
+        },
+        "module.agent.instructions": {
+            "version": "2",
+            "resource_uri": "crm://developer/instructions/module-agents",
+            "schema_sha256": "4e994cf28402aefea7b856689de21cddf18a3c2001502330b003c9ae88e984b4"
+        },
+        "module.assets": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "schema_sha256": "f1333725ea86c5c37244dcb81b2f33ac3f18477bdc5e8c9419464b2b00320e33"
+        },
+        "module.communications": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.communications",
+            "schema_sha256": "fe1008fda4560f16bda352b372ccd67380a2d6ed6e1775018b9d6421b285d139"
+        },
+        "module.core-capabilities": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.core-capabilities",
+            "schema_sha256": "795d0ba0ec1f26ec9fb8ea317dd707933268177c54ab10bf7d9095eb55f0bad1"
+        },
+        "module.data": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.data",
+            "schema_sha256": "c387f28fd3ac2800f3b986a10f1cbdd5ca8d16028d09f2450de47edf06242ac6"
+        },
+        "module.example.basic": {
+            "version": "1",
+            "resource_uri": "crm://developer/examples/basic-module",
+            "schema_sha256": "89b72fac5d406be9dbd51cf0efcd39387db25a1a5ed037bf0bacc030d034d5ed"
+        },
+        "module.example.crud": {
+            "version": "1",
+            "resource_uri": "crm://developer/examples/crud-module",
+            "schema_sha256": "baf081717680238fbdc2c630606b9249df71b11ce22b6eaa1aa233b268d1c799"
+        },
+        "module.example.module-api": {
+            "version": "1",
+            "resource_uri": "crm://developer/examples/module-api",
+            "schema_sha256": "9d58435eaaa82434d7e149643e9f027c884fe614dee62613f312adda451c5d46"
+        },
+        "module.hooks": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "schema_sha256": "9f5296b131479b4d9457f5d5879f0a2a46f9c5c408d579a20fae378e68b9c1e8"
+        },
+        "module.manifest": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.manifest",
+            "schema_sha256": "782ecbecf20d70799310dc9d1db8ed7e34c7e49c8e6b0b58faef92c148e2d545"
+        },
+        "module.module-api": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.module-api",
+            "schema_sha256": "379e7ce8f33b80c2daa2a63c9954fc6d762bcc7142e7813327c7beac6a87cb63"
+        },
+        "module.packaging": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.packaging",
+            "schema_sha256": "57a78a09a86d4775269722c89488d054081cfb89294173e4880f64467c97cd6c"
+        },
+        "module.relations": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.relations",
+            "schema_sha256": "2d345a495582219d43d235246c30b5dea7565620e89132ab1bf0b861adbc11e2"
+        },
+        "module.rules": {
+            "version": "1",
+            "resource_uri": "crm://developer/rules/modules",
+            "schema_sha256": "26501989508281998df7ac7bf0c9745dc87049687861acbe552d29dad53b9368"
+        },
+        "module.runtime": {
+            "version": "1",
+            "resource_uri": "crm://developer/contracts/module.runtime",
+            "schema_sha256": "7447e47e7c1fe11e77bb95dfd650602fe1b88af164c34d423422a9701671bb89"
+        },
+        "module.spec": {
+            "version": "3",
+            "resource_uri": "crm://developer/contracts/module.spec",
+            "schema_sha256": "7a882bd91fa75ff243298c9e0a0a5c2c246a4cb69cbd4a4ff58c8a67748d85c5"
+        },
+        "module.ui": {
+            "version": "2",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "schema_sha256": "86ed1f0d89b2020608242fdbf8c96c45ace8326758fbadf141c8a5f110537ba8"
+        },
+        "module.workflow": {
+            "version": "2",
+            "resource_uri": "crm://developer/workflows/module-development",
+            "schema_sha256": "8a66c9f54572907f454ebcc0e1867dc2335f34dffebf1b761721a76516bdabfc"
+        }
+    },
+    "coverage": [
+        {
+            "capability": "asset:alpinejs",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Interactividad declarativa ligera en fragmentos HTMX; registrar factories idempotentes.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:auto-animate",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Transiciones de listas; usar el wrapper del core.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:canvas-confetti",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Celebración puntual accesible; usar el wrapper del core.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:core-qr",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Render de QR local.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:echarts",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Único runtime de gráficas permitido.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:editorjs",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Edición de bloques; no cargar vendor ni CDN.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:filepond",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Subidas a través del runtime de medios.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:flatpickr",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Fechas y rangos localizados.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:fullcalendar",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Calendarios de vista; los eventos de dominio se proyectan por calendar.providers.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:gridstack",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Grid interactivo; no sustituye layout.widgets.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:imask",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Máscaras y normalización de entradas.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:leaflet",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Mapas mediante wrapper y carga local.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:lucide",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Iconos del shell; usar CoreIcons para el ciclo de render.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:motion-one",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Animación accesible y reducida cuando corresponde.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:pineui",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Toasts, overlays, tabs y selects del shell; no usar PineUI raw.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:pwa",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "El módulo convive con el runtime PWA existente; no registra otro service worker.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:spa",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Inicializar de forma idempotente tras swaps HTMX; no crear una SPA paralela.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:splitjs",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Paneles divididos mediante wrapper del core.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:tabulator",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Tablas avanzadas con carga local.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:tagify",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Etiquetas y selección múltiple; no cargar vendor directamente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:tailwind",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Usar tokens y clases permitidas por la guía UI; no compilar ni incluir Tailwind propio.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "asset:three",
+            "contract": "module.assets",
+            "resource_uri": "crm://developer/contracts/module.assets",
+            "recipes": [
+                "dashboard_charts",
+                "hybrid_custom"
+            ],
+            "rule": "Visualización 3D bajo demanda mediante wrapper.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:after_client_create",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Reacción posterior a alta de cliente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:after_client_note_create",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Reacción posterior a nota de cliente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:after_task_create",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Reacción posterior a tarea real.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:ai.context.customer",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Contexto IA compacto y accionable del cliente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:ai.context.prospect",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Contexto IA compacto y accionable del prospecto.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:ai.context.ticket",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Contexto IA sobre ticket relacionado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:client.form.fields",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Campos declarados dentro del formulario de cliente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:client_360_tabs",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Contenido o señales para tabs del 360 de cliente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:client_profile_signals",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Señales de perfil de cliente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:dashboard_widgets",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Registro semántico de widgets de dashboard.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:media.entity.access",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Decisión de acceso a medios por entidad.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:module.lifecycle.collect",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Recolección durante ciclo de vida del módulo.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:on_prospect_converted",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Reacción a conversión prospecto a cliente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:prospect_360_tabs",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Contenido o señales para tabs del 360 de prospecto.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:prospect_profile_signals",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Señales de perfil de prospecto.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "hooks:user_profile_cards",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Tarjetas contextuales del perfil de usuario.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "mounts:admin.settings.modules",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Configuración administrativa real del módulo.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "mounts:client.profile.panels",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Panel o pestaña contextual en el 360 de cliente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "mounts:dashboard.widgets",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "KPI o resumen compacto en el dashboard.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "mounts:layout.widgets",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Widget reubicable dentro del layout de cliente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "mounts:prospect.profile.panels",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Panel o pestaña contextual del prospecto; puede informar el cliente convertido.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "mounts:reports.catalog",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Entrada declarativa en el catálogo de informes.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "mounts:sidebar.main",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Acceso principal del módulo en el sidebar staff.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "mounts:topbar.actions",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Acción visible de la barra superior.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "mounts:topbar.icons",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Icono de estado o acción de la barra superior.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "policy:module-packaging",
+            "contract": "module.packaging",
+            "resource_uri": "crm://developer/contracts/module.packaging",
+            "recipes": [
+                "pack_local",
+                "inspect_local",
+                "get_package_policy",
+                "attest_module_package",
+                "upload_from_modules_session"
+            ],
+            "rule": "El índice ordena paths relativos, SHA-256 y bytes de cada archivo salvo la atestación. El ZIP tiene una única raíz igual al slug del manifest y no incluye symlinks ni rutas ambiguas. La atestación firma format, package_sha256, key_id, policy_version y signed_at. MCP atesta sólo el índice; no recibe el ZIP, no escribe modules_custom y no instala ni activa. La carga e instalación ocurren manualmente desde la sesión Módulos autorizada.",
+            "fixture": "tests/module_package_signature_service_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreAction",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Bloquea esquemas ejecutables en href; no inventar feedback o estilos paralelos.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreAutoAnimate",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreChoice",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Para tipos no admitidos usar el control contractual correspondiente.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreConfetti",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreDatepicker",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreEntitySelect",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "No guardar labels ni confiar en datos del navegador; rechazar target/id no autorizado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreFilePond",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreForm",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Tipos o atributos no admitidos se normalizan o ignoran; los errores de negocio vuelven mediante error.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreGeoMap",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreHero",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si no existe título, no renderiza; no crear un hero paralelo.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreIcons",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreList",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Validar el ListDefinition y devolver el feedback HTMX del dominio; no sustituir el listado por HTML/CSS plano.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreMask",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreMotion",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CorePines",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreQr",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreRichEditor",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreSelect",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Mantener el select nativo si falla la mejora; no usar librerías raw ni Virtual Select.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreSplit",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreState",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Usar el estado vacío de CoreList para colecciones; no codificar colores locales.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreTagify",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "primitive:CoreThree",
+            "contract": "module.ui",
+            "resource_uri": "crm://developer/contracts/module.ui",
+            "recipes": [
+                "staff_crud",
+                "dashboard_charts",
+                "entity_profile_extension",
+                "settings_module",
+                "media_module",
+                "hybrid_custom"
+            ],
+            "rule": "Si la carga o la primitive falla, mostrar feedback del módulo y no usar CDN, vendor copiado ni fallback no publicado.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        },
+        {
+            "capability": "providers:calendar.providers",
+            "contract": "module.hooks",
+            "resource_uri": "crm://developer/contracts/module.hooks",
+            "recipes": [
+                "dashboard_charts",
+                "entity_profile_extension",
+                "calendar_provider",
+                "settings_module",
+                "hybrid_custom"
+            ],
+            "rule": "Proyección de eventos del módulo; limitar la consulta a month_start/month_end.",
+            "fixture": "tests/audit_mcp_public_contracts_test.php",
+            "validator": "scripts/audit_mcp_public_contracts.php"
+        }
+    ],
+    "semantic_changes": [
+        {
+            "contract": "module.ui",
+            "from_version": "1",
+            "to_version": "2",
+            "from_schema_sha256": "331edbe8b36983716481682e2a23abc33caaa6e69e08be65cdae1d8843e0bb93",
+            "to_schema_sha256": "86ed1f0d89b2020608242fdbf8c96c45ace8326758fbadf141c8a5f110537ba8"
+        },
+        {
+            "contract": "module.spec",
+            "from_version": "1",
+            "to_version": "2",
+            "from_schema_sha256": "b10f09de578de33c466b3a818e9a487ed6138970955aba94d8c298e7305a801a",
+            "to_schema_sha256": "9b13324e61946db7208c9f462ef8b7b10f4c52ec4364e10bf1210242d59cdb89"
+        },
+        {
+            "contract": "module.spec",
+            "from_version": "2",
+            "to_version": "3",
+            "from_schema_sha256": "9b13324e61946db7208c9f462ef8b7b10f4c52ec4364e10bf1210242d59cdb89",
+            "to_schema_sha256": "7a882bd91fa75ff243298c9e0a0a5c2c246a4cb69cbd4a4ff58c8a67748d85c5"
+        },
+        {
+            "contract": "module.agent.instructions",
+            "from_version": "1",
+            "to_version": "2",
+            "from_schema_sha256": "d5d10f64e41b450538ce335a7ba0e4e11d720f9cf7499a812b2787677f556de5",
+            "to_schema_sha256": "4e994cf28402aefea7b856689de21cddf18a3c2001502330b003c9ae88e984b4"
+        },
+        {
+            "contract": "module.workflow",
+            "from_version": "1",
+            "to_version": "2",
+            "from_schema_sha256": "145628364702eef4b57220097fd516f1bb87d06d12f7f1439ee3f4c6aa27baa4",
+            "to_schema_sha256": "8a66c9f54572907f454ebcc0e1867dc2335f34dffebf1b761721a76516bdabfc"
+        }
+    ],
+    "fingerprint": "d91dc7b2b3c7886611cbb40c71fb544892c7aff38baacff8ae640557b4d253e3"
+}

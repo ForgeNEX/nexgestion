@@ -1,0 +1,47 @@
+<input name=view type=hidden value=configuracion_temas
+<input name=section type=hidden value=studio
+<label
+<select data-core-select= data-core-select-search=true name=studio_slug options=[,<?php echo s($themeSlug); ?>]
+<button type=submit
+<button data-studio-apply=<?php echo s($studio_slug); ?> type=button
+<button type=button
+<input name=slug type=hidden value=<?php echo s($studio_slug); ?>
+<button type=submit
+<button data-studio-publish=1 hx-post=router.php?view=configuracion_temas&section=studio&studio_slug=<?php echo s($studio_slug); ?>&action=studio_publish type=submit
+<label
+<input name=name value=<?php echo s((string) ($editorDocument['name'] ?? '')); ?>
+<label
+<select data-core-select= data-core-select-search=false name=preset options=[<?php echo s($preset); ?>*]
+<label
+<textarea name=description rows=1
+<label
+<input data-theme-color-picker=<?php echo s($key); ?> type=color value=<?php echo s($value); ?>
+<input data-theme-color-value=<?php echo s($key); ?> name=color_<?php echo s($key); ?> value=<?php echo s($value); ?>
+<label
+<input data-theme-color-picker=<?php echo s($field); ?> type=color value=<?php echo s(preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $value) ? $value : (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $fallback) ? $fallback : '#000000')); ?>
+<input data-theme-color-value=<?php echo s($field); ?> name=<?php echo s($field); ?> value=<?php echo s($value); ?>
+<label
+<input data-theme-color-picker=<?php echo s($field); ?> type=color value=<?php echo s(preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $value) ? $value : $fallback); ?>
+<input data-theme-color-value=<?php echo s($field); ?> name=<?php echo s($field); ?> value=<?php echo s($value); ?>
+<label
+<input name=font_<?php echo s($key); ?> value=<?php echo s($pathValue($editorDocument, ['tokens', 'primitive', 'typography', $key, 'fontFamily'])); ?>
+<label
+<input name=radius_<?php echo s($key); ?> value=<?php echo s($pathValue($editorDocument, ['tokens', 'primitive', 'rounded', $key])); ?>
+<label
+<input name=recipe_<?php echo s($key); ?> value=<?php echo s($pathValue($editorDocument, $key === 'density' ? ['tokens', 'recipes', $key] : ['tokens', 'recipes', $key, 'variant'])); ?>
+<label
+<input name=layout_<?php echo s($key); ?> value=<?php echo s($pathValue($editorDocument, $key === 'detail' ? ['tokens', 'layout', $key, 'mode'] : ['tokens', 'layout', $key])); ?>
+<label
+<input data-theme-color-picker=<?php echo s($field); ?> type=color value=<?php echo s(preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $value) ? $value : $fallback); ?>
+<input data-theme-color-value=<?php echo s($field); ?> name=<?php echo s($field); ?> value=<?php echo s($value); ?>
+<label
+<input data-theme-color-picker=<?php echo s($field); ?> type=color value=<?php echo s(preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $value) ? $value : $fallback); ?>
+<input data-theme-color-value=<?php echo s($field); ?> name=<?php echo s($field); ?> value=<?php echo s($value); ?>
+<label
+<select name=sidebar_icon_color_mode options=[monochrome*,palette*]
+<label
+<input data-theme-color-picker=<?php echo s($field); ?> type=color value=<?php echo s($fallback); ?>
+<input data-theme-color-value=<?php echo s($field); ?> name=<?php echo s($field); ?> value=<?php echo s($value); ?>
+<input name=slug type=hidden value=<?php echo s($studio_slug); ?>
+<input name=version type=hidden value=<?php echo s((string) ($version['file'] ?? '')); ?>
+<button type=submit

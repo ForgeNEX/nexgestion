@@ -1,0 +1,211 @@
+{
+  "slug": "nexo-foundation-dark",
+  "name": "Nexo Foundation Oscuro",
+  "description": "Receta nocturna de NEXGestion para trabajo concentrado y lectura sostenida.",
+  "schemaVersion": "2.0",
+  "extends": "enterprise",
+  "meta": {
+    "author": "ForgeNEX",
+    "purpose": "foundation-dark",
+    "appearance": "dark",
+    "counterpart": "nexo-foundation",
+    "density": "comfortable",
+    "contrastTarget": "WCAG-AA",
+    "supportsReducedMotion": true
+  },
+  "tokens": {
+    "primitive": {
+      "colors": {
+        "primary": "#E8EEF8",
+        "secondary": "#B7C3D6",
+        "tertiary": "#82ABFF",
+        "neutral": "#17243A",
+        "surface": "#162235",
+        "border": "#35455F",
+        "on_primary": "#08111F",
+        "canvas": "#0C1422",
+        "surface_soft": "#111D2E",
+        "surface_strong": "#2A3A53",
+        "ink": "#E8EEF8",
+        "ink_subtle": "#B7C3D6",
+        "ink_muted": "#93A4BD",
+        "blue_700": "#A8C4FF",
+        "blue_600": "#82ABFF",
+        "blue_100": "#29456E",
+        "blue_50": "#162B4A",
+        "green_700": "#46C98B",
+        "green_100": "#215A45",
+        "green_50": "#102B23",
+        "amber_700": "#E8B55A",
+        "amber_100": "#624A20",
+        "amber_50": "#2E2411",
+        "red_700": "#E27878",
+        "red_100": "#633131",
+        "red_50": "#311A1E",
+        "violet_700": "#B8A2FF",
+        "violet_100": "#493B78",
+        "violet_50": "#241C42",
+        "navy_950": "#050B14",
+        "navy_900": "#0B1626",
+        "navy_700": "#263A59",
+        "white": "#FFFFFF"
+      },
+      "shadow": {
+        "none": "none",
+        "xs": "0 1px 2px rgba(0, 0, 0, 0.22)",
+        "sm": "0 5px 16px rgba(0, 0, 0, 0.26)",
+        "md": "0 16px 36px rgba(0, 0, 0, 0.34)",
+        "lg": "0 28px 64px rgba(0, 0, 0, 0.42)",
+        "focus": "0 0 0 3px rgba(130, 171, 255, 0.28)"
+      },
+      "typography": {
+        "display": { "fontFamily": "Assistant", "fontSize": "1.875rem", "fontWeight": 650, "lineHeight": 1.15, "letterSpacing": "-0.025em" },
+        "h1": { "fontFamily": "Assistant", "fontSize": "1.5rem", "fontWeight": 650, "lineHeight": 1.2, "letterSpacing": "-0.02em" },
+        "h2": { "fontFamily": "Assistant", "fontSize": "1.125rem", "fontWeight": 600, "lineHeight": 1.3 },
+        "h3": { "fontFamily": "Assistant", "fontSize": "1rem", "fontWeight": 600, "lineHeight": 1.35 },
+        "body": { "fontFamily": "Assistant", "fontSize": "1rem", "fontWeight": 400, "lineHeight": 1.5 },
+        "body_sm": { "fontFamily": "Assistant", "fontSize": "0.875rem", "fontWeight": 400, "lineHeight": 1.45 },
+        "label": { "fontFamily": "Assistant", "fontSize": "0.75rem", "fontWeight": 600, "lineHeight": 1.3, "letterSpacing": "0.02em" },
+        "button": { "fontFamily": "Assistant", "fontSize": "0.875rem", "fontWeight": 600, "lineHeight": 1.2 },
+        "metric": { "fontFamily": "Assistant", "fontSize": "1.75rem", "fontWeight": 650, "lineHeight": 1, "letterSpacing": "-0.025em" }
+      },
+      "rounded": {
+        "none": "0px",
+        "xs": "4px",
+        "sm": "6px",
+        "md": "8px",
+        "lg": "12px",
+        "xl": "16px",
+        "full": "9999px"
+      },
+      "spacing": {
+        "none": "0px",
+        "xxs": "4px",
+        "xs": "6px",
+        "sm": "8px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px",
+        "xxl": "48px"
+      }
+    },
+    "semantic": {
+      "surface": {
+        "canvas": "{primitive.colors.canvas}",
+        "card": "{primitive.colors.surface}",
+        "elevated": "#1B2A40",
+        "sunken": "{primitive.colors.surface_soft}",
+        "selected": "{primitive.colors.blue_50}",
+        "overlay": "{primitive.colors.navy_950}"
+      },
+      "content": {
+        "primary": "{primitive.colors.ink}",
+        "secondary": "{primitive.colors.ink_subtle}",
+        "tertiary": "{primitive.colors.ink_muted}",
+        "muted": "{primitive.colors.ink_muted}",
+        "inverse": "#FFFFFF",
+        "disabled": "#71839F",
+        "link": "{primitive.colors.blue_700}"
+      },
+      "action": {
+        "primary": "{primitive.colors.blue_600}",
+        "primary_hover": "{primitive.colors.blue_700}",
+        "secondary": "{primitive.colors.neutral}",
+        "secondary_hover": "{primitive.colors.blue_50}",
+        "destructive": "#C84D55",
+        "focus": "{primitive.colors.blue_600}",
+        "disabled": "{primitive.colors.surface_strong}"
+      },
+      "border": {
+        "subtle": "{primitive.colors.surface_strong}",
+        "default": "{primitive.colors.border}",
+        "strong": "{primitive.colors.ink_muted}",
+        "interactive": "{primitive.colors.blue_600}",
+        "danger": "{primitive.colors.red_700}"
+      },
+      "status": {
+        "success": "{primitive.colors.green_700}",
+        "success_surface": "{primitive.colors.green_50}",
+        "success_border": "{primitive.colors.green_100}",
+        "warning": "{primitive.colors.amber_700}",
+        "warning_surface": "{primitive.colors.amber_50}",
+        "warning_border": "{primitive.colors.amber_100}",
+        "danger": "{primitive.colors.red_700}",
+        "danger_surface": "{primitive.colors.red_50}",
+        "danger_border": "{primitive.colors.red_100}",
+        "info": "{primitive.colors.blue_700}",
+        "info_surface": "{primitive.colors.blue_50}",
+        "info_border": "{primitive.colors.blue_100}",
+        "special": "{primitive.colors.violet_700}",
+        "special_surface": "{primitive.colors.violet_50}",
+        "special_border": "{primitive.colors.violet_100}"
+      },
+      "navigation": {
+        "background": "#08111F",
+        "content": "#E8EEF8",
+        "muted": "#9EB2CD",
+        "active": "{primitive.colors.blue_600}",
+        "active_content": "#08111F",
+        "divider": "#263A59"
+      },
+      "data": {
+        "series_1": "{primitive.colors.blue_600}",
+        "series_2": "{primitive.colors.violet_700}",
+        "series_3": "{primitive.colors.green_700}",
+        "series_4": "{primitive.colors.amber_700}",
+        "series_5": "{primitive.colors.red_700}",
+        "grid": "{primitive.colors.surface_strong}",
+        "axis": "{primitive.colors.ink_muted}"
+      }
+    },
+    "component": {
+      "input": {
+        "height": "38px"
+      },
+      "select": {
+        "triggerHeight": "38px"
+      },
+      "sidebar": {
+        "background": "{semantic.navigation.background}",
+        "content": "{semantic.navigation.content}",
+        "iconColorMode": "monochrome",
+        "iconColor": "{semantic.navigation.muted}",
+        "animatedIconBackground": "transparent",
+        "activeBackground": "{semantic.navigation.active}",
+        "activeContent": "{semantic.navigation.active_content}",
+        "buttonBackground": "transparent",
+        "buttonContent": "{semantic.navigation.content}",
+        "buttonHoverBackground": "#142641",
+        "buttonHoverContent": "{semantic.navigation.content}",
+        "buttonActiveBackground": "#142641",
+        "buttonActiveContent": "{semantic.navigation.active}",
+        "divider": "{semantic.navigation.divider}"
+      },
+      "topbar": {
+        "background": "{semantic.surface.card}",
+        "content": "{semantic.content.primary}",
+        "border": "{semantic.border.default}",
+        "shadow": "{primitive.shadow.none}"
+      }
+    },
+    "recipes": {
+      "button": { "variant": "solid", "shape": "rounded", "elevation": "none" },
+      "card": { "variant": "elevated", "padding": "comfortable" },
+      "dashboard": { "surface": "framed", "kpi": "accented", "panels": "quiet" },
+      "table": { "variant": "contained", "density": "comfortable" },
+      "list": { "variant": "airy", "toolbar": "standard" },
+      "detail": { "variant": "quiet", "header": "standard" },
+      "form": { "variant": "quiet-sections", "progress": "standard" },
+      "overlay": { "variant": "quiet", "backdrop": "standard" },
+      "density": "comfortable"
+    },
+    "layout": {
+      "shell": "framed-workspace",
+      "dashboard": "open-grid",
+      "form": "sectioned",
+      "table": "contained",
+      "list": "contained",
+      "detail": { "mode": "split" }
+    }
+  }
+}

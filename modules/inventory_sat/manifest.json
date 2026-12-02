@@ -1,0 +1,137 @@
+{
+    "slug": "inventory_sat",
+    "name": "Taller y SAT (Inventario)",
+    "description": "Gestión de órdenes de reparación, vehículos/equipos y control de stock de piezas.",
+    "version": "0.1.0",
+    "icon": "screwdriver",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 14900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "sat_panel",
+            "title": "Órdenes de Trabajo",
+            "file": "panel.php",
+            "menu": true,
+            "order": 140,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "sat_inventory",
+            "title": "Inventario",
+            "file": "inventory.php",
+            "menu": true,
+            "order": 141,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "sat_order_form",
+            "title": "Ficha de Reparación",
+            "file": "order_form.php",
+            "menu": false,
+            "order": 142,
+            "permissions": [
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_item",
+            "view": "sat_inventory",
+            "file": "save_item.php",
+            "permission": "sat_inventory.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_item",
+            "view": "sat_inventory",
+            "file": "delete_item.php",
+            "permission": "sat_inventory.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_order",
+            "view": "sat_panel",
+            "file": "save_order.php",
+            "permission": "sat_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_order",
+            "view": "sat_panel",
+            "file": "delete_order.php",
+            "permission": "sat_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "add_order_part",
+            "view": "sat_order_form",
+            "file": "add_order_part.php",
+            "permission": "sat_order_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_order_part",
+            "view": "sat_order_form",
+            "file": "delete_order_part.php",
+            "permission": "sat_order_form.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "sat_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "sat_dashboard",
+            "title": "Estado del Taller",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 65,
+            "permission": "sat_panel.ver"
+        },
+        {
+            "id": "sat_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "sat_orders",
+            "title": "Reparaciones",
+            "file": "client_panel.php",
+            "order": 310,
+            "permission": "sat_panel.ver"
+        }
+    ],
+    "provides": [
+        "sat.inventory.core"
+    ],
+    "consumes": [],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "taller_reparaciones",
+        "informatica_ti",
+        "erp_logistica_almacenes"
+    ],
+    "conflicts_with": []
+}

@@ -1,0 +1,54 @@
+<button id=campaign-dashboard-delivery-open type=button
+<input name=modo type=hidden value=lista
+<input id=campaign-grid-filter-query placeholder=Buscar asunto... type=text value=<?php echo s($query); ?>
+<button id=campaign-grid-filter-apply type=button
+<label
+<input checked= data-campaign-col-toggle=campaign type=checkbox
+<label
+<input checked= data-campaign-col-toggle=status type=checkbox
+<label
+<input checked= data-campaign-col-toggle=scheduled type=checkbox
+<label
+<input checked= data-campaign-col-toggle=provider type=checkbox
+<label
+<input checked= data-campaign-col-toggle=deliveries type=checkbox
+<label
+<input checked= data-campaign-col-toggle=actions type=checkbox
+<button aria-expanded=false id=campaign-grid-filter type=button
+<select data-core-select= data-core-select-placeholder=Orden data-core-select-search=false id=campaign-grid-sort options=[id_desc*,created_desc*,scheduled_desc*,scheduled_asc*,status_asc*]
+<button id=campaign-grid-columns type=button
+<button data-campaign-preview-open=<?php echo $rowId; ?> title=Preview type=button
+<input name=campaign_id type=hidden value=<?php echo $rowId; ?>
+<button title=Enviar type=submit
+<input name=campaign_id type=hidden value=<?php echo $rowId; ?>
+<input name=operation type=hidden value=pause
+<button title=Pausar type=submit
+<input name=campaign_id type=hidden value=<?php echo $rowId; ?>
+<input name=operation type=hidden value=resume
+<button title=Reanudar type=submit
+<input name=campaign_id type=hidden value=<?php echo $rowId; ?>
+<input name=operation type=hidden value=cancel
+<button title=Cancelar type=submit
+<label
+<select data-core-select= data-core-select-placeholder=Por página data-core-select-search=false id=campaign-grid-per-page options=[10*,25*,50*,100*]
+<button id=campaign-grid-prev type=button
+<button id=campaign-grid-next type=button
+<button id=campaign-dashboard-delivery-close type=button
+<button id=campaign-dashboard-delivery-config-open type=button
+<button id=campaign-dashboard-config-close type=button
+<label
+<select id=campaign-dashboard-mode-select name=campaign_delivery_mode options=[custom_brevo*,disabled*]
+<label
+<input name=campaign_brevo_enabled type=checkbox value=1
+<label
+<input name=campaign_brevo_api_key placeholder=<?php echo (bool) ($campaignBrevo['api_key_masked'] ?? false) ? 'Guardada (dejar vacío para mantener)' : 'Pega tu API key'; ?> type=password value=
+<label
+<input name=campaign_brevo_sender_name type=text value=<?php echo s((string) ($campaignBrevo['sender_name'] ?? '')); ?>
+<label
+<input name=campaign_brevo_sender_email type=email value=<?php echo s((string) ($campaignBrevo['sender_email'] ?? '')); ?>
+<input readonly= type=text value=<?php echo s((string) ($campaignWebhookBrevo['url'] ?? '')); ?>
+<input readonly= type=text value=<?php echo s((string) ($campaignWebhookBrevo['header_name'] ?? 'X-Crm-Webhook-Secret')); ?>
+<input readonly= type=text value=<?php echo s((string) ($campaignWebhookBrevo['header_value'] ?? '')); ?>
+<button id=campaign-dashboard-config-cancel type=button
+<button type=submit
+<button id=campaign-dashboard-preview-close type=button

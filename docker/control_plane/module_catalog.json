@@ -1,0 +1,819 @@
+{
+  "schema_version": 2,
+  "modules": [
+    {
+      "slug": "_plantilla",
+      "name": "Plantilla de modulo",
+      "description": "Esqueleto canonico de modulo externo: una entidad con listado, alta y edicion escritos con las primitivas UI del core.",
+      "version": "1.0.0",
+      "icon": "clipboard-check",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "blog",
+      "name": "Blogs",
+      "description": "Creacion y gestion de blogs embebibles desde el CRM: posts, categorias, diseno heredado de la web destino, likes/compartir y estadisticas.",
+      "version": "1.7.1",
+      "icon": "rss",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "broker_hipotecario",
+      "name": "Broker Hipotecario",
+      "description": "Gestión hipotecaria: simulaciones, expedientes, inmuebles, bancos y perfilado financiero de clientes.",
+      "version": "0.1.0",
+      "icon": "bank",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "captacion_vehiculos",
+      "name": "Captación de vehículos",
+      "description": "Captación de vehículos para compraventa: centraliza las oportunidades de compra detectadas en portales, redes sociales y subastas, garantiza que dos comerciales no trabajen el mismo propietario o vehículo (bloqueo de captación con detección inteligente de duplicados), registra vehículo, propietario y anuncio de origen, controla los compromisos de venta pactados y vuelca la ficha completa al módulo de Inventario/Flota con un solo botón.",
+      "version": "1.5.19",
+      "icon": "funnel",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "chat_interno",
+      "name": "Chat Interno",
+      "description": "Chat interno entre trabajadores con DM 1:1, canales por grupo y board de anuncios con comentarios y reacciones.",
+      "version": "0.1.1",
+      "icon": "chat",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "clientes_peludos",
+      "name": "Clientes Peludos",
+      "description": "Gestión integral de expedientes: historial técnico, médico y comportamiento de animales para registrar nuevos clientes.",
+      "version": "2.1.0",
+      "icon": "paw",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "coaching",
+      "name": "Coaching",
+      "description": "Expedientes de coaching personal y empresarial no clínico: objetivos, sesiones y progreso.",
+      "version": "0.3.0",
+      "icon": "target",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "colaboradores",
+      "name": "Colaboradores",
+      "description": "Gestión completa de colaboradores: empleados, freelances, proveedores, socios y comerciales. Contratos, evaluaciones, facturación y vinculación con clientes.",
+      "version": "1.2.0",
+      "icon": "users",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "contracts",
+      "name": "Gestión de Contratos",
+      "description": "Crea, redacta o adjunta contratos y documentos legales vinculados a clientes.",
+      "version": "0.2.0",
+      "icon": "scale",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "correduria_seguros",
+      "name": "Correduría de Seguros · CRM",
+      "description": "CRM completo para corredurías de seguros: cartera de asegurados, pólizas, renovaciones, multicotización, siniestros, comisiones, pipeline comercial, gestión documental, comunicaciones, calendario, facturación, compañías, agentes, informes, cumplimiento DGSFP, tickets, campañas, portal del asegurado e importación/exportación.",
+      "version": "1.1.2",
+      "icon": "shield",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "crm_gestion_obras",
+      "name": "CORECONS · CRM Construcción y Reformas",
+      "description": "CRM vertical all-in-one para empresas de construcción y reformas: motor de presupuestos con IA (consolidación de precios reales en vivo), CRM comercial con pipeline de obra, proyectos y obras con cronograma e incidencias, control financiero con certificaciones y tesorería, RRHH con partes y coste/hora real, compras y proveedores con comparador, postventa y garantías LOE, analítica IA transversal y configuración con catálogo y plantillas.",
+      "version": "1.0.0",
+      "icon": "hard-hat",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "docinmo",
+      "name": "DocInmo",
+      "description": "Gestión documental inmobiliaria: expedientes por cliente con tipos de operación configurables, fases con checklist obligatorio por fase, visitas, firmas, documentos, financiero y vencimientos.",
+      "version": "0.3.0",
+      "icon": "archive",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "elearning",
+      "name": "E-Learning",
+      "description": "Módulo MVP para ofrecer cursos en línea por diferentes autores.",
+      "version": "1.0.0",
+      "icon": "graduation-cap",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "email_studio",
+      "name": "Email Studio",
+      "description": "Generador visual de plantillas de email HTML con IA y neuromarketing integrado. Crea campañas profesionales desde tu marca, una URL o clonando un diseño de referencia.",
+      "version": "1.1.1",
+      "icon": "mail",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "energia",
+      "name": "Energia",
+      "description": "Gestion de contratos de energia, gas y telecom con comisiones y seguimiento operativo en vivo.",
+      "version": "0.7.8",
+      "icon": "bolt",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "erp_logistica_almacenes",
+      "name": "ERP Logistica · Almacenes",
+      "description": "Operacion de almacenes: stock, inventario, ubicaciones y movimientos.",
+      "version": "0.1.0",
+      "icon": "warehouse",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "erp_logistica_catalogo",
+      "name": "ERP Logistica · Catalogo",
+      "description": "Catalogo maestro: productos, packs, precios, atributos y marcas.",
+      "version": "0.1.0",
+      "icon": "tag",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "erp_logistica_compras",
+      "name": "ERP Logistica · Compras",
+      "description": "Compras ERP: proveedores, pedidos a proveedor y recepciones parciales vinculadas a stock.",
+      "version": "0.1.0",
+      "icon": "cart",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "erp_logistica_envios",
+      "name": "ERP Logistica · Envios",
+      "description": "Centro operativo de envios, trazabilidad y garantias postventa.",
+      "version": "0.1.0",
+      "icon": "truck",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "erp_logistica_pos",
+      "name": "ERP Logistica · TPV/Kiosko",
+      "description": "Punto de venta y kiosko para operacion de mostrador conectada al ERP logistico.",
+      "version": "0.1.0",
+      "icon": "store",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "erp_logistica_recepcion",
+      "name": "ERP Logistica · Recepcion",
+      "description": "Recepciones ERP: albaranes de entrada vinculados a pedidos de compra y stock.",
+      "version": "0.1.0",
+      "icon": "package",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "erp_logistica_ventas",
+      "name": "ERP Logistica · Ventas",
+      "description": "Pipeline comercial logistico: pedidos, devoluciones, vales y fidelizacion.",
+      "version": "0.1.0",
+      "icon": "receipt",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "escuela_natacion",
+      "name": "Escuela Natación",
+      "description": "Programa Creador para escuelas de natación: temporadas (curso e intensivos), cribado, horario curso, horario de uso diario, asistencia, clases de apoyo y sincronización con la DB.",
+      "version": "2.4.0",
+      "icon": "waves",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "firmas_digitales",
+      "name": "Firmas digitales",
+      "description": "Base reutilizable para orquestar firma, validación y evidencias de documentos desde correo y móvil.",
+      "version": "0.2.0",
+      "icon": "signature",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "flota",
+      "name": "Flota · Compraventa de vehículos",
+      "description": "Gestión de compraventa de vehículos para concesionario: inventario con ciclo de vida configurable, ubicación física, fotos y documentación, reservas y ventas vinculadas a clientes del CRM y origen de adquisición.",
+      "version": "1.1.1",
+      "icon": "car",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gastos",
+      "name": "Gestion de Gastos",
+      "description": "Modulo financiero para cuentas, categorias, transacciones y adjuntos.",
+      "version": "0.1.0",
+      "icon": "wallet",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gestdoc",
+      "name": "Gestión Documental",
+      "description": "Gestión documental genérica multi-negocio: expedientes por cliente con tipos de operación configurables, fases con checklist obligatorio por fase, visitas/citas, firmas, documentos, financiero y vencimientos.",
+      "version": "1.0.0",
+      "icon": "document-list",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gestion_prospectos_clientes",
+      "name": "Gestión de Prospectos y Clientes",
+      "description": "Captación de leads, importación con clasificación asistida por sector, gestión por Kanban con plantillas de contacto, seguimiento para campañas y promoción a cartera de clientes. Incluye capa IA opcional.",
+      "version": "0.1.0",
+      "icon": "account-add",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gestion_taller",
+      "name": "Gestión de Taller",
+      "description": "MiniCRM de taller: recepción de vehículos, órdenes de trabajo, kanban operativo, tracking público y portal cliente. Incluye lista de espera de vehículos previa a la recepción. Ficha única de vehículo (coches, motos, bicis, patinetes…) con historial completo.",
+      "version": "1.8.0",
+      "icon": "wrench",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gestor_rrss",
+      "name": "Gestor de Redes Sociales",
+      "description": "Ecosistema completo para gestionar la presencia digital de muchos clientes: marcas, cuentas conectadas via SocialAPI.AI, publicación multi-red, bandeja unificada, radar de competencia y analítica, con aislamiento total por cliente y marca.",
+      "version": "1.0.0",
+      "icon": "megaphone",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_base",
+      "name": "NEX Obras · Base y Configuración",
+      "description": "Módulo base de la suite NEX Obras (construcción y reformas): configuración de empresa y marca, parámetros del motor, numeración automática, notificaciones, auditoría y categorías de oficio con coste/hora. Aporta la librería compartida (lib.php) que usan los demás módulos de la suite: seguimientos, reservas, clientes 360°, presupuestos IA, obras, finanzas, RRHH, compras, postventa e IA.",
+      "version": "1.2.6",
+      "icon": "sliders",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_clientes360",
+      "name": "NEX Obras · Clientes 360°",
+      "description": "Ficha e historial unificado del cliente para constructoras y reformistas (suite NEX Obras): cartera sobre la tabla core clients con búsqueda en vivo, timeline 360° de interacciones (llamadas, emails, visitas, whatsapp, reuniones, campañas), detección de inactividad >180 días con campañas de reactivación y job diario de avisos, export CSV/XLS/PDF y borrado federado. Si están instalados los módulos hermanos, la ficha agrega además obras, presupuestos, facturas e incidencias postventa del cliente; sin ellos, degrada con elegancia y funciona sola.",
+      "version": "1.0.2",
+      "icon": "account",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_compras",
+      "name": "NEX Obras · Compras y proveedores",
+      "description": "Proveedores, materiales, tarifas con historial, comparador de precios y pedidos de compra con máquina de estados e imputación de coste real de la suite NEX Obras. Las facturas de proveedor operan sobre gob_facturas (módulo Control financiero) con degradación si falta.",
+      "version": "1.2.0",
+      "icon": "cart",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_finanzas",
+      "name": "NEX Obras · Control financiero",
+      "description": "Control financiero de la suite NEX Obras: desviaciones por obra, certificaciones con facturación en un clic, facturación emitida y recibida (gob_facturas con columna direccion), tesorería con cobros/pagos previstos y avales.",
+      "version": "1.2.0",
+      "icon": "coins",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_ia",
+      "name": "NEX Obras · IA y Analítica",
+      "description": "Analítica transversal de la suite NEX Obras: paneles KPI configurables, riesgos calculados por reglas sobre datos reales de obra, radar de mercado y análisis de sentimiento. Lee de todos los módulos de la suite instalados (con degradación si faltan) y escribe solo sus propias tablas.",
+      "version": "1.0.0",
+      "icon": "sparkles",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_mercado_precios",
+      "name": "NEX Obras · Estudios de precios de mercado",
+      "description": "Repositorio de estudios de precios de construcción y reformas: busca en internet por concepto y ubicación (movimiento de tierras en Carmona, alicatado en Sevilla…), captura las páginas reales encontradas, estructura los precios con su fuente y fecha, y los promociona al Banco de precios que consume el motor de Presupuestos IA.",
+      "version": "1.0.0",
+      "icon": "search",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_obras",
+      "name": "NEX Obras · Obras y proyectos",
+      "description": "Obras con baseline y desviación, cronograma, tareas, subcontratas con hitos, documentos, incidencias de obra y el libro mayor de coste real (gob_costes) de la suite NEX Obras. Hub de datos que consumen finanzas, RRHH, compras, postventa e IA.",
+      "version": "1.1.0",
+      "icon": "crane",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_postventa",
+      "name": "NEX Obras · Postventa y garantías",
+      "description": "Postventa de la suite NEX Obras: incidencias de postventa sobre obras entregadas (comparte gob_incidencias con el módulo Obras, ámbito postventa) y garantías LOE con avisos de vencimiento.",
+      "version": "1.0.0",
+      "icon": "wrench",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_presupuestos",
+      "name": "NEX Obras · Presupuestos IA",
+      "description": "Motor de presupuestos con IA de la suite NEX Obras: consolidación de precios reales en vivo (tarifas de proveedor → catálogo propio → histórico de obras aceptadas → banco de precios externo → manual, nada inventado), capítulos y partidas, plantillas, catálogo y banco de precios. Aceptar un presupuesto crea la obra con baseline y los pedidos borrador si los módulos hermanos están instalados.",
+      "version": "1.2.1",
+      "icon": "calculator",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_reservas",
+      "name": "NEX Obras · Reservas y preventas",
+      "description": "Preventas y reservas de la suite NEX Obras (construcción y reformas): reservas de proyecto con señal, filtros y KPIs, contrato preliminar de reserva imprimible con la marca de empresa, ciclo pendiente/confirmada/cancelada con recordatorio a los 14 días, export CSV/XLS/PDF y enlace con el pipeline comercial (flujo «ganada» de Seguimientos) y el timeline de Clientes 360° si están instalados.",
+      "version": "1.1.0",
+      "icon": "key",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_rrhh",
+      "name": "NEX Obras · RRHH de obra",
+      "description": "RRHH de la suite NEX Obras (construcción y reformas): plantilla de trabajadores con categorías de oficio y coste/hora, fichajes de horas, partes diarios de obra (con sincronización idempotente de la app de campo), coste/hora real por categoría (fuente del motor de presupuestos para mano de obra), ausencias con calendario laboral y EPIs/formación PRL con caducidades. Si el módulo Obras (gob_obras) está instalado, cada fichaje/parte validado imputa su coste de mano de obra al libro de costes de la obra; sin él, todo funciona igualmente sin imputación.",
+      "version": "1.2.0",
+      "icon": "id-card",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "gob_seguimientos",
+      "name": "NEX Obras · Seguimientos comerciales",
+      "description": "Pipeline de ventas de la suite NEX Obras (construcción y reformas): captación y clasificación IA de leads (score, temperatura y probabilidad de cierre), kanban de oportunidades con etapas configurables, drag&drop entre etapas, alertas de cuello de botella (>21 días), conversión lead→oportunidad y flujo «ganada» que enlaza con Presupuestos IA y Reservas si están instalados.",
+      "version": "1.2.0",
+      "icon": "funnel",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "google_bussines",
+      "name": "Google Business · Fichas de Google",
+      "description": "Gestión centralizada de una o muchas fichas de Google Business Profile (Maps/Búsqueda) desde el CRM: datos, horarios, fotos, publicaciones, reseñas y preguntas, SEO local y radar de competencia con IA. Multi-cuenta (modo agencia) y conectividad flexible (API OAuth, agencia, manual).",
+      "version": "1.0.0",
+      "icon": "map-pin",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "hestiacp",
+      "name": "HestiaCP Integración",
+      "description": "Vincula clientes del CRM con cuentas de HestiaCP para visualizar sus webs, correos y bases de datos en tiempo real.",
+      "version": "0.1.0",
+      "icon": "server",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "horeca",
+      "name": "HORECA - Carta Digital",
+      "description": "Gestor integral de carta digital y menú QR para restaurantes y cafeterías.",
+      "version": "0.1.0",
+      "icon": "utensils",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "hospitality_ops",
+      "name": "Hospedaje",
+      "description": "Gestor operativo de alojamiento por tenant con habitaciones, estancias y llaves TTLock.",
+      "version": "0.2.0",
+      "icon": "bed",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "huerta_erp",
+      "name": "Grupo Huerta ERP",
+      "description": "ERP operativo de Grupo Huerta (instaladora colaboradora de operadoras): Fibra (Teleco/Obremo, técnicos, producción), Reformas (clientes, obras, averías Endesa/Teleco, materiales), Administración (RRHH, nóminas, PRL/EPI), almacén y vehículos conectados al fichador del core, contabilidad, cobros y rentabilidad. La facturación la aporta el core.",
+      "version": "1.0.0",
+      "icon": "hard-hat",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "imprenta_ops",
+      "name": "Imprenta Ops",
+      "description": "Modulo externo de operativa de imprenta para trabajos tecnicos, ordenes de trabajo, maquinas, materiales y calculo de costes.",
+      "version": "0.1.0",
+      "icon": "printer",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "informatica_ti",
+      "name": "Informatica TI",
+      "description": "Modulo externo para operativa de proveedor TI: servicios, credenciales, documentacion y cobros.",
+      "version": "0.2.0",
+      "icon": "monitor",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "inventario",
+      "name": "Inventario",
+      "description": "Gestión completa de inventario: control de stock en tiempo real, escáner de códigos de barras, alertas de reposición automáticas, historial inmutable de movimientos y sugerencias de compra con IA.",
+      "version": "1.2.0",
+      "icon": "barcode",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "inventory_sat",
+      "name": "Taller y SAT (Inventario)",
+      "description": "Gestión de órdenes de reparación, vehículos/equipos y control de stock de piezas.",
+      "version": "0.1.0",
+      "icon": "screwdriver",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "landing_builder",
+      "name": "Landing Builder",
+      "description": "Constructor de landings públicas con CTA conectado a prospectos del CRM.",
+      "version": "0.1.0",
+      "icon": "layout",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "lista_espera_vehiculos",
+      "name": "Lista de espera de vehículos",
+      "description": "Bandeja previa a la recepción para talleres y negocios de vehículos (coches, motos, bicis y cualquier vehículo). Registra el posible cliente, su vehículo, el motivo, el plazo con semáforo y la prioridad, y lo pasa con un botón a Clientes del CRM y a la Recepción del módulo de Taller de reparaciones.",
+      "version": "1.0.0",
+      "icon": "clock",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "modulo_prueba",
+      "name": "Modulo Prueba",
+      "description": "Plantilla viva de modulo externo que demuestra el contrato completo de manifest soportado por el core.",
+      "version": "3.1.0",
+      "icon": "flask",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "peluqueria_canina",
+      "name": "Peluquería Canina",
+      "description": "Gestión integral de peluquería canina: perfiles de mascotas, productos y recepción.",
+      "version": "1.2.0",
+      "icon": "scissors",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "proposals",
+      "name": "Presupuestos y Propuestas",
+      "description": "Crea, envía y gestiona presupuestos comerciales con seguimiento de estado.",
+      "version": "1.0.0",
+      "icon": "calculator",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "proveedores",
+      "name": "Proveedores",
+      "description": "Gestión completa de proveedores: datos maestros, catálogo de productos, comparativa de precios, pedidos (única fuente de verdad del ciclo de compra) y ajustes avanzados. El inventario vive exclusivamente en el módulo «Inventario».",
+      "version": "2.2.0",
+      "icon": "truck",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "proyectos",
+      "name": "Proyectos",
+      "description": "Gestión de proyectos de clientes en dos niveles: hoja de ruta (roadmap) de alto nivel y cronograma detallado con tareas asignables, dependencias, riesgos, revisiones, horas internas, plantillas, distribución de carga del equipo y generador IA de proyectos.",
+      "version": "1.0.0",
+      "icon": "flag",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "real_estate",
+      "name": "Inmobiliaria",
+      "description": "Gestor de propiedades, cartera de inmuebles y portal público inmobiliario.",
+      "version": "0.9.0",
+      "icon": "building",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "recursos_humanos",
+      "name": "Recursos Humanos",
+      "description": "Gestión integral de personal: ficha de empleado con foto y documentación, ausencias y vacaciones con saldo, evaluaciones de desempeño, organigrama por departamentos e integración con el módulo Fichador (control horario).",
+      "version": "1.0.0",
+      "icon": "id-card",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "school_water",
+      "name": "School Water",
+      "description": "Módulo de gestión para escuelas de natación: alumnos, lista de espera, sesiones y finanzas.",
+      "version": "1.0.0",
+      "icon": "waves",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "servicios_recurrentes",
+      "name": "Servicios Recurrentes",
+      "description": "Gestión de dominios, hosting y servicios recurrentes asociados a clientes.",
+      "version": "0.4.0",
+      "icon": "refresh",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "store_builder",
+      "name": "Store Builder",
+      "description": "Constructor visual de tienda online (fase landing demo).",
+      "version": "0.1.0",
+      "icon": "shopping-bag",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "taller_reparaciones",
+      "name": "Taller de Reparaciones",
+      "description": "MiniCRM de taller: recepción de vehículos, órdenes de trabajo, kanban operativo, tracking público y portal cliente.",
+      "version": "0.3.7",
+      "icon": "wrench",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "tarjeta_presentacion",
+      "name": "Tarjeta de Presentacion",
+      "description": "Tarjeta digital tipo Linktree empresarial por usuario con QR y landing publica.",
+      "version": "0.1.0",
+      "icon": "qr",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "time_tracker",
+      "name": "Control de Horas",
+      "description": "Registra y gestiona el tiempo de trabajo dedicado a cada cliente o proyecto.",
+      "version": "0.1.0",
+      "icon": "timer",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "transfers",
+      "name": "Transfers",
+      "description": "Reservas de transfers de vehículos con landing pública, disponibilidad y calendario operativo.",
+      "version": "0.3.0",
+      "icon": "route",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "voip_bridge",
+      "name": "VoIP Bridge",
+      "description": "Softphone WebRTC por usuario para Asterisk (SIP/WSS).",
+      "version": "0.1.0",
+      "icon": "phone",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "whatsapp",
+      "name": "WhatsApp Cloud",
+      "description": "Bandeja de WhatsApp Cloud API integrada en el CRM: inbox estilo WhatsApp Business Web (chats, hilo, ficha de contacto), contactos, etiquetas, dashboard e IA de resumen/sugerencia/clasificación.",
+      "version": "1.0.0",
+      "icon": "chat",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "whatsapp_bridge",
+      "name": "WhatsApp Bridge",
+      "description": "Conecta WhatsApp Web por QR, recibe inbound y responde desde CRM con apoyo IA.",
+      "version": "0.1.0",
+      "icon": "message-circle",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "work_reports",
+      "name": "Partes de Trabajo",
+      "description": "Gestión de partes de trabajo dinámicos, control de tiempos y evidencias fotográficas.",
+      "version": "1.0.0",
+      "icon": "clipboard-check",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "workflow_planner",
+      "name": "Workflow Planner (NexLaunch)",
+      "description": "Lienzo interactivo de validación de proyectos con flujos lógicos, colaboración en tiempo real e integración con el CRM.",
+      "version": "1.0.0",
+      "icon": "sitemap",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "wp_connector",
+      "name": "WordPress Connector",
+      "description": "Conector placeholder para sincronizar clientes, pedidos y productos entre WordPress/WooCommerce y el CRM.",
+      "version": "0.1.0",
+      "icon": "plug",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    },
+    {
+      "slug": "zulip",
+      "name": "Zulip Notifications",
+      "description": "Envía al canal de Zulip un resumen asíncrono de cada ticket nuevo.",
+      "version": "0.1.0",
+      "icon": "bell",
+      "author": {
+        "name": "",
+        "email": ""
+      }
+    }
+  ]
+}

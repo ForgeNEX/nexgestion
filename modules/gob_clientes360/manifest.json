@@ -1,0 +1,70 @@
+{
+  "slug": "gob_clientes360",
+  "name": "NEX Obras · Clientes 360°",
+  "description": "Ficha e historial unificado del cliente para constructoras y reformistas (suite NEX Obras): cartera sobre la tabla core clients con búsqueda en vivo, timeline 360° de interacciones (llamadas, emails, visitas, whatsapp, reuniones, campañas), detección de inactividad >180 días con campañas de reactivación y job diario de avisos, export CSV/XLS/PDF y borrado federado. Si están instalados los módulos hermanos, la ficha agrega además obras, presupuestos, facturas e incidencias postventa del cliente; sin ellos, degrada con elegancia y funciona sola.",
+  "version": "1.0.2",
+  "icon": "account",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 5900,
+    "currency": "EUR",
+    "channels": ["direct", "partner"],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": ["crm_core", "gob_base"],
+  "suggests": ["gob_seguimientos", "gob_obras", "gob_finanzas", "gob_postventa"],
+  "conflicts_with": [],
+  "provides": ["gob.clientes360.core"],
+  "consumes": ["gob.base.core", "crm_core.clients"],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo Clientes 360°",
+      "file": "public/status.php",
+      "methods": ["GET"],
+      "suggested_alias": "gob360/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_clientes360_sidebar",
+      "point": "sidebar.main",
+      "title": "Clientes 360°",
+      "file": "sidebar_link.php",
+      "order": 366,
+      "permission": "gobcl_clientes.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobcl_clientes",
+      "title": "Clientes 360°",
+      "file": "clientes.php",
+      "menu": false,
+      "order": 366,
+      "permissions": ["ver", "editar", "eliminar", "exportar"]
+    },
+    {
+      "id": "gobcl_cliente_detalle",
+      "title": "Cliente · Historial 360°",
+      "file": "cliente_detalle.php",
+      "menu": false,
+      "permissions": ["ver", "editar"]
+    }
+  ],
+  "actions": [
+    { "id": "gob360_cliente_save", "file": "gob360_cliente_save.php", "view": "gobcl_clientes", "permission": "gobcl_clientes.editar", "methods": ["POST"] },
+    { "id": "gob360_cliente_delete", "file": "gob360_cliente_delete.php", "view": "gobcl_clientes", "permission": "gobcl_clientes.eliminar", "methods": ["POST"] },
+    { "id": "gob360_cliente_export", "file": "gob360_cliente_export.php", "view": "gobcl_clientes", "permission": "gobcl_clientes.exportar", "methods": ["GET", "POST"] },
+    { "id": "gob360_cliente_reactivar", "file": "gob360_cliente_reactivar.php", "view": "gobcl_cliente_detalle", "permission": "gobcl_cliente_detalle.editar", "methods": ["POST"] },
+    { "id": "gob360_cliente_interaccion_save", "file": "gob360_cliente_interaccion_save.php", "view": "gobcl_cliente_detalle", "permission": "gobcl_cliente_detalle.editar", "methods": ["POST"] }
+  ]
+}

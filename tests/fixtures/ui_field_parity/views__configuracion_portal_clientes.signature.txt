@@ -1,0 +1,4 @@
+<label
+<input name=mounts[<?php echo s($key); ?>][enabled] type=checkbox value=1
+<input max=99999 min=1 name=mounts[<?php echo s($key); ?>][order] type=number value=<?php echo (int) $order; ?>
+<button type=submit

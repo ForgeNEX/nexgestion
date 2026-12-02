@@ -1,0 +1,57 @@
+<input name=_action type=hidden value=save_payments_config
+<input name=_provider_test type=hidden value=
+<input name=_payments_active_view type=hidden value=<?php echo s($paymentsInitialView); ?>
+<button aria-selected=false data-payments-view-tab=dashboard role=tab type=button
+<button aria-selected=false data-payments-view-tab=stripe role=tab type=button
+<button aria-selected=false data-payments-view-tab=redsys role=tab type=button
+<button aria-selected=false data-payments-view-tab=paypal role=tab type=button
+<button data-payments-submit=test-global type=button
+<button data-payments-submit=save type=submit
+<label
+<select data-core-select= data-core-select-placeholder=Motor de pagos data-core-select-search=false name=enabled options=[1*,0*]
+<label
+<select data-core-select= data-core-select-placeholder=Proveedor por defecto data-core-select-search=false name=default_provider options=[stripe*,redsys*,paypal*]
+<button data-payments-submit=test-provider data-provider=stripe type=button
+<button data-payments-submit=save type=submit
+<label
+<select data-core-select= data-core-select-placeholder=Stripe data-core-select-search=false name=stripe_enabled options=[1*,0*]
+<label
+<input name=stripe_publishable_key placeholder=pk_live_... / pk_test_... type=text value=<?php echo s((string) ($stripe['publishable_key'] ?? '')); ?>
+<label
+<input name=stripe_secret_key placeholder=Dejar vacío para conservar la existente type=password value=
+<label
+<input name=stripe_webhook_secret placeholder=Dejar vacío para conservar el existente type=password value=
+<button data-payments-submit=test-provider data-provider=redsys type=button
+<button data-payments-submit=save type=submit
+<label
+<select data-core-select= data-core-select-placeholder=Redsys data-core-select-search=false name=redsys_enabled options=[1*,0*]
+<label
+<select data-core-select= data-core-select-placeholder=Modo Redsys data-core-select-search=false name=redsys_test_mode options=[1*,0*]
+<label
+<select data-core-select= data-core-select-placeholder=Método por defecto data-core-select-search=false name=redsys_default_method options=[card*,bizum*]
+<label
+<input name=redsys_merchant_code type=text value=<?php echo s((string) ($redsys['merchant_code'] ?? '')); ?>
+<label
+<input name=redsys_terminal type=text value=<?php echo s((string) ($redsys['terminal'] ?? '1')); ?>
+<label
+<input name=redsys_currency_num type=text value=<?php echo s((string) ($redsys['currency_num'] ?? '978')); ?>
+<label
+<input name=redsys_merchant_name type=text value=<?php echo s((string) ($redsys['merchant_name'] ?? '')); ?>
+<label
+<select data-core-select= data-core-select-placeholder=Tarjeta data-core-select-search=false name=redsys_allow_card options=[1*,0*]
+<label
+<select data-core-select= data-core-select-placeholder=Bizum data-core-select-search=false name=redsys_allow_bizum options=[1*,0*]
+<label
+<input name=redsys_secret_key placeholder=Dejar vacío para conservar la existente type=password value=
+<button data-payments-submit=test-provider data-provider=paypal type=button
+<button data-payments-submit=save type=submit
+<label
+<select data-core-select= data-core-select-placeholder=PayPal data-core-select-search=false name=paypal_enabled options=[1*,0*]
+<label
+<select data-core-select= data-core-select-placeholder=Modo PayPal data-core-select-search=false name=paypal_test_mode options=[1*,0*]
+<label
+<input name=paypal_client_id type=text value=<?php echo s((string) ($paypal['client_id'] ?? '')); ?>
+<label
+<input name=paypal_client_secret placeholder=Dejar vacío para conservar el existente type=password value=
+<label
+<input name=paypal_webhook_id placeholder=Opcional type=text value=<?php echo s((string) ($paypal['webhook_id'] ?? '')); ?>

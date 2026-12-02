@@ -1,0 +1,774 @@
+/*
+ * Entrada Tailwind del CRM (Tailwind 4).
+ *
+ * La configuracion ya no vive en tailwind.config.js: en la 4 se declara aqui,
+ * en CSS. Es la misma capa de tokens que el proyecto ya tenia, dicha una sola
+ * vez en lugar de traducida entre JS y CSS.
+ *
+ * Reglas que sostienen este archivo:
+ *
+ * 1. `source(none)` + `@source` explicitos reproducen EXACTAMENTE el array
+ *    `content` del antiguo tailwind.config.js. Sin esto, la 4 detecta fuentes
+ *    sola y barreria PROMPTS/, skills-library/ y docs, generando miles de
+ *    clases que hoy no existen.
+ *
+ * 2. `@theme inline` NO es decorativo. Los colores del tema son variables CSS
+ *    que PHP escribe en tiempo de ejecucion (--color-primary y companeras), y
+ *    esos nombres coinciden con el espacio de nombres de la 4. Sin `inline`,
+ *    Tailwind generaria `.bg-primary{background-color:var(--color-primary)}`
+ *    apuntando a SU propia variable de tema en lugar de a la del runtime, y
+ *    el tema dejaria de mandar. Con `inline` el valor se sustituye dentro de
+ *    la utilidad y se resuelve en el elemento, que es como funcionaba la 3.
+ *
+ *    Efecto lateral esperado, NO es un error: en el CSS compilado aparece un
+ *    bloque `:root` con lineas como `--color-primary: var(--color-primary)`.
+ *    Tailwind declara toda variable de tema a la que apunte un `var()` del
+ *    resultado, y aqui el nombre del tema y el del runtime son el mismo. Esa
+ *    declaracion es inofensiva: compiled.css se carga ANTES que
+ *    theme-runtime-v2.css y que el <style> de admin.php, asi que la del
+ *    runtime gana la cascada y la autorreferencia nunca llega a evaluarse.
+ *    En una pagina sin tema (login, install, invite_accept...) se resuelve
+ *    como ciclo, la variable queda invalida y la utilidad se descarta:
+ *    exactamente lo que ya pasaba con la 3, donde la variable no existia.
+ *
+ * 3. La opacidad ya no necesita ayuda. La 3 no sabia aplicar `/20` sobre un
+ *    color que es una variable completa y hubo que interponer un helper
+ *    `withAlpha()` con `color-mix()`; la 4 emite ese mismo `color-mix` de
+ *    forma nativa, asi que el helper se ha retirado. Por la misma razon se
+ *    retiro la escala de opacidad ampliada (3, 6, 7, 8, 15, 35, 45, 55, 85):
+ *    la 4 acepta cualquier valor sin declararlo.
+ */
+
+@import "tailwindcss" source(none);
+
+/* Mismas rutas que el `content` de tailwind.config.js, ni una mas. */
+@source "../../../*.php";
+@source "../../../views/**/*.php";
+@source "../../../actions/**/*.php";
+@source "../../../modules/**/*.php";
+@source "../../../src/**/*.php";
+@source "../../../assets/**/*.js";
+
+@theme inline {
+  /* --- Color -------------------------------------------------------------
+     Valores COMPLETOS escritos por PHP en :root (admin.php) y por Theme V2
+     (assets/css/theme-runtime-v2.css). Aqui solo se declara que el nombre
+     existe; el valor lo manda el runtime, igual que antes. Sin fallback,
+     como en la configuracion anterior: en una pagina sin tema la utilidad
+     se descarta, que es lo que ocurria con la 3. */
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-tertiary: var(--color-tertiary);
+  --color-neutral: var(--color-neutral);
+  --color-surface: var(--color-surface);
+
+  /* Tokens semanticos --ds-* (Theme V2). No se renombran: son el contrato
+     del sistema de temas y hay PHP y pruebas que dependen de ellos. */
+  --color-canvas: var(--ds-semantic-surface-canvas, var(--color-neutral));
+  --color-card: var(--ds-semantic-surface-card, var(--color-surface));
+  --color-sunken: var(--ds-semantic-surface-sunken, var(--color-neutral));
+  --color-content: var(--ds-semantic-content-primary, var(--color-primary));
+  --color-muted: var(--ds-semantic-content-secondary, var(--color-secondary));
+  --color-action: var(--ds-semantic-action-primary, var(--color-tertiary));
+  --color-action-hover: var(--ds-semantic-action-primary-hover, var(--color-primary));
+  --color-border-subtle: var(--ds-semantic-border-subtle, var(--color-neutral));
+  --color-border-default: var(--ds-semantic-border-default, var(--color-secondary));
+  --color-success: var(--ds-semantic-status-success, #067647);
+  --color-warning: var(--ds-semantic-status-warning, #B54708);
+  --color-danger: var(--ds-semantic-status-danger, #B42318);
+  --color-info: var(--ds-semantic-status-info, #175CD3);
+
+  /* --- Tipografia -------------------------------------------------------- */
+  --font-sans: var(--font-body, system-ui), sans-serif;
+  --font-display: var(--font-display, system-ui), sans-serif;
+  --font-mono: var(--font-label, monospace), monospace;
+
+  /* --- Radio -------------------------------------------------------------
+     La 4 desplazo la escala: lo que la 3 llamaba `rounded` pasa a
+     `rounded-sm`, y lo que llamaba `rounded-sm` pasa a `rounded-xs`.
+     El proyecto tenia sus tokens --radius-sm/md/lg colgados de sm/md/lg,
+     asi que el token pequeno se recoloca en `xs` y `sm` se fija al literal
+     de la 3 (0.25rem) para que los 1.281 `rounded` del marcado no cambien
+     de valor. Los nombres --radius-* del runtime NO se tocan. */
+  --radius-xs: var(--radius-sm, 0.125rem);
+  --radius-sm: 0.25rem;
+  --radius-md: var(--radius-md, 0.375rem);
+  --radius-lg: var(--radius-lg, 0.5rem);
+
+  /* --- Sombra ------------------------------------------------------------ */
+  --shadow-ds-xs: var(--ds-primitive-shadow-xs, 0 1px 2px rgba(15, 23, 42, .05));
+  --shadow-ds-sm: var(--ds-primitive-shadow-sm, 0 2px 8px rgba(15, 23, 42, .08));
+  --shadow-ds-md: var(--ds-primitive-shadow-md, 0 12px 30px rgba(15, 23, 42, .10));
+  --shadow-ds-focus: var(--ds-primitive-shadow-focus, 0 0 0 3px rgba(37, 99, 235, .20));
+}
+
+/*
+ * Color de borde por defecto.
+ *
+ * La 3 reseteaba en preflight `border: 0 solid #e5e7eb`; la 4 deja
+ * `border: 0 solid` y el color pasa a heredar `currentColor`, que en este CRM
+ * es casi negro. Se midieron 635 elementos del marcado que pintan un borde
+ * sin declarar NINGUN color de borde (ni en la lista literal ni en las ramas
+ * PHP): sin esta capa pasarian de un gris claro a un trazo casi negro en toda
+ * la aplicacion. Se conserva el literal exacto de la 3, no el token
+ * equivalente, para que no haya deriva de color.
+ *
+ * Para retirar esta capa habria que dar color de borde explicito a esos 635
+ * elementos primero.
+ */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+}
+
+@layer components {
+  /*
+   * Display del boton de la primitiva `ui_button_classes()` (helpers.php).
+   *
+   * Es UNA sola declaracion y esta aqui a proposito. Como utilidad no funciona:
+   * en el CSS compilado la utilidad de caja en linea flexible se emite despues
+   * de la que oculta, con la misma especificidad, asi que un boton que se
+   * oculta por clase quedaba siempre visible. Al vivir en la capa `components`,
+   * cualquier utilidad de display -incluida la que oculta, y sus variantes por
+   * ancho- gana por orden de capa, sin especificidad artificial y sin depender
+   * del orden de emision.
+   *
+   * El resto de la piel del boton (geometria, tipografia, color, foco, estado
+   * deshabilitado) NO se escribe aqui: sale entera de la primitiva.
+   */
+  .ui-btn {
+    display: inline-flex;
+  }
+
+  /* --- INICIO PIEL SELECCIONADO ---------------------------------------
+   *
+   * Piel del elemento SELECCIONADO de la primitiva `ui_selectable_classes()`
+   * (helpers.php). Duena UNICA del color, el borde, el peso y la marca de
+   * cualquier pestana, chip de filtro, control segmentado, fila de navegacion
+   * o tarjeta seleccionable del core.
+   *
+   * POR QUE LA PIEL ESTA EN CSS Y NO EN UNA CADENA DE CLASES. El estado
+   * seleccionado cambia en TIEMPO DE EJECUCION, y eso rompe el molde de
+   * `ui_button_classes()` y `ui_badge_classes()`, que imprimen una cadena una
+   * sola vez. Con una funcion que devolviera clases, la familia del servidor
+   * tendria un origen y las familias de Alpine y JavaScript tendrian una COPIA:
+   * es literalmente lo que hacia `views/configuracion.php`, que escribia la
+   * piel activa dos veces -en el ternario PHP y en `activeClasses`- y podia
+   * divergir. Aqui la piel esta una vez y el estado es un ATRIBUTO: el servidor
+   * lo imprime, Alpine lo enlaza y el JavaScript lo conmuta.
+   *
+   * POR QUE TRES ATRIBUTOS Y NO UNO. El atributo correcto depende del control:
+   * `aria-selected` para una pestana o una opcion, `aria-pressed` para un
+   * conmutador de filtro, `aria-current` para un "estas aqui" de navegacion.
+   * Aceptar los tres deja la semantica de accesibilidad correcta en cada sitio
+   * SIN partir la piel. `data-selected` es la salida para el envoltorio que no
+   * es un control y al que ninguna ARIA le encaja.
+   *
+   * POR QUE EN `@layer components`. Mismo motivo que `.ui-btn`: las utilidades
+   * de Tailwind viven en `@layer utilities`, capa POSTERIOR, y una capa
+   * posterior gana siempre. Asi el consumidor puede seguir sobreescribiendo
+   * cualquier pieza con una utilidad, sin especificidad artificial. Ojo: eso
+   * significa que al migrar hay que RETIRAR del atributo `class` las utilidades
+   * de color en reposo, o ganarian a esta piel.
+   *
+   * POR QUE NO HAY GEOMETRIA AQUI. El relleno, el radio y la tipografia se
+   * quedan en el marcado, que ya los tenia y son distintos en cada sitio. Esta
+   * capa cambia SOLO la piel, asi que la migracion no mueve ni un pixel de
+   * caja.
+   *
+   * La marca se pinta con `box-shadow: inset`, no con un pseudoelemento: no
+   * necesita `position` ni participa en el flujo, asi que no puede descuadrar
+   * el control que la recibe.
+   *
+   * Los colores salen de los tokens del tema (`--ds-semantic-*`) con el
+   * escalon de respaldo de las variables que PHP escribe siempre
+   * (`--color-*`). Ni un matiz de la paleta de Tailwind.
+   */
+  .ui-selectable {
+    --ui-selectable-content: var(--ds-semantic-content-secondary, var(--color-secondary, #636870));
+    --ui-selectable-background: transparent;
+    --ui-selectable-border: var(--ds-semantic-border-subtle, color-mix(in srgb, var(--color-secondary, #636870) 15%, transparent));
+    --ui-selectable-hover-content: var(--ds-semantic-content-primary, var(--color-primary, #17191C));
+    --ui-selectable-hover-background: var(--ds-semantic-surface-sunken, var(--color-neutral, #F2F3F5));
+    --ui-selectable-on-content: var(--ds-semantic-content-primary, var(--color-primary, #17191C));
+    --ui-selectable-on-background: var(--ds-semantic-surface-selected, var(--color-neutral, #F2F3F5));
+    --ui-selectable-on-border: var(--ds-semantic-border-default, color-mix(in srgb, var(--color-secondary, #636870) 32%, transparent));
+    --ui-selectable-accent: var(--ds-semantic-action-primary, var(--color-tertiary, #FF6A00));
+    --ui-selectable-marker: 0 0 0 0 transparent;
+    --ui-selectable-on-marker: 0 0 0 0 transparent;
+    --ui-selectable-on-weight: 600;
+
+    color: var(--ui-selectable-content);
+    background-color: var(--ui-selectable-background);
+    border-color: var(--ui-selectable-border);
+    box-shadow: var(--ui-selectable-marker);
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .ui-selectable:hover {
+    color: var(--ui-selectable-hover-content);
+    background-color: var(--ui-selectable-hover-background);
+  }
+
+  .ui-selectable:focus-visible {
+    outline: 2px solid var(--ui-selectable-accent);
+    outline-offset: 2px;
+  }
+
+  /*
+   * EL ESTADO. Los cuatro accionadores del mismo estado, en un solo selector.
+   * `:is()` toma la especificidad de su rama mas especifica, asi que esto es
+   * 0,3,0 y gana al reposo sin depender del orden de emision; las utilidades
+   * siguen ganando por capa.
+   */
+  .ui-selectable:is(
+    [data-selected="true"],
+    [aria-selected="true"],
+    [aria-pressed="true"],
+    [aria-current]:not([aria-current="false"])
+  ) {
+    color: var(--ui-selectable-on-content);
+    background-color: var(--ui-selectable-on-background);
+    border-color: var(--ui-selectable-on-border);
+    box-shadow: var(--ui-selectable-on-marker);
+    font-weight: var(--ui-selectable-on-weight);
+  }
+
+  /*
+   * PESTANA (`tab`) FRENTE A SEGMENTO (`segment`): CUANDO CADA UNA.
+   *
+   * Son dos patrones distintos, no dos maneras de lo mismo, y el criterio es el
+   * CONTENEDOR, no el nombre que la vista le dé a sus botones:
+   *
+   *   `tab`     -> la barra se apoya en una LINEA BASE: su contenedor lleva
+   *                `border-b` y los botones no tienen caja. La marca del activo
+   *                es un filete inferior que se alinea con esa linea. El boton
+   *                lleva su propio `pb-*` para que el filete toque la linea; un
+   *                subrayado flotando por encima de su base se lee como error.
+   *                Consumidores: `views/booking_panel.php`, `views/informes.php`.
+   *
+   *   `segment` -> la barra vive dentro de una PISTA HUNDIDA: un contenedor con
+   *                fondo y relleno pequeño. La marca del activo es elevarse
+   *                sobre ella. Es el patron de `views/notas.php`.
+   *
+   * Si la barra no tiene ni linea base ni pista, el sitio no ha elegido todavia:
+   * antes de pintarlo hay que darle una de las dos al contenedor, en el marcado.
+   *
+   * POR QUE ESTA FORMA YA NO TOCA EL BORDE. Declaraba `--ui-selectable-border`
+   * y `--ui-selectable-on-border` en `transparent`, y eso BORRABA el contorno de
+   * cualquier consumidor que llevara `border` en su marcado: la caja quedaba con
+   * 1 px de borde transparente y sin relleno, y el filete de 2 px se leia como
+   * una linea suelta que nada explicaba -es lo que se reporto como "las
+   * pestanas han perdido su contorno"-. Una forma aporta lo suyo; no borra lo
+   * que el marcado declara. Quien no quiera contorno, que no escriba `border`.
+   */
+  .ui-selectable--tab {
+    --ui-selectable-hover-background: transparent;
+    --ui-selectable-on-background: transparent;
+    --ui-selectable-on-marker: inset 0 -2px 0 0 var(--ui-selectable-accent);
+  }
+
+  /* Fila de navegacion: la marca es el filete izquierdo. */
+  .ui-selectable--row {
+    --ui-selectable-border: transparent;
+    --ui-selectable-on-border: transparent;
+    --ui-selectable-on-marker: inset 2px 0 0 0 var(--ui-selectable-accent);
+  }
+
+  /*
+   * Segmento: vive DENTRO de una pista hundida y el seleccionado se eleva
+   * sobre ella. Es el patron que `views/tareas.php` ya tenia bien.
+   *
+   * La pista la pinta el CONTENEDOR y la geometria vive en el marcado: esta
+   * forma no las declara. El criterio para elegir entre `segment` y `tab` esta
+   * escrito arriba, en `.ui-selectable--tab`.
+   */
+  .ui-selectable--segment {
+    --ui-selectable-border: transparent;
+    --ui-selectable-hover-background: transparent;
+    --ui-selectable-on-background: var(--ds-semantic-surface-card, var(--color-surface, #FFFFFF));
+    --ui-selectable-on-border: transparent;
+    --ui-selectable-on-marker: var(--ds-primitive-shadow-xs, 0 1px 2px rgba(15, 23, 42, .05));
+  }
+
+  /*
+   * LA PISTA. Contenedor hundido sobre el que se eleva `--segment`.
+   *
+   * POR QUE EXISTE. `segment` marca lo seleccionado pintandolo de
+   * `--ds-semantic-surface-card` -blanco- y elevandolo. Eso solo se lee sobre un
+   * contenedor HUNDIDO, y hasta aqui la pista era un `bg-neutral` repetido a
+   * mano en veintiuna barras. Repetido no es lo mismo que compartido: once de
+   * esas veintiuna estaban pintadas de blanco -`bg-white/70`, `bg-surface`,
+   * `admin-soft-panel`...- y su seleccionada salia EXACTAMENTE del mismo color
+   * que su pista. Con el fondo aqui, la pista tiene un origen y cambiarlo las
+   * cambia todas.
+   *
+   * QUE NO DECLARA. Ni disposicion, ni relleno, ni radio, ni borde: la caja es
+   * distinta en cada barra -pildora, cuadrada, con scroll, envuelta- y sigue en
+   * el marcado, igual que en la propia primitiva. Esta clase aporta UNA cosa:
+   * el escalon de superficie contra el que se recorta la seleccionada.
+   *
+   * POR QUE EN `@layer components`. Mismo motivo que el resto de la familia: el
+   * consumidor puede seguir tapando el fondo con una utilidad cuando de verdad
+   * lo necesite, sin especificidad artificial.
+   */
+  .ui-selectable-track {
+    background-color: var(--ds-semantic-surface-sunken, var(--color-neutral, #F2F3F5));
+  }
+
+  /* Chip de filtro: contraste de superficie y borde definido. Sin marca. */
+  .ui-selectable--chip {
+    --ui-selectable-background: var(--ds-semantic-surface-sunken, var(--color-neutral, #F2F3F5));
+  }
+
+  /* Tarjeta seleccionable: el borde toma el color de accion. */
+  .ui-selectable--card {
+    --ui-selectable-background: var(--ds-semantic-surface-card, var(--color-surface, #FFFFFF));
+    --ui-selectable-on-background: var(--ds-semantic-surface-card, var(--color-surface, #FFFFFF));
+    --ui-selectable-on-border: var(--ui-selectable-accent);
+    --ui-selectable-on-marker: var(--ds-primitive-shadow-xs, 0 1px 2px rgba(15, 23, 42, .05));
+  }
+  /*
+   * Conmutador que ADEMAS es un boton de `ui_button_classes()`.
+   *
+   * Aqui no se puede sustituir la piel: las utilidades de color del boton
+   * viven en `@layer utilities` y ganan a esta capa por orden, que es
+   * justamente el contrato que se quiso. Asi que esta forma no intenta
+   * pintar: pone a `inherit`/`transparent` todo lo que el boton ya decide
+   * -queda inerte donde hay boton y es inofensivo donde no lo hay- y aporta
+   * lo unico que el boton NO declara en reposo, una marca de anillo interior.
+   * El boton conserva su piel y se ve hundido cuando esta activo.
+   */
+  .ui-selectable--toggle {
+    --ui-selectable-content: inherit;
+    --ui-selectable-hover-content: inherit;
+    --ui-selectable-on-content: inherit;
+    --ui-selectable-background: transparent;
+    --ui-selectable-hover-background: transparent;
+    --ui-selectable-on-background: transparent;
+    --ui-selectable-border: transparent;
+    --ui-selectable-on-border: transparent;
+    --ui-selectable-on-weight: inherit;
+    --ui-selectable-on-marker: inset 0 0 0 2px var(--ui-selectable-accent);
+  }
+  /* --- FIN PIEL SELECCIONADO ------------------------------------------ */
+
+  /* --- INICIO PIEL DE CAMPO -------------------------------------------
+   *
+   * Piel del CAMPO DE FORMULARIO de la primitiva `ui_field_classes()`
+   * (helpers.php). Aqui vive SOLO lo que una cadena de utilidades no puede
+   * decidir; la geometria, la tipografia y el color salen enteros de la
+   * primitiva, igual que en `ui_button_classes()`.
+   *
+   * QUE NO PUEDE SER UNA UTILIDAD, Y POR QUE. `theme-runtime-v2.css` pinta
+   * TODO input, textarea y select de `#main-content` con
+   * `border-color/background/color/border-radius ... !important` y con
+   * `min-height: var(--ds-component-input-height)`. Esa hoja NO esta en
+   * ninguna capa, y una hoja sin capa gana a `@layer utilities` -y su
+   * `!important` gana a cualquier utilidad-. Es decir: ninguna utilidad de
+   * borde, fondo o alto llega al campo mientras esa regla exista.
+   *
+   * La salida no es subir la especificidad ni redeclarar la regla global:
+   * es ALIMENTAR EL TOKEN que esa regla ya lee. El precedente es de esta
+   * misma serie: en `03daa44` el panel del rail conservo su aspecto exacto
+   * sin copiar valores, alimentandole sus tokens en vez de dejar que la
+   * primitiva impusiera los suyos. Una variable declarada en el propio
+   * elemento gana a la de `:root` sin `!important` y sin especificidad
+   * artificial, y la regla global sigue mandando: solo que ahora resuelve el
+   * valor del campo.
+   *
+   * EL BORDE EN REPOSO SALE DE `semantic.border.strong`, NO DE
+   * `semantic.border.default`. Medido: el borde de campo de hoy es #C7D1DE y
+   * da 1.54:1 contra la tarjeta blanca, por debajo del 3:1 que WCAG 1.4.11
+   * exige al contorno de un componente -y en un campo el borde es el UNICO
+   * identificador del control-. `--ds-semantic-border-strong` (#6D7A91) da
+   * 4.32:1. Ese repunte YA ESTA HECHO: `component.input.border` apunta a
+   * `{semantic.border.strong}` en `ThemeSchema` y en el tema publicado, asi
+   * que los 1.093 campos sin migrar reciben el mismo valor por la regla
+   * global. Esta declaracion local NO sobra: fuera de
+   * `html[data-ds-v2="1"] #main-content` -login, instalacion, invitaciones- y
+   * en un tema que no traiga el token, es lo unico que da contorno al campo.
+   *
+   * EL COLOR APARECE SOLO AL ENFOCAR, Y EN TODOS LOS CAMPOS. Antes no era
+   * asi: la rama de `input` de la regla de reposo de `theme-runtime-v2.css`
+   * lleva cinco `:not([type=...])` y gana en especificidad a su propia regla
+   * de `:focus-visible`, asi que en un `input` el `border-color` del foco
+   * -tambien `!important`- no llegaba a aplicarse y lo unico que cambiaba era
+   * el halo; en un `select`, cuya rama no lleva los `:not()`, si cambiaba. El
+   * foco se veia en unos campos y en otros no. Alimentando el token, el foco
+   * cambia el valor que la regla ganadora resuelve en los dos casos.
+   *
+   * EL ALTO TAMBIEN ES UN TOKEN. `min-height` no se puede fijar con una
+   * utilidad por lo mismo, y `h-*` no sirve: un `textarea` y un `select` con
+   * `multiple`/`size` crecen con su contenido y una altura fija los
+   * aplastaria. Alimentando `--ds-component-input-height` el alto queda en
+   * 40px -la referencia moderna- sin tocar los que deben crecer.
+   */
+  .ui-field {
+    --ds-component-input-height: 2.5rem;
+    --ds-component-input-border: var(--ds-semantic-border-strong, #6D7A91);
+    min-height: var(--ds-component-input-height);
+  }
+
+  /* Escalon denso: filas de tabla, barras de filtro, controles en linea. */
+  .ui-field--sm {
+    --ds-component-input-height: 2rem;
+  }
+
+  /*
+   * Escalon del NODO del constructor de disparadores: 38 px.
+   *
+   * No es densidad, es una geometria heredada que hay que reproducir exacta.
+   * `.df-node .box input` declaraba 8 px de relleno, 12 px de cuerpo y salia a
+   * 38 px de alto; la escala tenia 40 y 32, asi que adoptar la primitiva movia
+   * el lienzo +2 px por campo -y +126 en el nodo de escalado, medido en
+   * Chromium con Drawflow vivo-. Con este escalon la caja no se mueve y lo
+   * unico que cambia es el ORIGEN del color: el borde y el fondo dejan de ser
+   * `rgba(85,97,118,.2)` y `#f7f9fc` escritos en la vista y pasan a los tokens
+   * del tema, con lo que el nodo sigue por fin al modo oscuro y a los temas
+   * publicados.
+   */
+  .ui-field--node {
+    --ds-component-input-height: 2.375rem;
+  }
+
+  /*
+   * AREA DE TEXTO: SUELO DE FILAS Y QUE CREZCA.
+   *
+   * ---------------------------------------------------------------------
+   * LO QUE ESTABA MAL, Y ESTA MEDIDO
+   * ---------------------------------------------------------------------
+   * El comentario anterior decia que el alto lo deciden `rows` mas
+   * `field-sizing: content`. Es al reves: `field-sizing: content` DEJA
+   * INERTE el atributo `rows` -la altura pasa a salir del contenido-, asi
+   * que un area VACIA rinde UNA fila. Medido en Chromium sobre las 36 areas
+   * ya migradas de las 16 vistas: las 36 salian a 38 px -una linea de 20 px
+   * mas 16 de relleno y 2 de borde- declarasen `rows="1"` o `rows="14"`. El
+   * requisito era "tres filas y que crezca" y lo entregado era "una fila y
+   * que crezca", que para una descripcion es peor que lo que habia.
+   *
+   * ---------------------------------------------------------------------
+   * EL SUELO ES EL `rows` DECLARADO, CON TRES POR DEFECTO
+   * ---------------------------------------------------------------------
+   * No un 3 fijo para todas. `rows` es la altura que eligio quien escribio
+   * el marcado, y aplanarla a 3 encogeria el area de 14 filas de
+   * `configuracion_api` y ESTIRARIA la de una fila de `theme_studio` y las
+   * cinco de dos filas -los redactores de mensaje de hilo-, que son
+   * deliberadas. Con el suelo por `rows` el area vacia vuelve exactamente al
+   * alto que tenia antes de la primitiva, y `field-sizing: content` sigue
+   * haciendola crecer con el texto. Sin `rows` el suelo son tres filas: es
+   * el caso del envoltorio de un editor enriquecido, que no es un
+   * `textarea` y no tiene el atributo.
+   *
+   * ---------------------------------------------------------------------
+   * POR QUE POR SELECTOR DE ATRIBUTO Y NO CON `attr()`
+   * ---------------------------------------------------------------------
+   * `attr()` tipado no lo entienden todos los navegadores y su degradacion
+   * seria distinta en cada uno -unos con el `rows` real y otros con el
+   * respaldo-, que es peor que un suelo unico. El numero de filas entra por
+   * selector, el alto sale de un solo `calc()` y el token sigue siendo quien
+   * manda, como en el resto de la familia.
+   *
+   * EL MARCO -relleno mas borde- VA ESCRITO porque `min-height` cuenta la
+   * caja entera (`box-sizing: border-box`) y CSS no sabe leer el relleno
+   * calculado de otra regla. Sigue a `ui_field_geometry()`: `py-2` en `md`,
+   * `py-1` en `sm`, y 1 px de borde por lado. Si aquella cambia, esto cambia
+   * con ella: la prueba del modal no mide pixeles sino FILAS REALES
+   * -descontando relleno y borde medidos en el navegador-, asi que un marco
+   * desfasado la pone roja.
+   */
+  .ui-field--area {
+    --ui-field-area-frame: calc(1rem + 2px);
+    --ds-component-input-height: calc(var(--ui-field-area-rows, 3) * 1lh + var(--ui-field-area-frame));
+  }
+
+  .ui-field--sm.ui-field--area {
+    --ui-field-area-frame: calc(0.5rem + 2px);
+  }
+
+  .ui-field--area[rows="1"] { --ui-field-area-rows: 1; }
+  .ui-field--area[rows="2"] { --ui-field-area-rows: 2; }
+  .ui-field--area[rows="3"] { --ui-field-area-rows: 3; }
+  .ui-field--area[rows="4"] { --ui-field-area-rows: 4; }
+  .ui-field--area[rows="5"] { --ui-field-area-rows: 5; }
+  .ui-field--area[rows="6"] { --ui-field-area-rows: 6; }
+  .ui-field--area[rows="7"] { --ui-field-area-rows: 7; }
+  .ui-field--area[rows="8"] { --ui-field-area-rows: 8; }
+  .ui-field--area[rows="9"] { --ui-field-area-rows: 9; }
+  .ui-field--area[rows="10"] { --ui-field-area-rows: 10; }
+  .ui-field--area[rows="11"] { --ui-field-area-rows: 11; }
+  .ui-field--area[rows="12"] { --ui-field-area-rows: 12; }
+  .ui-field--area[rows="13"] { --ui-field-area-rows: 13; }
+  .ui-field--area[rows="14"] { --ui-field-area-rows: 14; }
+  .ui-field--area[rows="15"] { --ui-field-area-rows: 15; }
+  .ui-field--area[rows="16"] { --ui-field-area-rows: 16; }
+  .ui-field--area[rows="17"] { --ui-field-area-rows: 17; }
+  .ui-field--area[rows="18"] { --ui-field-area-rows: 18; }
+  .ui-field--area[rows="19"] { --ui-field-area-rows: 19; }
+  .ui-field--area[rows="20"] { --ui-field-area-rows: 20; }
+  .ui-field--area[rows="21"] { --ui-field-area-rows: 21; }
+  .ui-field--area[rows="22"] { --ui-field-area-rows: 22; }
+  .ui-field--area[rows="23"] { --ui-field-area-rows: 23; }
+  .ui-field--area[rows="24"] { --ui-field-area-rows: 24; }
+
+  /*
+   * Casilla y radio no son una caja de texto: no tienen alto de campo ni
+   * ancho completo. `theme-runtime-v2.css` ya los excluye de su regla, asi
+   * que aqui solo hay que desactivar lo que la base declara.
+   */
+  .ui-field--choice {
+    --ds-component-input-height: auto;
+    min-height: 0;
+  }
+
+  /*
+   * FOCO. Se aceptan las tres puertas: `:focus` para el control nativo,
+   * `:focus-visible` para el criterio del navegador y `:focus-within` para el
+   * envoltorio de un editor enriquecido, que recibe el foco en un hijo.
+   *
+   * El halo se declara aqui ademas del token porque fuera de
+   * `html[data-ds-v2="1"] #main-content` -login, instalacion, invitaciones-
+   * no hay ninguna regla global que lo pinte.
+   */
+  .ui-field:focus,
+  .ui-field:focus-visible,
+  .ui-field:focus-within {
+    --ds-component-input-border: var(--ds-component-input-borderfocus, var(--ds-semantic-border-interactive, var(--color-tertiary, #2F63D9)));
+    box-shadow: var(--ds-component-input-focusshadow, var(--ds-semantic-interaction-focus-ring, 0 0 0 3px rgba(47, 99, 217, .22)));
+    outline: none;
+  }
+
+  /*
+   * ERROR. El estado lo declara el marcado -`aria-invalid`, que ademas es lo
+   * que lee un lector de pantalla- o el envoltorio de CoreForm. Se resuelve
+   * por el mismo token, asi que no compite con el foco: enfocar un campo con
+   * error lo colorea de foco y al salir vuelve al rojo.
+   */
+  .ui-field[aria-invalid="true"]:not(:focus):not(:focus-visible),
+  .core-form-field[data-core-form-state="error"] .ui-field:not(:focus):not(:focus-visible) {
+    --ds-component-input-border: var(--ds-semantic-status-danger, #C43737);
+  }
+  /* --- FIN PIEL DE CAMPO ---------------------------------------------- */
+
+
+  .core-datepicker-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 10%, transparent);
+    background: var(--color-surface);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: var(--color-primary);
+    box-shadow: none;
+    outline: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+  }
+
+  .core-datepicker-shell {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+
+  .core-datepicker-shell.is-clearable .core-datepicker-input {
+    padding-right: 2.75rem;
+  }
+
+  .core-datepicker-shell.is-compact .core-datepicker-input {
+    border-radius: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .core-datepicker-shell.is-compact.is-clearable .core-datepicker-input {
+    padding-right: 2.25rem;
+  }
+
+  .core-datepicker-clear {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-secondary) 8%, transparent);
+    color: var(--color-secondary);
+    transform: translateY(-50%);
+    transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+  }
+
+  .core-datepicker-clear:hover {
+    background: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+    color: var(--color-tertiary);
+  }
+
+  .core-datepicker-clear svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .core-datepicker-shell.is-compact .core-datepicker-clear {
+    right: 0.5rem;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .core-datepicker-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  .core-datepicker-shell.is-compact + .core-datepicker-presets {
+    gap: 0.25rem;
+    margin-top: 0.375rem;
+  }
+
+  .core-datepicker-preset {
+    flex: 0 0 auto;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 12%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    padding: 0.3rem 0.6rem;
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+  }
+
+  .core-datepicker-shell.is-compact + .core-datepicker-presets .core-datepicker-preset {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+  }
+
+  .core-datepicker-preset:hover {
+    border-color: color-mix(in srgb, var(--color-tertiary) 22%, transparent);
+    background: color-mix(in srgb, var(--color-tertiary) 8%, transparent);
+    color: var(--color-tertiary);
+  }
+
+  .core-datepicker-input:focus {
+    border-color: color-mix(in srgb, var(--color-tertiary) 30%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-tertiary) 15%, transparent);
+  }
+
+  .flatpickr-calendar {
+    border-radius: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 10%, transparent);
+    background: var(--color-surface);
+    color: var(--color-primary);
+    box-shadow: 0 24px 70px -36px rgba(15, 23, 42, 0.34);
+  }
+
+  .flatpickr-calendar::before,
+  .flatpickr-calendar::after {
+    border-bottom-color: var(--color-surface);
+  }
+
+  .flatpickr-months .flatpickr-month,
+  .flatpickr-current-month .flatpickr-monthDropdown-months,
+  .flatpickr-current-month input.cur-year {
+    background: transparent;
+    color: var(--color-primary);
+  }
+
+  .flatpickr-weekdays,
+  span.flatpickr-weekday {
+    background: transparent;
+    color: var(--color-secondary);
+  }
+
+  .flatpickr-day {
+    border-radius: 9999px;
+    color: var(--color-primary);
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .flatpickr-day:hover,
+  .flatpickr-day:focus {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+    color: var(--color-primary);
+  }
+
+  .flatpickr-day.today {
+    border-color: color-mix(in srgb, var(--color-tertiary) 30%, transparent);
+    color: var(--color-tertiary);
+  }
+
+  .flatpickr-day.selected,
+  .flatpickr-day.startRange,
+  .flatpickr-day.endRange {
+    border-color: transparent;
+    background: var(--color-tertiary);
+    color: #fff;
+  }
+
+  .flatpickr-day.inRange {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+    color: var(--color-primary);
+    box-shadow: none;
+  }
+
+  .flatpickr-day.flatpickr-disabled,
+  .flatpickr-day.prevMonthDay,
+  .flatpickr-day.nextMonthDay {
+    color: color-mix(in srgb, var(--color-secondary) 40%, transparent);
+  }
+
+  .flatpickr-time input,
+  .flatpickr-time .flatpickr-am-pm {
+    color: var(--color-primary);
+  }
+
+  .flatpickr-prev-month,
+  .flatpickr-next-month {
+    border-radius: 9999px;
+    color: var(--color-secondary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .flatpickr-prev-month:hover,
+  .flatpickr-next-month:hover {
+    background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+    color: var(--color-tertiary);
+  }
+}
+
+/*
+ * `no-scrollbar`: oculta la barra de desplazamiento sin retirar el
+ * desplazamiento. La usaban dos vistas desde que se escribieron, pero NUNCA
+ * llego a existir -no estaba en el `tailwind.config.js` que la migracion a
+ * Tailwind 4 retiro, ni antes-. Era una clase muerta: el desbordamiento se
+ * veia con su barra, y por eso las pestanas del 360 de Cliente mostraban una
+ * franja oscura bajo la pista mientras las de Prospecto, que cabian, no.
+ *
+ * Las barras de pestanas ya no dependen de ella -ahora envuelven en vez de
+ * desplazarse-, pero las filas donde los modulos inyectan sus accesos si la
+ * piden, y ahi el desplazamiento es correcto: su contenido es de longitud
+ * desconocida.
+ */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar { display: none; }
+}

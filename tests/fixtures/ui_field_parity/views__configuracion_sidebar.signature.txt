@@ -1,0 +1,23 @@
+<input name=items[<?php echo s($sidebar_view); ?>][is_custom] type=hidden value=<?php echo $sidebar_is_custom ? 1 : 0; ?>
+<input name=items[<?php echo s($sidebar_view); ?>][title] type=text value=<?php echo s($sidebar_title); ?>
+<input name=items[<?php echo s($sidebar_view); ?>][url] type=text value=<?php echo s($sidebar_url); ?>
+<input max=99999 min=1 name=items[<?php echo s($sidebar_view); ?>][order] type=number value=<?php echo $sidebar_order; ?>
+<select data-core-select= data-core-select-placeholder=Padre data-core-select-search=true name=items[<?php echo s($sidebar_view); ?>][parent_view] options=[,<?php echo s($parent_view); ?>*]
+<select data-core-select= data-core-select-placeholder=Icono data-core-select-search=true name=items[<?php echo s($sidebar_view); ?>][icon] options=[<?php echo s($icon_key); ?>*]
+<input name=items[<?php echo s($sidebar_view); ?>][visible] type=hidden value=0
+<label
+<input name=items[<?php echo s($sidebar_view); ?>][visible] type=checkbox value=1
+<button data-remove-sidebar-row= type=button
+<button id=sidebar-add-node type=button
+<button hx-confirm=¿Restaurar sidebar a fábrica? Se perderán renombres, URLs, orden y jerarquía personalizada. hx-post=router.php?view=configuracion_sidebar&action=reset_sidebar_menu hx-swap=innerHTML hx-target=#config-seccion type=button
+<button type=submit
+<input name=items[${code}][is_custom] type=hidden value=1
+<input name=items[${code}][title] type=text value=Nuevo grupo
+<input name=items[${code}][url] type=text value=#
+<input max=99999 min=1 name=items[${code}][order] type=number value=999
+<select data-core-select= data-core-select-placeholder=Padre data-core-select-search=true name=items[${code}][parent_view] options=[]
+<select data-core-select= data-core-select-placeholder=Icono data-core-select-search=true name=items[${code}][icon] options=[]
+<input name=items[${code}][visible] type=hidden value=0
+<label
+<input checked= name=items[${code}][visible] type=checkbox value=1
+<button data-remove-sidebar-row= type=button

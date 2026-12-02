@@ -1,0 +1,46 @@
+services:
+  app:
+    image: ${CRM_IMAGE:-sergewinters/nexgestion:latest}
+    container_name: ${TENANT_CONTAINER_NAME:?Usa --env-file .env.crm}
+    restart: unless-stopped
+    # El nombre del contenedor es una clave de recurso opaca y permanente, asi
+    # que `docker ps` por si solo no dice de quien es el tenant. Estas dos
+    # etiquetas lo recuperan sin volver a acoplar el nombre al cliente, y se
+    # refrescan solas porque cambiar dominio o slug ya recrea el contenedor:
+    #   docker ps --format '{{.Names}}\t{{.Label "com.nexgestion.tenant.domain"}}'
+    labels:
+      com.nexgestion.tenant.slug: "${TENANT_SLUG:-}"
+      com.nexgestion.tenant.domain: "${TENANT_DOMAIN:-}"
+    env_file:
+      - ./.env.crm
+    ports:
+      - "${TENANT_BIND_IP:?Usa --env-file .env.crm}:${TENANT_PORT:?Usa --env-file .env.crm}:8080"
+    environment:
+      NGINX_WEBROOT: "${NGINX_WEBROOT:-/var/www/html}"
+      PHP_OPCACHE_ENABLE: "${PHP_OPCACHE_ENABLE:-1}"
+      PHP_OPCACHE_VALIDATE_TIMESTAMPS: "${PHP_OPCACHE_VALIDATE_TIMESTAMPS:-0}"
+      PHP_FPM_PM_CONTROL: "${PHP_FPM_PM_CONTROL:-ondemand}"
+      PHP_FPM_PM_MAX_CHILDREN: "${PHP_FPM_PM_MAX_CHILDREN:-30}"
+      PHP_FPM_PM_MAX_REQUESTS: "${PHP_FPM_PM_MAX_REQUESTS:-500}"
+      PHP_FPM_PM_PROCESS_IDLE_TIMEOUT: "${PHP_FPM_PM_PROCESS_IDLE_TIMEOUT:-10s}"
+      PHP_FPM_CLEAR_ENV: "${PHP_FPM_CLEAR_ENV:-no}"
+    volumes:
+      - ./data/uploads:/var/www/html/uploads
+      - ./data/storage:/var/www/html/storage
+      - ./modules_custom:/var/www/html/modules_custom
+      - ./secrets:/run/secrets:ro
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(extension_loaded(\"openssl\") && extension_loaded(\"sodium\") ? 0 : 1);' && curl -fsS --max-time 8 http://127.0.0.1:8080/login.php >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    stop_grace_period: 30s
+    networks:
+      - shared
+
+networks:
+  shared:
+    external: true
+    name: nexgestion_shared
+

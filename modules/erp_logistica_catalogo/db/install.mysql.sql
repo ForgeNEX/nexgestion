@@ -1,0 +1,123 @@
+CREATE TABLE IF NOT EXISTS module_erp_logistica_catalogo_meta (id INT AUTO_INCREMENT PRIMARY KEY, note VARCHAR(255) NULL, created_at DATETIME NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_product_categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(160) NOT NULL,
+    slug VARCHAR(180) NOT NULL UNIQUE,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_product_brands (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(160) NOT NULL,
+    slug VARCHAR(180) NOT NULL UNIQUE,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_product_types (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(160) NOT NULL,
+    slug VARCHAR(180) NOT NULL UNIQUE,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_product_attributes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(160) NOT NULL,
+    slug VARCHAR(180) NOT NULL UNIQUE,
+    input_type VARCHAR(40) NOT NULL DEFAULT 'text',
+    scope VARCHAR(40) NOT NULL DEFAULT 'product',
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_product_tags (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(160) NOT NULL,
+    slug VARCHAR(180) NOT NULL UNIQUE,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_units_of_measure (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(32) NOT NULL UNIQUE,
+    name VARCHAR(120) NOT NULL,
+    symbol VARCHAR(16) NOT NULL,
+    quantity_precision TINYINT UNSIGNED NOT NULL DEFAULT 2,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_erp_units_active (is_active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sku VARCHAR(120) NOT NULL UNIQUE,
+    name VARCHAR(190) NOT NULL,
+    slug VARCHAR(200) NOT NULL UNIQUE,
+    description MEDIUMTEXT NULL,
+    product_type VARCHAR(50) NOT NULL DEFAULT 'simple',
+    is_stock_managed TINYINT(1) NOT NULL DEFAULT 1,
+    base_unit_id INT NOT NULL DEFAULT 1,
+    category_id INT NULL,
+    brand_id INT NULL,
+    price_cost DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    price_sale DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    tax_rate DECIMAL(5,2) NOT NULL DEFAULT 21.00,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_erp_products_base_unit (base_unit_id),
+    CONSTRAINT fk_erp_products_category FOREIGN KEY (category_id) REFERENCES erp_product_categories(id) ON DELETE SET NULL,
+    CONSTRAINT fk_erp_products_brand FOREIGN KEY (brand_id) REFERENCES erp_product_brands(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_product_prices (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT NOT NULL,
+    price_name VARCHAR(160) NOT NULL,
+    amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+    currency_code VARCHAR(8) NOT NULL DEFAULT 'EUR',
+    min_quantity INT NOT NULL DEFAULT 1,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_erp_product_prices_product FOREIGN KEY (product_id) REFERENCES erp_products(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_product_packs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT NOT NULL UNIQUE,
+    notes MEDIUMTEXT NULL,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_erp_product_packs_product FOREIGN KEY (product_id) REFERENCES erp_products(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS erp_product_pack_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    pack_id INT NOT NULL,
+    component_product_id INT NOT NULL,
+    quantity DECIMAL(12,2) NOT NULL DEFAULT 1,
+    created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_erp_product_pack_items_pack FOREIGN KEY (pack_id) REFERENCES erp_product_packs(id) ON DELETE CASCADE,
+    CONSTRAINT fk_erp_product_pack_items_component FOREIGN KEY (component_product_id) REFERENCES erp_products(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO erp_product_types (name, slug) VALUES
+('Producto simple', 'simple'),
+('Servicio', 'service'),
+('Pack', 'pack');
+
+INSERT IGNORE INTO erp_units_of_measure (id, code, name, symbol, quantity_precision, is_active) VALUES
+(1, 'unit', 'Unidad', 'ud', 2, 1),
+(2, 'piece', 'Pieza', 'pz', 0, 1),
+(3, 'kg', 'Kilogramo', 'kg', 3, 1),
+(4, 'l', 'Litro', 'l', 3, 1),
+(5, 'm', 'Metro', 'm', 3, 1),
+(6, 'h', 'Hora', 'h', 2, 1);

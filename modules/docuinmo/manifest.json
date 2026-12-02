@@ -1,0 +1,319 @@
+{
+    "slug": "docinmo",
+    "name": "DocInmo",
+    "description": "Gestión documental inmobiliaria: expedientes por cliente con tipos de operación configurables, fases con checklist obligatorio por fase, visitas, firmas, documentos, financiero y vencimientos.",
+    "version": "0.3.0",
+    "icon": "archive",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "docuinmo_panel",
+            "title": "DocInmo · Expedientes",
+            "file": "panel.php",
+            "menu": true,
+            "order": 186,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "docuinmo_expediente",
+            "title": "DocInmo · Expediente",
+            "file": "expediente.php",
+            "menu": false,
+            "order": 187,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "docuinmo_nuevo",
+            "title": "DocInmo · Nuevo expediente",
+            "file": "nuevo.php",
+            "menu": false,
+            "order": 188,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "docuinmo_ajustes",
+            "title": "DocInmo · Ajustes globales",
+            "file": "ajustes.php",
+            "menu": true,
+            "order": 189,
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "docuinmo_admin",
+            "title": "DocInmo · Plantillas checklist",
+            "file": "admin.php",
+            "menu": false,
+            "order": 190,
+            "permissions": ["ver", "gestionar"]
+        }
+    ],
+    "actions": [
+        {
+            "id": "create_expediente",
+            "view": "docuinmo_panel",
+            "file": "create_expediente.php",
+            "permission": "docuinmo_panel.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "update_expediente",
+            "view": "docuinmo_expediente",
+            "file": "update_expediente.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_expediente",
+            "view": "docuinmo_panel",
+            "file": "delete_expediente.php",
+            "permission": "docuinmo_panel.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "update_expediente_status",
+            "view": "docuinmo_expediente",
+            "file": "update_expediente_status.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "advance_phase",
+            "view": "docuinmo_expediente",
+            "file": "advance_phase.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "create_check_item",
+            "view": "docuinmo_expediente",
+            "file": "create_check_item.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "toggle_check_item",
+            "view": "docuinmo_expediente",
+            "file": "toggle_check_item.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_check_item",
+            "view": "docuinmo_expediente",
+            "file": "delete_check_item.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "attach_media_to_item",
+            "view": "docuinmo_expediente",
+            "file": "attach_media_to_item.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "item_media_add",
+            "view": "docuinmo_expediente",
+            "file": "item_media_add.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "sync_template_items",
+            "view": "docuinmo_expediente",
+            "file": "sync_template_items.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "custom_value_save",
+            "view": "docuinmo_expediente",
+            "file": "custom_value_save.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "detach_media_from_item",
+            "view": "docuinmo_expediente",
+            "file": "detach_media_from_item.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_template_item",
+            "view": "docuinmo_admin",
+            "file": "save_template_item.php",
+            "permission": "docuinmo_admin.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "delete_template_item",
+            "view": "docuinmo_admin",
+            "file": "delete_template_item.php",
+            "permission": "docuinmo_admin.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "ajustes_save_template_item",
+            "view": "docuinmo_ajustes",
+            "file": "save_template_item.php",
+            "permission": "docuinmo_admin.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "ajustes_delete_template_item",
+            "view": "docuinmo_ajustes",
+            "file": "delete_template_item.php",
+            "permission": "docuinmo_admin.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "visita_save",
+            "view": "docuinmo_expediente",
+            "file": "visita_save.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "visita_delete",
+            "view": "docuinmo_expediente",
+            "file": "visita_delete.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "firma_save",
+            "view": "docuinmo_expediente",
+            "file": "firma_save.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "firma_delete",
+            "view": "docuinmo_expediente",
+            "file": "firma_delete.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "nota_save",
+            "view": "docuinmo_expediente",
+            "file": "nota_save.php",
+            "permission": "docuinmo_expediente.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "settings_view_save",
+            "view": "docuinmo_ajustes",
+            "file": "settings_view_save.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "settings_tabs_save",
+            "view": "docuinmo_ajustes",
+            "file": "settings_tabs_save.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "section_save",
+            "view": "docuinmo_ajustes",
+            "file": "section_save.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "section_delete",
+            "view": "docuinmo_ajustes",
+            "file": "section_delete.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "section_visibility_save",
+            "view": "docuinmo_ajustes",
+            "file": "section_visibility_save.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "custom_field_save",
+            "view": "docuinmo_ajustes",
+            "file": "custom_field_save.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "custom_field_delete",
+            "view": "docuinmo_ajustes",
+            "file": "custom_field_delete.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "phase_save",
+            "view": "docuinmo_ajustes",
+            "file": "phase_save.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "phase_delete",
+            "view": "docuinmo_ajustes",
+            "file": "phase_delete.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "operation_visibility_save",
+            "view": "docuinmo_ajustes",
+            "file": "operation_visibility_save.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "generic_phase_save",
+            "view": "docuinmo_ajustes",
+            "file": "generic_phase_save.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "flow_save",
+            "view": "docuinmo_ajustes",
+            "file": "flow_save.php",
+            "permission": "docuinmo_ajustes.gestionar",
+            "methods": ["POST"]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "docuinmo_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "docuinmo",
+            "title": "DocInmo",
+            "file": "client_panel.php",
+            "order": 286,
+            "permission": "docuinmo_panel.ver"
+        },
+        {
+            "id": "docuinmo_calendar_provider",
+            "point": "calendar.providers",
+            "title": "Proveedor calendario DocInmo",
+            "file": "calendar_provider.php",
+            "order": 205,
+            "permission": "docuinmo_panel.ver"
+        }
+    ],
+    "depends_on": ["crm_core"],
+    "suggests": ["real_estate", "broker_hipotecario", "contracts"],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

@@ -1,0 +1,146 @@
+{
+  "slug": "gob_reservas",
+  "name": "NEX Obras · Reservas y preventas",
+  "description": "Preventas y reservas de la suite NEX Obras (construcción y reformas): reservas de proyecto con señal, filtros y KPIs, contrato preliminar de reserva imprimible con la marca de empresa, ciclo pendiente/confirmada/cancelada con recordatorio a los 14 días, export CSV/XLS/PDF y enlace con el pipeline comercial (flujo «ganada» de Seguimientos) y el timeline de Clientes 360° si están instalados.",
+  "version": "1.1.0",
+  "icon": "key",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 4900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core",
+    "gob_base"
+  ],
+  "suggests": [
+    "gob_seguimientos",
+    "gob_presupuestos",
+    "gob_obras"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.comercial.reservas"
+  ],
+  "consumes": [
+    "gob.base.core",
+    "crm_core.clients"
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gobr/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_reservas_sidebar",
+      "point": "sidebar.main",
+      "title": "Preventas",
+      "file": "sidebar_link.php",
+      "order": 365,
+      "permission": "gobr_preventas.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobr_preventas",
+      "title": "Preventas y reservas",
+      "file": "preventas.php",
+      "menu": false,
+      "order": 365,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobr_preventa_save",
+      "view": "gobr_preventas",
+      "file": "gobr_preventa_save.php",
+      "permission": "gobr_preventas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobr_preventa_estado",
+      "view": "gobr_preventas",
+      "file": "gobr_preventa_estado.php",
+      "permission": "gobr_preventas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobr_preventa_delete",
+      "view": "gobr_preventas",
+      "file": "gobr_preventa_delete.php",
+      "permission": "gobr_preventas.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobr_preventa_export",
+      "view": "gobr_preventas",
+      "file": "gobr_preventa_export.php",
+      "permission": "gobr_preventas.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobr_preventa_contrato",
+      "view": "gobr_preventas",
+      "file": "gobr_preventa_contrato.php",
+      "permission": "gobr_preventas.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobr_preventa_plantilla_save",
+      "view": "gobr_preventas",
+      "file": "gobr_preventa_plantilla_save.php",
+      "permission": "gobr_preventas.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobr_preventa_recordatorio",
+      "view": "gobr_preventas",
+      "file": "gobr_preventa_recordatorio.php",
+      "permission": "gobr_preventas.editar",
+      "methods": [
+        "POST"
+      ]
+    }
+  ]
+}

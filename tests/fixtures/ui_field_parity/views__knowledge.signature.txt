@@ -1,0 +1,50 @@
+<button data-knowledge-open=books type=button
+<button data-knowledge-open=articles type=button
+<button data-knowledge-modal-close=books type=button
+<button data-knowledge-create-toggle=books type=button
+<input name=title placeholder=Nombre del libro required= type=text
+<textarea name=description placeholder=Descripcion del libro rows=3
+<label
+<select data-core-select= data-core-select-search=false name=status options=[<?php echo s($statusValue); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=visibility options=[<?php echo s($visibilityValue); ?>*]
+<input name=owner_user_id type=hidden value=0
+<button type=submit
+<button data-knowledge-create-cancel=books type=button
+<input name=id type=hidden value=<?php echo (int) ($book['id'] ?? 0); ?>
+<input name=title required= type=text value=<?php echo s((string) ($book['title'] ?? '')); ?>
+<textarea name=description placeholder=Descripcion del libro rows=2
+<label
+<select data-core-select= data-core-select-search=false name=status options=[<?php echo s($statusValue); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=visibility options=[<?php echo s($visibilityValue); ?>*]
+<input name=owner_user_id type=hidden value=<?php echo (int) ($book['owner_user_id'] ?? 0); ?>
+<button type=submit
+<button formaction=router.php?view=knowledge&action=delete_book formmethod=post hx-confirm=¿Eliminar este libro? hx-post=router.php?view=knowledge&action=delete_book hx-target=#main-content name=id type=submit value=<?php echo (int) ($book['id'] ?? 0); ?>
+<button data-knowledge-modal-close=articles type=button
+<button data-knowledge-create-toggle=articles type=button
+<select data-core-select= data-core-select-placeholder=Libro name=book_id required= options=[0,<?php echo (int) ($book['id'] ?? 0); ?>*]
+<input name=title placeholder=Nombre del articulo required= type=text
+<textarea name=summary placeholder=Descripcion del articulo rows=3
+<label
+<select data-core-select= data-core-select-search=false name=status options=[<?php echo s($statusValue); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=visibility options=[<?php echo s($visibilityValue); ?>*]
+<input name=owner_user_id type=hidden value=0
+<button type=submit
+<button data-knowledge-create-cancel=articles type=button
+<input name=id type=hidden value=<?php echo (int) ($article['id'] ?? 0); ?>
+<select data-core-select= data-core-select-placeholder=Libro name=book_id required= options=[<?php echo (int) ($book['id'] ?? 0); ?>*]
+<input name=title required= type=text value=<?php echo s((string) ($article['title'] ?? '')); ?>
+<textarea name=summary placeholder=Descripcion del articulo rows=2
+<label
+<select data-core-select= data-core-select-search=false name=status options=[<?php echo s($statusValue); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=visibility options=[<?php echo s($visibilityValue); ?>*]
+<input name=owner_user_id type=hidden value=<?php echo (int) ($article['owner_user_id'] ?? 0); ?>
+<button type=submit
+<button formaction=router.php?view=knowledge&action=delete_article formmethod=post hx-confirm=¿Eliminar este articulo? hx-post=router.php?view=knowledge&action=delete_article hx-target=#main-content name=id type=submit value=<?php echo (int) ($article['id'] ?? 0); ?>
+<textarea data-step-body=1 placeholder=Detalle del paso rows=3
+<label
+<input := checked= data-step-required=1 type=checkbox
+<button data-step-remove=1 type=button

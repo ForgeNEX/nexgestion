@@ -1,0 +1,1439 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Dashboard - NEXGestion{% endblock %}
+
+{% block content %}
+<div id="admin-panel" class="admin-panel" data-admin-panel hx-sync="this:replace">
+<div id="admin-loading" class="admin-loading" aria-hidden="true"></div>
+<nav class="brutalist-card p-2 bg-white mb-10" aria-label="Áreas de administración">
+  <div class="control-tabs" hx-boost="true" hx-target="#admin-panel" hx-select="#admin-panel > *" hx-swap="innerHTML show:window:top" hx-push-url="true" hx-indicator="#admin-loading">
+    <a href="{{ url_for('admin_dashboard', tab='overview') }}" class="control-tab{{ ' is-active' if active_tab == 'overview' else '' }}">Resumen</a>
+    <a href="{{ url_for('admin_dashboard', tab='operations') }}" class="control-tab{{ ' is-active' if active_tab == 'operations' else '' }}">Operaciones</a>
+    <a href="{{ url_for('admin_dashboard', tab='invitations') }}" class="control-tab{{ ' is-active' if active_tab == 'invitations' else '' }}">Invitaciones</a>
+    <a href="{{ url_for('admin_dashboard', tab='tenants') }}" class="control-tab{{ ' is-active' if active_tab == 'tenants' else '' }}">Tenants</a>
+    <a href="{{ url_for('admin_dashboard', tab='activity') }}" class="control-tab{{ ' is-active' if active_tab == 'activity' else '' }}">Actividad</a>
+    <a href="{{ url_for('admin_dashboard', tab='commissions') }}" class="control-tab{{ ' is-active' if active_tab == 'commissions' else '' }}">Comisiones</a>
+    <a href="{{ url_for('admin_dashboard', tab='billing') }}" class="control-tab{{ ' is-active' if active_tab == 'billing' else '' }}">Facturación</a>
+    <a href="{{ url_for('admin_dashboard', tab='demos') }}" class="control-tab{{ ' is-active' if active_tab == 'demos' else '' }}">Demos</a>
+    <a href="{{ url_for('admin_dashboard', tab='support') }}" class="control-tab{{ ' is-active' if active_tab == 'support' else '' }}">Soporte</a>
+    <a href="{{ url_for('admin_dashboard', tab='system') }}" class="control-tab{{ ' is-active' if active_tab == 'system' else '' }}">Sistema</a>
+    <a href="{{ url_for('admin_dashboard', tab='users') }}" class="control-tab{{ ' is-active' if active_tab == 'users' else '' }}">Cuentas</a>
+  </div>
+</nav>
+
+{% if admin_notice_payload and admin_notice_payload['message'] %}
+<div class="brutalist-card p-6 bg-white mb-10">
+  <div class="font-bold text-sm break-words">{{ admin_notice_payload['message'] }}</div>
+  {% if admin_notice_payload['meta'] and admin_notice_payload['meta']['public_url'] %}
+  <div class="mt-4 flex items-center gap-3 flex-wrap">
+    <code class="text-xs break-words">{{ admin_notice_payload['meta']['public_url'] }}</code>
+    <button type="button" class="copy-chip" data-copy-text="{{ admin_notice_payload['meta']['public_url'] }}">Copiar enlace</button>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if active_tab == 'overview' %}
+<script id="admin-channel-charts-data" type="application/json">{{ admin_channel_charts|tojson }}</script>
+<div class="admin-kpi-grid mb-8">
+  <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Partners</div><div class="text-3xl font-extrabold mt-2">{{ stats['partners'] }}</div></div>
+  <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Admins</div><div class="text-3xl font-extrabold mt-2">{{ stats['admins'] }}</div></div>
+  <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Demos</div><div class="text-3xl font-extrabold mt-2">{{ stats['demos_active'] }}</div></div>
+  <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Pendientes</div><div class="text-3xl font-extrabold mt-2">{{ stats['requests_pending'] }}</div></div>
+  <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Tenants</div><div class="text-3xl font-extrabold mt-2">{{ stats['tenants'] }}</div></div>
+  <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Activos</div><div class="text-3xl font-extrabold mt-2">{{ stats['tenants_active'] }}</div></div>
+  <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Riesgo</div><div class="text-3xl font-extrabold mt-2">{{ stats['activity_risk'] if stats['activity_risk'] is not none else '-' }}</div></div>
+</div>
+<div class="grid lg:grid-cols-2 gap-8">
+  <div class="space-y-8">
+    <div class="brutalist-card p-6 bg-white">
+      <h3 class="text-2xl font-extrabold uppercase mb-6">Canal de Partners</h3>
+      <div id="admin-tier-chart" style="height: 320px;"></div>
+    </div>
+
+    <div class="brutalist-card p-6 bg-white">
+      <h3 class="text-2xl font-extrabold uppercase mb-6">Crecimiento del Ecosistema</h3>
+      <div id="admin-growth-chart" style="height: 320px;"></div>
+    </div>
+
+    <div class="brutalist-card p-6 bg-white">
+      <h3 class="text-2xl font-extrabold uppercase mb-6 flex items-center gap-2">
+        <i class="fa-solid fa-cloud-arrow-up text-[var(--fgx-red)]"></i> Actualización Masiva
+      </h3>
+      <form method="post" action="{{ url_for('admin_update_tenants') }}" class="action-row">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="flex-grow">
+          <label class="block text-[10px] font-black uppercase mb-1">Tag Imagen</label>
+          <input name="tag" placeholder="latest" value="latest" class="form-input" required>
+        </div>
+        <button type="submit" class="btn-dark self-end">Actualizar</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="brutalist-card p-6 bg-white">
+    <div class="mb-8">
+      <h3 class="text-2xl font-extrabold uppercase mb-6">Tenants por Tier</h3>
+      <div id="admin-tenant-chart" style="height: 320px;"></div>
+    </div>
+    <p class="text-sm font-bold uppercase text-slate-400 leading-tight">
+      Resumen operativo solo con KPIs. La creación de partners y tenants vive ahora en sus pestañas dedicadas.
+    </p>
+  </div>
+</div>
+
+{% endif %}
+
+{% if active_tab == 'billing' %}
+<section class="space-y-8">
+  <div class="flex items-center justify-between gap-4 flex-wrap"><div><h2 class="text-3xl font-extrabold border-l-8 border-[var(--fgx-red)] pl-4">Facturación</h2><p class="mt-2 text-sm font-bold text-slate-500">Gestiona catálogo, ofertas y descuentos sin mezclar superficies.</p></div><span class="badge badge-{{ 'active' if stripe_billing_configured else 'failed' }}">Stripe {{ 'configurado' if stripe_billing_configured else 'sin configurar' }}</span></div>
+  <nav class="brutalist-card p-2 bg-white billing-tabs" aria-label="Áreas de facturación">
+    <div class="control-tabs" hx-boost="true" hx-target="#admin-panel" hx-select="#admin-panel > *" hx-swap="innerHTML show:window:top" hx-push-url="true" hx-indicator="#admin-loading">
+      <a href="{{ url_for('admin_dashboard', tab='billing', billing_view='catalog') }}" class="control-tab{{ ' is-active' if billing_view == 'catalog' else '' }}">Catálogo</a>
+      <a href="{{ url_for('admin_dashboard', tab='billing', billing_view='offers') }}" class="control-tab{{ ' is-active' if billing_view == 'offers' else '' }}">Ofertas</a>
+      <a href="{{ url_for('admin_dashboard', tab='billing', billing_view='discounts') }}" class="control-tab{{ ' is-active' if billing_view == 'discounts' else '' }}">Descuentos</a>
+    </div>
+  </nav>
+  {% if billing_view == 'catalog' %}
+  <div class="brutalist-card p-5 bg-white flex items-center justify-between gap-4"><div><h3 class="font-extrabold uppercase">Módulos oficiales desde la build</h3><p class="text-xs font-bold text-slate-500 mt-1">La build solo aporta metadatos técnicos; el precio, canal y activación comercial viven en este panel.</p></div><form method="post" action="{{ url_for('sync_module_billing_catalog') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn-dark" {% if not stripe_billing_configured %}disabled{% endif %}>Publicar precios de módulos en Stripe</button></form></div>
+  <div class="brutalist-card p-6 bg-white">
+    <div class="flex items-start justify-between gap-4 mb-5"><div><h3 class="text-xl font-extrabold uppercase">Módulos oficiales</h3><p class="text-xs font-bold text-slate-500 mt-1">Solo aparecen los módulos incluidos en la allowlist de la build actual. Activa o desactiva su venta oficial y define aquí el precio real.</p></div><span class="badge badge-unknown">{{ official_modules_catalog|length }} en build</span></div>
+    <div class="billing-module-grid">
+      {% for module in official_modules_catalog %}
+      <form method="post" action="{{ url_for('update_official_module_catalog_entry', module_slug=module['module_slug']) }}" class="billing-module-card brutalist-card bg-slate-50">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="billing-module-form">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap"><h4 class="font-black">{{ module['name'] }}</h4><span class="badge badge-{{ 'active' if module['sale_enabled'] else 'unknown' }}">{{ 'en venta' if module['sale_enabled'] else 'oculto' }}</span></div>
+            <div class="text-xs font-bold text-slate-500 mt-1 break-words">{{ module['module_slug'] }} · v{{ module['module_version'] }}</div>
+            <p class="text-xs text-slate-500 mt-2">{{ module['description'] or 'Sin descripción comercial.' }}</p>
+          </div>
+          <div>
+            <label class="flex items-center gap-2 text-xs font-black"><input type="checkbox" name="sale_enabled" value="1" {% if module['sale_enabled'] %}checked{% endif %}>Venta activa</label>
+            <div class="billing-module-fields mt-2">
+              <div><label class="block text-[10px] font-black uppercase mb-1">Tipo</label><select name="billing_type" class="form-input"><option value="one_time" {% if module['billing_type'] == 'one_time' %}selected{% endif %}>Pago único</option><option value="monthly" {% if module['billing_type'] == 'monthly' %}selected{% endif %}>Mensual</option></select></div>
+              <div><label class="block text-[10px] font-black uppercase mb-1">Céntimos</label><input name="amount_cents" type="number" min="0" step="1" class="form-input" value="{{ module['amount_cents'] }}"></div>
+              <div><label class="block text-[10px] font-black uppercase mb-1">Moneda</label><input name="currency" class="form-input" value="{{ module['currency'] }}" maxlength="3"></div>
+            </div>
+            <div class="billing-channel-options"><label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" name="sales_channels" value="direct" {% if 'direct' in module['sales_channels_list'] %}checked{% endif %}>Venta directa</label><label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" name="sales_channels" value="partner" {% if 'partner' in module['sales_channels_list'] %}checked{% endif %}>Partner</label></div>
+          </div>
+          <button class="btn-dark w-auto">Guardar</button>
+        </div>
+      </form>
+      {% else %}
+      <div class="p-6 text-center text-slate-500 font-bold">No hay módulos oficiales en la build actual.</div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% if billing_view == 'offers' %}
+  <div class="brutalist-card p-6 bg-white"><h3 class="text-xl font-extrabold uppercase mb-5">Nueva oferta mensual</h3><form method="post" action="{{ url_for('create_billing_offer') }}" class="grid lg:grid-cols-3 gap-4">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="service_kind" value="crm_base"><div><label class="block text-[10px] font-black uppercase mb-1">Código servicio</label><input name="service_code" value="crm_base" class="form-input" required></div><div><label class="block text-[10px] font-black uppercase mb-1">Nombre servicio</label><input name="service_name" value="CRM Base" class="form-input" required></div><div class="flex items-end"><div class="w-full rounded border-2 border-black px-3 py-2 text-xs font-black uppercase">CRM base</div></div>
+    <div><label class="block text-[10px] font-black uppercase mb-1">Código oferta</label><input name="offer_code" placeholder="crm_partner_v1" class="form-input" required></div><div><label class="block text-[10px] font-black uppercase mb-1">Nombre oferta</label><input name="offer_name" placeholder="CRM Partner estándar" class="form-input" required></div><div><label class="block text-[10px] font-black uppercase mb-1">Canal</label><select name="sales_channel" class="form-input"><option value="partner">Partner</option><option value="direct">Venta directa</option></select></div>
+    <div><label class="block text-[10px] font-black uppercase mb-1">Importe en céntimos</label><input name="amount_cents" type="number" min="1" step="1" placeholder="4900" class="form-input" required></div><div class="lg:col-span-2 flex items-end"><button type="submit" class="btn-dark w-full" {% if not stripe_billing_configured %}disabled title="Configura CP_STRIPE_SECRET_KEY"{% endif %}>Publicar en Stripe</button></div>
+  </form></div>
+  <div class="brutalist-card overflow-x-auto bg-white"><table><thead><tr><th>Oferta</th><th>Servicio</th><th>Canal</th><th>Precio</th><th>Prueba</th><th>Stripe</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>{% for offer in billing_offers %}<tr><td><div class="font-black">{{ offer['name'] }}</div><div class="text-[10px] text-slate-400">{{ offer['offer_code'] }}</div></td><td><div class="font-bold">{{ offer['service_code'] }}</div><div class="text-[10px] text-slate-400">{{ offer['service_kind'] }}</div></td><td>{{ offer['sales_channel'] }}</td><td class="font-black">{{ '%.2f'|format(offer['amount_cents'] / 100) }} {{ offer['currency']|upper }}{% if offer['billing_interval'] == 'month' %} / mes{% else %} único{% endif %}</td><td>{{ offer['trial_days'] }} días</td><td><div class="text-[10px] break-all">{{ offer['stripe_price_id'] }}</div></td><td><span class="badge badge-{{ 'active' if offer['status'] == 'published' else 'pending' }}">{{ offer['status'] }}</span></td><td>{% if offer['status'] == 'published' %}<form method="post" action="{{ url_for('archive_billing_offer', offer_id=offer['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="font-black text-xs text-red-700">ARCHIVAR</button></form>{% else %}-{% endif %}</td></tr>{% else %}<tr><td colspan="8" class="text-center text-slate-500 font-bold uppercase">Todavía no hay ofertas publicadas.</td></tr>{% endfor %}</tbody></table></div>
+  {% endif %}
+  {% if billing_view == 'discounts' %}
+  <div class="brutalist-card p-6 bg-white"><div class="flex items-start justify-between gap-4 mb-5"><div><h3 class="text-xl font-extrabold uppercase">Descuentos partner</h3><p class="text-xs font-bold text-slate-500 mt-1">Cada contrato conserva el descuento aplicado; las reglas nuevas no alteran ventas existentes.</p></div><span class="badge badge-unknown">nuevos contratos</span></div><form method="post" action="{{ url_for('create_partner_discount_rule') }}" class="grid lg:grid-cols-3 gap-3 items-end"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><div><label class="block text-[10px] font-black uppercase mb-1">Nivel</label><select name="partner_tier" class="form-input"><option>bronze</option><option>silver</option><option>gold</option></select></div><div><label class="block text-[10px] font-black uppercase mb-1">Ámbito</label><select name="applies_to" class="form-input"><option value="crm_base">CRM base</option><option value="module">Módulos</option></select></div><div><label class="block text-[10px] font-black uppercase mb-1">Tipo</label><select name="discount_type" class="form-input"><option value="percent">%</option><option value="fixed_cents">Céntimos</option></select></div><div><label class="block text-[10px] font-black uppercase mb-1">Valor</label><input name="discount_value" type="number" min="0.01" step="0.01" placeholder="10" class="form-input" required></div><div><label class="block text-[10px] font-black uppercase mb-1">Importe mínimo</label><input name="min_amount_cents" type="number" min="0" placeholder="0" class="form-input"></div><div><label class="block text-[10px] font-black uppercase mb-1">Importe máximo</label><input name="max_amount_cents" type="number" min="0" placeholder="Sin límite" class="form-input"></div><button class="btn-dark lg:col-span-3">Añadir regla</button></form><div class="overflow-x-auto mt-6"><table class="billing-table"><thead><tr><th>Nivel</th><th>Ámbito</th><th>Tramo</th><th>Descuento</th><th>Estado</th><th></th></tr></thead><tbody>{% for rule in partner_discount_rules %}<tr><td class="font-black uppercase">{{ rule['partner_tier'] }}</td><td>{{ 'CRM base' if rule['applies_to'] == 'crm_base' else 'Módulos' }}</td><td>{{ rule['min_amount_cents'] if rule['min_amount_cents'] is not none else '0' }} - {{ rule['max_amount_cents'] if rule['max_amount_cents'] is not none else 'sin límite' }} cént.</td><td class="font-black">{{ rule['discount_value'] }}{{ '%' if rule['discount_type'] == 'percent' else ' cént.' }}</td><td><span class="badge badge-{{ 'active' if rule['status'] == 'active' else 'unknown' }}">{{ rule['status'] }}</span></td><td>{% if rule['status'] == 'active' %}<form method="post" action="{{ url_for('archive_partner_discount_rule', rule_id=rule['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="font-black text-xs text-red-700">Archivar</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="6" class="text-center text-slate-500 font-bold uppercase">Aún no hay descuentos definidos.</td></tr>{% endfor %}</tbody></table></div></div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if active_tab == 'operations' %}
+<section class="space-y-6">
+  <div class="flex items-center justify-between mb-6 gap-4">
+    <div><h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-red)] pl-4">Operaciones comerciales</h2><p class="mt-2 text-sm font-bold text-slate-500">Una sola vista para Checkout, provisioning, incidencias y trazabilidad técnica.</p></div>
+  </div>
+  <div class="flex gap-3 flex-wrap" hx-boost="true" hx-target="#admin-panel" hx-select="#admin-panel > *" hx-swap="innerHTML" hx-push-url="true" hx-indicator="#admin-loading">
+    <a href="{{ url_for('admin_dashboard', tab='operations', ops='open') }}" class="{{ 'btn-dark' if operations_segment == 'open' else 'btn-red' }} w-auto">Abiertas · {{ request_operation_counts['open'] }}</a>
+    <a href="{{ url_for('admin_dashboard', tab='operations', ops='checkout') }}" class="{{ 'btn-dark' if operations_segment == 'checkout' else 'btn-red' }} w-auto">Checkout · {{ request_operation_counts['checkout'] }}</a>
+    <a href="{{ url_for('admin_dashboard', tab='operations', ops='provision') }}" class="{{ 'btn-dark' if operations_segment == 'provision' else 'btn-red' }} w-auto">Provision · {{ request_operation_counts['provision'] }}</a>
+    <a href="{{ url_for('admin_dashboard', tab='operations', ops='failed') }}" class="{{ 'btn-dark' if operations_segment == 'failed' else 'btn-red' }} w-auto">Fallidas · {{ request_operation_counts['failed'] }}</a>
+    <a href="{{ url_for('admin_dashboard', tab='operations', ops='live') }}" class="{{ 'btn-dark' if operations_segment == 'live' else 'btn-red' }} w-auto">Vivas · {{ request_operation_counts['live'] }}</a>
+    <a href="{{ url_for('admin_dashboard', tab='operations', ops='closed') }}" class="{{ 'btn-dark' if operations_segment == 'closed' else 'btn-red' }} w-auto">Cerradas · {{ request_operation_counts['closed'] }}</a>
+    <a href="{{ url_for('admin_dashboard', tab='operations', ops='all') }}" class="{{ 'btn-dark' if operations_segment == 'all' else 'btn-red' }} w-auto">Todas · {{ request_operation_counts['all'] }}</a>
+  </div>
+  <div class="brutalist-card overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Canal</th>
+          <th>Slug</th>
+          <th>Dominio</th>
+          <th>Origen</th>
+          <th>Provision</th>
+          <th>Facturación</th>
+          <th>Cola</th>
+          <th>Creada</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in request_operations %}
+        <tr>
+          <td class="font-black">{{ req['id'] }}</td>
+          <td>{{ req['partner_name'] or ('#' ~ req['partner_id']) }}</td>
+          <td class="font-bold">
+            <div>{{ req['slug'] }}</div>
+            {% if req['business_name'] %}<div class="text-[10px] text-slate-500">{{ req['business_name'] }}</div>{% endif %}
+            {% if req['contact_phone'] %}<div class="text-[10px] text-slate-500">{{ req['contact_phone'] }}</div>{% endif %}
+          </td>
+          <td>{{ req['domain'] }}</td>
+          <td>
+            <span class="badge badge-unknown">{{ req['source_label'] if req['source_label'] else 'manual' }}</span>
+            {% if req['signup_mode'] and req['signup_mode'] != 'manual' %}
+            <div class="text-[9px] text-slate-400 mt-1">{{ req['signup_mode'] }}</div>
+            {% endif %}
+            {% if req['invitation_id'] %}
+            <div class="text-[9px] text-slate-400 mt-1">inv #{{ req['invitation_id'] }}</div>
+            {% endif %}
+            {% if req['invitation_recipient_email'] %}
+            <div class="text-[9px] text-slate-400 mt-1 break-words">{{ req['invitation_recipient_email'] }}</div>
+            {% endif %}
+          </td>
+          <td><span class="badge badge-{{ req['provision_status'] }}">{{ req['provision_status'] }}</span></td>
+          <td><span class="badge badge-{{ req['billing_status'] if req['billing_status'] else 'pending' }}">{{ req['billing_status'] if req['billing_status'] else 'pending' }}</span></td>
+          <td>
+            {% if req['queue_job_id'] %}
+            <div><span class="badge badge-{{ req['queue_status'] if req['queue_status'] else 'unknown' }}">{{ req['queue_status_label'] if req['queue_status_label'] else 'sin cola' }}</span></div>
+            <div class="text-[9px] text-slate-400 mt-1">#{{ req['queue_job_id'] }} · {{ req['queue_progress_label'] if req['queue_progress_label'] else '-' }}</div>
+            <div class="text-[9px] text-slate-400 mt-1">intento {{ req['queue_attempt_no'] }}/{{ req['queue_auto_retry_limit'] }}</div>
+            {% else %}
+            <span class="text-slate-400 text-xs font-bold uppercase">Sin tarea</span>
+            {% endif %}
+          </td>
+          <td>{{ req['created_at'] }}</td>
+          <td>
+            {% if req['provision_status'] == 'failed' or req['queue_status'] == 'failed' %}
+            <div class="flex flex-col gap-2 items-start">
+              <a href="{{ url_for('admin_dashboard', tab='operations', ops='failed') }}#ops-queue-history" class="font-black text-xs text-red-700">VER INCIDENCIA</a>
+              <form method="post" action="{{ url_for('admin_retry_request_provision', req_id=req['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs text-blue-700">REINTENTAR</button></form>
+              <form method="post" action="{{ url_for('admin_release_request_slug', req_id=req['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs text-amber-700">LIBERAR SLUG</button></form>
+            </div>
+            {% elif req['billing_status'] == 'checkout_pending' %}
+            <span class="text-xs font-black text-amber-700">ESPERANDO STRIPE</span>
+            {% elif req['queue_status'] in ['queued', 'running'] %}
+            <span class="text-xs font-black text-blue-700">SIGUIENDO COLA</span>
+            {% else %}
+            <span class="text-xs font-black text-slate-400">SEGUIMIENTO</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="10" class="text-center text-slate-500 font-bold uppercase">Sin operaciones para este filtro</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div id="ops-queue-history" class="pt-4">
+    <div class="flex items-center justify-between gap-4">
+    <h3 class="text-2xl font-extrabold uppercase border-l-8 border-[var(--fgx-red)] pl-4">Historial técnico</h3>
+    <div class="text-xs font-bold uppercase text-slate-400">{{ queue_pagination['total_items'] }} tareas históricas</div>
+  </div>
+  <div class="brutalist-card overflow-x-auto bg-white">
+    <table data-cp-table-pager="off">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Slug</th>
+          <th>Solicitante</th>
+          <th>Partner</th>
+          <th>Estado</th>
+          <th>Progreso</th>
+          <th>Creada</th>
+          <th>Fin</th>
+          <th>Detalle</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in queue_jobs %}
+        <tr>
+          <td class="font-black">#{{ job['id'] }}</td>
+          <td>{{ job['job_type'] }}</td>
+          <td class="font-bold">{{ job['target_slug'] if job['target_slug'] else '-' }}</td>
+          <td>{{ job['owner_role'] }}{% if job['owner_user_id'] %} · #{{ job['owner_user_id'] }}{% endif %}</td>
+          <td>{{ job['partner_id'] if job['partner_id'] else '-' }}</td>
+          <td><span class="badge badge-{{ job['status'] }}">{{ job['status_label'] }}</span></td>
+          <td>{{ job['progress_label'] if job['progress_label'] else '-' }}</td>
+          <td>{{ job['created_at'] if job['created_at'] else '-' }}</td>
+          <td>{{ job['finished_at'] if job['finished_at'] else '-' }}</td>
+          <td class="max-w-md">
+            {% if job['detail'] %}
+            <details>
+              <summary class="font-black text-xs cursor-pointer">VER</summary>
+              <div class="mt-2 whitespace-pre-wrap text-xs">{{ job['detail'] }}</div>
+            </details>
+            {% else %}
+            <span class="text-slate-400 text-xs font-bold uppercase">Sin detalle</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="10" class="text-center text-slate-500 font-bold uppercase">Sin tareas en cola</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="flex items-center justify-between gap-4" hx-boost="true" hx-target="#admin-panel" hx-select="#admin-panel > *" hx-swap="innerHTML show:#ops-queue-history:top" hx-push-url="true" hx-indicator="#admin-loading">
+    <div class="text-[10px] font-black uppercase text-slate-400">Página {{ queue_pagination['page'] }} / {{ queue_pagination['total_pages'] }}</div>
+    <div class="flex gap-4">
+      {% if queue_pagination['has_prev'] %}
+      <a href="{{ url_for('admin_dashboard', tab='operations', ops=operations_segment, queue_page=queue_pagination['page'] - 1) }}#ops-queue-history" class="btn-dark w-auto">Anterior</a>
+      {% endif %}
+      {% if queue_pagination['has_next'] %}
+      <a href="{{ url_for('admin_dashboard', tab='operations', ops=operations_segment, queue_page=queue_pagination['page'] + 1) }}#ops-queue-history" class="btn-red w-auto">Siguiente</a>
+      {% endif %}
+    </div>
+  </div>
+  </div>
+</section>
+{% endif %}
+
+{% if active_tab == 'system' %}
+<section class="space-y-8">
+  <div class="flex items-center justify-between gap-4 flex-wrap">
+    <div>
+      <h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-red)] pl-4">360 Sistema Local</h2>
+      <p class="mt-2 text-xs font-bold text-slate-500 uppercase">Lectura local segura: servidor, Docker, disco, builds e higiene operativa.</p>
+    </div>
+    <div class="text-xs font-bold uppercase text-slate-400">Generado {{ system_health['generated_at'] }}</div>
+  </div>
+
+  {% if system_health['warnings'] %}
+  <div class="brutalist-card p-5 bg-amber-50">
+    <h3 class="font-black uppercase mb-3">Alertas rápidas</h3>
+    <ul class="list-disc pl-5 text-sm font-bold space-y-1">
+      {% for warning in system_health['warnings'] %}
+      <li>{{ warning }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="admin-kpi-grid">
+    <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">CPU cores</div><div class="text-3xl font-extrabold mt-2">{{ system_health['cpu_count'] }}</div><div class="text-xs font-bold text-slate-400 mt-1">Load {{ system_health['loadavg']|join(' / ') if system_health['loadavg'] else '-' }}</div></div>
+    <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">RAM usada</div><div class="text-3xl font-extrabold mt-2">{{ system_health['memory']['used_percent'] if system_health['memory']['used_percent'] is not none else '-' }}%</div><div class="text-xs font-bold text-slate-400 mt-1">{{ system_health['memory']['available_label'] if system_health['memory']['available_label'] else '-' }} libre</div></div>
+    <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Dockers running</div><div class="text-3xl font-extrabold mt-2">{{ system_health['docker']['containers_running'] }}</div><div class="text-xs font-bold text-slate-400 mt-1">{{ system_health['docker']['containers_total'] }} total · {{ system_health['docker']['tenant_containers'] }} tenants</div></div>
+    <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Parados</div><div class="text-3xl font-extrabold mt-2">{{ system_health['docker']['containers_stopped'] }}</div><div class="text-xs font-bold text-slate-400 mt-1">Contenedores no running</div></div>
+    <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Imágenes Docker</div><div class="text-3xl font-extrabold mt-2">{{ system_health['docker']['images_total'] }}</div><div class="text-xs font-bold text-slate-400 mt-1">{{ system_health['docker']['dangling_images'] }} dangling · {{ system_health['docker']['nexgestion_images'] }} Nexgestion</div></div>
+    <div class="brutalist-card p-4 bg-white"><div class="text-[10px] font-black uppercase text-slate-400">Volúmenes muertos</div><div class="text-3xl font-extrabold mt-2">{{ system_health['docker']['dangling_volumes_total'] }}</div><div class="text-xs font-bold text-slate-400 mt-1">Sin borrar automáticamente</div></div>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-8">
+    <div class="brutalist-card overflow-x-auto bg-white">
+      <div class="p-5 border-b-2 border-[var(--fgx-dark)]"><h3 class="text-xl font-extrabold uppercase">Disco</h3></div>
+      <table>
+        <thead><tr><th>Path</th><th>Usado</th><th>Libre</th><th>%</th></tr></thead>
+        <tbody>
+          {% for disk in system_health['disks'] %}
+          <tr><td class="break-words">{{ disk['path'] }}</td><td>{{ disk['used_label'] if disk['used_label'] else '-' }}</td><td>{{ disk['free_label'] if disk['free_label'] else '-' }}</td><td class="font-black">{{ disk['used_percent'] if disk['used_percent'] is not none else '-' }}%</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="brutalist-card overflow-x-auto bg-white">
+      <div class="p-5 border-b-2 border-[var(--fgx-dark)]"><h3 class="text-xl font-extrabold uppercase">Top Docker ahora</h3></div>
+      <table>
+        <thead><tr><th>Contenedor</th><th>CPU</th><th>Mem</th><th>IO</th></tr></thead>
+        <tbody>
+          {% for row in system_health['docker']['top_stats'] %}
+          <tr><td class="font-black break-words">{{ row['name'] }}</td><td>{{ row['cpu_percent'] if row['cpu_percent'] is not none else '-' }}%</td><td>{{ row['mem'] }}<div class="text-[10px] text-slate-400">{{ row['mem_percent'] if row['mem_percent'] is not none else '-' }}%</div></td><td class="text-xs">{{ row['net'] }}<div>{{ row['block'] }}</div></td></tr>
+          {% else %}
+          <tr><td colspan="4" class="text-center text-slate-400 font-bold uppercase">Sin stats Docker</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-8">
+    <div class="brutalist-card overflow-x-auto bg-white">
+      <div class="p-5 border-b-2 border-[var(--fgx-dark)]"><h3 class="text-xl font-extrabold uppercase">Contenedores parados</h3></div>
+      <table>
+        <thead><tr><th>Nombre</th><th>Imagen</th><th>Estado</th></tr></thead>
+        <tbody>{% for row in system_health['docker']['stopped'] %}<tr><td class="break-words font-black">{{ row['Names'] }}</td><td class="break-words text-xs">{{ row['Image'] }}</td><td>{{ row['Status'] }}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-slate-400 font-bold uppercase">Sin parados</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <div class="brutalist-card overflow-x-auto bg-white">
+      <div class="p-5 border-b-2 border-[var(--fgx-dark)]"><h3 class="text-xl font-extrabold uppercase">Builds/imágenes antiguas</h3></div>
+      <table>
+        <thead><tr><th>Repo</th><th>Tag</th><th>Edad</th></tr></thead>
+        <tbody>{% for row in system_health['docker']['old_images'] %}<tr><td class="break-words font-black">{{ row['Repository'] }}</td><td>{{ row['Tag'] }}</td><td>{{ row['CreatedSince'] }}</td></tr>{% else %}<tr><td colspan="3" class="text-center text-slate-400 font-bold uppercase">Sin builds antiguas detectadas</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <div class="brutalist-card overflow-x-auto bg-white">
+      <div class="p-5 border-b-2 border-[var(--fgx-dark)]"><h3 class="text-xl font-extrabold uppercase">Volúmenes huérfanos</h3></div>
+      <table>
+        <thead><tr><th>Volumen</th></tr></thead>
+        <tbody>{% for volume in system_health['docker']['dangling_volumes'] %}<tr><td class="break-words">{{ volume }}</td></tr>{% else %}<tr><td class="text-center text-slate-400 font-bold uppercase">Sin volúmenes huérfanos</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+
+  {% if system_health['docker']['errors'] %}
+  <div class="brutalist-card p-5 bg-white">
+    <h3 class="font-black uppercase mb-3">Errores de lectura Docker</h3>
+    {% for error in system_health['docker']['errors'] %}
+    <pre class="text-xs whitespace-pre-wrap break-words bg-slate-50 p-3 mb-2">{{ error }}</pre>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if active_tab == 'invitations' %}
+<section>
+  <div class="flex items-center justify-between mb-6 gap-4 flex-wrap">
+    <div><h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-red)] pl-4">Invitaciones</h2><p class="mt-2 text-xs font-bold text-slate-500">La invitación directa lleva al cliente a su cuenta para crear el CRM, iniciar la prueba de 14 días y gestionar el pago desde su perfil.</p></div>
+    <div class="text-xs font-bold uppercase text-slate-400">{{ invitations|length }} registros</div>
+  </div>
+  <form method="post" action="{{ url_for('admin_create_direct_invitation') }}" class="brutalist-card p-5 bg-white grid md:grid-cols-[1fr_1fr_1.4fr_auto] gap-3 items-end mb-6"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><div><label class="block text-[10px] font-black uppercase mb-1">Email cliente</label><input name="recipient_email" type="email" class="form-input" required></div><div><label class="block text-[10px] font-black uppercase mb-1">Nombre</label><input name="recipient_name" class="form-input"></div><div><label class="block text-[10px] font-black uppercase mb-1">Nota interna</label><input name="notes" class="form-input"></div><button class="btn-red">ENVIAR INVITACIÓN DE PRUEBA</button></form>
+  <div class="brutalist-card overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Partner</th>
+          <th>Destino</th>
+          <th>Estado</th>
+          <th>Expira</th>
+          <th>Resto</th>
+          <th>Slug</th>
+          <th>Alta comercial</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inv in invitations %}
+        <tr>
+          <td class="font-black">#{{ inv['id'] }}</td>
+          <td>{% if inv['invitation_kind'] == 'direct_public' %}<span class="badge badge-pending">DIRECTO</span>{% else %}{{ inv['partner_name'] if inv['partner_name'] else ('#' ~ inv['partner_id']) }}{% endif %}</td>
+          <td>
+            <div class="font-black">{{ inv['recipient_name'] if inv['recipient_name'] else 'Sin nombre' }}</div>
+            <div class="text-[11px] text-slate-400 mt-1 break-words">{{ inv['recipient_email'] }}</div>
+          </td>
+          <td><span class="badge badge-{{ inv['status'] }}">{{ inv['status'] }}</span></td>
+          <td>{{ inv['expires_at'] if inv['expires_at'] else '-' }}</td>
+          <td>{{ inv['remaining_label'] }}</td>
+          <td class="font-black uppercase">{{ inv['accepted_slug'] if inv['accepted_slug'] else '-' }}</td>
+          <td>
+            {% if inv['request_id'] %}
+            <div class="font-black">#{{ inv['request_id'] }}</div>
+            <div class="text-[9px] text-slate-400 mt-1 uppercase">{{ inv['request_provision_status'] if inv['request_provision_status'] else '-' }}</div>
+            {% else %}
+            <span class="text-slate-400 text-xs font-bold uppercase">Sin alta iniciada</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if inv['status'] == 'pending' and inv['public_url'] %}
+            <button type="button" class="copy-chip" data-copy-text="{{ inv['public_url'] }}">Copiar link</button>
+            {% elif inv['status'] != 'accepted' %}
+            <form method="post" action="{{ url_for('admin_regenerate_invitation_link', invitation_id=inv['id']) }}">
+              <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+              <button type="submit" class="font-black text-xs text-[var(--fgx-red)] uppercase">Generar link</button>
+            </form>
+            {% else %}
+            <span class="text-slate-400 text-xs font-bold uppercase">Consumida</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" class="text-center text-slate-500 font-bold uppercase">Sin invitaciones</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if active_tab == 'tenants' %}
+<section>
+  <div class="flex items-center justify-between mb-6 gap-4">
+    <div><h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-red)] pl-4">Tenants</h2><p class="mt-2 text-xs font-bold text-slate-500">Runtime leído desde el servidor; la ausencia física no altera la facturación ni borra el historial.</p></div>
+    <div class="flex gap-2"><a href="{{ url_for('admin_dashboard', tab='tenants', refresh='1') }}" class="btn-dark w-auto">Releer runtime</a><button type="button" class="btn-dark w-auto" data-modal-open="tenant-create-modal" aria-haspopup="dialog" aria-controls="tenant-create-modal">+</button></div>
+  </div>
+  <div class="brutalist-card overflow-x-auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Tenant</th>
+          <th>Propietario</th>
+          <th>Canal comercial</th>
+          <th>Estado y plazo</th>
+          <th>Próximo pago</th>
+          <th>Módulos</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tenants %}
+        <tr>
+          <td>
+            <div class="font-black uppercase tracking-tighter text-lg">{{ t['slug'] }}</div>
+            <a href="https://{{ t['domain'] }}" target="_blank" rel="noopener" class="text-xs text-slate-500 hover:underline break-words">{{ t['domain'] }}</a>
+          </td>
+          <td>
+            {% if t['owner_user_id'] %}
+            <a href="{{ url_for('admin_user_detail', user_id=t['owner_user_id']) }}" class="font-bold hover:underline break-words">{{ t['owner_name'] or t['owner_email'] }}</a>
+            <div class="text-[10px] text-slate-400 break-words">{{ t['owner_email'] }}</div>
+            {% else %}
+            <span class="badge badge-pending">Sin cuenta</span>
+            <div class="text-[9px] text-slate-400 mt-1 uppercase">Regularizar legacy</div>
+            {% endif %}
+          </td>
+          <td>
+            {% if t['partner_id'] %}
+            {% if t['partner_user_id'] %}<a href="{{ url_for('admin_user_detail', user_id=t['partner_user_id']) }}" class="font-bold hover:underline">{{ t['partner_name'] or partner_name_by_id.get(t['partner_id'], 'Partner #' ~ t['partner_id']) }}</a>{% else %}<div class="font-bold">{{ t['partner_name'] or partner_name_by_id.get(t['partner_id'], 'Partner #' ~ t['partner_id']) }}</div>{% endif %}
+            <div class="text-[10px] text-slate-400 uppercase">Partner encargado</div>
+            {% else %}
+            <span class="badge badge-unknown">Venta directa</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="flex gap-1 flex-wrap"><span class="badge badge-{{ t['runtime_status'] }}">{{ t['runtime_status'] }}</span><span class="badge badge-{{ 'approved' if t['billing_status'] == 'active' else 'pending' }}">{{ t['billing_status'] }}</span></div>
+            {% if t['deadline_label'] %}<div class="mt-2"><span class="badge badge-{{ t['deadline_tone'] }}">{{ t['deadline_label'] }}</span></div>{% endif %}
+            {% if not t['billing_started_at'] and t['billing_status'] in ['pending', 'unknown', '', none] %}
+            <div class="text-[9px] text-slate-400 mt-1 uppercase">legacy sin cuenta</div>
+            {% endif %}
+          </td>
+          <td class="font-bold tabular-nums">{{ t['payment_due_at'] if t['payment_due_at'] else '-' }}</td>
+          <td><span class="font-black">{{ tenant_entitlement_map.get(t['slug'], [])|length }}</span></td>
+          <td><div class="flex gap-2"><a href="https://{{ t['domain'] }}" target="_blank" rel="noopener" class="btn-dark w-auto">Abrir CRM</a><a href="{{ url_for('admin_tenant_detail', slug=t['slug']) }}" class="btn-dark w-auto">Abrir ficha</a></div></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center text-slate-500 font-bold uppercase">No hay tenants registrados.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if active_tab == 'activity' %}
+<section>
+  <div class="flex items-start justify-between gap-4 flex-wrap mb-6">
+    <div>
+      <h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-red)] pl-4">Actividad y Riesgo</h2>
+      <p class="mt-3 text-xs font-bold text-slate-500">Vista operativa resumida. Las trazas completas viven en la ficha de cada entidad.</p>
+    </div>
+    <a href="{{ url_for('admin_audit') }}" class="btn-dark w-auto">Auditoría global</a>
+  </div>
+  <div class="brutalist-card p-6 bg-white mb-6">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Buscar tenant</label>
+        <input id="activity-filter-search" class="form-input" placeholder="slug">
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Estado</label>
+        <select id="activity-filter-status" class="form-input">
+          <option value="">Todos</option>
+          <option value="active">Active</option>
+          <option value="running">Running</option>
+          <option value="stopped">Stopped</option>
+          <option value="failed">Failed</option>
+          <option value="deleted">Deleted</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Nivel</label>
+        <select id="activity-filter-level" class="form-input">
+          <option value="">Todos</option>
+          <option value="active">Active</option>
+          <option value="warm">Warm</option>
+          <option value="inactive">Inactive</option>
+          <option value="failed">Failed</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Riesgo</label>
+        <select id="activity-filter-risk" class="form-input">
+          <option value="">Todos</option>
+          <option value="yes">Solo candidatos</option>
+          <option value="no">Solo no candidatos</option>
+        </select>
+      </div>
+      <div class="self-end">
+        <button id="activity-filter-reset" type="button" class="btn-dark w-auto">Limpiar filtros</button>
+      </div>
+      <div class="self-end text-sm font-bold text-slate-500">
+        <span id="activity-results-count">{{ tenant_activity|length }}</span> resultados
+      </div>
+    </div>
+  </div>
+  <div class="brutalist-card overflow-x-auto">
+    <table data-cp-table-pager="off">
+      <thead>
+        <tr>
+          <th>Slug</th>
+          <th>Estado</th>
+          <th>Clientes</th>
+          <th>Última actividad admin</th>
+          <th>Días inactivo</th>
+          <th>Nivel</th>
+          <th>Riesgo</th>
+          <th>Acceso</th>
+        </tr>
+      </thead>
+      <tbody id="activity-table-body">
+        {% for t in tenant_activity %}
+        <tr
+          data-slug="{{ t['slug'] }}"
+          data-status="{{ t['status'] }}"
+          data-level="{{ t['activity_level'] }}"
+          data-risk="{{ 'yes' if t['delete_candidate'] else 'no' }}"
+          data-search="{{ (t['slug'] or '')|lower }}"
+          data-clients="{{ t['clients_count'] if t['clients_count'] is not none else -1 }}"
+          data-inactive="{{ t['inactive_days'] if t['inactive_days'] is not none else 999999 }}"
+          data-last="{{ t['last_admin_activity'] if t['last_admin_activity'] else '' }}"
+        >
+          <td class="font-black uppercase tracking-tighter text-lg">{{ t['slug'] }}</td>
+          <td><span class="badge badge-{{ t['status'] }}">{{ t['status'] }}</span></td>
+          <td class="font-bold">{{ t['clients_count'] if t['clients_count'] is not none else '-' }}</td>
+          <td>{{ t['last_admin_activity'] if t['last_admin_activity'] else '-' }}</td>
+          <td class="font-bold">{{ t['inactive_days'] if t['inactive_days'] is not none else '-' }}</td>
+          <td><span class="badge badge-{{ t['activity_level'] }}">{{ t['activity_level'] }}</span></td>
+          <td>{% if t['delete_candidate'] %}<span class="badge badge-failed">Revisar</span>{% else %}<span class="badge badge-active">Normal</span>{% endif %}</td>
+          <td><a href="{{ url_for('admin_tenant_detail', slug=t['slug']) }}" class="btn-dark w-auto">Abrir ficha</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="flex items-center justify-between gap-4 mt-6">
+    <div class="text-[10px] font-black uppercase text-slate-400" id="activity-pagination-info">Página 1</div>
+    <div class="flex items-center gap-4">
+      <button id="activity-prev-page" type="button" class="btn-dark w-auto">Anterior</button>
+      <button id="activity-next-page" type="button" class="btn-red w-auto">Siguiente</button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if active_tab == 'commissions' %}
+<section class="space-y-8">
+  <div class="brutalist-card p-6 bg-white">
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-red)] pl-4">Liquidaciones</h2>
+        <p class="mt-4 text-[10px] font-bold text-slate-400 uppercase">Ledger mensual congelado por partner</p>
+      </div>
+      <form method="post" action="{{ url_for('admin_generate_commissions') }}" class="flex gap-4 items-end">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div>
+          <label class="block text-[10px] font-black uppercase mb-1">Periodo</label>
+          <input name="period_month" value="{{ commission_period }}" class="form-input" placeholder="2026-07">
+        </div>
+        <button type="submit" class="btn-dark w-auto">Generar corte</button>
+      </form>
+      <a href="{{ url_for('admin_export_commissions', period_month=commission_period) }}" class="btn-red w-auto">Exportar CSV</a>
+    </div>
+  </div>
+
+  {% if support_msg %}
+  <div class="brutalist-card p-6 bg-white">
+    <div class="font-bold text-sm break-words">{{ support_msg }}</div>
+  </div>
+  {% endif %}
+
+  <div class="grid sm:grid-cols-3 gap-4">
+    <div class="brutalist-card p-4 bg-white">
+      <div class="text-[10px] font-black uppercase text-slate-400">Pendiente</div>
+      <div class="text-3xl font-extrabold mt-2">{{ commission_totals['pending_label'] }}</div>
+    </div>
+    <div class="brutalist-card p-4 bg-white">
+      <div class="text-[10px] font-black uppercase text-slate-400">Liquidado</div>
+      <div class="text-3xl font-extrabold mt-2">{{ commission_totals['paid_label'] }}</div>
+    </div>
+    <div class="brutalist-card p-4 bg-white">
+      <div class="text-[10px] font-black uppercase text-slate-400">Total periodo</div>
+      <div class="text-3xl font-extrabold mt-2">{{ commission_totals['total_label'] }}</div>
+    </div>
+  </div>
+
+  <div class="brutalist-card overflow-x-auto bg-white">
+    <table>
+      <thead>
+        <tr>
+          <th>Periodo</th>
+          <th>Partner</th>
+          <th>Tier</th>
+          <th>Directos</th>
+          <th>Red</th>
+          <th>Directa</th>
+          <th>Indirecta</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in commission_rows %}
+        <tr>
+          <td class="font-black">{{ item['period_month'] }}</td>
+          <td>{{ item['partner_name'] if item['partner_name'] else ('#' ~ item['partner_id']) }}</td>
+          <td><span class="badge badge-{{ item['tier'] }}">{{ item['tier'] }}</span></td>
+          <td>{{ item['direct_billable_active'] }}</td>
+          <td>{{ item['indirect_billable_active'] }}</td>
+          <td>{{ item['amount_direct_label'] }}</td>
+          <td>{{ item['amount_indirect_label'] }}</td>
+          <td class="font-black">{{ item['amount_total_label'] }}</td>
+          <td><span class="badge badge-{{ 'approved' if item['status'] == 'paid' else 'pending' }}">{{ item['status'] }}</span></td>
+          <td>
+            {% if item['status'] != 'paid' %}
+            <form method="post" action="{{ url_for('admin_mark_commission_paid', ledger_id=item['id']) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs text-green-600">MARCAR PAGADO</button></form>
+            {% else %}
+            <span class="text-slate-400 text-xs font-bold uppercase">Liquidado</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="10" class="text-center text-slate-500 font-bold uppercase">Sin liquidaciones para este periodo</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if active_tab == 'demos' %}
+<section class="space-y-8">
+  <div class="brutalist-card p-6 bg-white">
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-red)] pl-4">Demos Efímeras</h2>
+        <p class="mt-4 text-[10px] font-bold text-slate-400 uppercase">Duración 48h. Reutilizan slots demo, demo1, demo2...</p>
+      </div>
+      <form method="post" action="{{ url_for('admin_create_demo') }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <button type="submit" class="btn-red w-auto">Crear Demo</button>
+      </form>
+    </div>
+  </div>
+
+  {% if support_msg %}
+  <div class="brutalist-card p-6 bg-white">
+    <div class="font-bold text-sm break-words">{{ support_msg }}</div>
+  </div>
+  {% endif %}
+
+  <div class="brutalist-card p-2 bg-white">
+    <div class="flex gap-2 overflow-x-auto" hx-boost="true" hx-target="#admin-panel" hx-select="#admin-panel > *" hx-swap="innerHTML" hx-push-url="true" hx-indicator="#admin-loading">
+      <a href="{{ url_for('admin_dashboard', tab='demos', demo_status='all') }}" class="{{ 'btn-dark' if demo_status == 'all' else 'btn-red' }} w-auto">Todos ({{ demo_counts['all'] }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='demos', demo_status='creating') }}" class="{{ 'btn-dark' if demo_status == 'creating' else 'btn-red' }} w-auto">Creando ({{ demo_counts['creating'] }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='demos', demo_status='active') }}" class="{{ 'btn-dark' if demo_status == 'active' else 'btn-red' }} w-auto">Activos ({{ demo_counts['active'] }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='demos', demo_status='expired') }}" class="{{ 'btn-dark' if demo_status == 'expired' else 'btn-red' }} w-auto">Expirados ({{ demo_counts['expired'] }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='demos', demo_status='failed') }}" class="{{ 'btn-dark' if demo_status == 'failed' else 'btn-red' }} w-auto">Fallidos ({{ demo_counts['failed'] }})</a>
+      <a href="{{ url_for('admin_dashboard', tab='demos', demo_status='purged') }}" class="{{ 'btn-dark' if demo_status == 'purged' else 'btn-red' }} w-auto">Purgados ({{ demo_counts['purged'] }})</a>
+    </div>
+  </div>
+
+  <div class="brutalist-card overflow-x-auto bg-white">
+    <table>
+      <thead>
+        <tr>
+          <th>Slot</th>
+          <th>Owner</th>
+          <th>URL</th>
+          <th>Login</th>
+          <th>Password</th>
+          <th>Estado</th>
+          <th>Expira</th>
+          <th>Resta</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in demos %}
+        <tr>
+          <td class="font-black">{{ item['slot_slug'] }}</td>
+          <td>{{ item['partner_name'] if item['partner_name'] else item['owner_email'] if item['owner_email'] else '-' }}</td>
+          <td>
+            <div class="font-bold underline break-words"><a href="https://{{ item['tenant_domain'] }}" target="_blank">{{ item['tenant_domain'] }}</a></div>
+            <button type="button" class="copy-chip mt-1" data-copy-text="https://{{ item['tenant_domain'] }}">Copiar</button>
+          </td>
+          <td>
+            <div class="break-words">{{ item['admin_email'] }}</div>
+            <button type="button" class="copy-chip mt-1" data-copy-text="{{ item['admin_email'] }}">Copiar</button>
+          </td>
+          <td>
+            <span class="text-slate-500 text-xs font-bold uppercase">Enviada por correo</span>
+          </td>
+          <td><span class="badge badge-{{ item['display_status'] if item['display_status'] != 'active' else 'demo' }}">{{ item['display_status'] }}</span></td>
+          <td>{{ item['expires_at'] }}</td>
+          <td>{{ item['remaining_label'] }}</td>
+          <td class="space-x-4">
+            {% if item['display_status'] in ['active', 'expired'] %}
+            <form method="post" action="{{ url_for('admin_purge_demo', demo_id=item['id']) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs text-red-700">PURGAR</button></form>
+            {% elif item['display_status'] == 'failed' %}
+            <form method="post" action="{{ url_for('admin_retry_demo_cleanup', demo_id=item['id']) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" class="font-black text-xs text-red-700">REINTENTAR</button></form>
+            {% else %}
+            <span class="text-slate-400 text-xs font-bold uppercase">Sin acción</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" class="text-center text-slate-500 font-bold uppercase">Sin demos</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if active_tab == 'support' %}
+<section class="space-y-8">
+  <div class="brutalist-card p-6 bg-white">
+    <h2 class="text-3xl font-extrabold uppercase mb-6 border-l-8 border-[var(--fgx-red)] pl-4">Soporte de Tenant</h2>
+    <form method="get" action="{{ url_for('admin_dashboard') }}" class="grid sm:grid-cols-3 gap-4">
+      <input type="hidden" name="tab" value="support">
+      <div class="sm:col-span-2">
+        <label class="block text-[10px] font-black uppercase mb-1">Tenant</label>
+        <select name="slug" class="form-input" onchange="this.form.submit()">
+          <option value="">Selecciona tenant</option>
+          {% for t in tenants %}
+          <option value="{{ t['slug'] }}" {% if support_slug == t['slug'] %}selected{% endif %}>{{ t['slug'] }} · {{ t['domain'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="self-end">
+        <button type="submit" class="btn-dark w-full">Abrir ficha</button>
+      </div>
+    </form>
+    {% if support_msg %}
+    <div class="mt-4 p-4 border-2 border-black bg-slate-50 font-bold text-sm break-words">{{ support_msg }}</div>
+    {% endif %}
+  </div>
+
+  {% if support_tenant %}
+  <div class="grid lg:grid-cols-2 gap-8">
+    <div class="brutalist-card p-6 bg-white">
+      <h3 class="text-2xl font-extrabold uppercase mb-6">Ficha Técnica</h3>
+      <div class="space-y-4 text-sm">
+        <div>
+          <span class="font-black uppercase text-[10px] text-slate-400">Slug</span>
+          <div class="font-bold mt-1">{{ support_tenant['slug'] }}</div>
+          <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['slug'] }}">Copiar</button>
+        </div>
+        <div>
+          <span class="font-black uppercase text-[10px] text-slate-400">Dominio</span>
+          <div class="font-bold mt-1 break-words">{{ support_tenant['domain'] if support_tenant['domain'] else '-' }}</div>
+          {% if support_tenant['domain'] %}
+          <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['domain'] }}">Copiar</button>
+          {% endif %}
+        </div>
+        <div>
+          <span class="font-black uppercase text-[10px] text-slate-400">URL</span>
+          <div class="font-bold mt-1 break-words">{{ support_tenant['app_url'] if support_tenant['app_url'] else '-' }}</div>
+          {% if support_tenant['app_url'] %}
+          <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['app_url'] }}">Copiar</button>
+          {% endif %}
+        </div>
+        <div>
+          <span class="font-black uppercase text-[10px] text-slate-400">Contenedor</span>
+          <div class="font-bold mt-1">{{ support_tenant['container_name'] }}</div>
+          <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['container_name'] }}">Copiar</button>
+        </div>
+        <div>
+          <span class="font-black uppercase text-[10px] text-slate-400">Imagen</span>
+          <div class="font-bold mt-1 break-words">{{ support_tenant['image'] if support_tenant['image'] else '-' }}</div>
+          {% if support_tenant['image'] %}
+          <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['image'] }}">Copiar</button>
+          {% endif %}
+        </div>
+        <div>
+          <span class="font-black uppercase text-[10px] text-slate-400">Ruta</span>
+          <div class="font-bold mt-1 break-words">{{ support_tenant['path'] }}</div>
+          <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['path'] }}">Copiar</button>
+        </div>
+        <div>
+          <span class="font-black uppercase text-[10px] text-slate-400">Admin contacto</span>
+          <div class="font-bold mt-1 break-words">{{ support_tenant['admin_email'] if support_tenant['admin_email'] else '-' }}</div>
+          {% if support_tenant['admin_email'] %}
+          <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['admin_email'] }}">Copiar</button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-8">
+      <div class="brutalist-card p-6 bg-white">
+        <h3 class="text-2xl font-extrabold uppercase mb-6">Dominio y URL</h3>
+        <form method="post" action="{{ url_for('admin_support_update_domain') }}" class="space-y-4">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+          <input type="hidden" name="slug" value="{{ support_tenant['slug'] }}">
+          <div>
+            <label class="block text-[10px] font-black uppercase mb-1">Dominio</label>
+            <input name="domain" value="{{ support_tenant['domain'] if support_tenant['domain'] else '' }}" class="form-input" required>
+          </div>
+          <div>
+            <label class="block text-[10px] font-black uppercase mb-1">APP_URL</label>
+            <input name="app_url" value="{{ support_tenant['app_url'] if support_tenant['app_url'] else '' }}" class="form-input" placeholder="https://dominio.com">
+          </div>
+          <button type="submit" class="btn-dark w-full">Guardar dominio y recrear app</button>
+        </form>
+      </div>
+
+      <div class="brutalist-card p-6 bg-white">
+        <h3 class="text-2xl font-extrabold uppercase mb-6">Base de Datos</h3>
+        <div class="space-y-4 text-sm mb-6">
+          <div>
+            <span class="font-black uppercase text-[10px] text-slate-400">Host</span>
+            <div class="font-bold mt-1">{{ support_tenant['db_host'] }}:{{ support_tenant['db_port'] }}</div>
+            <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['db_host'] }}:{{ support_tenant['db_port'] }}">Copiar</button>
+          </div>
+          <div>
+            <span class="font-black uppercase text-[10px] text-slate-400">Base</span>
+            <div class="font-bold mt-1">{{ support_tenant['db_name'] if support_tenant['db_name'] else '-' }}</div>
+            {% if support_tenant['db_name'] %}
+            <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['db_name'] }}">Copiar</button>
+            {% endif %}
+          </div>
+          <div>
+            <span class="font-black uppercase text-[10px] text-slate-400">Usuario</span>
+            <div class="font-bold mt-1">{{ support_tenant['db_user'] if support_tenant['db_user'] else '-' }}</div>
+            {% if support_tenant['db_user'] %}
+            <button type="button" class="copy-chip mt-1" data-copy-text="{{ support_tenant['db_user'] }}">Copiar</button>
+            {% endif %}
+          </div>
+          <div><span class="font-black uppercase text-[10px] text-slate-400">Password</span><div class="font-bold mt-1">{{ support_tenant['db_pass_masked'] if support_tenant['db_pass_masked'] else '-' }}</div></div>
+        </div>
+        <form method="post" action="{{ url_for('admin_support_rotate_db_password') }}" class="space-y-4">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+          <input type="hidden" name="slug" value="{{ support_tenant['slug'] }}">
+          <div>
+            <label class="block text-[10px] font-black uppercase mb-1">Nueva password DB (vacío = auto)</label>
+            <input name="new_password" placeholder="Generar automáticamente" class="form-input">
+          </div>
+          <button type="submit" class="btn-dark w-full">Rotar password MySQL</button>
+        </form>
+      </div>
+
+      <div class="brutalist-card p-6 bg-white">
+        <h3 class="text-2xl font-extrabold uppercase mb-6">Backups</h3>
+        <form method="post" action="{{ url_for('admin_support_backup') }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+          <input type="hidden" name="slug" value="{{ support_tenant['slug'] }}">
+          <button type="submit" class="btn-red w-full">Crear backup ahora</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="brutalist-card overflow-x-auto bg-white">
+    <div class="p-6 border-b border-slate-100">
+      <h3 class="text-2xl font-extrabold uppercase">Backups recientes</h3>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Archivo</th>
+          <th>Fecha</th>
+          <th>Tamaño</th>
+          <th>Ruta</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in support_backups %}
+        <tr>
+          <td class="font-black">{{ item['name'] }}</td>
+          <td>{{ item['updated_at'] }}</td>
+          <td>{{ item['size_bytes'] }}</td>
+          <td class="max-w-md break-words">
+            <div>{{ item['path'] }}</div>
+            <button type="button" class="copy-chip mt-1" data-copy-text="{{ item['path'] }}">Copiar</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" class="text-center text-slate-500 font-bold uppercase">Sin backups para este tenant</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="brutalist-card p-6 bg-white">
+    <h3 class="text-2xl font-extrabold uppercase mb-6">Restore desde backup</h3>
+    <p class="text-xs font-bold uppercase text-slate-400 mb-6">No sobrescribe tenants existentes. Restaura hacia un slug destino nuevo.</p>
+    <form method="post" action="{{ url_for('admin_support_restore') }}" class="grid sm:grid-cols-3 gap-4">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <input type="hidden" name="source_slug" value="{{ support_tenant['slug'] }}">
+      <div class="sm:col-span-3">
+        <label class="block text-[10px] font-black uppercase mb-1">Backup origen</label>
+        <select name="backup_name" class="form-input" required>
+          <option value="">Selecciona backup</option>
+          {% for item in support_backups %}
+          <option value="{{ item['name'] }}">{{ item['name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Slug destino</label>
+        <input name="target_slug" placeholder="{{ support_tenant['slug'] }}-restore" class="form-input" required>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Puerto destino</label>
+        <input name="target_port" placeholder="8185" class="form-input">
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Image tag opcional</label>
+        <input name="image_tag" placeholder="latest" class="form-input">
+      </div>
+      <button type="submit" class="btn-red sm:col-span-3">Restaurar backup como nuevo tenant</button>
+    </form>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if active_tab == 'users' %}
+<section class="space-y-8">
+  <div class="flex items-start justify-between gap-4 flex-wrap">
+    <div>
+      <h2 class="text-3xl font-extrabold uppercase border-l-8 border-[var(--fgx-red)] pl-4">Cuentas</h2>
+      <p class="mt-3 text-xs font-bold text-slate-500">Una identidad puede tener capacidades de cliente, partner o administración. El rango sólo aplica al canal partner.</p>
+    </div>
+    {% if can_manage_global_users %}<button type="button" class="btn-dark w-auto" data-modal-open="account-create-modal" aria-haspopup="dialog" aria-controls="account-create-modal">Nueva cuenta</button>{% endif %}
+  </div>
+
+  <div class="brutalist-card p-4 bg-white">
+    <form method="get" action="{{ url_for('admin_dashboard') }}" class="grid sm:grid-cols-[minmax(0,1fr)_auto] gap-3 items-end" hx-get="{{ url_for('admin_dashboard') }}" hx-target="#admin-panel" hx-select="#admin-panel > *" hx-swap="innerHTML" hx-push-url="true" hx-indicator="#admin-loading">
+      <input type="hidden" name="tab" value="users">
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1" for="account-type-filter">Filtrar por tipo</label>
+        <select id="account-type-filter" name="account_type" class="form-input" onchange="this.form.requestSubmit()">
+          <option value="all" {% if account_type == 'all' %}selected{% endif %}>Todas · {{ account_counts['all'] }}</option>
+          <option value="customer" {% if account_type == 'customer' %}selected{% endif %}>Clientes · {{ account_counts['customer'] }}</option>
+          <option value="partner" {% if account_type == 'partner' %}selected{% endif %}>Partners · {{ account_counts['partner'] }}</option>
+          <option value="admin" {% if account_type == 'admin' %}selected{% endif %}>Administración · {{ account_counts['admin'] }}</option>
+        </select>
+      </div>
+      {% if account_type != 'all' %}<a href="{{ url_for('admin_dashboard', tab='users') }}" class="btn-dark w-auto">Limpiar</a>{% endif %}
+    </form>
+  </div>
+
+  <div class="brutalist-card overflow-x-auto bg-white">
+    <table>
+      <thead>
+        <tr>
+          <th>Cuenta</th>
+          <th>Capacidades</th>
+          <th>Rango</th>
+          <th>Contexto</th>
+          <th>Tenants</th>
+          <th>Estado</th>
+          <th>Último login</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in users %}
+        <tr>
+          <td><div class="font-black break-words">{{ item['customer_name'] or item['partner_name'] or item['email'] }}</div><div class="text-xs text-slate-500 break-words">{{ item['email'] }}</div><div class="text-[10px] text-slate-400">#{{ item['id'] }}</div></td>
+          <td><div class="flex flex-wrap gap-2">{% for capability in item['capabilities'] %}<span class="badge badge-{{ 'demo' if capability == 'customer' else ('gold' if capability == 'admin' else 'active') }}">{{ 'cliente' if capability == 'customer' else ('administración' if capability == 'admin' else 'partner') }}</span>{% endfor %}</div></td>
+          <td>{% if item['partner_tier'] %}<span class="badge badge-{{ item['partner_tier'] }}">{{ item['partner_tier'] }}</span>{% else %}<span class="text-slate-400">—</span>{% endif %}</td>
+          <td>{% if item['partner_name'] %}<div class="font-bold">{{ item['partner_name'] }}</div><div class="text-[10px] text-slate-400">{{ item['parent_partner_name'] or 'Administración central' }}</div>{% elif 'admin' in item['capabilities'] %}<span class="font-bold">Control global</span>{% else %}<span class="font-bold">Cuenta directa</span>{% endif %}</td>
+          <td><div class="font-black">{{ item['owned_tenants_count'] + item['attributed_tenants_count'] }}</div><div class="text-[10px] text-slate-400">{{ item['owned_tenants_count'] }} propios · {{ item['attributed_tenants_count'] }} canal</div></td>
+          <td>
+            {% if item['is_active'] %}
+            <span class="badge badge-active">activo</span>
+            {% else %}
+            <span class="badge badge-failed">inactivo</span>
+            {% endif %}
+          </td>
+          <td>{{ item['last_login_at'] if item['last_login_at'] else '-' }}</td>
+          <td><a href="{{ url_for('admin_user_detail', user_id=item['id']) }}" class="btn-dark w-auto">Abrir ficha</a></td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="text-center text-slate-500 font-bold uppercase">No hay cuentas para este filtro</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if active_tab == 'users' %}
+<div id="account-create-modal" class="hidden" data-modal-root style="position: fixed; inset: 0; z-index: 1000; background: rgba(23, 25, 28, 0.62); backdrop-filter: blur(8px); padding: 1.5rem; overflow-y: auto;">
+  <div class="mx-auto max-w-[50ch] brutalist-card p-6 bg-white" role="dialog" aria-modal="true" aria-labelledby="account-create-modal-title" style="margin-top: 4rem;">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <h3 id="account-create-modal-title" class="text-2xl font-extrabold uppercase flex items-center gap-2">
+        <i class="fa-solid fa-user-plus text-[var(--fgx-red)]"></i> Nueva cuenta
+      </h3>
+      <button type="button" class="btn-red w-auto" data-modal-close="account-create-modal">Cerrar</button>
+    </div>
+    <form method="post" action="{{ url_for('admin_create_user_account') }}" class="grid sm:grid-cols-2 gap-4" data-account-create-form>
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Nombre visible</label>
+        <input name="display_name" placeholder="Nombre o empresa" class="form-input" required>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Email</label>
+        <input name="email" type="email" placeholder="cuenta@dominio.com" class="form-input" required>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Grupo inicial</label>
+        <select name="account_type" class="form-input" data-account-type>
+          <option value="customer">Cliente</option>
+          <option value="partner">Partner</option>
+          <option value="admin_global">Administración global</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Teléfono</label>
+        <input name="phone" placeholder="+34 600 000 000" class="form-input">
+      </div>
+      <div data-account-partner-field class="hidden">
+        <label class="block text-[10px] font-black uppercase mb-1">Rango comercial</label>
+        <select name="tier" class="form-input">
+          <option value="bronze">Bronze</option>
+          <option value="silver">Silver</option>
+          <option value="gold">Gold</option>
+        </select>
+      </div>
+      <input type="hidden" name="parent_partner_id" value="0">
+      <div class="sm:col-span-2">
+        <label class="block text-[10px] font-black uppercase mb-1">Contraseña inicial (opcional)</label>
+        <input name="password" type="password" minlength="10" placeholder="Si queda vacía se genera y envía una temporal" class="form-input">
+      </div>
+      <button type="submit" class="btn-dark sm:col-span-2">Crear cuenta</button>
+    </form>
+    <p class="mt-4 text-xs font-bold text-slate-500 leading-tight">
+      El rango sólo aparece para Partner. El CRM de cortesía se crea primero desde Tenants y se asigna después desde la ficha del Partner.
+    </p>
+  </div>
+</div>
+{% endif %}
+
+{% if active_tab == 'tenants' %}
+<div id="tenant-create-modal" class="hidden" data-modal-root style="position: fixed; inset: 0; z-index: 1000; background: rgba(0, 19, 46, 0.55); padding: 1.5rem; overflow-y: auto;">
+  <div class="mx-auto max-w-[50ch] brutalist-card p-6 bg-white" role="dialog" aria-modal="true" aria-labelledby="tenant-create-modal-title" style="margin-top: 4rem;">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <h3 id="tenant-create-modal-title" class="text-2xl font-extrabold uppercase flex items-center gap-2">
+        <i class="fa-solid fa-plus-circle text-[var(--fgx-red)]"></i> Crear Tenant Directo
+      </h3>
+      <button type="button" class="btn-red w-auto" data-modal-close="tenant-create-modal">Cerrar</button>
+    </div>
+    <form method="post" action="{{ url_for('admin_create_tenant') }}" class="space-y-4">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[10px] font-black uppercase mb-1">Subdominio (slug)</label>
+          <input name="slug" placeholder="ej: acme" class="form-input" required>
+        </div>
+        <div>
+          <label class="block text-[10px] font-black uppercase mb-1">Dominio Completo (opcional)</label>
+          <input name="domain" placeholder="acme.nexgestion.es" class="form-input">
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[10px] font-black uppercase mb-1">Nombre Admin</label>
+          <input name="admin_name" placeholder="Admin Name" class="form-input" required>
+        </div>
+        <div>
+          <label class="block text-[10px] font-black uppercase mb-1">Email Admin</label>
+          <input name="admin_email" type="email" placeholder="admin@acme.com" class="form-input" required>
+        </div>
+      </div>
+      <div>
+        <label class="block text-[10px] font-black uppercase mb-1">Contraseña Admin</label>
+        <input name="admin_password" placeholder="Password" class="form-input" required>
+      </div>
+      <fieldset class="border-2 border-black p-3 space-y-2"><legend class="px-1 text-[10px] font-black uppercase">Módulos incluidos</legend><label class="flex items-center gap-2 text-xs font-black uppercase"><input type="checkbox" data-select-all="admin-module-selection"> Seleccionar todos</label><div class="grid sm:grid-cols-2 gap-2 max-h-48 overflow-y-auto">{% for module in direct_modules %}<label class="flex items-start gap-2 text-xs font-bold border border-slate-200 p-2"><input type="checkbox" name="module_slugs" value="{{ module['slug'] }}" data-module-choice="admin-module-selection"><span>{{ module['name'] }}<small class="block text-slate-400">{{ 'Gratis' if module['billing']['amount_cents'] == 0 else ('%.2f'|format(module['billing']['amount_cents'] / 100) ~ ' ' ~ module['billing']['currency']|upper) }}</small></span></label>{% else %}<p class="text-xs font-bold text-slate-400">No hay módulos comerciales. Añade billing a los manifests y ejecuta build.bat.</p>{% endfor %}</div></fieldset>
+      <button type="submit" class="btn-red w-full mt-2">Crear tenant</button>
+    </form>
+    <p class="mt-4 text-[10px] font-bold text-slate-400 uppercase leading-tight italic">
+      Este flujo es solo para cortesías administrativas: no pide oferta ni genera Checkout. Las ventas directas se hacen desde Invitaciones para que el cliente complete el onboarding y pague de forma autónoma.
+    </p>
+  </div>
+</div>
+{% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if false %}
+<script>
+  (function () {
+    const hiddenClass = 'hidden';
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove(hiddenClass);
+      document.body.style.overflow = 'hidden';
+      const firstInput = modal.querySelector('input, select, textarea, button');
+      if (firstInput) firstInput.focus();
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add(hiddenClass);
+      if (!document.querySelector('[data-modal-root]:not(.hidden)')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('click', function (event) {
+      const openTrigger = event.target.closest('[data-modal-open]');
+      if (openTrigger) {
+        event.preventDefault();
+        openModal(openTrigger.getAttribute('data-modal-open'));
+        return;
+      }
+
+      const closeTrigger = event.target.closest('[data-modal-close]');
+      if (closeTrigger) {
+        event.preventDefault();
+        closeModal(closeTrigger.getAttribute('data-modal-close'));
+        return;
+      }
+
+      const backdrop = event.target.closest('[data-modal-root]');
+      if (backdrop && event.target === backdrop) {
+        closeModal(backdrop.id);
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('[data-modal-root]').forEach(function (modal) {
+        if (!modal.classList.contains(hiddenClass)) {
+          closeModal(modal.id);
+        }
+      });
+    });
+    document.querySelectorAll('[data-select-all]').forEach(function (toggle) {
+      toggle.addEventListener('change', function () {
+        document.querySelectorAll('[data-module-choice="' + toggle.dataset.selectAll + '"]').forEach(function (choice) { choice.checked = toggle.checked; });
+      });
+    });
+
+    const accountType = document.querySelector('[data-account-type]');
+    const partnerFields = Array.from(document.querySelectorAll('[data-account-partner-field]'));
+    function syncAccountFields() {
+      if (!accountType) return;
+      const showPartnerFields = accountType.value === 'partner';
+      partnerFields.forEach(function (field) {
+        field.classList.toggle(hiddenClass, !showPartnerFields);
+        field.querySelectorAll('input, select, textarea').forEach(function (control) {
+          control.disabled = !showPartnerFields;
+        });
+      });
+    }
+    if (accountType) {
+      accountType.addEventListener('change', syncAccountFields);
+      syncAccountFields();
+    }
+  })();
+</script>
+{% if admin_channel_charts %}
+<script>
+  (function () {
+    if (!window.echarts) return;
+    const charts = {{ admin_channel_charts|tojson }};
+    const palette = ['#C59B08', '#94A3B8', '#C7772C'];
+
+    const tierEl = document.getElementById('admin-tier-chart');
+    if (tierEl) {
+      const chart = echarts.init(tierEl);
+      chart.setOption({
+        animation: false,
+        color: palette,
+        tooltip: { trigger: 'item' },
+        series: [{
+          type: 'pie',
+          radius: ['45%', '70%'],
+          label: { fontWeight: 'bold' },
+          data: charts.partner_tiers.labels.map((label, idx) => ({ name: label, value: charts.partner_tiers.values[idx] }))
+        }]
+      });
+    }
+
+    const growthEl = document.getElementById('admin-growth-chart');
+    if (growthEl) {
+      const chart = echarts.init(growthEl);
+      chart.setOption({
+        animation: false,
+        color: ['#00132E', '#C52828'],
+        tooltip: { trigger: 'axis' },
+        legend: { bottom: 0 },
+        xAxis: { type: 'category', data: charts.growth.labels },
+        yAxis: { type: 'value' },
+        series: [
+          { name: 'Partners', type: 'line', smooth: true, data: charts.growth.partners },
+          { name: 'Tenants', type: 'line', smooth: true, data: charts.growth.tenants }
+        ]
+      });
+    }
+
+    const tenantEl = document.getElementById('admin-tenant-chart');
+    if (tenantEl) {
+      const chart = echarts.init(tenantEl);
+      chart.setOption({
+        animation: false,
+        color: ['#00132E', '#C52828'],
+        tooltip: { trigger: 'axis' },
+        legend: { bottom: 0 },
+        xAxis: { type: 'category', data: charts.tenant_ownership.labels },
+        yAxis: { type: 'value' },
+        series: [
+          { name: 'Totales', type: 'bar', data: charts.tenant_ownership.totals },
+          { name: 'Activos', type: 'bar', data: charts.tenant_ownership.active }
+        ]
+      });
+    }
+  })();
+</script>
+{% endif %}
+
+{% if active_tab == 'activity' %}
+<script>
+  (function () {
+    const storageKey = 'cp.activity.filters.v1';
+    const pageSize = 20;
+    const tableBody = document.getElementById('activity-table-body');
+    if (!tableBody) return;
+
+    const searchInput = document.getElementById('activity-filter-search');
+    const statusInput = document.getElementById('activity-filter-status');
+    const levelInput = document.getElementById('activity-filter-level');
+    const riskInput = document.getElementById('activity-filter-risk');
+    const resetButton = document.getElementById('activity-filter-reset');
+    const resultsCount = document.getElementById('activity-results-count');
+    const paginationInfo = document.getElementById('activity-pagination-info');
+    const prevButton = document.getElementById('activity-prev-page');
+    const nextButton = document.getElementById('activity-next-page');
+
+    const activityRank = { active: 4, warm: 3, inactive: 2, failed: 1, unknown: 0 };
+    const rows = Array.from(tableBody.querySelectorAll('tr'));
+    let state = { search: '', status: '', level: '', risk: '', page: 1 };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state = { ...state, ...parsed };
+      } catch (_) {}
+    }
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function syncInputs() {
+      searchInput.value = state.search || '';
+      statusInput.value = state.status || '';
+      levelInput.value = state.level || '';
+      riskInput.value = state.risk || '';
+    }
+
+    function compareRows(a, b) {
+      const levelDiff = (activityRank[b.dataset.level] || 0) - (activityRank[a.dataset.level] || 0);
+      if (levelDiff !== 0) return levelDiff;
+      const lastDiff = (b.dataset.last || '').localeCompare(a.dataset.last || '');
+      if (lastDiff !== 0) return lastDiff;
+      const clientsDiff = (Number(b.dataset.clients || -1) - Number(a.dataset.clients || -1));
+      if (clientsDiff !== 0) return clientsDiff;
+      return Number(a.dataset.inactive || 999999) - Number(b.dataset.inactive || 999999);
+    }
+
+    function rowMatches(row) {
+      const term = (state.search || '').trim().toLowerCase();
+      if (term && !String(row.dataset.search || '').includes(term)) return false;
+      if (state.status && row.dataset.status !== state.status) return false;
+      if (state.level && row.dataset.level !== state.level) return false;
+      if (state.risk && row.dataset.risk !== state.risk) return false;
+      return true;
+    }
+
+    function render() {
+      const filtered = rows.filter(rowMatches).sort(compareRows);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
+      const start = (state.page - 1) * pageSize;
+      const end = start + pageSize;
+      const visibleSet = new Set(filtered.slice(start, end));
+
+      rows.forEach((row) => {
+        row.style.display = visibleSet.has(row) ? '' : 'none';
+      });
+      filtered.forEach((row) => tableBody.appendChild(row));
+
+      resultsCount.textContent = String(filtered.length);
+      paginationInfo.textContent = 'Página ' + state.page + ' / ' + totalPages;
+      prevButton.disabled = state.page <= 1;
+      nextButton.disabled = state.page >= totalPages;
+      prevButton.style.opacity = prevButton.disabled ? '0.5' : '1';
+      nextButton.style.opacity = nextButton.disabled ? '0.5' : '1';
+      saveState();
+    }
+
+    loadState();
+    syncInputs();
+    render();
+
+    function bindFilter(element, key) {
+      element.addEventListener('input', function () {
+        state[key] = element.value;
+        state.page = 1;
+        render();
+      });
+      element.addEventListener('change', function () {
+        state[key] = element.value;
+        state.page = 1;
+        render();
+      });
+    }
+
+    bindFilter(searchInput, 'search');
+    bindFilter(statusInput, 'status');
+    bindFilter(levelInput, 'level');
+    bindFilter(riskInput, 'risk');
+
+    resetButton.addEventListener('click', function () {
+      state = { search: '', status: '', level: '', risk: '', page: 1 };
+      syncInputs();
+      render();
+    });
+
+    prevButton.addEventListener('click', function () {
+      if (state.page <= 1) return;
+      state.page -= 1;
+      render();
+    });
+
+    nextButton.addEventListener('click', function () {
+      state.page += 1;
+      render();
+    });
+  })();
+</script>
+{% endif %}
+{% endif %}
+{% endblock %}

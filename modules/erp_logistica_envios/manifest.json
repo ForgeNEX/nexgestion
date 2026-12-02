@@ -1,0 +1,123 @@
+{
+    "slug": "erp_logistica_envios",
+    "name": "ERP Logistica · Envios",
+    "description": "Centro operativo de envios, trazabilidad y garantias postventa.",
+    "version": "0.1.0",
+    "icon": "truck",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "depends_on": [
+        "erp_logistica_almacenes",
+        "erp_logistica_ventas"
+    ],
+    "suggests": [
+        "erp_logistica_ventas",
+        "erp_logistica_almacenes"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "erp.logistica.envios.core"
+    ],
+    "consumes": [
+        "erp.logistica.almacen.core",
+        "erp.logistica.ventas.core"
+    ],
+    "views": [
+        {
+            "id": "erp_log_env_procesar",
+            "title": "Procesar Envios",
+            "file": "procesar.php",
+            "menu": true,
+            "order": 240,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_env_trazabilidad",
+            "title": "Trazabilidad",
+            "file": "trazabilidad.php",
+            "menu": true,
+            "order": 241,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_env_albaranes",
+            "title": "Albaranes de venta",
+            "file": "albaranes.php",
+            "menu": true,
+            "order": 242,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_env_garantias",
+            "title": "Garantias",
+            "file": "garantias.php",
+            "menu": true,
+            "order": 243,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "erp_logistica_envios_save_shipment",
+            "view": "erp_log_env_procesar",
+            "file": "save_shipment.php",
+            "permission": "erp_log_env_procesar.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_envios_update_shipment",
+            "view": "erp_log_env_trazabilidad",
+            "file": "update_shipment.php",
+            "permission": "erp_log_env_trazabilidad.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_envios_create_delivery_note",
+            "view": "erp_log_env_albaranes",
+            "file": "create_delivery_note.php",
+            "permission": "erp_log_env_albaranes.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_envios_download_delivery_note",
+            "view": "erp_log_env_albaranes",
+            "file": "download_delivery_note.php",
+            "permission": "erp_log_env_albaranes.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "erp_logistica_envios_save_warranty",
+            "view": "erp_log_env_garantias",
+            "file": "save_warranty.php",
+            "permission": "erp_log_env_garantias.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [],
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql"
+}

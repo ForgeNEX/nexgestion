@@ -1,0 +1,184 @@
+{
+    "slug": "erp_logistica_ventas",
+    "name": "ERP Logistica · Ventas",
+    "description": "Pipeline comercial logistico: pedidos, devoluciones, vales y fidelizacion.",
+    "version": "0.1.0",
+    "icon": "receipt",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "depends_on": [
+        "crm_core",
+        "erp_logistica_catalogo",
+        "erp_logistica_almacenes"
+    ],
+    "suggests": [
+        "erp_logistica_catalogo",
+        "erp_logistica_envios",
+        "erp_logistica_pos"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "erp.logistica.ventas.core"
+    ],
+    "consumes": [
+        "crm.clients.core",
+        "crm.tasks.core",
+        "crm.finanzas.budgets",
+        "erp.logistica.almacen.core"
+    ],
+    "views": [
+        {
+            "id": "erp_log_dashboard",
+            "title": "ERP Dashboard",
+            "file": "dashboard.php",
+            "menu": true,
+            "order": 209,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_ventas_pedidos",
+            "title": "Pedidos de Venta",
+            "file": "pedidos.php",
+            "menu": true,
+            "order": 210,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_ventas_devoluciones",
+            "title": "Devoluciones",
+            "file": "devoluciones.php",
+            "menu": true,
+            "order": 211,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "erp_log_informes",
+            "title": "Informes",
+            "file": "informes.php",
+            "menu": true,
+            "order": 213,
+            "permissions": [
+                "ver",
+                "gestionar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "erp_log_ventas_fidelizacion",
+            "title": "Fidelizacion",
+            "file": "fidelizacion.php",
+            "menu": true,
+            "order": 212,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "erp_logistica_ventas_save_order",
+            "view": "erp_log_ventas_pedidos",
+            "file": "save_order.php",
+            "permission": "erp_log_ventas_pedidos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_ventas_update_order",
+            "view": "erp_log_ventas_pedidos",
+            "file": "update_order.php",
+            "permission": "erp_log_ventas_pedidos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_ventas_create_core_budget",
+            "view": "erp_log_ventas_pedidos",
+            "file": "create_core_budget.php",
+            "permission": "erp_log_ventas_pedidos.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_ventas_run_integrity_audit",
+            "view": "erp_log_dashboard",
+            "file": "run_integrity_audit.php",
+            "permission": "erp_log_dashboard.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_ventas_save_return",
+            "view": "erp_log_ventas_devoluciones",
+            "file": "save_return.php",
+            "permission": "erp_log_ventas_devoluciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_ventas_update_return",
+            "view": "erp_log_ventas_devoluciones",
+            "file": "update_return.php",
+            "permission": "erp_log_ventas_devoluciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "erp_logistica_ventas_save_loyalty",
+            "view": "erp_log_ventas_fidelizacion",
+            "file": "save_loyalty.php",
+            "permission": "erp_log_ventas_fidelizacion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "erp_logistica_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "erp_logistica",
+            "title": "ERP Logistica",
+            "file": "client_panel.php",
+            "order": 220,
+            "permission": "erp_log_ventas_pedidos.ver"
+        },
+        {
+            "id": "erp_logistica_prospect_panel",
+            "point": "prospect.profile.panels",
+            "tab_id": "erp_logistica",
+            "title": "ERP Logistica",
+            "file": "prospect_panel.php",
+            "order": 220,
+            "permission": "erp_log_ventas_pedidos.ver"
+        },
+        {
+            "id": "erp_logistica_reports_catalog",
+            "point": "reports.catalog",
+            "title": "Informes de Logística y Ventas",
+            "file": "reports_catalog.php",
+            "order": 240,
+            "permission": "erp_log_informes.ver"
+        }
+    ],
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql"
+}

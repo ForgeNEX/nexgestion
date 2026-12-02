@@ -1,0 +1,36 @@
+<label
+<input data-core-list-bulk-select-all= id=tickets-bulk-select-all type=checkbox
+<button data-core-list-bulk-select-filtered= id=tickets-bulk-select-filtered type=button
+<button id=tickets-tags-manage-btn title=Gestionar etiquetas type=button
+<button data-bulk-ticket-action=mark_read type=button
+<button data-bulk-ticket-action=mark_unread type=button
+<button data-bulk-ticket-action=close type=button
+<button data-bulk-ticket-action=reopen type=button
+<button id=tickets-bulk-delete-btn type=button
+<label
+<select data-core-select= data-core-select-placeholder=Estado data-core-select-search=false name=status_filter options=[,open*,answered_customer*,answered_staff*,closed*]
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Desde data-core-datepicker-value-format=Y-m-d name=date_from type=text value=<?php echo s($ticketDateFrom); ?>
+<label
+<input data-core-datepicker= data-core-datepicker-alt-format=d/m/Y data-core-datepicker-compact=true data-core-datepicker-placeholder=Hasta data-core-datepicker-value-format=Y-m-d name=date_to type=text value=<?php echo s($ticketDateTo); ?>
+<label
+<select data-core-select= data-core-select-engine=pines data-core-select-placeholder=Todas las etiquetas data-core-select-search=true multiple= name=tag_ids[] options=[<?php echo $ticketTagId; ?>*]
+<input aria-label=Seleccionar ticket <?php echo $tid; ?> data-core-list-bulk-select= type=checkbox value=<?php echo $tid; ?>
+<button data-contact-email=<?php echo s((string)$contact['email']); ?> data-contact-entity=<?php echo s((string)($contact['match']['entity']??'')); ?> data-contact-entity-id=<?php echo (int)($contact['match']['id']??0); ?> data-contact-name=<?php echo s((string)$contact['name']); ?> data-contact-phone=<?php echo s((string)$contact['phone']); ?> data-ticket-contact= data-ticket-id=<?php echo $tid; ?> type=button
+<button data-ticket-assigned-tag-ids=<?php echo s(implode(',', array_map(static fn(array $it): string => (string) ((int) ($it['id'] ?? 0)), $assigned))); ?> data-ticket-id=<?php echo $tid; ?> data-ticket-tags-btn= title=Editar etiquetas type=button
+<button data-ticket-id=<?php echo $tid; ?> data-ticket-menu-btn= type=button
+<button data-close-tags-modal= type=button
+<input id=tickets-create-tag-input name=name placeholder=Etiqueta (usa coma para varias) required= type=text
+<input name=color type=color value=#3B82F6
+<button type=submit
+<input data-tag-name= type=text value=<?php echo s((string)$tg['name']); ?>
+<input data-tag-color= type=color value=<?php echo s((string)$tg['color']); ?>
+<button data-save-tag=<?php echo (int)$tg['id']; ?> type=button
+<button data-delete-tag=<?php echo (int)$tg['id']; ?> type=button
+<button data-close-contact-modal= type=button
+<button id=ticket-action-view type=button
+<button id=ticket-action-convert-lead type=button
+<button id=ticket-action-link-email type=button
+<button id=ticket-action-close type=button
+<button id=ticket-action-reopen type=button
+<button id=ticket-action-delete type=button

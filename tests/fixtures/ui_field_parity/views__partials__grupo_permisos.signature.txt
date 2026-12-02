@@ -1,0 +1,17 @@
+<button hx-get=router.php?view=<?php echo urlencode($grupos_action_view); ?><?php echo $group_permissions_is_config ? '&section=configuracion_grupos' : ''; ?> hx-swap=innerHTML hx-target=<?php echo s($group_permissions_target); ?> type=button
+<button hx-get=router.php?view=<?php echo urlencode($grupos_action_view); ?><?php echo $group_permissions_is_config ? '&section=configuracion_grupos' : ''; ?> hx-swap=innerHTML hx-target=<?php echo s($group_permissions_target); ?> type=button
+<button hx-get=<?php echo s($group_permissions_back_url); ?> hx-push-url=<?php echo s($group_permissions_is_config ? 'admin.php?view=configuracion&section=configuracion_grupos' : 'admin.php?view=grupos'); ?> hx-swap=innerHTML hx-target=<?php echo s($group_permissions_target); ?> type=button
+<input name=id type=hidden value=<?php echo $group_permissions_id; ?>
+<input name=return_to_permissions type=hidden value=1
+<input name=permission_module type=hidden value=<?php echo s($group_permissions_selected_slug); ?>
+<input name=permission_domain type=hidden value=<?php echo s($group_permissions_selected_domain); ?>
+<button type=submit
+<label
+<select data-core-select= data-core-select-placeholder=Módulo data-core-select-search=false name=permission_module options=[crm_core*,<?php echo s($group_permissions_option_slug); ?>*]
+<label
+<input autocomplete=off data-group-permissions-search= name=permission_search placeholder=Buscar acción… type=search
+<input name=slug type=hidden value=<?php echo s($group_permissions_selected_slug); ?>
+<input name=group_id type=hidden value=<?php echo $group_permissions_id; ?>
+<input name=can_access type=hidden value=<?php echo $group_permissions_access_allowed ? '0' : '1'; ?>
+<button data-permission-toggle-button=1 data-permission-toggle-current-class=<?php echo s(ui_badge_classes($group_permissions_access_allowed ? 'emerald' : 'red', 'soft', 'sm')); ?> data-permission-toggle-next-class=<?php echo s(ui_badge_classes($group_permissions_access_allowed ? 'red' : 'emerald', 'soft', 'sm')); ?> data-permission-toggle-next-label=<?php echo s($group_permissions_access_allowed ? 'Bloqueado' : 'Permitido'); ?> type=submit
+<button data-group-permission-domain-card=1 data-permission-search=<?php echo s($group_permissions_domain_card['label'] . ' ' . $group_permissions_domain_card['search']); ?> hx-get=<?php echo s($group_permissions_domain_router_url); ?> hx-indicator=#hx-global-loading hx-swap=innerHTML hx-target=#group-permission-modal-container type=button

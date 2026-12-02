@@ -1,0 +1,397 @@
+{
+    "slug": "broker_hipotecario",
+    "name": "Broker Hipotecario",
+    "description": "Gestión hipotecaria: simulaciones, expedientes, inmuebles, bancos y perfilado financiero de clientes.",
+    "version": "0.1.0",
+    "icon": "bank",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 9900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "broker_simulador",
+            "title": "Simulador",
+            "file": "simulador.php",
+            "menu": true,
+            "order": 200,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "broker_expedientes",
+            "title": "Expedientes",
+            "file": "expedientes.php",
+            "menu": true,
+            "order": 210,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "broker_inmuebles",
+            "title": "Inmuebles",
+            "file": "inmuebles.php",
+            "menu": true,
+            "order": 220,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "broker_bancos",
+            "title": "Bancos",
+            "file": "bancos.php",
+            "menu": true,
+            "order": 230,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "broker_expediente_detalle",
+            "title": "Detalle Expediente",
+            "file": "expediente_detalle.php",
+            "menu": false,
+            "order": 211,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "broker_simulacion_detalle",
+            "title": "Detalle Simulacion",
+            "file": "simulacion_detalle.php",
+            "menu": false,
+            "order": 201,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "broker_config",
+            "title": "Config Broker",
+            "file": "config.php",
+            "menu": false,
+            "order": 240,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "broker_simulador_form",
+            "title": "Calculadora",
+            "file": "simulador_form.php",
+            "menu": false,
+            "order": 202,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_simulacion",
+            "view": "broker_simulador",
+            "file": "save_simulacion.php",
+            "permission": "broker_simulador.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_simulacion",
+            "view": "broker_simulador",
+            "file": "delete_simulacion.php",
+            "permission": "broker_simulador.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_ingreso",
+            "view": "broker_simulador",
+            "file": "save_ingreso.php",
+            "permission": "broker_simulador.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_ingreso",
+            "view": "broker_simulador",
+            "file": "delete_ingreso.php",
+            "permission": "broker_simulador.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_deuda",
+            "view": "broker_simulador",
+            "file": "save_deuda.php",
+            "permission": "broker_simulador.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_deuda",
+            "view": "broker_simulador",
+            "file": "delete_deuda.php",
+            "permission": "broker_simulador.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_expediente",
+            "view": "broker_expedientes",
+            "file": "save_expediente.php",
+            "permission": "broker_expedientes.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_expediente_status",
+            "view": "broker_expediente_detalle",
+            "file": "update_expediente_status.php",
+            "permission": "broker_expediente_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_expediente",
+            "view": "broker_expedientes",
+            "file": "delete_expediente.php",
+            "permission": "broker_expedientes.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_oferta",
+            "view": "broker_expediente_detalle",
+            "file": "save_oferta.php",
+            "permission": "broker_expediente_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_oferta",
+            "view": "broker_expediente_detalle",
+            "file": "delete_oferta.php",
+            "permission": "broker_expediente_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_hito",
+            "view": "broker_expediente_detalle",
+            "file": "save_hito.php",
+            "permission": "broker_expediente_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "toggle_hito",
+            "view": "broker_expediente_detalle",
+            "file": "toggle_hito.php",
+            "permission": "broker_expediente_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_nota_expediente",
+            "view": "broker_expediente_detalle",
+            "file": "save_nota_expediente.php",
+            "permission": "broker_expediente_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_nota_expediente",
+            "view": "broker_expediente_detalle",
+            "file": "delete_nota_expediente.php",
+            "permission": "broker_expediente_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_banco",
+            "view": "broker_bancos",
+            "file": "save_banco.php",
+            "permission": "broker_bancos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_banco",
+            "view": "broker_bancos",
+            "file": "delete_banco.php",
+            "permission": "broker_bancos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_inmueble",
+            "view": "broker_inmuebles",
+            "file": "save_inmueble.php",
+            "permission": "broker_inmuebles.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_inmueble",
+            "view": "broker_inmuebles",
+            "file": "delete_inmueble.php",
+            "permission": "broker_inmuebles.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_notaria",
+            "view": "broker_config",
+            "file": "save_notaria.php",
+            "permission": "broker_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_notaria",
+            "view": "broker_config",
+            "file": "delete_notaria.php",
+            "permission": "broker_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_gasto",
+            "view": "broker_config",
+            "file": "save_gasto.php",
+            "permission": "broker_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_gasto",
+            "view": "broker_config",
+            "file": "delete_gasto.php",
+            "permission": "broker_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "save_colaborador",
+            "view": "broker_config",
+            "file": "save_colaborador.php",
+            "permission": "broker_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_colaborador",
+            "view": "broker_config",
+            "file": "delete_colaborador.php",
+            "permission": "broker_config.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ajax_search_clients",
+            "view": "broker_simulador_form",
+            "file": "ajax_search_clients.php",
+            "permission": "broker_simulador.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "ajax_client_profile",
+            "view": "broker_simulador_form",
+            "file": "ajax_client_profile.php",
+            "permission": "broker_simulador.ver",
+            "methods": [
+                "GET"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "broker_hipoteca_tab",
+            "point": "client.profile.panels",
+            "tab_id": "broker_hipoteca",
+            "title": "Hipoteca",
+            "file": "client_hipoteca_panel.php",
+            "order": 200,
+            "permission": "broker_simulador.ver"
+        },
+        {
+            "id": "broker_kpis_widget",
+            "point": "dashboard.widgets",
+            "widget_id": "broker_kpis",
+            "title": "Broker · Expedientes",
+            "file": "dashboard_widget.php",
+            "size": "wide",
+            "order": 100,
+            "permission": "broker_expedientes.ver"
+        },
+        {
+            "id": "broker_config_btn",
+            "point": "admin.settings.modules",
+            "title": "Broker Hipotecario",
+            "file": "config_button.php",
+            "order": 200,
+            "permission": "broker_config.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "contracts",
+        "proposals",
+        "real_estate"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

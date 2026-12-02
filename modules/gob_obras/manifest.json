@@ -1,0 +1,379 @@
+{
+  "slug": "gob_obras",
+  "name": "NEX Obras · Obras y proyectos",
+  "description": "Obras con baseline y desviación, cronograma, tareas, subcontratas con hitos, documentos, incidencias de obra y el libro mayor de coste real (gob_costes) de la suite NEX Obras. Hub de datos que consumen finanzas, RRHH, compras, postventa e IA.",
+  "version": "1.1.0",
+  "icon": "crane",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 9900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core",
+    "gob_base"
+  ],
+  "suggests": [
+    "gob_presupuestos",
+    "gob_compras",
+    "gob_finanzas",
+    "gob_rrhh",
+    "gob_postventa"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.obras.core"
+  ],
+  "consumes": [
+    "gob.base.core",
+    "crm_core.clients"
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gob/obras/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_obras_sidebar",
+      "point": "sidebar.main",
+      "title": "NEX Obras · Obras",
+      "file": "sidebar_link.php",
+      "order": 368,
+      "permission": "gobo_proyectos.ver"
+    },
+    {
+      "id": "gob_obras_client_panel",
+      "point": "client.profile.panels",
+      "title": "Obras del cliente",
+      "file": "client_panel.php",
+      "order": 368,
+      "permission": "gobo_proyectos.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobo_proyectos",
+      "title": "Obras y proyectos",
+      "file": "proyectos.php",
+      "menu": false,
+      "order": 368,
+      "permissions": [
+        "ver",
+        "crear",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    },
+    {
+      "id": "gobo_proyecto_form",
+      "title": "Obra · Formulario",
+      "file": "proyecto_form.php",
+      "menu": false,
+      "order": 368.1,
+      "permissions": [
+        "crear",
+        "editar"
+      ]
+    },
+    {
+      "id": "gobo_proyecto_detalle",
+      "title": "Obra · Panel",
+      "file": "proyecto_detalle.php",
+      "menu": false,
+      "order": 368.2,
+      "permissions": [
+        "ver",
+        "editar",
+        "exportar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobo_obra_geocode",
+      "view": "gobo_proyecto_form",
+      "file": "gobo_obra_geocode.php",
+      "permission": "gobo_proyecto_form.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_geo_config",
+      "view": "gobo_proyecto_form",
+      "file": "gobo_geo_config.php",
+      "permission": "gobo_proyecto_form.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_obra_alertas",
+      "view": "gobo_proyectos",
+      "file": "gobo_obra_alertas.php",
+      "permission": "gobo_proyectos.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "gobo_obra_save",
+      "view": "gobo_proyecto_form",
+      "file": "gobo_obra_save.php",
+      "permission": "gobo_proyecto_form.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_obra_delete",
+      "view": "gobo_proyectos",
+      "file": "gobo_obra_delete.php",
+      "permission": "gobo_proyectos.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_obra_estado",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_obra_estado.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_obra_cerrar",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_obra_cerrar.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_obra_bulk",
+      "view": "gobo_proyectos",
+      "file": "gobo_obra_bulk.php",
+      "permission": "gobo_proyectos.bulk",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_obra_export",
+      "view": "gobo_proyectos",
+      "file": "gobo_obra_export.php",
+      "permission": "gobo_proyectos.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_obra_certificar",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_obra_certificar.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_crono_save",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_crono_save.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_crono_delete",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_crono_delete.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_crono_move",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_crono_move.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_crono_export",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_crono_export.php",
+      "permission": "gobo_proyecto_detalle.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_tarea_save",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_tarea_save.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_tarea_delete",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_tarea_delete.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_tarea_estado",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_tarea_estado.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_sub_save",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_sub_save.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_sub_delete",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_sub_delete.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_sub_hito_save",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_sub_hito_save.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_sub_eval",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_sub_eval.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_doc_save",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_doc_save.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_doc_delete",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_doc_delete.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_inc_save",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_inc_save.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_inc_estado",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_inc_estado.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_inc_delete",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_inc_delete.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_inc_lecciones",
+      "view": "gobo_proyectos",
+      "file": "gobo_inc_lecciones.php",
+      "permission": "gobo_proyectos.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_coste_save",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_coste_save.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobo_coste_delete",
+      "view": "gobo_proyecto_detalle",
+      "file": "gobo_coste_delete.php",
+      "permission": "gobo_proyecto_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    }
+  ]
+}

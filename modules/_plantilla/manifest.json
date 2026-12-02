@@ -1,0 +1,69 @@
+{
+    "slug": "_plantilla",
+    "name": "Plantilla de modulo",
+    "description": "Esqueleto canonico de modulo externo: una entidad con listado, alta y edicion escritos con las primitivas UI del core.",
+    "version": "1.0.0",
+    "icon": "clipboard-check",
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "plantilla_servicios",
+            "title": "Servicios",
+            "file": "servicios.php",
+            "menu": false,
+            "order": 900,
+            "icon": "clipboard",
+            "permissions": ["ver", "gestionar"]
+        },
+        {
+            "id": "plantilla_ajustes",
+            "title": "Ajustes",
+            "file": "ajustes.php",
+            "menu": false,
+            "order": 901,
+            "permissions": ["ver", "gestionar"]
+        }
+    ],
+    "actions": [
+        {
+            "id": "create_servicio",
+            "view": "plantilla_servicios",
+            "file": "create_servicio.php",
+            "permission": "plantilla_servicios.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "update_servicio",
+            "view": "plantilla_servicios",
+            "file": "update_servicio.php",
+            "permission": "plantilla_servicios.gestionar",
+            "methods": ["POST"]
+        },
+        {
+            "id": "save_ajustes",
+            "view": "plantilla_ajustes",
+            "file": "save_ajustes.php",
+            "permission": "plantilla_ajustes.gestionar",
+            "methods": ["POST"]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "plantilla_sidebar",
+            "point": "sidebar.main",
+            "title": "Plantilla",
+            "file": "sidebar_link.php",
+            "order": 900,
+            "permission": "plantilla_servicios.ver"
+        }
+    ],
+    "depends_on": ["crm_core"],
+    "suggests": [],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

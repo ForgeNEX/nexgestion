@@ -1,0 +1,53 @@
+{
+    "slug": "erp_logistica_recepcion",
+    "name": "ERP Logistica · Recepcion",
+    "description": "Recepciones ERP: albaranes de entrada vinculados a pedidos de compra y stock.",
+    "version": "0.1.0",
+    "icon": "package",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "depends_on": [
+        "erp_logistica_compras"
+    ],
+    "suggests": [
+        "erp_logistica_almacenes",
+        "erp_logistica_compras"
+    ],
+    "conflicts_with": [],
+    "provides": [
+        "erp.logistica.recepcion.core"
+    ],
+    "consumes": [
+        "erp.logistica.compras.core",
+        "erp.logistica.almacen.core"
+    ],
+    "views": [
+        {
+            "id": "erp_log_recepcion_entradas",
+            "title": "Recepciones",
+            "file": "recepciones.php",
+            "menu": true,
+            "order": 240,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "erp_logistica_recepcion_save_receipt",
+            "view": "erp_log_recepcion_entradas",
+            "file": "save_receipt.php",
+            "permission": "erp_log_recepcion_entradas.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [],
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql"
+}

@@ -1,0 +1,100 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ target_user['email'] }} · Cuenta · NEXGestion{% endblock %}
+
+{% block content %}
+<section class="space-y-8">
+  <header>
+    <a href="{{ url_for('admin_dashboard', tab='users') }}" class="text-xs font-black uppercase text-slate-500 hover:underline">← Volver a cuentas</a>
+    <div class="flex items-center gap-3 flex-wrap mt-4">
+      <h1 class="text-4xl font-extrabold uppercase tracking-tighter break-words">{{ partner['name'] if partner else target_user['email'] }}</h1>
+      <span class="badge badge-{{ 'active' if target_user['is_active'] else 'failed' }}">{{ 'activo' if target_user['is_active'] else 'inactivo' }}</span>
+      {% if partner %}<span class="badge badge-{{ partner['tier'] }}">{{ partner['tier'] }}</span>{% endif %}
+    </div>
+    <p class="text-sm font-bold text-slate-500">{{ target_user['email'] }} · Cuenta #{{ target_user['id'] }}</p>
+  </header>
+
+  {% if admin_notice_payload and admin_notice_payload['message'] %}<div class="brutalist-card p-4 bg-white font-bold">{{ admin_notice_payload['message'] }}</div>{% endif %}
+
+  {% if partner %}
+  <div class="grid lg:grid-cols-3 gap-8">
+    <article class="brutalist-card p-6 bg-white lg:col-span-2">
+      <h2 class="text-2xl font-extrabold uppercase mb-2">Canal Partner</h2>
+      <p class="text-xs font-bold text-slate-500 mb-6">Datos comerciales del canal. La propiedad y la facturación de cada cliente se gestionan fuera de esta ficha.</p>
+      <form method="post" action="{{ url_for('create_partner') }}" class="grid sm:grid-cols-2 gap-4">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}"><input type="hidden" name="partner_id" value="{{ partner['id'] }}">
+        <div><label class="block text-[10px] font-black uppercase mb-1">Nombre</label><input name="name" value="{{ partner['name'] }}" class="form-input" required></div>
+        <div><label class="block text-[10px] font-black uppercase mb-1">Email</label><input name="email" type="email" value="{{ partner['contact_email'] }}" class="form-input" required></div>
+        <div><label class="block text-[10px] font-black uppercase mb-1">Contacto</label><input name="contact_name" value="{{ partner['contact_name'] or '' }}" class="form-input"></div>
+        <div><label class="block text-[10px] font-black uppercase mb-1">Móvil</label><input name="mobile_phone" value="{{ partner['mobile_phone'] or '' }}" class="form-input"></div>
+        <div><label class="block text-[10px] font-black uppercase mb-1">Rango</label><select name="tier" class="form-input"><option value="bronze" {% if partner['tier'] == 'bronze' %}selected{% endif %}>Bronze</option><option value="silver" {% if partner['tier'] == 'silver' %}selected{% endif %}>Silver</option><option value="gold" {% if partner['tier'] == 'gold' %}selected{% endif %}>Gold</option></select></div>
+        <div><div class="block text-[10px] font-black uppercase mb-1">Estado</div><div class="form-input bg-slate-50 text-slate-500">{{ 'Canal activo' if partner['is_channel_active'] else 'Canal inactivo' }}</div></div>
+        <button class="btn-dark sm:col-span-2">Guardar perfil comercial</button>
+      </form>
+    </article>
+    <article class="brutalist-card p-6 bg-white">
+      <h2 class="text-2xl font-extrabold uppercase mb-6">Acceso</h2>
+      {% if can_manage %}
+      <form method="post" action="{{ url_for('reset_user_password', user_id=target_user['id']) }}" class="mb-4"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}"><button class="btn-dark w-full">Restablecer password</button></form>
+      {% if not is_self %}<form method="post" action="{{ url_for('toggle_user_status', user_id=target_user['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}"><button class="btn-red w-full">{{ 'Desactivar canal' if target_user['is_active'] else 'Activar canal' }}</button></form>{% else %}<p class="text-xs font-bold text-slate-500">Tu propia cuenta no puede desactivarse.</p>{% endif %}
+      {% else %}<p class="text-sm font-bold text-slate-400">Sólo superadmin puede modificar accesos.</p>{% endif %}
+    </article>
+  </div>
+
+  <article class="brutalist-card p-6 bg-white">
+    <div class="flex flex-wrap gap-4 items-start justify-between mb-5">
+      <div><h2 class="text-2xl font-extrabold uppercase">CRM de cortesía</h2><p class="text-xs font-bold text-slate-500 mt-2">Administración crea el CRM desde Tenants y aquí sólo vincula uno disponible. Si el canal se desactiva, ese mismo CRM inicia 14 días de prueba directa.</p></div>
+      <a href="{{ url_for('admin_dashboard', tab='tenants') }}" class="btn-dark w-auto">Crear CRM en Tenants</a>
+    </div>
+    {% if courtesy_record %}
+      <div class="border-2 border-slate-200 rounded-xl p-4 flex flex-wrap gap-4 items-center justify-between">
+        <div><div class="font-black uppercase">{{ courtesy_record['slug'] or 'CRM en preparación' }}</div><div class="text-xs text-slate-500">{{ courtesy_record['domain'] or '-' }} · {{ courtesy_record['status'] }}</div></div>
+        {% if courtesy_record['slug'] %}<a href="{{ url_for('admin_tenant_detail', slug=courtesy_record['slug']) }}" class="btn-dark w-auto">Abrir CRM</a>{% endif %}
+      </div>
+    {% elif can_manage and courtesy_candidates %}
+      <form method="post" action="{{ url_for('admin_assign_partner_courtesy', user_id=target_user['id']) }}" class="flex flex-wrap gap-4 items-end">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="grow"><label class="block text-[10px] font-black uppercase mb-1">CRM administrativo disponible</label><select required name="tenant_slug" class="form-input"><option value="">Selecciona un CRM creado manualmente</option>{% for tenant in courtesy_candidates %}<option value="{{ tenant['slug'] }}">{{ tenant['slug'] }} · {{ tenant['business_name'] or tenant['admin_email'] or tenant['domain'] }}</option>{% endfor %}</select></div>
+        <button class="btn-red w-auto">Asignar cortesía</button>
+      </form>
+    {% elif can_manage %}<p class="text-sm font-bold text-slate-400">No hay CRM administrativos disponibles para asignar. Crea uno desde Tenants y vuelve a esta ficha.</p>{% endif %}
+  </article>
+
+  <article class="brutalist-card overflow-x-auto bg-white">
+    <div class="p-6 border-b-2 border-slate-200">
+      <h2 class="text-2xl font-extrabold uppercase">CRM de clientes atribuidos</h2>
+      <p class="text-xs font-bold text-slate-500 mt-2">La atribución manual registra el canal comercial. No cambia el titular, su facturación ni concede acceso al CRM.</p>
+      {% if can_manage and attribution_candidates %}
+      <form method="post" action="{{ url_for('admin_assign_partner_tenant_attribution', user_id=target_user['id']) }}" class="mt-5 flex flex-wrap gap-4 items-end">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="grow"><label class="block text-[10px] font-black uppercase mb-1">CRM de cliente sin atribuir</label><select required name="tenant_slug" class="form-input"><option value="">Selecciona un CRM</option>{% for tenant in attribution_candidates %}<option value="{{ tenant['slug'] }}">{{ tenant['slug'] }} · {{ tenant['business_name'] or tenant['admin_email'] or tenant['domain'] }}</option>{% endfor %}</select></div>
+        <button class="btn-dark w-auto">Atribuir al Partner</button>
+      </form>
+      {% endif %}
+    </div>
+    <table><thead><tr><th>CRM</th><th>Runtime</th><th>Estado comercial</th><th></th></tr></thead><tbody>{% for tenant in attributed_tenants %}<tr><td><div class="font-black uppercase">{{ tenant['slug'] }}</div><div class="text-xs text-slate-500">{{ tenant['domain'] }}</div></td><td><span class="badge badge-{{ tenant['status'] }}">{{ tenant['status'] }}</span></td><td><span class="badge badge-{{ 'active' if tenant['billing_status'] == 'active' else 'pending' }}">{{ tenant['billing_status'] }}</span></td><td><a href="{{ url_for('admin_tenant_detail', slug=tenant['slug']) }}" class="btn-dark w-auto">Abrir</a></td></tr>{% else %}<tr><td colspan="4" class="text-center text-slate-500 font-bold uppercase">Sin CRM atribuidos</td></tr>{% endfor %}</tbody></table>
+  </article>
+
+  <article class="brutalist-card p-6 bg-white">
+    <h2 class="text-2xl font-extrabold uppercase mb-6">Comisiones</h2>
+    <dl class="grid sm:grid-cols-3 gap-4"><div><dt class="text-[10px] font-black uppercase text-slate-400">Pendiente</dt><dd class="text-3xl font-extrabold">{{ commission_totals['pending_label'] }}</dd></div><div><dt class="text-[10px] font-black uppercase text-slate-400">Liquidado</dt><dd class="text-3xl font-extrabold">{{ commission_totals['paid_label'] }}</dd></div><div><dt class="text-[10px] font-black uppercase text-slate-400">Histórico total</dt><dd class="text-3xl font-extrabold">{{ commission_totals['total_label'] }}</dd></div></dl>
+    <details class="mt-6"><summary class="font-black cursor-pointer">Ver liquidaciones históricas ({{ commission_rows|length }})</summary><div class="overflow-x-auto mt-4"><table><thead><tr><th>Periodo</th><th>Directos</th><th>Total</th><th>Estado</th></tr></thead><tbody>{% for row in commission_rows %}<tr><td>{{ row['period_month'] }}</td><td>{{ row['amount_direct_label'] }}</td><td class="font-black">{{ row['amount_total_label'] }}</td><td><span class="badge badge-{{ 'active' if row['status'] == 'paid' else 'pending' }}">{{ row['status'] }}</span></td></tr>{% else %}<tr><td colspan="4" class="text-center text-slate-500 font-bold uppercase">Sin liquidaciones</td></tr>{% endfor %}</tbody></table></div></details>
+  </article>
+
+  <details class="brutalist-card p-6 bg-white">
+    <summary class="text-xl font-extrabold uppercase cursor-pointer">Historial y vínculos de cuenta</summary>
+    <div class="grid lg:grid-cols-2 gap-8 mt-6">
+      <article><h2 class="text-lg font-extrabold uppercase mb-3">Grants históricos</h2>{% for grant in grants %}<div class="border-t-2 border-slate-200 py-3"><div class="font-black uppercase">{{ grant['module_name'] }}</div><div class="text-[10px] text-slate-500">{{ grant['module_slug'] }}</div></div>{% else %}<p class="text-sm font-bold text-slate-400">Sin grants históricos.</p>{% endfor %}</article>
+      <article><h2 class="text-lg font-extrabold uppercase mb-3">Identidades externas</h2>{% for identity in identities %}<div class="border-t-2 border-slate-200 py-3"><div class="font-black uppercase">{{ identity['provider'] }}</div><div class="text-xs text-slate-500 break-words">{{ identity['email_snapshot'] }} · vinculada {{ identity['created_at'] }}</div></div>{% else %}<p class="text-sm font-bold text-slate-400">Sin identidades externas vinculadas.</p>{% endfor %}</article>
+      <article><h2 class="text-lg font-extrabold uppercase mb-3">Membresías propias</h2>{% for membership in memberships %}<a href="{{ url_for('admin_tenant_detail', slug=membership['slug']) }}" class="block border-t-2 border-slate-200 py-3 hover:underline"><div class="font-black uppercase">{{ membership['slug'] }}</div><div class="text-xs text-slate-500">{{ membership['membership_role'] }} · {{ membership['status'] }} · {{ membership['billing_status'] }}</div></a>{% else %}<p class="text-sm font-bold text-slate-400">Sin membresías de tenant.</p>{% endfor %}</article>
+      <article><h2 class="text-lg font-extrabold uppercase mb-3">Actividad de cuenta</h2>{% for row in audit_rows %}<details class="border-t-2 border-slate-200 py-3"><summary class="font-black cursor-pointer">{{ row['created_at'] }} · {{ row['action'] }}</summary><p class="text-xs text-slate-500 mt-2 break-words">{{ row['target_type'] }} · {{ row['target_label'] or row['target_id'] or '-' }} · {{ row['detail'] or '-' }}</p></details>{% else %}<p class="text-sm font-bold text-slate-400">Sin actividad registrada.</p>{% endfor %}</article>
+    </div>
+  </details>
+  {% else %}
+  <div class="grid lg:grid-cols-3 gap-8">
+    <article class="brutalist-card p-6 bg-white lg:col-span-2"><h2 class="text-2xl font-extrabold uppercase mb-6">Identidad de cuenta</h2><dl class="grid sm:grid-cols-2 gap-4"><div><dt class="text-[10px] font-black uppercase text-slate-400">Rol principal</dt><dd class="font-black">{{ target_user['role'] }}</dd></div><div><dt class="text-[10px] font-black uppercase text-slate-400">Último login</dt><dd class="font-bold">{{ target_user['last_login_at'] or '-' }}</dd></div><div><dt class="text-[10px] font-black uppercase text-slate-400">Creada</dt><dd class="font-bold">{{ target_user['created_at'] }}</dd></div></dl></article>
+    <article class="brutalist-card p-6 bg-white"><h2 class="text-2xl font-extrabold uppercase mb-6">Acceso</h2>{% if can_manage %}<form method="post" action="{{ url_for('reset_user_password', user_id=target_user['id']) }}" class="mb-4"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}"><button class="btn-dark w-full">Restablecer password</button></form>{% if not is_self %}<form method="post" action="{{ url_for('toggle_user_status', user_id=target_user['id']) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="_return" value="{{ request.path }}"><button class="btn-red w-full">{{ 'Desactivar' if target_user['is_active'] else 'Activar' }}</button></form>{% endif %}{% endif %}</article>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,135 @@
+{
+    "slug": "time_tracker",
+    "name": "Control de Horas",
+    "description": "Registra y gestiona el tiempo de trabajo dedicado a cada cliente o proyecto.",
+    "version": "0.1.0",
+    "icon": "timer",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 2900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "time_tracker_panel",
+            "title": "Control de Tiempo",
+            "file": "panel.php",
+            "menu": true,
+            "order": 160,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "start_timer",
+            "view": "time_tracker_panel",
+            "file": "start.php",
+            "permission": "time_tracker_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "stop_timer",
+            "view": "time_tracker_panel",
+            "file": "stop.php",
+            "permission": "time_tracker_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "manual_add",
+            "view": "time_tracker_panel",
+            "file": "manual_add.php",
+            "permission": "time_tracker_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "live_counter",
+            "view": "time_tracker_panel",
+            "file": "live_counter.php",
+            "permission": "time_tracker_panel.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "export_csv",
+            "view": "time_tracker_panel",
+            "file": "export_csv.php",
+            "permission": "time_tracker_panel.ver",
+            "methods": [
+                "GET"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "live_counter_public",
+            "title": "Cronómetro público",
+            "file": "public/live_counter.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "time-tracker/live-counter",
+            "iframe_enabled": false,
+            "iframe_height": 0
+        }
+    ],
+    "mounts": [
+        {
+            "id": "time_tracker_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "time_tracker_dashboard",
+            "title": "Cronómetro Activo",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 85,
+            "permission": "time_tracker_panel.ver"
+        },
+        {
+            "id": "time_tracker_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "time_tracker",
+            "title": "Horas Trabajadas",
+            "file": "client_panel.php",
+            "order": 270,
+            "permission": "time_tracker_panel.ver"
+        },
+        {
+            "id": "time_tracker_prospect_panel",
+            "point": "prospect.profile.panels",
+            "title": "Horas del Lead",
+            "file": "prospect_panel.php",
+            "order": 275,
+            "permission": "time_tracker_panel.ver"
+        },
+        {
+            "id": "time_tracker_topbar_icon",
+            "point": "topbar.icons",
+            "title": "Cronómetro",
+            "file": "topbar_icon.php",
+            "order": 40,
+            "permission": "time_tracker_panel.gestionar"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "fichador",
+        "work_reports",
+        "booking",
+        "taller_reparaciones"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

@@ -1,0 +1,38 @@
+<button hx-get=router.php?view=formularios_manage hx-push-url=admin.php?view=formularios_manage hx-target=#main-content
+<button hx-get=router.php?view=formularios_builder hx-push-url=admin.php?view=formularios_builder hx-target=#main-content
+<button type=button
+<label
+<input data-core-list-bulk-select-all= type=checkbox
+<label for=bulk-assignee
+<select id=bulk-assignee options=[,0,<?php echo (int) ($user['id'] ?? 0); ?>]
+<label for=bulk-status
+<select id=bulk-status options=[,<?php echo s($statusKey); ?>]
+<button id=bulk-apply-update type=button
+<button id=bulk-apply-archive type=button
+<input aria-label=Seleccionar respuesta <?php echo (int) ($submission['id'] ?? 0); ?> data-core-list-bulk-select= type=checkbox value=<?php echo (int) ($submission['id'] ?? 0); ?>
+<button type=button
+<select aria-label=Responsable de la respuesta #<?php echo (int) ($submission['id'] ?? 0); ?> data-core-select= data-core-select-placeholder=Asignado a data-current-assignee=<?php echo $assignedUserId; ?> data-submission-assignee-select=1 data-submission-id=<?php echo (int) ($submission['id'] ?? 0); ?> title=Cambiar responsable options=[0*,<?php echo $staffUserId; ?>*]
+<select data-submission-id=<?php echo (int) $submission['id']; ?> data-submission-status-select=1 title=Cambiar estado options=[<?php echo s($optionKey); ?>*]
+<button title=<?php echo $pdfUrl !== '' ? 'Abrir PDF guardado' : 'Generar PDF'; ?> type=button
+<button title=Regenerar PDF type=button
+<button title=Ver respuesta type=button
+<button title=Archivar respuesta type=button
+<label
+<select data-core-select= data-core-select-placeholder=Todos los formularios name=form options=[<?php echo s($value); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=status options=[<?php echo s($value); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=Todos los asignados name=assignee options=[<?php echo s($value); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=relation options=[<?php echo s($value); ?>*]
+<label
+<input data-role=key value=' + escapeHtml(String(status.key || '')) + '
+<label
+<input data-role=label value=' + escapeHtml(String(status.label || '')) + '
+<label
+<input data-role=color type=color value=' + escapeHtml(String(status.color || '#0ea5e9')) + '
+<label
+<input := checked= data-role=default name=formularios-default-status type=radio
+<button data-role=remove type=button
+<button data-role=add type=button
+<button data-role=save type=button

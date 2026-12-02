@@ -1,0 +1,89 @@
+{
+    "slug": "landing_builder",
+    "name": "Landing Builder",
+    "description": "Constructor de landings públicas con CTA conectado a prospectos del CRM.",
+    "version": "0.1.0",
+    "icon": "layout",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 4900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "landing_builder_panel",
+            "title": "Landing Builder",
+            "file": "panel.php",
+            "menu": true,
+            "order": 180,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "get_template",
+            "view": "landing_builder_panel",
+            "file": "get_template.php",
+            "permission": "landing_builder_panel.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "save_landing",
+            "view": "landing_builder_panel",
+            "file": "save_landing.php",
+            "permission": "landing_builder_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "create_demo_landing",
+            "view": "landing_builder_panel",
+            "file": "create_demo_landing.php",
+            "permission": "landing_builder_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_landing",
+            "view": "landing_builder_panel",
+            "file": "delete_landing.php",
+            "permission": "landing_builder_panel.gestionar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "landing_public",
+            "title": "Landing pública",
+            "file": "public/landing.php",
+            "methods": [
+                "GET",
+                "POST"
+            ],
+            "suggested_alias": "landing",
+            "iframe_enabled": true,
+            "iframe_height": 1200
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "wp_connector",
+        "booking",
+        "proposals"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

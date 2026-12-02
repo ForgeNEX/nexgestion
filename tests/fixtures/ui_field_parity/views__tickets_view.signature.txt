@@ -1,0 +1,28 @@
+<button id=ticket-detail-next-unread-btn type=button
+<button id=ticket-detail-manage-btn type=button
+<button id=ticket-detail-contact-btn type=button
+<button id=ticket-detail-tags-btn type=button
+<button id=ticket-detail-mark-unread-btn type=button
+<input name=id type=hidden value=<?php echo (int) $ticket['id']; ?>
+<button type=submit
+<input name=id type=hidden value=<?php echo (int) $ticket['id']; ?>
+<button type=submit
+<button id=ticket-detail-more-btn type=button
+<button hx-get=router.php?view=tickets&modo=lista hx-push-url=admin.php?view=tickets&modo=lista hx-target=#main-content type=button
+<input name=ticket_id type=hidden value=<?php echo (int) $ticket['id']; ?>
+<input data-ticket-reply-close-after= name=close_after_reply type=hidden value=0
+<input data-ticket-reply-message= name=message required= type=hidden
+<input data-ticket-reply-message-json= name=message_json type=hidden
+<button data-close-after-reply=0 data-ticket-reply-submit= type=submit
+<button data-close-after-reply=1 data-ticket-reply-submit= type=submit
+<button data-close-ticket-detail-manage-modal= type=button
+<label
+<select data-core-select= data-core-select-placeholder=Responsable data-core-select-search=true id=ticket-detail-manage-owner name=created_by_user_id options=[0,<?php echo (int) ($userRow['id'] ?? 0); ?>*]
+<label
+<select data-core-select= data-core-select-placeholder=Prioridad data-core-select-search=false id=ticket-detail-manage-priority name=priority options=[low*,normal*,high*,urgent*]
+<label
+<input id=ticket-detail-manage-department name=department type=text value=<?php echo s($ticketDepartment); ?>
+<input name=ticket_id type=hidden value=<?php echo (int) $ticket['id']; ?>
+<button data-close-ticket-detail-manage-modal= type=button
+<button id=ticket-detail-manage-save-btn type=button
+<button data-close-ticket-detail-contact-modal= type=button

@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block title %}Reclamar CRM · NEXGestion{% endblock %}
+{% block content %}
+<section class="max-w-3xl mx-auto space-y-6">
+  <header><span class="text-[10px] font-black uppercase tracking-[.18em] text-[var(--fgx-red)]">CRM preparado por tu Partner</span><h1 class="text-4xl font-extrabold uppercase mt-2">Reclama tu CRM</h1><p class="mt-3 text-slate-500 font-bold">Confirmar te convierte en titular de este CRM e inicia tu prueba directa de 14 días. Tu Partner conserva el acceso de administrador para terminar la configuración, hasta que decidas retirarlo desde el CRM.</p></header>
+  <article class="brutalist-card p-6 bg-white space-y-4"><dl class="grid sm:grid-cols-2 gap-4 text-sm"><div><dt class="text-slate-400 font-black uppercase text-xs">Empresa</dt><dd class="font-extrabold mt-1">{{ tenant_request['business_name'] }}</dd></div><div><dt class="text-slate-400 font-black uppercase text-xs">Dirección</dt><dd class="font-extrabold mt-1">{{ tenant_request['domain'] }}</dd></div><div><dt class="text-slate-400 font-black uppercase text-xs">Estado</dt><dd class="font-extrabold mt-1">{{ tenant_request['provision_status'] }}</dd></div><div><dt class="text-slate-400 font-black uppercase text-xs">Titular</dt><dd class="font-extrabold mt-1">{{ invitation['recipient_email'] }}</dd></div></dl>{% if tenant_request['provision_status'] == 'provisioned' %}<form method="post" class="pt-2"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn-red">Reclamar e iniciar prueba</button></form>{% else %}<p class="font-bold text-slate-500">El Partner está preparando el CRM. Puedes volver a este enlace cuando esté disponible.</p>{% endif %}</article>
+</section>
+{% endblock %}

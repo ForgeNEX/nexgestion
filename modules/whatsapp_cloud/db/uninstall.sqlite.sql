@@ -1,0 +1,13 @@
+-- whatsapp · desinstalación (SQLite)
+DROP TABLE IF EXISTS wa_webhook_log;
+DROP TABLE IF EXISTS wa_ajustes;
+DROP TABLE IF EXISTS wa_agentes;
+DROP TABLE IF EXISTS wa_formularios_enviados;
+DROP TABLE IF EXISTS wa_notas;
+DROP TABLE IF EXISTS wa_citas;
+DROP TABLE IF EXISTS wa_tareas;
+DROP TABLE IF EXISTS wa_conversacion_etiquetas;
+DROP TABLE IF EXISTS wa_etiquetas;
+DROP TABLE IF EXISTS wa_mensajes;
+DROP TABLE IF EXISTS wa_conversaciones;
+DROP TABLE IF EXISTS wa_contactos;

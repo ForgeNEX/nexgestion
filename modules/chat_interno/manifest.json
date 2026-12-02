@@ -1,0 +1,153 @@
+{
+    "slug": "chat_interno",
+    "name": "Chat Interno",
+    "description": "Chat interno entre trabajadores con DM 1:1, canales por grupo y board de anuncios con comentarios y reacciones.",
+    "version": "0.1.1",
+    "icon": "chat",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 0, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "chat_interno_hub",
+            "title": "Chat Interno",
+            "file": "hub.php",
+            "menu": true,
+            "order": 180,
+            "icon": "users",
+            "permissions": [
+                "ver",
+                "dm",
+                "canales",
+                "anuncios_ver",
+                "anuncios_crear",
+                "anuncios_moderar"
+            ]
+        },
+        {
+            "id": "chat_interno_api",
+            "title": "Chat Interno API",
+            "file": "api.php",
+            "menu": false,
+            "order": 181,
+            "permissions": [
+                "ver"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "open_dm",
+            "view": "chat_interno_hub",
+            "file": "open_dm.php",
+            "permission": "chat_interno_hub.dm",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "send_dm",
+            "view": "chat_interno_hub",
+            "file": "send_dm.php",
+            "permission": "chat_interno_hub.dm",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "send_channel_message",
+            "view": "chat_interno_hub",
+            "file": "send_channel_message.php",
+            "permission": "chat_interno_hub.canales",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "api",
+            "view": "chat_interno_hub",
+            "file": "api.php",
+            "permission": "chat_interno_hub.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "create_announcement",
+            "view": "chat_interno_hub",
+            "file": "create_announcement.php",
+            "permission": "chat_interno_hub.anuncios_crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "comment_announcement",
+            "view": "chat_interno_hub",
+            "file": "comment_announcement.php",
+            "permission": "chat_interno_hub.anuncios_ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "react_announcement",
+            "view": "chat_interno_hub",
+            "file": "react_announcement.php",
+            "permission": "chat_interno_hub.anuncios_ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "update_announcement",
+            "view": "chat_interno_hub",
+            "file": "update_announcement.php",
+            "permission": "chat_interno_hub.anuncios_moderar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_announcement",
+            "view": "chat_interno_hub",
+            "file": "delete_announcement.php",
+            "permission": "chat_interno_hub.anuncios_moderar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "toggle_pin_announcement",
+            "view": "chat_interno_hub",
+            "file": "toggle_pin_announcement.php",
+            "permission": "chat_interno_hub.anuncios_moderar",
+            "methods": [
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "chat_interno_topbar_icon",
+            "point": "topbar.icons",
+            "title": "Chat Interno",
+            "file": "topbar_chat_icon.php",
+            "order": 85,
+            "permission": "chat_interno_hub.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "work_reports",
+        "time_tracker"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": []
+}

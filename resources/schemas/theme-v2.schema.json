@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forgenex.com/schemas/crm-theme-v2.schema.json",
+  "title": "ForgeNEX CRM Theme",
+  "type": "object",
+  "required": ["slug", "name", "schemaVersion", "tokens"],
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "primitive": { "$ref": "#/$defs/tokenGroup" },
+        "semantic": { "$ref": "#/$defs/tokenGroup" },
+        "component": { "$ref": "#/$defs/tokenGroup" },
+        "recipes": { "$ref": "#/$defs/tokenGroup" },
+        "layout": { "$ref": "#/$defs/tokenGroup" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "tokenGroup": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          { "$ref": "#/$defs/tokenGroup" },
+          { "type": ["string", "number", "boolean", "null"] }
+        ]
+      }
+    }
+  }
+}

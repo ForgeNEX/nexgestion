@@ -1,0 +1,257 @@
+{
+  "contract_version": 3,
+  "phase": "ERP-300C",
+  "kind": "operational_contract",
+  "scope": "erp_product_master_and_cross_module_consumption",
+  "owner_module": "erp_logistica_catalogo",
+  "ownership_contract": "ERP_DATA_CONTRACT.json",
+  "isolation": "one Docker deployment and one database per customer; catalog tables do not carry tenant_id",
+  "owned_domain_tables": [
+    "erp_product_attributes",
+    "erp_product_brands",
+    "erp_product_categories",
+    "erp_product_pack_items",
+    "erp_product_packs",
+    "erp_product_prices",
+    "erp_product_tags",
+    "erp_product_types",
+    "erp_products",
+    "erp_units_of_measure"
+  ],
+  "canonical_product": {
+    "table": "erp_products",
+    "identity": "id",
+    "foreign_reference": "product_id",
+    "business_keys": {
+      "sku": "required_global_unique",
+      "slug": "required_global_unique"
+    },
+    "current_fields": [
+      "brand_id",
+      "base_unit_id",
+      "category_id",
+      "created_at",
+      "description",
+      "id",
+      "is_active",
+      "is_stock_managed",
+      "name",
+      "price_cost",
+      "price_sale",
+      "product_type",
+      "sku",
+      "slug",
+      "tax_rate",
+      "updated_at"
+    ]
+  },
+  "current_product_kinds": {
+    "simple": {
+      "seeded": true,
+      "catalog_create": true,
+      "inventory_policy": "explicit_and_independent_from_product_type",
+      "end_to_end_status": "stock_flows_supported"
+    },
+    "service": {
+      "seeded": true,
+      "catalog_create": true,
+      "inventory_policy": "explicit_and_independent_from_product_type",
+      "end_to_end_status": "non_stock_flows_supported_when_is_stock_managed_is_zero"
+    },
+    "pack": {
+      "seeded": true,
+      "catalog_create": "dedicated_atomic_service",
+      "composition_tables": [
+        "erp_product_packs",
+        "erp_product_pack_items"
+      ],
+      "inventory_policy": "atomic_stock_managed_by_default",
+      "end_to_end_status": "composition_only_not_exploded"
+    }
+  },
+  "inventory_policy": {
+    "field": "erp_products.is_stock_managed",
+    "stock_managed_value": 1,
+    "non_stock_value": 0,
+    "default": 1,
+    "source_for_new_documents": "product_master",
+    "sales_snapshot": "erp_sales_order_lines.is_stock_managed",
+    "purchase_snapshot": "erp_purchase_order_lines.is_stock_managed",
+    "type_independent": true,
+    "legacy_policy": "preserve_as_stock_managed_without_semantic_reclassification",
+    "non_stock_semantics": [
+      "sellable_and_purchasable",
+      "no_reservation",
+      "no_stock_balance_or_movement",
+      "not_shippable",
+      "administrative_receipt_without_stock_entry",
+      "commercial_return_without_stock_reentry"
+    ]
+  },
+  "type_registry": {
+    "storage": "erp_product_types",
+    "custom_types_allowed": true,
+    "product_type_foreign_key": false,
+    "consumer_semantics_for_custom_types": "undefined",
+    "invalid_input_behavior": "catalog_save_falls_back_to_first_available_type"
+  },
+  "current_capabilities": {
+    "categories": {
+      "status": "flat_taxonomy",
+      "table": "erp_product_categories"
+    },
+    "brands": {
+      "status": "flat_taxonomy",
+      "table": "erp_product_brands"
+    },
+    "attributes": {
+      "status": "definitions_only",
+      "table": "erp_product_attributes",
+      "product_or_variant_values": false
+    },
+    "tags": {
+      "status": "definitions_only",
+      "table": "erp_product_tags",
+      "product_assignments": false
+    },
+    "prices": {
+      "status": "definitions_only_quantity_tiers_not_resolved",
+      "table": "erp_product_prices",
+      "fields": [
+        "price_name",
+        "amount",
+        "currency_code",
+        "min_quantity",
+        "is_active"
+      ],
+      "sales_pos_purchase_resolver": false
+    },
+    "packs": {
+      "status": "composition_definition_only",
+      "direct_self_reference_rejected": true,
+      "indirect_cycle_policy": "not_supported",
+      "sales_or_stock_explosion": false,
+      "derived_price": false
+    }
+  },
+  "quantity_and_units": {
+    "status": "base_unit_and_quantity_precision_supported",
+    "registry_table": "erp_units_of_measure",
+    "product_reference": "erp_products.base_unit_id",
+    "physical_foreign_key": false,
+    "reference_enforcement": "catalog_domain_validation",
+    "legacy_unit": {
+      "id": 1,
+      "code": "unit",
+      "quantity_precision": 2
+    },
+    "precision_range": [0, 4],
+    "max_operational_quantity": 99999999.9999,
+    "mysql_quantity_storage": "DECIMAL(18,4)",
+    "sqlite_quantity_storage": "NUMERIC",
+    "runtime_numeric_policy": "text_boundaries_validate_lexical_scale_then_convert_within_exact_safe_float_range",
+    "invalid_scale_behavior": "reject_without_silent_rounding",
+    "conversions": "not_supported",
+    "document_unit_snapshot": "supported_on_six_document_line_types",
+    "heterogeneous_quantity_aggregates": "not_published_as_a_scalar; group_by_unit_or_replace_with_line_counts",
+    "pack_component_quantities": "definition_only_legacy_schema_outside_operational_quantity_contract"
+  },
+  "identifiers": {
+    "sku": "supported_global_unique",
+    "slug": "supported_global_unique",
+    "alternate_identifiers": "not_supported",
+    "barcode_gtin_ean": "not_supported"
+  },
+  "document_snapshots": {
+    "sales_order_line": {
+      "table": "erp_sales_order_lines",
+      "reference_field": "product_id",
+      "fields": ["product_name", "sku", "is_stock_managed", "unit_code", "unit_name", "unit_symbol", "quantity_precision", "quantity", "unit_price", "tax_percent", "line_total"]
+    },
+    "sales_return_line": {
+      "table": "erp_sales_return_lines",
+      "reference_field": "product_id",
+      "fields": ["product_name", "sku", "unit_code", "unit_name", "unit_symbol", "quantity_precision", "quantity", "unit_price", "line_total"]
+    },
+    "purchase_order_line": {
+      "table": "erp_purchase_order_lines",
+      "reference_field": "product_id",
+      "fields": ["product_name", "sku", "is_stock_managed", "unit_code", "unit_name", "unit_symbol", "quantity_precision", "quantity_ordered", "unit_cost", "line_total"],
+      "tax_snapshot": false
+    },
+    "purchase_receipt_line": {
+      "table": "erp_purchase_receipt_lines",
+      "reference_field": "product_id",
+      "fields": ["product_name", "sku", "unit_code", "unit_name", "unit_symbol", "quantity_precision", "quantity_received", "unit_cost", "line_total"]
+    },
+    "shipment_line": {
+      "table": "erp_shipment_lines",
+      "reference_field": "product_id",
+      "fields": ["product_name", "sku", "unit_code", "unit_name", "unit_symbol", "quantity_precision", "quantity"]
+    },
+    "delivery_note_line": {
+      "table": "erp_sales_delivery_note_lines",
+      "reference_field": "product_id",
+      "fields": ["product_name", "sku", "unit_code", "unit_name", "unit_symbol", "quantity_precision", "quantity"]
+    }
+  },
+  "explicitly_absent": {
+    "tables": [
+      "erp_product_attribute_values",
+      "erp_product_identifiers",
+      "erp_product_tag_assignments",
+      "erp_product_variants"
+    ],
+    "product_columns": [
+      "primary_identifier"
+    ]
+  },
+  "consumer_constraints": [
+    "sales_and_pos_resolve_price_sale_and_tax_rate_from_erp_products",
+    "purchases_resolve_price_cost_and_tax_rate_from_erp_products",
+    "confirmed_sales_reserve_only_stock_managed_line_snapshots",
+    "warehouse_mutations_reject_non_stock_products",
+    "shipping_rejects_non_stock_sales_line_snapshots",
+    "receipts_and_returns_preserve_commercial_effects_without_stock_effects_for_non_stock_lines",
+    "pack_components_are_not_exploded_by_sales_pos_or_stock",
+    "auxiliary_prices_are_not_resolved_by_sales_pos_or_purchases",
+    "active_product_filtering_is_not_a_published_write_invariant"
+  ],
+  "compatibility_rules": [
+    "keep_product_id_as_the_stable_cross_module_reference",
+    "preserve_document_snapshots_when_the_product_master_changes",
+    "preserve_unit_and_precision_snapshots_when_the_unit_registry_changes",
+    "reject_quantities_beyond_the_declared_precision_without_silent_rounding",
+    "reject_quantities_above_99999999_9999_even_when_storage_has_more_headroom",
+    "do_not_reinterpret_existing_stock_through_unit_conversions",
+    "do_not_infer_inventory_policy_from_product_type",
+    "preserve_line_inventory_snapshots_when_the_product_master_changes",
+    "do_not_reclassify_legacy_services_implicitly",
+    "do_not_claim_auxiliary_prices_attributes_tags_or_packs_as_end_to_end_capabilities",
+    "any_supported_schema_extension_requires_paired_mysql_sqlite_migrations_and_fresh_legacy_convergence_tests"
+  ],
+  "vertical_extension_rule": {
+    "reference": "product_id",
+    "duplicate_master": false,
+    "catalog_direct_write": false,
+    "allowed_extension": "vertical_metadata_and_workflows_in_vertical_owned_tables"
+  },
+  "deferred_after_erp_300c": [
+    "unit_conversions_and_alternate_purchase_or_sale_units",
+    "alternate_identifiers_and_barcode_uniqueness_scope",
+    "variants_attribute_values_and_product_tag_assignments",
+    "deterministic_price_resolver_and_selected_price_snapshot",
+    "pack_stock_price_explosion_and_recursion_policy",
+    "catalog_mutation_api_for_vertical_consumers",
+    "product_media_and_idempotent_import_export"
+  ],
+  "outside_erp_300c": [
+    "unit_conversions_and_alternate_units",
+    "variants_and_attribute_values",
+    "alternate_identifiers_and_barcodes",
+    "deterministic_price_resolution",
+    "pack_component_explosion_and_pack_component_quantity_modernization",
+    "importers_and_exporters"
+  ],
+  "next_phase": "ERP-300D"
+}

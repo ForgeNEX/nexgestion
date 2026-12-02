@@ -1,0 +1,16 @@
+<button aria-label=<?php echo $topbar_theme_is_dark ? 'Activar modo claro' : 'Activar modo oscuro'; ?> aria-pressed=<?php echo $topbar_theme_is_dark ? 'true' : 'false'; ?> data-theme-toggle=1 data-theme-toggle-refresh-url=<?php echo s(app_path('router.php?view=topbar_icons_fragment')); ?> data-theme-toggle-slug=<?php echo s($topbar_theme_counterpart); ?> data-theme-toggle-url=<?php echo s(app_path('actions/usuarios/save_setting.php')); ?> title=<?php echo $topbar_theme_is_dark ? 'Activar modo claro' : 'Activar modo oscuro'; ?> type=button
+<button id=notifications-toggle title=Notificaciones type=button
+<button id=notifications-mark-all type=button
+<button data-notification-open=1 type=button
+<button data-notification-snooze=1 data-snooze-minutes=1440 type=button
+<button data-notification-mark-read=1 type=button
+<button aria-label=Cerrar tienda de módulos data-core-pines-modal-close=1 type=button
+<button aria-controls=internal-store-panel-explorar aria-selected=true data-core-pines-tab-trigger=1 data-internal-store-tab=explorar id=internal-store-tab-explorar role=tab tabindex=0 type=button
+<button aria-controls=internal-store-panel-directorio aria-selected=false data-core-pines-tab-trigger=1 data-internal-store-tab=directorio id=internal-store-tab-directorio role=tab tabindex=-1 type=button
+<button aria-controls=internal-store-panel-gastos aria-selected=false data-core-pines-tab-trigger=1 data-internal-store-tab=gastos id=internal-store-tab-gastos role=tab tabindex=-1 type=button
+<label for=internal-module-store-search
+<input aria-describedby=internal-module-store-results autocomplete=off data-internal-store-search= id=internal-module-store-search placeholder=Nombre, función o identificador… type=search
+<button aria-label=Limpiar búsqueda data-internal-store-search-clear= type=button
+<input name=slug type=hidden value=<?php echo s((string) ($module['slug'] ?? '')); ?>
+<button type=submit
+<input name=slug type=hidden value=<?php echo s((string) ($module['slug'] ?? '')); ?>

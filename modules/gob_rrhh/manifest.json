@@ -1,0 +1,523 @@
+{
+  "slug": "gob_rrhh",
+  "name": "NEX Obras · RRHH de obra",
+  "description": "RRHH de la suite NEX Obras (construcción y reformas): plantilla de trabajadores con categorías de oficio y coste/hora, fichajes de horas, partes diarios de obra (con sincronización idempotente de la app de campo), coste/hora real por categoría (fuente del motor de presupuestos para mano de obra), ausencias con calendario laboral y EPIs/formación PRL con caducidades. Si el módulo Obras (gob_obras) está instalado, cada fichaje/parte validado imputa su coste de mano de obra al libro de costes de la obra; sin él, todo funciona igualmente sin imputación.",
+  "version": "1.2.0",
+  "icon": "id-card",
+  "billing": {
+    "sale_enabled": true,
+    "type": "one_time",
+    "amount_cents": 7900,
+    "currency": "EUR",
+    "channels": [
+      "direct",
+      "partner"
+    ],
+    "developer_share_percent": 0
+  },
+  "enabled_by_default": false,
+  "install_sql_mysql": "db/install.mysql.sql",
+  "install_sql_sqlite": "db/install.sqlite.sql",
+  "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+  "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+  "depends_on": [
+    "crm_core",
+    "gob_base"
+  ],
+  "suggests": [
+    "gob_obras"
+  ],
+  "conflicts_with": [],
+  "provides": [
+    "gob.rrhh.core"
+  ],
+  "consumes": [
+    "gob.base.core"
+  ],
+  "public_endpoints": [
+    {
+      "id": "status",
+      "title": "Estado del módulo RRHH",
+      "file": "public/status.php",
+      "methods": [
+        "GET"
+      ],
+      "suggested_alias": "gob/rrhh/status",
+      "iframe_enabled": false,
+      "iframe_height": 420
+    }
+  ],
+  "mounts": [
+    {
+      "id": "gob_rrhh_sidebar",
+      "point": "sidebar.main",
+      "title": "NEX Obras · RRHH",
+      "file": "sidebar_link.php",
+      "order": 370,
+      "permission": "gobh_trabajadores.ver"
+    }
+  ],
+  "views": [
+    {
+      "id": "gobh_trabajadores",
+      "title": "Trabajadores",
+      "file": "trabajadores.php",
+      "menu": false,
+      "order": 370,
+      "permissions": [
+        "ver",
+        "editar",
+        "eliminar",
+        "exportar",
+        "bulk"
+      ]
+    },
+    {
+      "id": "gobh_trabajador_detalle",
+      "title": "Ficha de trabajador",
+      "file": "trabajador_detalle.php",
+      "menu": false,
+      "order": 370.1,
+      "permissions": [
+        "ver",
+        "editar"
+      ]
+    },
+    {
+      "id": "gobh_matriz_competencias",
+      "title": "Matriz de competencias",
+      "file": "matriz_competencias.php",
+      "menu": true,
+      "order": 370.7,
+      "permissions": [
+        "ver"
+      ]
+    },
+    {
+      "id": "gobh_fichajes",
+      "title": "Fichajes de horas",
+      "file": "fichajes.php",
+      "menu": true,
+      "order": 370.2,
+      "permissions": [
+        "ver",
+        "editar",
+        "eliminar",
+        "exportar"
+      ]
+    },
+    {
+      "id": "gobh_partes",
+      "title": "Partes diarios",
+      "file": "partes.php",
+      "menu": true,
+      "order": 370.3,
+      "permissions": [
+        "ver",
+        "editar",
+        "eliminar",
+        "exportar"
+      ]
+    },
+    {
+      "id": "gobh_costes_mo",
+      "title": "Coste/hora real",
+      "file": "costes_mo.php",
+      "menu": true,
+      "order": 370.4,
+      "permissions": [
+        "ver",
+        "editar",
+        "exportar"
+      ]
+    },
+    {
+      "id": "gobh_ausencias",
+      "title": "Ausencias y calendario",
+      "file": "ausencias.php",
+      "menu": true,
+      "order": 370.5,
+      "permissions": [
+        "ver",
+        "editar",
+        "eliminar",
+        "exportar",
+        "aprobar"
+      ]
+    },
+    {
+      "id": "gobh_prl",
+      "title": "EPIs y formación PRL",
+      "file": "prl.php",
+      "menu": true,
+      "order": 370.6,
+      "permissions": [
+        "ver",
+        "editar",
+        "eliminar",
+        "exportar"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "gobh_trab_save",
+      "file": "gobh_trab_save.php",
+      "view": "gobh_trabajadores",
+      "permission": "gobh_trabajadores.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_trab_estado",
+      "file": "gobh_trab_estado.php",
+      "view": "gobh_trabajadores",
+      "permission": "gobh_trabajadores.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_trab_bulk",
+      "file": "gobh_trab_bulk.php",
+      "view": "gobh_trabajadores",
+      "permission": "gobh_trabajadores.bulk",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_trab_delete",
+      "file": "gobh_trab_delete.php",
+      "view": "gobh_trabajadores",
+      "permission": "gobh_trabajadores.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_trab_export",
+      "file": "gobh_trab_export.php",
+      "view": "gobh_trabajadores",
+      "permission": "gobh_trabajadores.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_trab_doc_save",
+      "file": "gobh_trab_doc_save.php",
+      "view": "gobh_trabajador_detalle",
+      "permission": "gobh_trabajador_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_trab_doc_delete",
+      "file": "gobh_trab_doc_delete.php",
+      "view": "gobh_trabajador_detalle",
+      "permission": "gobh_trabajador_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_fich_save",
+      "file": "gobh_fich_save.php",
+      "view": "gobh_fichajes",
+      "permission": "gobh_fichajes.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_fich_delete",
+      "file": "gobh_fich_delete.php",
+      "view": "gobh_fichajes",
+      "permission": "gobh_fichajes.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_fich_export",
+      "file": "gobh_fich_export.php",
+      "view": "gobh_fichajes",
+      "permission": "gobh_fichajes.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_parte_save",
+      "file": "gobh_parte_save.php",
+      "view": "gobh_partes",
+      "permission": "gobh_partes.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_parte_validar",
+      "file": "gobh_parte_validar.php",
+      "view": "gobh_partes",
+      "permission": "gobh_partes.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_parte_sync",
+      "file": "gobh_parte_sync.php",
+      "view": "gobh_partes",
+      "permission": "gobh_partes.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_parte_firmar",
+      "file": "gobh_parte_firmar.php",
+      "view": "gobh_partes",
+      "permission": "gobh_partes.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_parte_delete",
+      "file": "gobh_parte_delete.php",
+      "view": "gobh_partes",
+      "permission": "gobh_partes.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_parte_export",
+      "file": "gobh_parte_export.php",
+      "view": "gobh_partes",
+      "permission": "gobh_partes.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_coste_ajustar",
+      "file": "gobh_coste_ajustar.php",
+      "view": "gobh_costes_mo",
+      "permission": "gobh_costes_mo.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_coste_trab_ajustar",
+      "file": "gobh_coste_trab_ajustar.php",
+      "view": "gobh_costes_mo",
+      "permission": "gobh_costes_mo.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_coste_recalcular",
+      "file": "gobh_coste_recalcular.php",
+      "view": "gobh_costes_mo",
+      "permission": "gobh_costes_mo.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_coste_export",
+      "file": "gobh_coste_export.php",
+      "view": "gobh_costes_mo",
+      "permission": "gobh_costes_mo.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_aus_save",
+      "file": "gobh_aus_save.php",
+      "view": "gobh_ausencias",
+      "permission": "gobh_ausencias.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_aus_delete",
+      "file": "gobh_aus_delete.php",
+      "view": "gobh_ausencias",
+      "permission": "gobh_ausencias.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_aus_export",
+      "file": "gobh_aus_export.php",
+      "view": "gobh_ausencias",
+      "permission": "gobh_ausencias.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_aus_aprobar",
+      "file": "gobh_aus_aprobar.php",
+      "view": "gobh_ausencias",
+      "permission": "gobh_ausencias.aprobar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_aus_rechazar",
+      "file": "gobh_aus_rechazar.php",
+      "view": "gobh_ausencias",
+      "permission": "gobh_ausencias.aprobar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_aus_solapes",
+      "file": "gobh_aus_solapes.php",
+      "view": "gobh_ausencias",
+      "permission": "gobh_ausencias.ver",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_aus_ics",
+      "file": "gobh_aus_ics.php",
+      "view": "gobh_ausencias",
+      "permission": "gobh_ausencias.ver",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "id": "gobh_prl_save",
+      "file": "gobh_prl_save.php",
+      "view": "gobh_prl",
+      "permission": "gobh_prl.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_prl_save",
+      "file": "gobh_prl_save.php",
+      "view": "gobh_trabajador_detalle",
+      "permission": "gobh_trabajador_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_prl_delete",
+      "file": "gobh_prl_delete.php",
+      "view": "gobh_prl",
+      "permission": "gobh_prl.eliminar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_prl_delete",
+      "file": "gobh_prl_delete.php",
+      "view": "gobh_trabajador_detalle",
+      "permission": "gobh_trabajador_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_prl_export",
+      "file": "gobh_prl_export.php",
+      "view": "gobh_prl",
+      "permission": "gobh_prl.exportar",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_prl_caducidades",
+      "file": "gobh_prl_caducidades.php",
+      "view": "gobh_prl",
+      "permission": "gobh_prl.ver",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_epi_save",
+      "file": "gobh_epi_save.php",
+      "view": "gobh_trabajador_detalle",
+      "permission": "gobh_trabajador_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_epi_delete",
+      "file": "gobh_epi_delete.php",
+      "view": "gobh_trabajador_detalle",
+      "permission": "gobh_trabajador_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_prl_doc_save",
+      "file": "gobh_prl_doc_save.php",
+      "view": "gobh_trabajador_detalle",
+      "permission": "gobh_trabajador_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_prl_doc_delete",
+      "file": "gobh_prl_doc_delete.php",
+      "view": "gobh_trabajador_detalle",
+      "permission": "gobh_trabajador_detalle.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_epi_save",
+      "file": "gobh_epi_save.php",
+      "view": "gobh_prl",
+      "permission": "gobh_prl.editar",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "id": "gobh_epi_delete",
+      "file": "gobh_epi_delete.php",
+      "view": "gobh_prl",
+      "permission": "gobh_prl.editar",
+      "methods": [
+        "POST"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS official_module_catalog (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    module_slug VARCHAR(120) NOT NULL,
+    name VARCHAR(190) NOT NULL,
+    description TEXT NULL,
+    module_version VARCHAR(40) NOT NULL DEFAULT '0.0.0',
+    icon VARCHAR(80) NOT NULL DEFAULT 'fa-cube',
+    author_name VARCHAR(190) NULL,
+    author_email VARCHAR(190) NULL,
+    sale_enabled TINYINT(1) NOT NULL DEFAULT 0,
+    billing_type VARCHAR(20) NOT NULL DEFAULT 'one_time',
+    amount_cents INT UNSIGNED NOT NULL DEFAULT 0,
+    currency CHAR(3) NOT NULL DEFAULT 'EUR',
+    sales_channels VARCHAR(50) NOT NULL DEFAULT 'direct,partner',
+    build_visible TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uniq_official_module_catalog_slug (module_slug),
+    KEY idx_official_module_catalog_visible_sale (build_visible, sale_enabled)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

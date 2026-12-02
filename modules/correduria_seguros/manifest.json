@@ -1,0 +1,1755 @@
+{
+    "slug": "correduria_seguros",
+    "name": "Correduría de Seguros · CRM",
+    "description": "CRM completo para corredurías de seguros: cartera de asegurados, pólizas, renovaciones, multicotización, siniestros, comisiones, pipeline comercial, gestión documental, comunicaciones, calendario, facturación, compañías, agentes, informes, cumplimiento DGSFP, tickets, campañas, portal del asegurado e importación/exportación.",
+    "version": "1.1.2",
+    "icon": "shield",
+    "billing": {"sale_enabled": true, "type": "one_time", "amount_cents": 24900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [],
+    "conflicts_with": [
+        "polizas"
+    ],
+    "provides": [
+        "correduria_seguros.capability.crm"
+    ],
+    "consumes": [
+        "crm_core.clients",
+        "crm_core.ai.context",
+        "crm_core.mail_runtime"
+    ],
+    "views": [
+        {
+            "id": "correduria_dashboard",
+            "title": "Panel",
+            "file": "dashboard.php",
+            "menu": false,
+            "order": 300,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "correduria_clientes",
+            "title": "Asegurados",
+            "file": "clientes.php",
+            "menu": true,
+            "order": 301,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "exportar",
+                "bulk"
+            ]
+        },
+        {
+            "id": "correduria_cliente_detalle",
+            "title": "Asegurados · Ficha 360°",
+            "file": "cliente_detalle.php",
+            "menu": false,
+            "order": 302,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_cliente_form",
+            "title": "Asegurados · Formulario",
+            "file": "cliente_form.php",
+            "menu": false,
+            "order": 303,
+            "permissions": [
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_polizas",
+            "title": "Pólizas",
+            "file": "polizas.php",
+            "menu": true,
+            "order": 304,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "exportar",
+                "bulk",
+                "duplicar"
+            ]
+        },
+        {
+            "id": "correduria_poliza_detalle",
+            "title": "Pólizas · Detalle",
+            "file": "poliza_detalle.php",
+            "menu": false,
+            "order": 305,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_poliza_form",
+            "title": "Pólizas · Formulario",
+            "file": "poliza_form.php",
+            "menu": false,
+            "order": 306,
+            "permissions": [
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_renovaciones",
+            "title": "Renovaciones",
+            "file": "renovaciones.php",
+            "menu": true,
+            "order": 307,
+            "permissions": [
+                "ver",
+                "gestionar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_cotizaciones",
+            "title": "Multicotización",
+            "file": "cotizaciones.php",
+            "menu": true,
+            "order": 308,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_cotizacion_detalle",
+            "title": "Cotización · Detalle",
+            "file": "cotizacion_detalle.php",
+            "menu": false,
+            "order": 309,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_cotizacion_form",
+            "title": "Cotización · Formulario",
+            "file": "cotizacion_form.php",
+            "menu": false,
+            "order": 310,
+            "permissions": [
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_siniestros",
+            "title": "Siniestros",
+            "file": "siniestros.php",
+            "menu": true,
+            "order": 311,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "exportar",
+                "bulk"
+            ]
+        },
+        {
+            "id": "correduria_siniestro_detalle",
+            "title": "Siniestro · Detalle",
+            "file": "siniestro_detalle.php",
+            "menu": false,
+            "order": 312,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_siniestro_form",
+            "title": "Siniestro · Formulario",
+            "file": "siniestro_form.php",
+            "menu": false,
+            "order": 313,
+            "permissions": [
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_comisiones",
+            "title": "Comisiones",
+            "file": "comisiones.php",
+            "menu": true,
+            "order": 314,
+            "permissions": [
+                "ver",
+                "gestionar",
+                "configurar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_prospectos",
+            "title": "Prospectos",
+            "file": "prospectos.php",
+            "menu": true,
+            "order": 315,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_prospecto_detalle",
+            "title": "Prospecto · Detalle",
+            "file": "prospecto_detalle.php",
+            "menu": false,
+            "order": 316,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_documentos",
+            "title": "Gestión Documental",
+            "file": "documentos.php",
+            "menu": true,
+            "order": 317,
+            "permissions": [
+                "ver",
+                "subir",
+                "editar",
+                "eliminar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_comunicaciones",
+            "title": "Comunicaciones",
+            "file": "comunicaciones.php",
+            "menu": true,
+            "order": 318,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "correduria_calendario",
+            "title": "Calendario",
+            "file": "calendario.php",
+            "menu": true,
+            "order": 319,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "correduria_tareas",
+            "title": "Mis tareas",
+            "file": "tareas.php",
+            "menu": false,
+            "order": 320,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "correduria_facturacion",
+            "title": "Facturación",
+            "file": "facturacion.php",
+            "menu": true,
+            "order": 321,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "anular",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_factura_detalle",
+            "title": "Factura · Detalle",
+            "file": "factura_detalle.php",
+            "menu": false,
+            "order": 322,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_factura_form",
+            "title": "Factura · Formulario",
+            "file": "factura_form.php",
+            "menu": false,
+            "order": 323,
+            "permissions": [
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_companias",
+            "title": "Compañías",
+            "file": "companias.php",
+            "menu": true,
+            "order": 324,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "correduria_compania_detalle",
+            "title": "Compañía · Detalle",
+            "file": "compania_detalle.php",
+            "menu": false,
+            "order": 325,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_agentes",
+            "title": "Agentes",
+            "file": "agentes.php",
+            "menu": true,
+            "order": 326,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_agente_detalle",
+            "title": "Agente · Detalle",
+            "file": "agente_detalle.php",
+            "menu": false,
+            "order": 327,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_informes",
+            "title": "Informes",
+            "file": "informes.php",
+            "menu": true,
+            "order": 328,
+            "permissions": [
+                "ver",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_cumplimiento",
+            "title": "Cumplimiento DGSFP",
+            "file": "cumplimiento.php",
+            "menu": true,
+            "order": 329,
+            "permissions": [
+                "ver",
+                "gestionar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_tickets",
+            "title": "Tickets",
+            "file": "tickets.php",
+            "menu": true,
+            "order": 330,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_ticket_detalle",
+            "title": "Ticket · Detalle",
+            "file": "ticket_detalle.php",
+            "menu": false,
+            "order": 331,
+            "permissions": [
+                "ver",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_campanas",
+            "title": "Campañas",
+            "file": "campanas.php",
+            "menu": true,
+            "order": 332,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "correduria_campana_form",
+            "title": "Campaña · Editor",
+            "file": "campana_form.php",
+            "menu": false,
+            "order": 333,
+            "permissions": [
+                "crear",
+                "editar"
+            ]
+        },
+        {
+            "id": "correduria_campana_detalle",
+            "title": "Campaña · Resultados",
+            "file": "campana_detalle.php",
+            "menu": false,
+            "order": 334,
+            "permissions": [
+                "ver"
+            ]
+        },
+        {
+            "id": "correduria_portal_gestion",
+            "title": "Portal Asegurado",
+            "file": "portal_gestion.php",
+            "menu": true,
+            "order": 335,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        },
+        {
+            "id": "correduria_importacion",
+            "title": "Importación / Exportación",
+            "file": "importacion.php",
+            "menu": true,
+            "order": 336,
+            "permissions": [
+                "ver",
+                "importar",
+                "exportar"
+            ]
+        },
+        {
+            "id": "correduria_ajustes",
+            "title": "Ajustes CRM",
+            "file": "ajustes.php",
+            "menu": false,
+            "order": 337,
+            "permissions": [
+                "ver",
+                "gestionar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "notif_read",
+            "view": "correduria_dashboard",
+            "file": "notif_read.php",
+            "permission": "correduria_dashboard.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "notif_read_all",
+            "view": "correduria_dashboard",
+            "file": "notif_read_all.php",
+            "permission": "correduria_dashboard.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "file_upload",
+            "view": "correduria_documentos",
+            "file": "file_upload.php",
+            "permission": "correduria_documentos.subir",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "file_download",
+            "view": "correduria_cumplimiento",
+            "file": "file_download.php",
+            "permission": "correduria_cumplimiento.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "settings_save",
+            "view": "correduria_ajustes",
+            "file": "settings_save.php",
+            "permission": "correduria_ajustes.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "module_toggle",
+            "view": "correduria_ajustes",
+            "file": "module_toggle.php",
+            "permission": "correduria_ajustes.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "trash_restore",
+            "view": "correduria_ajustes",
+            "file": "trash_restore.php",
+            "permission": "correduria_ajustes.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "dashboard_data",
+            "view": "correduria_dashboard",
+            "file": "dashboard_data.php",
+            "permission": "correduria_dashboard.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "dashboard_pdf",
+            "view": "correduria_dashboard",
+            "file": "dashboard_pdf.php",
+            "permission": "correduria_dashboard.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "cli_save",
+            "view": "correduria_cliente_form",
+            "file": "cli_save.php",
+            "permission": "correduria_cliente_form.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cli_delete",
+            "view": "correduria_clientes",
+            "file": "cli_delete.php",
+            "permission": "correduria_clientes.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cli_bulk",
+            "view": "correduria_clientes",
+            "file": "cli_bulk.php",
+            "permission": "correduria_clientes.bulk",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cli_export",
+            "view": "correduria_clientes",
+            "file": "cli_export.php",
+            "permission": "correduria_clientes.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "cli_print",
+            "view": "correduria_cliente_detalle",
+            "file": "cli_print.php",
+            "permission": "correduria_cliente_detalle.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "cli_search",
+            "view": "correduria_clientes",
+            "file": "cli_search.php",
+            "permission": "correduria_clientes.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "pol_save",
+            "view": "correduria_poliza_form",
+            "file": "pol_save.php",
+            "permission": "correduria_poliza_form.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pol_delete",
+            "view": "correduria_polizas",
+            "file": "pol_delete.php",
+            "permission": "correduria_polizas.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pol_status",
+            "view": "correduria_polizas",
+            "file": "pol_status.php",
+            "permission": "correduria_polizas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pol_duplicate",
+            "view": "correduria_polizas",
+            "file": "pol_duplicate.php",
+            "permission": "correduria_polizas.duplicar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pol_bulk",
+            "view": "correduria_polizas",
+            "file": "pol_bulk.php",
+            "permission": "correduria_polizas.bulk",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pol_export",
+            "view": "correduria_polizas",
+            "file": "pol_export.php",
+            "permission": "correduria_polizas.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "pol_pdf",
+            "view": "correduria_polizas",
+            "file": "pol_pdf.php",
+            "permission": "correduria_polizas.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "pol_check_number",
+            "view": "correduria_polizas",
+            "file": "pol_check_number.php",
+            "permission": "correduria_polizas.crear",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "ren_status",
+            "view": "correduria_renovaciones",
+            "file": "ren_status.php",
+            "permission": "correduria_renovaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ren_contact",
+            "view": "correduria_renovaciones",
+            "file": "ren_contact.php",
+            "permission": "correduria_renovaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ren_renew",
+            "view": "correduria_renovaciones",
+            "file": "ren_renew.php",
+            "permission": "correduria_renovaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ren_cancel",
+            "view": "correduria_renovaciones",
+            "file": "ren_cancel.php",
+            "permission": "correduria_renovaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "ren_export",
+            "view": "correduria_renovaciones",
+            "file": "ren_export.php",
+            "permission": "correduria_renovaciones.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "cot_save",
+            "view": "correduria_cotizacion_form",
+            "file": "cot_save.php",
+            "permission": "correduria_cotizacion_form.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cot_delete",
+            "view": "correduria_cotizaciones",
+            "file": "cot_delete.php",
+            "permission": "correduria_cotizaciones.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cot_duplicate",
+            "view": "correduria_cotizaciones",
+            "file": "cot_duplicate.php",
+            "permission": "correduria_cotizaciones.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cot_send",
+            "view": "correduria_cotizaciones",
+            "file": "cot_send.php",
+            "permission": "correduria_cotizaciones.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cot_convert",
+            "view": "correduria_cotizaciones",
+            "file": "cot_convert.php",
+            "permission": "correduria_cotizaciones.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cot_pdf",
+            "view": "correduria_cotizaciones",
+            "file": "cot_pdf.php",
+            "permission": "correduria_cotizaciones.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "cot_export",
+            "view": "correduria_cotizaciones",
+            "file": "cot_export.php",
+            "permission": "correduria_cotizaciones.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "sin_save",
+            "view": "correduria_siniestro_form",
+            "file": "sin_save.php",
+            "permission": "correduria_siniestro_form.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sin_delete",
+            "view": "correduria_siniestros",
+            "file": "sin_delete.php",
+            "permission": "correduria_siniestros.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sin_status",
+            "view": "correduria_siniestros",
+            "file": "sin_status.php",
+            "permission": "correduria_siniestros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sin_gestion_add",
+            "view": "correduria_siniestros",
+            "file": "sin_gestion_add.php",
+            "permission": "correduria_siniestros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sin_adjuster",
+            "view": "correduria_siniestros",
+            "file": "sin_adjuster.php",
+            "permission": "correduria_siniestros.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sin_report",
+            "view": "correduria_siniestros",
+            "file": "sin_report.php",
+            "permission": "correduria_siniestros.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "sin_bulk",
+            "view": "correduria_siniestros",
+            "file": "sin_bulk.php",
+            "permission": "correduria_siniestros.bulk",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "sin_export",
+            "view": "correduria_siniestros",
+            "file": "sin_export.php",
+            "permission": "correduria_siniestros.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "com_mark_paid",
+            "view": "correduria_comisiones",
+            "file": "com_mark_paid.php",
+            "permission": "correduria_comisiones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "com_bulk_paid",
+            "view": "correduria_comisiones",
+            "file": "com_bulk_paid.php",
+            "permission": "correduria_comisiones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "com_save",
+            "view": "correduria_comisiones",
+            "file": "com_save.php",
+            "permission": "correduria_comisiones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "com_structure_save",
+            "view": "correduria_comisiones",
+            "file": "com_structure_save.php",
+            "permission": "correduria_comisiones.configurar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "com_structure_delete",
+            "view": "correduria_comisiones",
+            "file": "com_structure_delete.php",
+            "permission": "correduria_comisiones.configurar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "com_liquidacion_pdf",
+            "view": "correduria_comisiones",
+            "file": "com_liquidacion_pdf.php",
+            "permission": "correduria_comisiones.gestionar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "com_recalc",
+            "view": "correduria_comisiones",
+            "file": "com_recalc.php",
+            "permission": "correduria_comisiones.configurar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "com_export",
+            "view": "correduria_comisiones",
+            "file": "com_export.php",
+            "permission": "correduria_comisiones.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "pro_save",
+            "view": "correduria_prospectos",
+            "file": "pro_save.php",
+            "permission": "correduria_prospectos.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pro_delete",
+            "view": "correduria_prospectos",
+            "file": "pro_delete.php",
+            "permission": "correduria_prospectos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pro_move",
+            "view": "correduria_prospectos",
+            "file": "pro_move.php",
+            "permission": "correduria_prospectos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pro_convert",
+            "view": "correduria_prospectos",
+            "file": "pro_convert.php",
+            "permission": "correduria_prospectos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pro_lose",
+            "view": "correduria_prospectos",
+            "file": "pro_lose.php",
+            "permission": "correduria_prospectos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pro_contact",
+            "view": "correduria_prospectos",
+            "file": "pro_contact.php",
+            "permission": "correduria_prospectos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pro_assign",
+            "view": "correduria_prospectos",
+            "file": "pro_assign.php",
+            "permission": "correduria_prospectos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "pro_export",
+            "view": "correduria_prospectos",
+            "file": "pro_export.php",
+            "permission": "correduria_prospectos.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "doc_upload",
+            "view": "correduria_documentos",
+            "file": "doc_upload.php",
+            "permission": "correduria_documentos.subir",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "doc_update",
+            "view": "correduria_documentos",
+            "file": "doc_update.php",
+            "permission": "correduria_documentos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "doc_delete",
+            "view": "correduria_documentos",
+            "file": "doc_delete.php",
+            "permission": "correduria_documentos.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "doc_new_version",
+            "view": "correduria_documentos",
+            "file": "doc_new_version.php",
+            "permission": "correduria_documentos.subir",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "doc_download",
+            "view": "correduria_documentos",
+            "file": "doc_download.php",
+            "permission": "correduria_documentos.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "doc_bulk",
+            "view": "correduria_documentos",
+            "file": "doc_bulk.php",
+            "permission": "correduria_documentos.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "doc_export",
+            "view": "correduria_documentos",
+            "file": "doc_export.php",
+            "permission": "correduria_documentos.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "comm_log",
+            "view": "correduria_comunicaciones",
+            "file": "comm_log.php",
+            "permission": "correduria_comunicaciones.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "comm_schedule",
+            "view": "correduria_comunicaciones",
+            "file": "comm_schedule.php",
+            "permission": "correduria_comunicaciones.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "comm_status",
+            "view": "correduria_comunicaciones",
+            "file": "comm_status.php",
+            "permission": "correduria_comunicaciones.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "comm_delete",
+            "view": "correduria_comunicaciones",
+            "file": "comm_delete.php",
+            "permission": "correduria_comunicaciones.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tpl_save",
+            "view": "correduria_comunicaciones",
+            "file": "tpl_save.php",
+            "permission": "correduria_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tpl_delete",
+            "view": "correduria_comunicaciones",
+            "file": "tpl_delete.php",
+            "permission": "correduria_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tpl_test",
+            "view": "correduria_comunicaciones",
+            "file": "tpl_test.php",
+            "permission": "correduria_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "auto_save",
+            "view": "correduria_comunicaciones",
+            "file": "auto_save.php",
+            "permission": "correduria_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "auto_delete",
+            "view": "correduria_comunicaciones",
+            "file": "auto_delete.php",
+            "permission": "correduria_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "auto_toggle",
+            "view": "correduria_comunicaciones",
+            "file": "auto_toggle.php",
+            "permission": "correduria_comunicaciones.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "comm_export",
+            "view": "correduria_comunicaciones",
+            "file": "comm_export.php",
+            "permission": "correduria_comunicaciones.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "task_save",
+            "view": "correduria_calendario",
+            "file": "task_save.php",
+            "permission": "correduria_calendario.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "task_complete",
+            "view": "correduria_calendario",
+            "file": "task_complete.php",
+            "permission": "correduria_calendario.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "task_delete",
+            "view": "correduria_calendario",
+            "file": "task_delete.php",
+            "permission": "correduria_calendario.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "task_bulk",
+            "view": "correduria_calendario",
+            "file": "task_bulk.php",
+            "permission": "correduria_calendario.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cal_feed",
+            "view": "correduria_calendario",
+            "file": "cal_feed.php",
+            "permission": "correduria_calendario.ver",
+            "methods": [
+                "GET"
+            ]
+        },
+        {
+            "id": "fac_save",
+            "view": "correduria_factura_form",
+            "file": "fac_save.php",
+            "permission": "correduria_factura_form.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fac_status",
+            "view": "correduria_facturacion",
+            "file": "fac_status.php",
+            "permission": "correduria_facturacion.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fac_pdf",
+            "view": "correduria_facturacion",
+            "file": "fac_pdf.php",
+            "permission": "correduria_facturacion.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "fac_installments",
+            "view": "correduria_facturacion",
+            "file": "fac_installments.php",
+            "permission": "correduria_facturacion.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fac_installment_pay",
+            "view": "correduria_facturacion",
+            "file": "fac_installment_pay.php",
+            "permission": "correduria_facturacion.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "fac_export",
+            "view": "correduria_facturacion",
+            "file": "fac_export.php",
+            "permission": "correduria_facturacion.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "cia_save",
+            "view": "correduria_companias",
+            "file": "cia_save.php",
+            "permission": "correduria_companias.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cia_delete",
+            "view": "correduria_companias",
+            "file": "cia_delete.php",
+            "permission": "correduria_companias.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cia_export",
+            "view": "correduria_companias",
+            "file": "cia_export.php",
+            "permission": "correduria_companias.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "age_save",
+            "view": "correduria_agentes",
+            "file": "age_save.php",
+            "permission": "correduria_agentes.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "age_delete",
+            "view": "correduria_agentes",
+            "file": "age_delete.php",
+            "permission": "correduria_agentes.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "age_target",
+            "view": "correduria_agentes",
+            "file": "age_target.php",
+            "permission": "correduria_agentes.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "age_ranking_pdf",
+            "view": "correduria_agentes",
+            "file": "age_ranking_pdf.php",
+            "permission": "correduria_agentes.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "age_export",
+            "view": "correduria_agentes",
+            "file": "age_export.php",
+            "permission": "correduria_agentes.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "rep_export",
+            "view": "correduria_informes",
+            "file": "rep_export.php",
+            "permission": "correduria_informes.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "rep_schedule",
+            "view": "correduria_informes",
+            "file": "rep_schedule.php",
+            "permission": "correduria_informes.exportar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cum_save",
+            "view": "correduria_cumplimiento",
+            "file": "cum_save.php",
+            "permission": "correduria_cumplimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cum_sign",
+            "view": "correduria_cumplimiento",
+            "file": "cum_sign.php",
+            "permission": "correduria_cumplimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cum_send",
+            "view": "correduria_cumplimiento",
+            "file": "cum_send.php",
+            "permission": "correduria_cumplimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cum_delete",
+            "view": "correduria_cumplimiento",
+            "file": "cum_delete.php",
+            "permission": "correduria_cumplimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cum_gdpr_bulk",
+            "view": "correduria_cumplimiento",
+            "file": "cum_gdpr_bulk.php",
+            "permission": "correduria_cumplimiento.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cum_template",
+            "view": "correduria_cumplimiento",
+            "file": "cum_template.php",
+            "permission": "correduria_cumplimiento.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "cum_export",
+            "view": "correduria_cumplimiento",
+            "file": "cum_export.php",
+            "permission": "correduria_cumplimiento.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "tik_save",
+            "view": "correduria_tickets",
+            "file": "tik_save.php",
+            "permission": "correduria_tickets.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tik_reply",
+            "view": "correduria_tickets",
+            "file": "tik_reply.php",
+            "permission": "correduria_tickets.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tik_status",
+            "view": "correduria_tickets",
+            "file": "tik_status.php",
+            "permission": "correduria_tickets.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tik_assign",
+            "view": "correduria_tickets",
+            "file": "tik_assign.php",
+            "permission": "correduria_tickets.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tik_link",
+            "view": "correduria_ticket_detalle",
+            "file": "tik_link.php",
+            "permission": "correduria_ticket_detalle.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tik_bulk",
+            "view": "correduria_tickets",
+            "file": "tik_bulk.php",
+            "permission": "correduria_tickets.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "tik_export",
+            "view": "correduria_tickets",
+            "file": "tik_export.php",
+            "permission": "correduria_tickets.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "cam_save",
+            "view": "correduria_campana_form",
+            "file": "cam_save.php",
+            "permission": "correduria_campana_form.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cam_delete",
+            "view": "correduria_campanas",
+            "file": "cam_delete.php",
+            "permission": "correduria_campanas.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cam_duplicate",
+            "view": "correduria_campanas",
+            "file": "cam_duplicate.php",
+            "permission": "correduria_campanas.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cam_send",
+            "view": "correduria_campanas",
+            "file": "cam_send.php",
+            "permission": "correduria_campanas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cam_pause",
+            "view": "correduria_campanas",
+            "file": "cam_pause.php",
+            "permission": "correduria_campanas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cam_resend",
+            "view": "correduria_campanas",
+            "file": "cam_resend.php",
+            "permission": "correduria_campanas.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "cam_segment_count",
+            "view": "correduria_campanas",
+            "file": "cam_segment_count.php",
+            "permission": "correduria_campanas.ver",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "por_toggle",
+            "view": "correduria_portal_gestion",
+            "file": "por_toggle.php",
+            "permission": "correduria_portal_gestion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "por_invite",
+            "view": "correduria_portal_gestion",
+            "file": "por_invite.php",
+            "permission": "correduria_portal_gestion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "por_reset",
+            "view": "correduria_portal_gestion",
+            "file": "por_reset.php",
+            "permission": "correduria_portal_gestion.gestionar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "imp_template",
+            "view": "correduria_importacion",
+            "file": "imp_template.php",
+            "permission": "correduria_importacion.importar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "imp_preview",
+            "view": "correduria_importacion",
+            "file": "imp_preview.php",
+            "permission": "correduria_importacion.importar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "imp_commit",
+            "view": "correduria_importacion",
+            "file": "imp_commit.php",
+            "permission": "correduria_importacion.importar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "imp_errors",
+            "view": "correduria_importacion",
+            "file": "imp_errors.php",
+            "permission": "correduria_importacion.importar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        },
+        {
+            "id": "imp_export",
+            "view": "correduria_importacion",
+            "file": "imp_export.php",
+            "permission": "correduria_importacion.exportar",
+            "methods": [
+                "POST",
+                "GET"
+            ]
+        }
+    ],
+    "public_endpoints": [
+        {
+            "id": "portal",
+            "title": "Portal del asegurado (área privada)",
+            "file": "public/portal.php",
+            "methods": [
+                "GET",
+                "POST"
+            ],
+            "suggested_alias": "correduria/portal",
+            "iframe_enabled": false,
+            "iframe_height": 920
+        },
+        {
+            "id": "status",
+            "title": "Estado del módulo",
+            "file": "public/status.php",
+            "methods": [
+                "GET"
+            ],
+            "suggested_alias": "correduria/status",
+            "iframe_enabled": false,
+            "iframe_height": 420
+        }
+    ],
+    "mounts": [
+        {
+            "id": "correduria_sidebar",
+            "point": "sidebar.main",
+            "title": "Correduría CRM",
+            "file": "sidebar_link.php",
+            "order": 300,
+            "permission": "correduria_dashboard.ver"
+        },
+        {
+            "id": "correduria_dashboard_widget",
+            "point": "dashboard.widgets",
+            "widget_id": "correduria_kpis",
+            "title": "Correduría · KPIs",
+            "file": "dashboard_widget.php",
+            "size": "wide",
+            "order": 300,
+            "permission": "correduria_dashboard.ver"
+        },
+        {
+            "id": "correduria_settings",
+            "point": "admin.settings.modules",
+            "title": "Correduría CRM",
+            "file": "config_button.php",
+            "order": 300,
+            "permission": "correduria_ajustes.gestionar"
+        },
+        {
+            "id": "correduria_client_panel",
+            "point": "client.profile.panels",
+            "title": "Pólizas y siniestros",
+            "file": "client_panel.php",
+            "order": 300,
+            "permission": "correduria_clientes.ver"
+        },
+        {
+            "id": "correduria_reports_catalog",
+            "point": "reports.catalog",
+            "title": "Informes de Correduría",
+            "file": "reports_catalog.php",
+            "order": 310,
+            "permission": "correduria_informes.ver"
+        }
+    ],
+    "hooks": [
+        {
+            "id": "correduria_ai_customer_context",
+            "anchor": "ai.context.customer",
+            "file": "ai_customer_block.php",
+            "priority": 30
+        },
+        {
+            "id": "correduria_ai_prospect_context",
+            "anchor": "ai.context.prospect",
+            "file": "ai_prospect_block.php",
+            "priority": 30
+        },
+        {
+            "id": "correduria_ai_ticket_context",
+            "anchor": "ai.context.ticket",
+            "file": "ai_ticket_block.php",
+            "priority": 30
+        }
+    ]
+}

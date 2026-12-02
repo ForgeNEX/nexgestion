@@ -1,0 +1,92 @@
+/* Theme bridge for elFinder in NEXGestion */
+
+#elfinder.elfinder {
+    border: 0;
+    font-family: var(--font-body, Inter, sans-serif);
+    color: var(--color-primary, #17191c);
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+#elfinder,
+#elfinder *,
+#elfinder *::before,
+#elfinder *::after {
+    box-sizing: border-box;
+}
+
+#elfinder .elfinder-workzone,
+#elfinder .elfinder-cwd-wrapper,
+#elfinder .elfinder-cwd,
+#elfinder .elfinder-navbar {
+    min-width: 0 !important;
+}
+
+#elfinder .elfinder-workzone {
+    width: 100% !important;
+    height: calc(100% - 72px) !important;
+}
+
+#elfinder .elfinder-cwd {
+    overflow: auto;
+}
+
+#elfinder .ui-resizable-handle,
+#elfinder .elfinder-resize {
+    display: none !important;
+}
+
+#elfinder .elfinder-toolbar,
+#elfinder .elfinder-statusbar,
+#elfinder .elfinder-path,
+#elfinder .elfinder-cwd-wrapper,
+#elfinder .elfinder-navbar,
+#elfinder .elfinder-workzone {
+    background: var(--color-surface, #fff);
+}
+
+#elfinder .elfinder-toolbar {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-secondary, #636870) 20%, transparent);
+}
+
+#elfinder .elfinder-navbar {
+    border-right: 1px solid color-mix(in srgb, var(--color-secondary, #636870) 20%, transparent);
+}
+
+#elfinder .elfinder-button {
+    border-radius: 6px;
+    border: 1px solid color-mix(in srgb, var(--color-secondary, #636870) 18%, transparent);
+    background: color-mix(in srgb, var(--color-neutral, #f2f3f5) 70%, #fff);
+}
+
+#elfinder .elfinder-button:hover {
+    border-color: color-mix(in srgb, var(--color-tertiary, #ff6a00) 45%, transparent);
+}
+
+#elfinder .elfinder-cwd-file {
+    border-radius: 8px;
+}
+
+#elfinder .elfinder-cwd-file.elfinder-cwd-file-selected,
+#elfinder .elfinder-cwd-file.elfinder-cwd-file-active {
+    background: color-mix(in srgb, var(--color-tertiary, #ff6a00) 14%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--color-tertiary, #ff6a00) 38%, transparent);
+}
+
+#elfinder .elfinder-navbar-dir.elfinder-active,
+#elfinder .elfinder-contextmenu-item:hover {
+    background: color-mix(in srgb, var(--color-tertiary, #ff6a00) 12%, transparent);
+}
+
+#elfinder .elfinder-navbar-dir,
+#elfinder .elfinder-cwd-filename,
+#elfinder .elfinder-path {
+    color: var(--color-primary, #17191c);
+}
+
+#elfinder .elfinder-statusbar {
+    border-top: 1px solid color-mix(in srgb, var(--color-secondary, #636870) 20%, transparent);
+}

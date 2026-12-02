@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS partner_commission_ledger (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    period_month VARCHAR(7) NOT NULL,
+    partner_id BIGINT UNSIGNED NOT NULL,
+    tier VARCHAR(20) NOT NULL,
+    direct_billable_active INT NOT NULL DEFAULT 0,
+    indirect_billable_active INT NOT NULL DEFAULT 0,
+    base_monthly_value DECIMAL(12,2) NOT NULL DEFAULT 0,
+    direct_rate DECIMAL(8,4) NOT NULL DEFAULT 0,
+    indirect_rate DECIMAL(8,4) NOT NULL DEFAULT 0,
+    amount_direct DECIMAL(12,2) NOT NULL DEFAULT 0,
+    amount_indirect DECIMAL(12,2) NOT NULL DEFAULT 0,
+    amount_total DECIMAL(12,2) NOT NULL DEFAULT 0,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    generated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    paid_at DATETIME NULL,
+    note TEXT NULL,
+    UNIQUE KEY uniq_partner_commission_ledger_period_partner (period_month, partner_id),
+    KEY idx_partner_commission_ledger_partner_id (partner_id),
+    KEY idx_partner_commission_ledger_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

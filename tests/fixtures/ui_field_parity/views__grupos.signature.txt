@@ -1,0 +1,20 @@
+<button hx-get=router.php?view=configuracion_auditoria hx-push-url=admin.php?view=configuracion&section=configuracion_auditoria hx-swap=innerHTML hx-target=<?php echo s($grupos_hx_target); ?>
+<button data-description=<?php echo s($group['description'] ?? ''); ?> data-group-action=view data-id=<?php echo (int) $group['id']; ?> data-name=<?php echo s($group['name']); ?> type=button
+<button hx-get=<?php echo s($groupPermissionsRouterUrl); ?> hx-push-url=<?php echo s($groupPermissionsPushUrl); ?> hx-swap=innerHTML hx-target=<?php echo s($grupos_hx_target); ?> type=button
+<input name=id type=hidden value=<?php echo (int) $group['id']; ?>
+<button title=Restablecer permisos iniciales type=submit
+<button data-description=<?php echo s($group['description'] ?? ''); ?> data-group-action=edit data-id=<?php echo (int) $group['id']; ?> data-name=<?php echo s($group['name']); ?> title=Editar type=button
+<input name=id type=hidden value=<?php echo (int) $group['id']; ?>
+<select name=reassign_group_id title=Grupo al que pasarán sus miembros options=[<?php echo (int) $reassignmentGroup['id']; ?>*]
+<button title=Eliminar type=submit
+<button id=group-new-button type=button
+<button aria-label=Cerrar grupo data-core-pines-modal-close=1 id=group-modal-close type=button
+<input id=group-id name=id type=hidden
+<label for=group-name
+<input id=group-name name=name required= type=text
+<label for=group-description
+<textarea id=group-description name=description rows=5
+<label for=group-permission-source
+<select id=group-permission-source name=permission_source_group_id required= options=[,<?php echo (int) $sourceGroup['id']; ?>]
+<button data-core-pines-modal-close=1 id=group-modal-cancel type=button
+<button id=group-submit-button type=submit

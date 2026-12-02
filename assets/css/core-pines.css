@@ -1,0 +1,2029 @@
+.core-pines-toast-root {
+  position: fixed;
+  right: 1rem;
+  top: var(--nxg-toast-top-safe, 4.5rem);
+  bottom: calc(1rem + var(--nxg-bottom-safe, 0px));
+  z-index: var(--nxg-z-toast, 440);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  max-height: calc(100dvh - var(--nxg-toast-top-safe, 4.5rem) - 1rem - var(--nxg-bottom-safe, 0px));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.core-pines-toast {
+  min-width: 220px;
+  max-width: min(92vw, 420px);
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: var(--color-neutral, #f8fafc);
+  color: var(--color-primary, #0f172a);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  pointer-events: auto;
+  animation: core-pines-toast-in 0.18s ease-out;
+}
+
+.core-pines-toast.is-leaving {
+  animation: core-pines-toast-out 0.18s ease-in forwards;
+}
+
+.core-pines-toast__actor {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--color-primary, #0f172a);
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.core-pines-toast__actor-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.core-pines-toast__msg-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.core-pines-toast__actor-name {
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--color-secondary, #64748b);
+}
+
+.core-pines-toast__msg {
+  font-size: 12px;
+  line-height: 1.35;
+  flex: 1;
+}
+
+.core-pines-toast__close {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  color: inherit;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.core-pines-toast--success {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.core-pines-toast--error {
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.core-pines-toast--warning {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+@keyframes core-pines-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes core-pines-toast-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+/* PineUI Select: native select remains the form/data source. */
+.core-select-pines {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  --core-select-trigger-background: var(--color-neutral, #f8fafc);
+  --core-select-trigger-border: rgba(148, 163, 184, .35);
+  --core-select-trigger-content: var(--color-primary, #0f172a);
+  --core-select-trigger-placeholder: var(--color-secondary, #64748b);
+  --core-select-trigger-radius: .5rem;
+  --core-select-trigger-height: 2.5rem;
+  --core-select-menu-background: var(--color-surface, #fff);
+  --core-select-menu-border: rgba(148, 163, 184, .35);
+  --core-select-menu-radius: .65rem;
+  --core-select-menu-shadow: 0 18px 40px rgba(2, 6, 23, .18);
+  --core-select-search-background: var(--color-neutral, #f8fafc);
+  --core-select-search-border: rgba(148, 163, 184, .3);
+  --core-select-option-content: var(--color-primary, #0f172a);
+  --core-select-option-muted: var(--color-secondary, #64748b);
+  --core-select-option-hover: color-mix(in srgb, var(--color-tertiary, #2563eb) 10%, transparent);
+  --core-select-option-selected: color-mix(in srgb, var(--color-tertiary, #2563eb) 14%, transparent);
+  --core-select-option-selected-border: color-mix(in srgb, var(--color-tertiary, #2563eb) 30%, transparent);
+  --core-select-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--color-tertiary, #2563eb) 18%, transparent);
+}
+
+.core-select-pines-source {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.core-select-pines__trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  width: 100%;
+  min-height: var(--core-select-trigger-height);
+  padding: .625rem .75rem;
+  border: 1px solid var(--core-select-trigger-border);
+  border-radius: var(--core-select-trigger-radius);
+  background: var(--core-select-trigger-background);
+  color: var(--core-select-trigger-content);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.core-select-pines__trigger:hover,
+.core-select-pines.is-open .core-select-pines__trigger {
+  border-color: var(--core-select-option-selected-border);
+}
+
+.core-select-pines__trigger:focus-visible,
+.core-select-pines__option:focus-visible,
+.core-select-pines__search:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--core-select-focus-shadow);
+}
+
+.core-select-pines__trigger:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.core-select-pines__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-core-select-pines-label].is-placeholder {
+  color: var(--core-select-trigger-placeholder);
+}
+
+.core-select-pines__arrow {
+  flex: 0 0 auto;
+  color: var(--core-select-trigger-placeholder);
+  font-size: 1.15rem;
+  line-height: 1;
+  transform: translateY(-.12rem);
+}
+
+.core-select-pines__menu {
+  position: absolute;
+  z-index: 1200;
+  top: calc(100% + .35rem);
+  left: 0;
+  width: 100%;
+  min-width: 15rem;
+  padding: .4rem;
+  border: 1px solid var(--core-select-menu-border);
+  border-radius: var(--core-select-menu-radius);
+  background: var(--core-select-menu-background);
+  box-shadow: var(--core-select-menu-shadow);
+}
+
+.core-select-pines__search {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: .5rem .65rem;
+  border: 1px solid var(--core-select-search-border);
+  border-radius: var(--core-select-trigger-radius);
+  background: var(--core-select-search-background);
+  color: var(--core-select-trigger-content);
+  font: inherit;
+  font-size: .875rem;
+}
+
+.core-select-pines__list {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  max-height: min(18rem, 45vh);
+  margin-top: .35rem;
+  overflow-y: auto;
+}
+
+.core-select-pines__option {
+  width: 100%;
+  padding: .55rem .65rem;
+  border: 1px solid transparent;
+  border-radius: .4rem;
+  background: transparent;
+  color: var(--core-select-option-content);
+  text-align: left;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.core-select-pines__option:hover,
+.core-select-pines__option.is-selected {
+  border-color: var(--core-select-option-selected-border);
+  background: var(--core-select-option-selected);
+}
+
+.core-select-pines__option:hover:not(.is-selected) {
+  background: var(--core-select-option-hover);
+}
+
+.core-select-pines__option:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.core-select-pines__empty {
+  padding: .7rem .65rem;
+  color: var(--core-select-option-muted);
+  font-size: .82rem;
+}
+
+.core-pines-choice,
+.core-form-choice,
+.core-pines-modal--settings [data-core-form-choice-compat] {
+  --core-pines-choice-background: var(--color-surface, #fff);
+  --core-pines-choice-border: color-mix(in srgb, var(--color-secondary, #64748b) 22%, transparent);
+  --core-pines-choice-selected-background: color-mix(in srgb, var(--color-tertiary, #2563eb) 8%, var(--color-surface, #fff));
+  --core-pines-choice-selected-border: var(--color-tertiary, #2563eb);
+  --core-pines-choice-content: var(--color-primary, #0f172a);
+  --core-pines-choice-description: var(--color-secondary, #64748b);
+  --core-pines-choice-accent: var(--color-tertiary, #2563eb);
+  --core-pines-choice-radius: .7rem;
+  --core-pines-choice-control-size: 1.125rem;
+  --core-pines-choice-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--color-tertiary, #2563eb) 18%, transparent);
+  display: grid;
+  grid-template-columns: var(--core-pines-choice-control-size) minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  padding: .625rem .75rem;
+  border: 1px solid var(--core-pines-choice-border);
+  border-radius: var(--core-pines-choice-radius);
+  background: var(--core-pines-choice-background);
+  color: var(--core-pines-choice-content);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.core-pines-choice:has(input:checked),
+.core-form-choice:has(input:checked),
+.core-pines-modal--settings [data-core-form-choice-compat]:has(input:checked) {
+  border-color: var(--core-pines-choice-selected-border);
+  background: var(--core-pines-choice-selected-background);
+}
+
+.core-pines-choice:has(input:focus-visible),
+.core-form-choice:has(input:focus-visible),
+.core-pines-modal--settings [data-core-form-choice-compat]:has(input:focus-visible) {
+  box-shadow: var(--core-pines-choice-focus-shadow);
+}
+
+/*
+ * LA MARCA DE LA CASILLA SE ACOTA CON `:not(.ui-field)`.
+ *
+ * Es el mismo trato que ya tiene `core-pines-modal__input` unas lineas mas
+ * abajo, y por el mismo motivo: esta hoja no esta en ninguna capa, asi que
+ * ganaba a `size-[18px]` y a `accent-[...]`, que la primitiva emite en
+ * `@layer utilities`. La medida coincidia en el TAMANO -1.125rem son los
+ * mismos 18 px que `size-[18px]`-, pero no en el color: aqui la marca sale de
+ * `--core-pines-choice-accent` y la primitiva la saca de
+ * `semantic.action.primary`. Un campo con la primitiva puesta cuyo acento lo
+ * siguiera decidiendo esta hoja seria adopcion a medias.
+ *
+ * `margin: 0` NO se hereda al migrar -la primitiva no emite margen- asi que
+ * el marcado que adopta la primitiva dentro de `.core-pines-choice` escribe
+ * `m-0` a su lado. Son las cuatro casillas del modal de accesibilidad de
+ * `admin.php`; medido, la rejilla `18px minmax(0,1fr)` no se mueve.
+ */
+.core-pines-choice > input:is([type="checkbox"], [type="radio"]):not(.ui-field),
+.core-form-choice > input:is([type="checkbox"], [type="radio"]):not(.ui-field),
+.core-pines-modal--settings [data-core-form-choice-compat] > input:is([type="checkbox"], [type="radio"]):not(.ui-field) {
+  inline-size: var(--core-pines-choice-control-size);
+  block-size: var(--core-pines-choice-control-size);
+  margin: 0;
+  accent-color: var(--core-pines-choice-accent);
+}
+
+.core-pines-choice > span,
+.core-form-choice__content,
+.core-pines-modal--settings [data-core-form-choice-compat] > span {
+  display: grid;
+  gap: .15rem;
+}
+
+.core-pines-choice > span > strong,
+.core-form-choice__content > strong,
+.core-pines-modal--settings [data-core-form-choice-compat] > span > strong {
+  font-size: .875rem;
+}
+
+.core-pines-choice > span > small,
+.core-form-choice__content > small,
+.core-pines-modal--settings [data-core-form-choice-compat] > span > small {
+  color: var(--core-pines-choice-description);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+.core-form-choice__media {
+  grid-row: span 2;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid color-mix(in srgb, var(--core-pines-choice-border) 82%, transparent);
+  border-radius: .65rem;
+  background: var(--color-neutral, #f8fafc);
+}
+
+.core-form-choice__content:has(.core-form-choice__media) {
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: .65rem;
+  align-items: center;
+}
+
+.core-pines-choice,
+.core-form-choice--card {
+  min-height: 4.5rem;
+  padding: .8rem .9rem;
+}
+
+.core-form-choice:has(input:disabled),
+.core-pines-modal--settings [data-core-form-choice-compat]:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: .68;
+}
+
+.core-pines-context-menu {
+  --core-pines-menu-background: var(--color-neutral, #f8fafc);
+  --core-pines-menu-border: rgba(148, 163, 184, 0.35);
+  --core-pines-menu-content: var(--color-primary, #0f172a);
+  --core-pines-menu-hover-background: rgba(148, 163, 184, 0.12);
+  --core-pines-menu-hover-border: rgba(148, 163, 184, 0.28);
+  --core-pines-menu-danger: #b91c1c;
+  --core-pines-menu-separator: rgba(148, 163, 184, 0.25);
+  --core-pines-menu-radius: .5rem;
+  --core-pines-menu-shadow: 0 18px 40px rgba(2, 6, 23, 0.2);
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+}
+
+.core-pines-context-menu__panel {
+  position: fixed;
+  min-width: 180px;
+  max-width: min(90vw, 280px);
+  background: var(--core-pines-menu-background);
+  border: 1px solid var(--core-pines-menu-border);
+  border-radius: var(--core-pines-menu-radius);
+  box-shadow: var(--core-pines-menu-shadow);
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.core-pines-context-menu__item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--core-pines-menu-content);
+  border-radius: calc(var(--core-pines-menu-radius) - .125rem);
+  padding: 0.45rem 0.55rem;
+  font-size: 12px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.core-pines-context-menu__item:hover,
+.core-pines-context-menu__item:focus-visible {
+  background: var(--core-pines-menu-hover-background);
+  border-color: var(--core-pines-menu-hover-border);
+  outline: 2px solid transparent;
+}
+
+.core-pines-context-menu__item.is-danger {
+  color: var(--core-pines-menu-danger);
+}
+
+.core-pines-context-menu__item:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.core-pines-context-menu__item:disabled:hover {
+  background: transparent;
+  border-color: transparent;
+}
+
+.core-pines-context-menu__separator {
+  height: 1px;
+  margin: 0.15rem 0;
+  background: var(--core-pines-menu-separator);
+}
+
+.core-pines-assignment-picker {
+  --core-pines-assignment-picker-background: var(--color-surface, #fff);
+  --core-pines-assignment-picker-border: rgba(148, 163, 184, 0.35);
+  --core-pines-assignment-picker-content: var(--color-primary, #0f172a);
+  --core-pines-assignment-picker-muted: var(--color-secondary, #64748b);
+  --core-pines-assignment-picker-hover: rgba(148, 163, 184, 0.12);
+  --core-pines-assignment-picker-selected: rgba(59, 130, 246, 0.12);
+  --core-pines-assignment-picker-selected-border: rgba(59, 130, 246, 0.32);
+  --core-pines-assignment-picker-focus: rgba(59, 130, 246, 0.26);
+  --core-pines-assignment-picker-dot: #3b82f6;
+  --core-pines-assignment-picker-radius: .5rem;
+  --core-pines-assignment-picker-shadow: 0 18px 40px rgba(2, 6, 23, 0.2);
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+}
+
+.core-pines-assignment-picker__panel {
+  position: fixed;
+  inline-size: min(18rem, calc(100vw - 1rem));
+  max-block-size: min(22rem, calc(100dvh - 1rem));
+  overflow: auto;
+  padding: .35rem;
+  border: 1px solid var(--core-pines-assignment-picker-border);
+  border-radius: var(--core-pines-assignment-picker-radius);
+  background: var(--core-pines-assignment-picker-background);
+  box-shadow: var(--core-pines-assignment-picker-shadow);
+}
+
+.core-pines-assignment-picker__title,
+.core-pines-assignment-picker__empty {
+  margin: 0;
+  padding: .35rem .45rem;
+  color: var(--core-pines-assignment-picker-muted);
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: .6875rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.core-pines-assignment-picker__list {
+  display: grid;
+  gap: .2rem;
+}
+
+.core-pines-assignment-picker__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: .45rem .55rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--core-pines-assignment-picker-radius) - .125rem);
+  background: transparent;
+  color: var(--core-pines-assignment-picker-content);
+  font: inherit;
+  font-size: .8125rem;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+
+.core-pines-assignment-picker__item:hover {
+  border-color: var(--core-pines-assignment-picker-border);
+  background: var(--core-pines-assignment-picker-hover);
+}
+
+.core-pines-assignment-picker__item.is-selected {
+  border-color: var(--core-pines-assignment-picker-selected-border);
+  background: var(--core-pines-assignment-picker-selected);
+}
+
+.core-pines-assignment-picker__item:focus-visible {
+  outline: 2px solid var(--core-pines-assignment-picker-focus);
+  outline-offset: 1px;
+}
+
+.core-pines-assignment-picker__item:disabled {
+  cursor: progress;
+  opacity: .62;
+}
+
+.core-pines-assignment-picker__identity {
+  display: inline-flex;
+  min-inline-size: 0;
+  align-items: center;
+  gap: .5rem;
+}
+
+.core-pines-assignment-picker__dot {
+  flex: 0 0 auto;
+  inline-size: .5rem;
+  block-size: .5rem;
+  border-radius: 999px;
+  background: var(--core-pines-assignment-picker-item-color, var(--core-pines-assignment-picker-dot));
+}
+
+.core-pines-assignment-picker__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.core-pines-assignment-picker__state {
+  flex: 0 0 auto;
+  min-inline-size: 1rem;
+  color: var(--core-pines-assignment-picker-muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Salida del estado vacío: la acción opcional que aporta el dominio para crear
+   el primer elemento sin salir del selector. */
+.core-pines-assignment-picker__empty-action {
+  display: block;
+  inline-size: 100%;
+  padding: .5rem .65rem;
+  border: 1px solid var(--core-pines-assignment-picker-selected-border);
+  border-radius: calc(var(--core-pines-assignment-picker-radius) - .125rem);
+  background: var(--core-pines-assignment-picker-selected);
+  color: var(--core-pines-assignment-picker-content);
+  font: inherit;
+  font-size: .8125rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.core-pines-assignment-picker__empty-action:hover {
+  background: var(--core-pines-assignment-picker-hover);
+}
+
+.core-pines-assignment-picker__empty-action:focus-visible {
+  outline: 2px solid var(--core-pines-assignment-picker-focus);
+  outline-offset: 1px;
+}
+
+.core-pines-assignment-picker__panel:focus-visible {
+  outline: 2px solid var(--core-pines-assignment-picker-focus);
+  outline-offset: 2px;
+}
+
+.core-pines-hover-card {
+  --core-pines-hover-card-background: var(--color-surface, #fff);
+  --core-pines-hover-card-border: rgba(148, 163, 184, 0.35);
+  --core-pines-hover-card-content: var(--color-primary, #0f172a);
+  --core-pines-hover-card-muted: var(--color-secondary, #64748b);
+  --core-pines-hover-card-action-background: rgba(148, 163, 184, 0.1);
+  --core-pines-hover-card-action-border: rgba(148, 163, 184, 0.35);
+  --core-pines-hover-card-action-content: var(--color-primary, #0f172a);
+  --core-pines-hover-card-action-hover: rgba(148, 163, 184, 0.18);
+  --core-pines-hover-card-radius: .5rem;
+  --core-pines-hover-card-shadow: 0 18px 40px rgba(2, 6, 23, 0.2);
+  position: fixed;
+  inset: 0;
+  z-index: 290;
+  pointer-events: none;
+}
+
+.core-pines-hover-card__panel {
+  position: fixed;
+  width: min(92vw, 320px);
+  max-height: min(60vh, 420px);
+  overflow: auto;
+  border-radius: var(--core-pines-hover-card-radius);
+  border: 1px solid var(--core-pines-hover-card-border);
+  background: var(--core-pines-hover-card-background);
+  box-shadow: var(--core-pines-hover-card-shadow);
+  padding: 0.7rem;
+  pointer-events: auto;
+}
+
+.core-pines-hover-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--core-pines-hover-card-content);
+}
+
+.core-pines-hover-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.core-pines-hover-card-subtitle {
+  margin-top: 0.15rem;
+  font-size: 10px;
+  color: var(--core-pines-hover-card-muted);
+}
+
+.core-pines-hover-card-fields {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.core-pines-hover-card-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11px;
+  color: var(--core-pines-hover-card-muted);
+}
+
+.core-pines-hover-card-row strong {
+  justify-self: end;
+  text-align: right;
+  color: var(--core-pines-hover-card-content);
+  font-weight: 600;
+}
+
+.core-pines-hover-card-copy {
+  border: 1px solid var(--core-pines-hover-card-action-border);
+  border-radius: calc(var(--core-pines-hover-card-radius) - .125rem);
+  background: var(--core-pines-hover-card-action-background);
+  color: var(--core-pines-hover-card-action-content);
+  padding: 0.18rem 0.4rem;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.core-pines-hover-card-copy:hover {
+  border-color: var(--core-pines-hover-card-action-border);
+  background: var(--core-pines-hover-card-action-hover);
+  color: var(--core-pines-hover-card-action-content);
+}
+
+/* --- VALORACION: EL ESTADO ES EL ATRIBUTO ---------------------------------
+ *
+ * QUE FALLABA. Esta regla pintaba TODAS las estrellas del color apagado y solo
+ * las encendia con `.is-active`, que escribe `assets/js/core-pines.js` AL
+ * MONTAR. El marcado del servidor decia lo contrario -`text-yellow-400` en las
+ * encendidas- pero esta hoja va SIN CAPA y lo no acapado gana a
+ * `@layer utilities`: la utilidad estaba muerta y la valoracion se veia VACIA
+ * -las cinco estrellas del mismo gris- hasta que arrancaba el JavaScript.
+ * Medido: con valoracion 3, las cinco en rgb(109,122,145).
+ *
+ * QUE FIJA. El estado pasa a ser `aria-pressed`, que es lo que el JavaScript ya
+ * escribia ADEMAS de la clase, y ahora tambien imprime el servidor. Una sola
+ * forma de decir "encendida", y la marca llega en el HTML: no hay fotograma
+ * vacio. Es el mismo criterio de `.ui-selectable` y el mismo que CRMUI-053c
+ * aplico a las pestanas del panel del rail.
+ *
+ * El hover tambien vivia en el marcado (`hover:text-yellow-400`) y estaba
+ * igual de muerto por la misma razon; baja aqui, al mismo token.
+ */
+[data-pines-rating-group="1"] [data-star-value] {
+  color: var(--core-pines-rating-inactive, rgba(100, 116, 139, 0.7));
+}
+
+[data-pines-rating-group="1"] [data-star-value]:hover {
+  color: var(--core-pines-rating-active, #ca8a04);
+}
+
+[data-pines-rating-group="1"] [data-star-value][aria-pressed="true"] {
+  color: var(--core-pines-rating-active, #ca8a04);
+}
+
+[data-pines-rating-group="1"] [data-star-value]:focus-visible {
+  outline: none;
+  border-radius: 0.25rem;
+  box-shadow: var(--core-pines-rating-focus-shadow, 0 0 0 3px rgba(21, 94, 239, 0.22));
+}
+
+.core-pines-hover-card-meta {
+  font-size: 10px;
+  color: var(--core-pines-hover-card-muted);
+}
+
+.core-pines-hover-card-open {
+  margin-top: 0.6rem;
+  width: 100%;
+  border: 1px solid var(--core-pines-hover-card-action-border);
+  border-radius: calc(var(--core-pines-hover-card-radius) - .125rem);
+  background: var(--core-pines-hover-card-action-background);
+  color: var(--core-pines-hover-card-action-content);
+  padding: 0.45rem 0.55rem;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.core-pines-hover-card-open:hover {
+  background: var(--core-pines-hover-card-action-hover);
+}
+
+.core-pines-tooltip {
+  --core-pines-tooltip-background: rgba(15, 23, 42, 0.94);
+  --core-pines-tooltip-content: #f8fafc;
+  --core-pines-tooltip-border: rgba(148, 163, 184, 0.32);
+  --core-pines-tooltip-radius: .5rem;
+  --core-pines-tooltip-shadow: 0 16px 36px rgba(2, 6, 23, 0.28);
+  position: fixed;
+  inset: 0;
+  z-index: 310;
+  pointer-events: none;
+}
+
+.core-pines-tooltip__panel {
+  position: fixed;
+  max-width: min(92vw, 280px);
+  border-radius: var(--core-pines-tooltip-radius);
+  border: 1px solid var(--core-pines-tooltip-border);
+  background: var(--core-pines-tooltip-background);
+  color: var(--core-pines-tooltip-content);
+  box-shadow: var(--core-pines-tooltip-shadow);
+  padding: 0.45rem 0.6rem;
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.core-pines-tooltip[data-core-pines-tooltip-variant="navigation"] .core-pines-tooltip__panel {
+  width: max-content;
+  min-width: 11rem;
+  max-width: min(20rem, calc(100vw - 1rem));
+  padding: .75rem .875rem;
+  border-color: var(--ds-semantic-border-default, #cbd5e1);
+  border-radius: var(--ds-component-tooltip-radius, .75rem);
+  background: var(--ds-semantic-surface-elevated, #fff);
+  color: var(--ds-semantic-content-primary, #1e293b);
+  box-shadow: var(--ds-primitive-shadow-md, 0 18px 40px rgb(0 0 0 / .25));
+  font-size: .8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.core-pines-tooltip__title,
+.core-pines-tooltip__detail {
+  display: block;
+}
+
+.core-pines-tooltip__title {
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.core-pines-tooltip__detail {
+  margin-block-start: .25rem;
+  color: var(--ds-semantic-content-secondary, #475569);
+}
+
+body.a11y-high-contrast .core-pines-tooltip[data-core-pines-tooltip-variant="navigation"] .core-pines-tooltip__panel {
+  border-color: #050505;
+  background: #fff;
+  color: #050505;
+  box-shadow: none;
+}
+
+body.a11y-high-contrast .core-pines-tooltip__detail {
+  color: #1f2937;
+}
+
+@media (forced-colors: active) {
+  .core-pines-tooltip[data-core-pines-tooltip-variant="navigation"] .core-pines-tooltip__panel {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .core-pines-tooltip__detail {
+    color: CanvasText;
+  }
+}
+
+.core-pines-tooltip-trigger {
+  --core-pines-tooltip-trigger-background: rgba(37, 99, 235, 0.12);
+  --core-pines-tooltip-trigger-border: rgba(37, 99, 235, 0.28);
+  --core-pines-tooltip-trigger-content: #1d4ed8;
+  --core-pines-tooltip-trigger-hover-background: #2563eb;
+  --core-pines-tooltip-trigger-hover-border: rgba(29, 78, 216, 0.72);
+  --core-pines-tooltip-trigger-hover-content: #ffffff;
+  --core-pines-tooltip-trigger-focus-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.45rem;
+  border-radius: 9999px;
+  border: 1px solid var(--core-pines-tooltip-trigger-border);
+  background: var(--core-pines-tooltip-trigger-background);
+  color: var(--core-pines-tooltip-trigger-content);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  cursor: help;
+  vertical-align: middle;
+  flex-shrink: 0;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.core-pines-tooltip-trigger:hover,
+.core-pines-tooltip-trigger:focus-visible {
+  color: var(--core-pines-tooltip-trigger-hover-content);
+  border-color: var(--core-pines-tooltip-trigger-hover-border);
+  background: var(--core-pines-tooltip-trigger-hover-background);
+  box-shadow: var(--core-pines-tooltip-trigger-focus-shadow);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.core-pines-tooltip-trigger__icon {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ai-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #1d4ed8;
+  background: #eff6ff;
+  color: #0f172a;
+  font-family: var(--font-label, monospace), monospace;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ai-util-btn:hover {
+  background: #dbeafe;
+  border-color: #1e40af;
+  color: #020617;
+}
+
+.ai-util-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(25, 145, 235, 0.2);
+}
+
+.ai-util-btn:active {
+  transform: translateY(1px);
+}
+
+.ai-util-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.ai-util-btn__icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+
+@media (max-width: 767px) {
+  .ai-util-btn.crm-mobile-fill {
+    width: 100%;
+  }
+}
+
+.core-pines-hover-card-loading,
+.core-pines-hover-card-error {
+  font-size: 11px;
+  color: var(--color-secondary, #64748b);
+}
+
+.core-pines-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--nxg-z-modal, 1000);
+  overflow: hidden;
+  --core-pines-modal-background: var(--color-surface, #fff);
+  --core-pines-modal-content: var(--color-primary, #0f172a);
+  --core-pines-modal-border: color-mix(in srgb, var(--color-secondary, #64748b) 18%, transparent);
+  --core-pines-modal-radius: 1.5rem;
+  --core-pines-modal-shadow: 0 28px 70px -38px rgba(15, 23, 42, .55);
+  --core-pines-modal-backdrop: color-mix(in srgb, var(--color-primary, #0f172a) 52%, transparent);
+  --core-pines-button-primary-background: var(--color-tertiary, #2563eb);
+  --core-pines-button-primary-hover: color-mix(in srgb, var(--color-tertiary, #2563eb) 88%, var(--color-primary, #0f172a));
+  --core-pines-button-primary-content: #fff;
+  --core-pines-button-primary-border: transparent;
+  --core-pines-button-primary-radius: .7rem;
+  --core-pines-button-primary-shadow: 0 8px 18px -10px color-mix(in srgb, var(--color-tertiary, #2563eb) 90%, transparent);
+  --core-pines-button-secondary-background: var(--color-surface, #fff);
+  --core-pines-button-secondary-hover: color-mix(in srgb, var(--color-secondary, #64748b) 6%, var(--color-surface, #fff));
+  --core-pines-button-secondary-content: var(--color-secondary, #64748b);
+  --core-pines-button-secondary-border: color-mix(in srgb, var(--color-secondary, #64748b) 24%, transparent);
+  --core-pines-button-secondary-radius: .7rem;
+  --core-pines-button-danger-background: var(--color-danger, #b42318);
+  --core-pines-button-danger-hover: color-mix(in srgb, var(--color-danger, #b42318) 88%, var(--color-primary, #0f172a));
+  --core-pines-button-danger-content: #fff;
+  --core-pines-button-danger-border: transparent;
+  --core-pines-button-danger-radius: .7rem;
+  --core-pines-modal-close-background: var(--core-pines-button-secondary-background);
+  --core-pines-modal-close-content: var(--core-pines-button-secondary-content);
+  --core-pines-modal-close-border: var(--core-pines-button-secondary-border);
+  --core-pines-input-background: color-mix(in srgb, var(--color-surface, #fff) 86%, var(--color-secondary, #64748b) 14%);
+  --core-pines-input-content: var(--color-primary, #0f172a);
+  --core-pines-input-border: color-mix(in srgb, var(--color-secondary, #64748b) 24%, transparent);
+  --core-pines-input-border-focus: var(--color-tertiary, #2563eb);
+  --core-pines-input-radius: .7rem;
+  --core-pines-input-height: 2.65rem;
+  --core-pines-input-focus-shadow: 0 0 0 3px color-mix(in srgb, var(--color-tertiary, #2563eb) 18%, transparent);
+}
+
+.core-pines-modal[hidden] {
+  display: none !important;
+}
+
+.core-pines-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--core-pines-modal-backdrop);
+  backdrop-filter: blur(3px);
+}
+
+.core-pines-modal__viewport {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  max-height: 100dvh;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.core-pines-modal__dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  width: min(32rem, 100%) !important;
+  max-width: 32rem !important;
+  max-height: min(90vh, 46rem);
+  overflow: hidden;
+  border: 1px solid var(--core-pines-modal-border);
+  border-radius: var(--core-pines-modal-radius);
+  background: var(--core-pines-modal-background);
+  color: var(--core-pines-modal-content);
+  box-shadow: var(--core-pines-modal-shadow);
+  animation: core-pines-modal-in .16s ease-out;
+}
+
+.core-pines-modal__form {
+  display: flex;
+  min-height: 0;
+  max-height: 100%;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.core-pines-modal__body {
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.core-pines-modal__body::-webkit-scrollbar,
+.core-pines-modal__scope-list::-webkit-scrollbar,
+.core-pines-modal__choice-list::-webkit-scrollbar,
+dialog::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Native dialogs are still present in legacy surfaces. Keep their scrolling
+   usable while removing the browser scrollbar until those surfaces adopt the
+   CorePines markup contract. */
+dialog {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: contain;
+}
+
+.core-pines-modal--settings .core-pines-modal__dialog {
+  width: min(44rem, 100%) !important;
+  max-width: 44rem !important;
+  border-color: color-mix(in srgb, var(--color-tertiary, #2563eb) 28%, var(--color-secondary, #64748b));
+  border-radius: 1.25rem;
+  box-shadow: 0 32px 90px -42px rgba(15, 23, 42, .72), 0 0 0 1px rgba(255, 255, 255, .45) inset;
+}
+
+.core-pines-modal--wide .core-pines-modal__dialog {
+  width: min(56rem, 100%) !important;
+  max-width: 56rem !important;
+}
+
+.core-pines-modal--media .core-pines-modal__dialog {
+  width: min(72rem, 100%) !important;
+  max-width: 72rem !important;
+  max-height: min(90vh, 56rem);
+}
+
+.core-pines-modal--media-utility {
+  z-index: calc(var(--nxg-z-modal, 1000) + 10);
+}
+
+.core-pines-modal--media-utility .core-pines-modal__viewport {
+  box-sizing: border-box;
+  height: 100dvh;
+  padding: .5rem;
+}
+
+.core-pines-modal--media-utility .core-pines-modal__dialog {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100%;
+  max-height: none;
+  border-radius: .75rem;
+}
+
+.core-pines-modal--media-utility .core-pines-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex: 0 0 auto;
+  padding: .6rem .85rem;
+  border-bottom: 1px solid var(--core-pines-modal-border);
+}
+
+.core-pines-modal--media-utility .media-utility-title,
+.core-pines-modal--media-utility .media-utility-actions {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.core-pines-modal--media-utility .media-utility-title {
+  font-weight: 700;
+}
+
+.core-pines-modal--media-utility .core-pines-modal__body {
+  display: flex;
+  overflow: hidden;
+}
+
+.core-pines-modal--media-utility iframe {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+}
+
+.core-pines-modal--settings .core-pines-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem 1.15rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-secondary, #64748b) 14%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-tertiary, #2563eb) 10%, var(--color-surface, #fff)), var(--color-surface, #fff) 68%);
+}
+
+.core-pines-modal--settings .core-pines-modal__eyebrow {
+  margin: 0 0 .3rem;
+  color: var(--color-tertiary, #2563eb);
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.core-pines-modal--settings .core-pines-modal__title {
+  margin: 0;
+  color: var(--color-primary, #0f172a);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.core-pines-modal--settings .core-pines-modal__description {
+  max-width: 34rem;
+  margin: .45rem 0 0;
+  color: var(--color-secondary, #64748b);
+  font-size: .78rem;
+  line-height: 1.45;
+}
+
+.core-pines-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.35rem;
+  min-height: 2.35rem;
+  padding: .45rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--core-pines-modal-close-border);
+  border-radius: var(--core-pines-button-secondary-radius);
+  background: var(--core-pines-modal-close-background);
+  color: var(--core-pines-modal-close-content);
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+
+.core-pines-modal__close:hover {
+  border-color: var(--core-pines-button-primary-background);
+  background: var(--core-pines-button-secondary-hover);
+  color: var(--core-pines-modal-content);
+}
+
+.core-pines-modal__close:focus-visible,
+.core-pines-modal--settings :is(.core-pines-modal__secondary-action, .core-pines-modal__primary-action, .core-pines-modal__danger-action):not(.ui-btn):focus-visible {
+  outline: 2px solid var(--core-pines-button-primary-background);
+  outline-offset: 2px;
+}
+
+.core-pines-modal--settings .core-pines-modal__form {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.core-pines-modal--settings .core-pines-modal__body {
+  display: grid;
+  gap: 1rem;
+  max-height: min(62vh, 34rem);
+  padding: 1.35rem 1.5rem;
+}
+
+.core-pines-modal--media .core-media-picker-modal__body {
+  display: block;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+.core-pines-modal--media .core-media-picker-modal__frame {
+  display: block;
+  width: 100%;
+  height: min(76vh, 820px);
+  border: 0;
+}
+
+.core-pines-modal--settings .core-pines-modal__field {
+  display: grid;
+  gap: .4rem;
+}
+
+.core-pines-modal--settings .core-pines-modal__field.ui-field-block {
+  gap: 0;
+}
+
+.core-pines-modal--settings .core-pines-modal__field[hidden] {
+  display: none !important;
+}
+
+.core-pines-modal--settings .core-pines-modal__body[hidden],
+.core-pines-modal--settings .core-pines-modal__form[hidden],
+.core-pines-modal--settings .core-pines-modal__content[hidden] {
+  display: none !important;
+}
+
+.core-pines-modal--settings .core-pines-modal__field:not(.ui-field-block) > label:not(.ui-field-label) {
+  color: var(--color-primary, #0f172a);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field) {
+  min-height: var(--core-pines-input-height);
+  border-color: var(--core-pines-input-border);
+  border-radius: var(--core-pines-input-radius);
+  background: var(--core-pines-input-background);
+  color: var(--core-pines-input-content);
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field):focus {
+  border-color: var(--core-pines-input-border-focus);
+  background: var(--core-pines-input-background);
+  box-shadow: var(--core-pines-input-focus-shadow);
+}
+
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field):disabled,
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field)[readonly] {
+  background: color-mix(in srgb, var(--color-neutral, #f8fafc) 68%, var(--color-secondary, #64748b) 32%);
+  color: var(--color-secondary, #64748b);
+  cursor: not-allowed;
+}
+
+.core-pines-modal--settings .core-pines-modal__editor {
+  min-height: 11.25rem;
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--color-secondary, #64748b) 24%, transparent);
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--color-surface, #fff) 86%, var(--color-secondary, #64748b) 14%);
+  color: var(--color-primary, #0f172a);
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.core-pines-modal--settings .core-pines-modal__editor:focus-within {
+  border-color: var(--color-tertiary, #2563eb);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-tertiary, #2563eb) 18%, transparent);
+}
+
+.core-pines-modal--settings .core-pines-modal__editor .codex-editor__redactor {
+  min-height: 9.75rem;
+  padding: .9rem 1rem 1.25rem !important;
+}
+
+.core-pines-modal--settings .core-pines-modal__editor .ce-block__content,
+.core-pines-modal--settings .core-pines-modal__editor .ce-toolbar__content {
+  max-width: none;
+  margin: 0;
+}
+
+.core-pines-modal--settings .core-pines-modal__editor .ce-paragraph,
+.core-pines-modal--settings .core-pines-modal__editor .ce-header {
+  padding: 0;
+  color: var(--color-primary, #0f172a);
+}
+
+.core-pines-modal--settings .core-pines-modal__editor .ce-paragraph[data-placeholder]:empty::before {
+  color: var(--color-secondary, #64748b);
+}
+
+.core-pines-modal--settings .core-pines-modal__scope-list,
+.core-pines-modal--settings .core-pines-modal__choice-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  max-height: 13rem;
+  overflow-y: auto;
+  padding: .7rem;
+  border: 1px solid color-mix(in srgb, var(--color-secondary, #64748b) 16%, transparent);
+  border-radius: .8rem;
+  background: color-mix(in srgb, var(--color-secondary, #64748b) 5%, var(--color-surface, #fff));
+}
+
+.core-pines-modal--settings .core-pines-modal__scope-list label,
+.core-pines-modal--settings .core-pines-modal__choice-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  padding: .45rem .5rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  color: var(--color-primary, #0f172a);
+  font-size: .75rem;
+  line-height: 1.3;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.core-pines-modal--settings .core-pines-modal__scope-list label:hover,
+.core-pines-modal--settings .core-pines-modal__choice-list label:hover {
+  border-color: color-mix(in srgb, var(--color-tertiary, #2563eb) 24%, transparent);
+  background: color-mix(in srgb, var(--color-tertiary, #2563eb) 7%, transparent);
+}
+
+.core-pines-modal--settings .core-pines-modal__choice-list {
+  grid-template-columns: 1fr;
+  max-height: 15rem;
+}
+
+.core-pines-modal--settings .core-pines-modal__toggle {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .75rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--color-secondary, #64748b) 16%, transparent);
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--color-secondary, #64748b) 4%, var(--color-surface, #fff));
+  color: var(--color-primary, #0f172a);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.core-pines-modal--settings .core-pines-modal__note {
+  padding: .75rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--color-tertiary, #2563eb) 18%, transparent);
+  border-radius: .7rem;
+  background: color-mix(in srgb, var(--color-tertiary, #2563eb) 5%, var(--color-surface, #fff));
+  color: var(--color-secondary, #64748b);
+  font-size: .72rem;
+  line-height: 1.45;
+}
+
+.core-pines-modal--settings .core-pines-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: .65rem;
+  padding: 1rem 1.5rem 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-secondary, #64748b) 14%, transparent);
+  background: color-mix(in srgb, var(--color-secondary, #64748b) 3%, var(--color-surface, #fff));
+}
+
+.core-pines-modal--settings :is(.core-pines-modal__secondary-action, .core-pines-modal__primary-action, .core-pines-modal__danger-action):not(.ui-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.55rem;
+  border-radius: var(--core-pines-button-primary-radius);
+  padding: .65rem 1rem;
+  font-size: .75rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+.core-pines-modal--settings .core-pines-modal__secondary-action:not(.ui-btn) {
+  border: 1px solid var(--core-pines-button-secondary-border);
+  border-radius: var(--core-pines-button-secondary-radius);
+  background: var(--core-pines-button-secondary-background);
+  color: var(--core-pines-button-secondary-content);
+}
+
+.core-pines-modal--settings .core-pines-modal__primary-action:not(.ui-btn) {
+  border: 1px solid var(--core-pines-button-primary-border);
+  background: var(--core-pines-button-primary-background);
+  color: var(--core-pines-button-primary-content);
+  box-shadow: var(--core-pines-button-primary-shadow);
+}
+
+.core-pines-modal--settings .core-pines-modal__danger-action:not(.ui-btn) {
+  border: 1px solid var(--core-pines-button-danger-border);
+  border-radius: var(--core-pines-button-danger-radius);
+  background: var(--core-pines-button-danger-background);
+  color: var(--core-pines-button-danger-content);
+}
+
+.core-pines-modal__primary-action [data-core-pines-submit-pending] {
+  display: none;
+  align-items: center;
+  gap: .45rem;
+}
+
+.core-pines-modal__primary-action [data-core-pines-submit-pending] svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: core-pines-submit-spin .7s linear infinite;
+}
+
+.core-pines-modal__primary-action.htmx-request {
+  cursor: wait;
+  opacity: .82;
+  transform: none;
+}
+
+.core-pines-modal__primary-action.htmx-request [data-core-pines-submit-idle] {
+  display: none;
+}
+
+.core-pines-modal__primary-action.htmx-request [data-core-pines-submit-pending] {
+  display: inline-flex;
+}
+
+.core-pines-modal--settings .core-pines-modal__secondary-action:not(.ui-btn):hover {
+  background: var(--core-pines-button-secondary-hover);
+  transform: translateY(-1px);
+}
+
+.core-pines-modal--settings .core-pines-modal__primary-action:not(.ui-btn):hover {
+  background: var(--core-pines-button-primary-hover);
+  transform: translateY(-1px);
+}
+
+.core-pines-modal--settings .core-pines-modal__danger-action:not(.ui-btn):hover {
+  background: var(--core-pines-button-danger-hover);
+  transform: translateY(-1px);
+}
+
+.core-pines-modal--commercial .core-pines-modal__dialog {
+  width: min(52rem, 100%) !important;
+  max-width: 52rem !important;
+}
+
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__header {
+  flex: 0 0 auto;
+  padding: 1.1rem 1.25rem 1rem;
+}
+
+.core-pines-modal--commercial .core-pines-modal__content,
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__form {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.core-pines-modal--commercial .core-pines-modal__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.core-pines-modal--commercial .core-pines-modal__content > .core-pines-modal__form {
+  width: 100%;
+}
+
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__body {
+  min-height: 0;
+  flex: 1 1 auto;
+  gap: .8rem 1rem;
+  max-height: none;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.core-pines-modal--commercial .core-pines-modal__section-heading {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .25rem;
+  padding-top: .35rem;
+}
+
+.core-pines-modal--commercial .core-pines-modal__section-heading:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__input:not(.ui-field) {
+  min-height: 2.55rem;
+  padding: .62rem .78rem;
+  border: 1px solid color-mix(in srgb, var(--color-secondary, #64748b) 24%, transparent);
+  background: var(--color-surface, #fff);
+}
+
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__input:not(.ui-field):focus {
+  background: var(--color-surface, #fff);
+}
+
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__input:not(.ui-field):disabled,
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__input:not(.ui-field)[readonly] {
+  background: color-mix(in srgb, var(--color-surface, #fff) 88%, var(--color-secondary, #64748b) 12%);
+}
+
+.core-pines-modal--commercial .core-pines-modal__help {
+  margin: -.1rem 0 0;
+  color: var(--color-secondary, #64748b);
+  font-size: .68rem;
+  line-height: 1.35;
+}
+
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__footer {
+  flex: 0 0 auto;
+  padding: .9rem 1.25rem;
+}
+
+.core-pines-modal__dialog:focus {
+  outline: none;
+}
+
+body.core-pines-modal-open {
+  overflow: hidden;
+}
+
+@keyframes core-pines-modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes core-pines-submit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+  .core-pines-modal__viewport { padding: .5rem; }
+  .core-pines-modal__dialog { max-height: 96vh; border-radius: 1rem; }
+  .core-pines-modal--media-utility .core-pines-modal__viewport { padding: 0; }
+  .core-pines-modal--media-utility .core-pines-modal__dialog { border-radius: 0; }
+  .core-pines-modal--media-utility .media-utility-action-label { display: none; }
+  .core-pines-modal--settings .core-pines-modal__header,
+  .core-pines-modal--settings .core-pines-modal__body,
+  .core-pines-modal--settings .core-pines-modal__footer { padding-left: 1rem; padding-right: 1rem; }
+  .core-pines-modal--settings .core-pines-modal__scope-list { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core-pines-modal__dialog { animation: none; }
+}
+
+/* CoreForm/CoreAction: canonical grammar shared by page forms and CorePines.
+   Theme V2 supplies the skin; consumers only declare semantic intent. */
+/*
+ * RITMO CAMPO->CAMPO. 12px en vertical, 16px en horizontal: la separacion
+ * entre dos filas de campos no tiene por que ser la misma que entre dos
+ * columnas -en vertical el ojo ya tiene la etiqueta como separador y en
+ * horizontal no hay nada-. Medido en el modal de nueva tarea: bajar la fila
+ * de 16 a 12 le quita 40px sobre sus diez separaciones.
+ *
+ * Su equivalente literal para el marcado escrito a mano es `gap-x-4 gap-y-3`.
+ */
+.core-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem 1rem;
+  min-width: 0;
+}
+
+/*
+ * RITMO VERTICAL HEREDADO - SOLO PARA BLOQUES NO MIGRADOS.
+ *
+ * La separacion etiqueta->campo estaba en DOS SITIOS: este `gap` para el
+ * envoltorio declarativo y un `mb-2` suelto en cada uno de los 1.093 campos
+ * escritos a mano. Ahora la manda `ui_field_label_classes()`, que la lleva en
+ * la clase de la etiqueta porque el marcado a mano no tiene contenedor donde
+ * declararla. `ui-field-block` apaga este `gap` para que las dos no se sumen;
+ * el bloque que no ha migrado conserva el suyo. Precedente en este mismo lote:
+ * `:not(.ui-field)` sobre la piel heredada del control.
+ */
+.core-form-field:not(.ui-field-block),
+.core-pines-modal--settings .core-pines-modal__field,
+.core-pines-modal--settings [data-core-form-compat-field="1"] {
+  display: grid;
+  gap: .375rem;
+  min-width: 0;
+}
+
+.core-form-field.ui-field-block {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.core-form-field[hidden],
+.core-pines-modal--settings .core-pines-modal__field[hidden] {
+  display: none !important;
+}
+
+/*
+ * PIEL DE ETIQUETA HEREDADA - SOLO PARA MARCADO NO MIGRADO. Mismo `:not()` y
+ * mismo motivo que el bloque de arriba: esta hoja no la lee Tailwind y
+ * `admin.php` la enlaza suelta, asi que su `font-size` ganaria a la utilidad
+ * que emite la primitiva.
+ */
+.core-form-label:not(.ui-field-label),
+.core-pines-modal--settings .core-pines-modal__field:not(.ui-field-block) > label:not(.ui-field-label),
+.core-pines-modal--settings label.core-pines-modal__field:not(.ui-field-block) > span:first-child,
+.core-pines-modal--settings [data-core-form-compat-field="1"] > span:first-child {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .25rem;
+  margin: 0;
+  color: var(--ds-semantic-content-primary, var(--color-primary, #0f172a));
+  font-family: var(--ds-primitive-typography-body-fontfamily, var(--font-body, system-ui, sans-serif));
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.core-form-required {
+  color: var(--ds-semantic-status-danger, #dc2626);
+}
+
+/*
+ * PIEL DE CAMPO HEREDADA - SOLO PARA MARCADO NO MIGRADO.
+ *
+ * Estas reglas eran el SEGUNDO ORIGEN de la piel del campo. Esta hoja no la
+ * lee Tailwind y `admin.php` la enlaza suelta, asi que su relleno
+ * (.625rem 1rem) y su alto minimo ganaban a cualquier utilidad de la
+ * primitiva: dos cascadas paralelas, el mismo patron que `6a68f12` retiro de
+ * `.core-action*` y `03daa44` de `core-pines-tabs`.
+ *
+ * SE ACOTAN CON `:not(.ui-field)`, NO SE BORRAN. Medido: `core-form-control`
+ * no aparece ni una vez en `modules/`, pero `core-pines-modal__input` aparece
+ * 52 veces, y `modules/` esta fuera del alcance de este lote. Borrar el bloque
+ * dejaria esos campos sin piel EN SILENCIO. Con el `:not()` la piel heredada
+ * sigue viva para quien no ha migrado y se apaga sola en cuanto un campo pasa
+ * por la primitiva; cuando `modules/` migre, el bloque entero se puede borrar.
+ */
+.core-form-control:not(.ui-field),
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field),
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__input:not(.ui-field),
+.core-pines-modal--settings [data-core-form-compat-control="1"]:not(.ui-field) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ds-component-input-height, var(--core-pines-input-height, 2.75rem));
+  padding: .625rem 1rem;
+  border: 1px solid var(--ds-component-input-border, var(--core-pines-input-border, rgba(148, 163, 184, .42)));
+  border-radius: var(--ds-component-input-radius, var(--core-pines-input-radius, .5rem));
+  background: var(--ds-component-input-background, var(--core-pines-input-background, var(--color-neutral, #f8fafc)));
+  color: var(--ds-component-input-content, var(--core-pines-input-content, var(--color-primary, #0f172a)));
+  box-shadow: var(--ds-primitive-shadow-xs, 0 1px 2px rgba(15, 23, 42, .05));
+  font-family: var(--ds-primitive-typography-body-fontfamily, var(--font-body, system-ui, sans-serif));
+  font-size: .875rem;
+  line-height: 1.25rem;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+textarea.core-form-control:not(.ui-field),
+.core-pines-modal--settings textarea.core-pines-modal__input:not(.ui-field),
+.core-pines-modal--settings textarea[data-core-form-compat-control="1"]:not(.ui-field) {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.core-form-control:not(.ui-field)::placeholder,
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field)::placeholder,
+.core-pines-modal--settings [data-core-form-compat-control="1"]:not(.ui-field)::placeholder {
+  color: var(--ds-component-input-placeholder, var(--color-secondary, #64748b));
+}
+
+.core-form-control:not(.ui-field):focus,
+.core-form-control:not(.ui-field):focus-visible,
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field):focus,
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field):focus-visible,
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__input:not(.ui-field):focus,
+.core-pines-modal--settings [data-core-form-compat-control="1"]:not(.ui-field):focus,
+.core-pines-modal--settings [data-core-form-compat-control="1"]:not(.ui-field):focus-visible {
+  border-color: var(--ds-component-input-borderfocus, var(--core-pines-input-border-focus, var(--color-tertiary, #2563eb)));
+  background: var(--ds-component-input-background, var(--core-pines-input-background, var(--color-neutral, #f8fafc)));
+  box-shadow: var(--ds-component-input-focusshadow, var(--core-pines-input-focus-shadow, 0 0 0 3px rgba(37, 99, 235, .16)));
+  outline: none;
+}
+
+.core-form-control:not(.ui-field):disabled,
+.core-form-control:not(.ui-field)[readonly],
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field):disabled,
+.core-pines-modal--settings .core-pines-modal__input:not(.ui-field)[readonly],
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__input:not(.ui-field):disabled,
+.core-pines-modal--settings.core-pines-modal--commercial .core-pines-modal__input:not(.ui-field)[readonly],
+.core-pines-modal--settings [data-core-form-compat-control="1"]:not(.ui-field):disabled,
+.core-pines-modal--settings [data-core-form-compat-control="1"]:not(.ui-field)[readonly] {
+  background: color-mix(in srgb, var(--ds-component-input-background, var(--color-neutral, #f8fafc)) 72%, var(--ds-semantic-content-secondary, var(--color-secondary, #64748b)) 28%);
+  color: var(--ds-semantic-content-secondary, var(--color-secondary, #64748b));
+  cursor: not-allowed;
+}
+
+/* Library adapters are part of the form grammar too. Their runtime owns
+   values/events; this layer owns only the generated control's geometry and
+   focus treatment. */
+.tagify[data-core-tagify="1"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ds-component-input-height, var(--core-pines-input-height, 2.75rem));
+  border-radius: var(--ds-component-input-radius, var(--core-pines-input-radius, .5rem));
+  background: var(--ds-component-input-background, var(--core-pines-input-background, var(--color-neutral, #f8fafc)));
+  box-shadow: var(--ds-primitive-shadow-xs, 0 1px 2px rgba(15, 23, 42, .05));
+}
+
+.tagify[data-core-tagify="1"] .tagify__input {
+  min-height: 1.5rem;
+  margin: .375rem;
+  padding: .25rem .625rem;
+  font-family: var(--ds-primitive-typography-body-fontfamily, var(--font-body, system-ui, sans-serif));
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+[data-core-rich-editor="1"],
+.core-pines-modal--settings .core-pines-modal__editor {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 11.25rem;
+  overflow: visible;
+  border: 1px solid var(--ds-component-richeditor-border, var(--ds-component-input-border, var(--core-pines-input-border, rgba(148, 163, 184, .42))));
+  border-radius: var(--ds-component-richeditor-radius, var(--ds-component-input-radius, var(--core-pines-input-radius, .5rem)));
+  background: var(--ds-component-richeditor-background, var(--ds-component-input-background, var(--core-pines-input-background, var(--color-neutral, #f8fafc))));
+  color: var(--ds-component-richeditor-content, var(--ds-component-input-content, var(--color-primary, #0f172a)));
+  box-shadow: var(--ds-component-richeditor-shadow, var(--ds-primitive-shadow-xs, 0 1px 2px rgba(15, 23, 42, .05)));
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+[data-core-rich-editor="1"]:focus-within,
+.core-pines-modal--settings .core-pines-modal__editor:focus-within {
+  border-color: var(--ds-component-richeditor-borderfocus, var(--ds-component-input-borderfocus, var(--core-pines-input-border-focus, var(--color-tertiary, #2563eb))));
+  box-shadow: var(--ds-component-richeditor-focusshadow, var(--ds-component-input-focusshadow, var(--core-pines-input-focus-shadow, 0 0 0 3px rgba(37, 99, 235, .16))));
+}
+
+[data-core-rich-editor="1"] .codex-editor__redactor,
+.core-pines-modal--settings .core-pines-modal__editor .codex-editor__redactor {
+  min-height: 9.75rem;
+  padding: .9rem 1rem 1.25rem !important;
+}
+
+[data-core-rich-editor="1"] :is(.ce-block__content, .ce-toolbar__content),
+.core-pines-modal--settings .core-pines-modal__editor :is(.ce-block__content, .ce-toolbar__content) {
+  max-width: none;
+  margin: 0;
+}
+
+[data-core-rich-editor="1"] :is(.ce-paragraph, .ce-header),
+.core-pines-modal--settings .core-pines-modal__editor :is(.ce-paragraph, .ce-header) {
+  padding: 0;
+  color: inherit;
+}
+
+.core-form-editor-field,
+.core-pines-modal--settings .core-pines-modal__editor-field {
+  display: grid;
+  gap: .5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.core-form-field[data-core-form-state="error"] .core-form-control {
+  border-color: var(--ds-semantic-status-danger, #dc2626);
+}
+
+.core-form-help:not(.ui-field-help),
+.core-pines-modal--commercial .core-pines-modal__help,
+.core-pines-modal--settings [data-core-form-compat-help="1"] {
+  margin: 0;
+  color: var(--ds-semantic-content-secondary, var(--color-secondary, #64748b));
+  font-size: .75rem;
+  line-height: 1.4;
+}
+
+.core-form-error {
+  margin: 0;
+  color: var(--ds-semantic-status-danger, #b91c1c);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.core-form-custom {
+  min-width: 0;
+}
+
+.core-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .625rem;
+}
+
+/*
+ * PIEL DE LAS ACCIONES DE PIE DE MODAL — SOLO PARA MARCADO NO MIGRADO.
+ *
+ * `.core-action*` ya NO se pinta aqui. CoreAction (`views/partials/core_action.php`)
+ * emite la cadena de `ui_button_classes()` y conserva esas clases unicamente
+ * como gancho estable; su color, geometria y tipografia vivian en esta hoja, que
+ * Tailwind NO lee, y por eso divergian de la primitiva (cuerpo 14/600 frente a
+ * display en versalitas, y un escalon de 36 px que la escala de dos alturas
+ * retiro).
+ *
+ * Los aliases `core-pines-modal__*-action` del CORE tambien pasan por la
+ * primitiva y llevan `ui-btn`. Estas reglas se conservan acotadas con
+ * `:not(.ui-btn)` porque siguen sosteniendo el marcado que este lote no toca
+ * -los modales de `modules/`-: cuando ese marcado migre, el bloque entero se
+ * puede borrar.
+ *
+ * NO se puede "delegar" desde aqui: esta hoja no pasa por Tailwind (no esta en
+ * ningun `@source` de `assets/css/src/app.css`, se enlaza suelta desde
+ * `admin.php`), asi que `@apply` no existe y copiar los valores de la primitiva
+ * volveria a crear la segunda cascada que este lote retira.
+ */
+
+.core-pines-modal--settings :is(.core-pines-modal__secondary-action, .core-pines-modal__primary-action, .core-pines-modal__danger-action):not(.ui-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.5rem;
+  padding: .625rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--ds-component-button-primary-radius, var(--core-pines-button-primary-radius, .5rem));
+  font-family: var(--ds-primitive-typography-body-fontfamily, var(--font-body, system-ui, sans-serif));
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, color .15s ease, transform .15s ease;
+}
+
+.core-pines-modal--settings .core-pines-modal__primary-action:not(.ui-btn) {
+  border-color: var(--ds-component-button-primary-border, var(--core-pines-button-primary-border, var(--color-tertiary, #2563eb)));
+  background: var(--ds-component-button-primary-background, var(--core-pines-button-primary-background, var(--color-tertiary, #2563eb)));
+  color: var(--ds-component-button-primary-content, var(--core-pines-button-primary-content, #fff));
+  box-shadow: var(--ds-component-button-primary-shadow, var(--core-pines-button-primary-shadow, 0 1px 2px rgba(15, 23, 42, .08)));
+}
+
+.core-pines-modal--settings .core-pines-modal__primary-action:not(.ui-btn):hover {
+  background: var(--ds-component-button-primary-backgroundhover, var(--core-pines-button-primary-hover, #1d4ed8));
+}
+
+.core-pines-modal--settings .core-pines-modal__secondary-action:not(.ui-btn) {
+  border-color: var(--ds-component-button-secondary-border, var(--core-pines-button-secondary-border, rgba(148, 163, 184, .42)));
+  border-radius: var(--ds-component-button-secondary-radius, var(--core-pines-button-secondary-radius, .5rem));
+  background: var(--ds-component-button-secondary-background, var(--core-pines-button-secondary-background, var(--color-surface, #fff)));
+  color: var(--ds-component-button-secondary-content, var(--core-pines-button-secondary-content, var(--color-primary, #0f172a)));
+  box-shadow: var(--ds-primitive-shadow-xs, 0 1px 2px rgba(15, 23, 42, .05));
+}
+
+.core-pines-modal--settings .core-pines-modal__secondary-action:not(.ui-btn):hover {
+  border-color: var(--ds-semantic-action-primary, var(--color-tertiary, #2563eb));
+  background: var(--ds-component-button-secondary-backgroundhover, var(--core-pines-button-secondary-hover, var(--color-neutral, #f8fafc)));
+}
+
+.core-pines-modal--settings .core-pines-modal__danger-action:not(.ui-btn) {
+  border-color: var(--ds-component-button-danger-border, var(--core-pines-button-danger-border, #dc2626));
+  border-radius: var(--ds-component-button-danger-radius, var(--core-pines-button-danger-radius, .5rem));
+  background: var(--ds-component-button-danger-background, var(--core-pines-button-danger-background, #dc2626));
+  color: var(--ds-component-button-danger-content, var(--core-pines-button-danger-content, #fff));
+}
+
+.core-pines-modal--settings .core-pines-modal__danger-action:not(.ui-btn):hover {
+  background: var(--core-pines-button-danger-hover, #b91c1c);
+}
+
+.core-pines-modal--settings :is(.core-pines-modal__secondary-action, .core-pines-modal__primary-action, .core-pines-modal__danger-action):not(.ui-btn):focus-visible {
+  outline: none;
+  box-shadow: var(--ds-primitive-shadow-focus, 0 0 0 3px rgba(37, 99, 235, .2));
+}
+
+.core-pines-modal--settings :is(.core-pines-modal__secondary-action, .core-pines-modal__primary-action, .core-pines-modal__danger-action):not(.ui-btn):disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  .core-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .core-form-field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.erp-inline-form-shell {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.erp-inline-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.erp-inline-form-grid > * {
+  min-width: 0;
+}
+
+.erp-inline-form-full {
+  grid-column: 1 / -1;
+}
+
+.erp-inline-line-items {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.core-floating-view { --core-floating-background: var(--color-surface, #fff); --core-floating-content: var(--color-primary, #0f172a); --core-floating-muted: var(--color-secondary, #64748b); --core-floating-border: rgba(148, 163, 184, .35); --core-floating-divider: rgba(148, 163, 184, .22); --core-floating-action-border: rgba(148, 163, 184, .3); --core-floating-action-hover: var(--color-tertiary, #2563eb); --core-floating-danger: #b91c1c; --core-floating-backdrop: rgba(15, 23, 42, .42); --core-floating-radius: 16px; --core-floating-shadow: 0 24px 72px rgba(2, 6, 23, .28); position: fixed; inset: 0; z-index: 8800; display: grid; place-items: center; padding: 1rem; }
+.core-floating-view[hidden] { display: none; }
+.core-floating-view__backdrop { position: absolute; inset: 0; background: var(--core-floating-backdrop); backdrop-filter: blur(3px); }
+.core-floating-view__dialog { position: relative; width: min(1180px, 100%); max-height: min(90vh, 900px); overflow: hidden; border: 1px solid var(--core-floating-border); border-radius: var(--core-floating-radius); background: var(--core-floating-background); color: var(--core-floating-content); box-shadow: var(--core-floating-shadow); display: flex; flex-direction: column; }
+.core-floating-view__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--core-floating-divider); }
+.core-floating-view__title { margin: .1rem 0 0; font-size: 1.125rem; font-weight: 700; }
+.core-floating-view__actions { display: flex; align-items: center; gap: .5rem; }
+.core-floating-view__full, .core-floating-view__close { border: 1px solid var(--core-floating-action-border); border-radius: calc(var(--core-floating-radius) - .5rem); background: transparent; color: var(--core-floating-muted); padding: .45rem .65rem; font-size: 11px; font-family: var(--font-label, monospace); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.core-floating-view__full:hover, .core-floating-view__close:hover { border-color: var(--core-floating-action-hover); color: var(--core-floating-action-hover); }
+.core-floating-view__close { width: 34px; height: 34px; padding: 0; font-size: 24px; line-height: 1; }
+.core-floating-view__body { overflow: auto; padding: 1.25rem; }
+.core-floating-view__loading, .core-floating-view__error { padding: 2rem; text-align: center; color: var(--core-floating-muted); }
+.core-floating-view__error { color: var(--core-floating-danger); }
+body.core-floating-view-open { overflow: hidden; }
+@media (max-width: 640px) { .core-floating-view { padding: .5rem; } .core-floating-view__dialog { max-height: 96vh; border-radius: 12px; } .core-floating-view__header, .core-floating-view__body { padding: .85rem; } .core-floating-view__full { display: none; } }
+
+/* --- PESTANAS: GEOMETRIA AQUI, PIEL EN LA PRIMITIVA -------------------
+ *
+ * `core-pines-tabs` era el SEGUNDO ORIGEN de la piel de pestana del CRM:
+ * pintaba el seleccionado por su cuenta -`.is-active` / `[aria-selected]`, fondo
+ * de acento y texto blanco- en paralelo a `.ui-selectable`, asi que cambiar la
+ * primitiva no cambiaba estas barras. Es el mismo defecto que este lote retiro
+ * en CoreAction y en los pies de modal.
+ *
+ * QUE QUEDA AQUI. Solo la GEOMETRIA: disposicion, alto minimo, relleno, radio,
+ * la linea base de la variante `line` y el `hidden` de los paneles. Eso es lo
+ * que el marcado no repite y lo que la primitiva no declara a proposito.
+ *
+ * QUE SE FUE. La piel del seleccionado, del hover y del foco, acotada con
+ * `:not(.ui-selectable)`. NO se borra porque `modules/` -energia, taller- y
+ * `views/modulos.php` siguen sosteniendo el marcado antiguo, que este lote no
+ * toca; para ellos la piel heredada sigue viva EXACTAMENTE igual. En cuanto
+ * consumen `ui_selectable_classes()`, la primitiva manda y estas reglas se
+ * apagan solas. Es el mismo precedente que `:not(.ui-btn)` mas arriba.
+ *
+ * NO se puede "delegar" desde aqui: esta hoja no pasa por Tailwind (no esta en
+ * ningun `@source` de `assets/css/src/app.css`, se enlaza suelta desde
+ * `admin.php`), asi que `@apply` no existe y copiar los valores de la primitiva
+ * volveria a crear la segunda cascada que este lote retira. Ademas esta hoja va
+ * SIN capa, y lo no acapado gana a `@layer components`: sin el `:not(...)` la
+ * piel de aqui seguiria tapando a la primitiva aunque el marcado la pidiera.
+ */
+.core-pines-tabs {
+  --core-pines-tabs-background: var(--color-surface, #fff);
+  --core-pines-tabs-border: rgba(148, 163, 184, .3);
+  --core-pines-tabs-content: var(--color-secondary, #64748b);
+  --core-pines-tabs-hover-background: var(--color-neutral, #f8fafc);
+  --core-pines-tabs-hover-content: var(--color-primary, #0f172a);
+  --core-pines-tabs-active-background: var(--color-tertiary, #2563eb);
+  --core-pines-tabs-active-border: var(--color-tertiary, #2563eb);
+  --core-pines-tabs-active-content: #fff;
+  --core-pines-tabs-radius: .5rem;
+  --core-pines-tabs-focus-shadow: 0 0 0 3px rgba(37, 99, 235, .22);
+  min-width: 0;
+}
+[data-core-pines-tabs-panel="1"][hidden] { display: none !important; }
+.core-pines-tabs__list { display: flex; align-items: center; gap: .25rem; min-height: 2.5rem; }
+@supports (-moz-appearance: none) {
+  .core-pines-tabs__list { scrollbar-width: thin; }
+}
+
+/* Geometria del disparador: la comparten la primitiva y el marcado heredado. */
+.core-pines-tabs__trigger { position: relative; display: inline-flex; min-height: 2.25rem; align-items: center; gap: .375rem; padding: .5rem .75rem; border: 1px solid transparent; border-radius: var(--core-pines-tabs-radius); font-size: .75rem; font-weight: 600; line-height: 1.25rem; text-decoration: none; white-space: nowrap; transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease; }
+
+/* Piel heredada, solo para el marcado que aun no consume la primitiva. */
+.core-pines-tabs__trigger:not(.ui-selectable) { color: var(--core-pines-tabs-content); }
+.core-pines-tabs__trigger:not(.ui-selectable):hover { background: var(--core-pines-tabs-hover-background); color: var(--core-pines-tabs-hover-content); }
+.core-pines-tabs__trigger:not(.ui-selectable):focus-visible { outline: 2px solid var(--core-pines-tabs-active-border); outline-offset: 2px; box-shadow: var(--core-pines-tabs-focus-shadow); }
+.core-pines-tabs__trigger:not(.ui-selectable).is-active, .core-pines-tabs__trigger:not(.ui-selectable)[aria-selected="true"] { background: var(--core-pines-tabs-active-background); border-color: var(--core-pines-tabs-active-border); box-shadow: none; color: var(--core-pines-tabs-active-content); }
+
+/* Variante `line`: el contenedor pone la LINEA BASE, que es lo que la forma
+   `tab` de la primitiva necesita para que su filete toque algo. */
+.core-pines-tabs[data-core-pines-tabs-variant="line"] .core-pines-tabs__list { border-bottom: 1px solid var(--core-pines-tabs-border); }
+.core-pines-tabs[data-core-pines-tabs-variant="line"] .core-pines-tabs__trigger { border-radius: .5rem .5rem 0 0; margin-bottom: -1px; }
+.core-pines-tabs[data-core-pines-tabs-variant="line"] .core-pines-tabs__trigger:not(.ui-selectable).is-active, .core-pines-tabs[data-core-pines-tabs-variant="line"] .core-pines-tabs__trigger:not(.ui-selectable)[aria-selected="true"] { border-bottom-color: var(--core-pines-tabs-active-background); }
+
+/* Variante `buttons`: pildoras. La pista, cuando la hay, la pinta el marcado. */
+.core-pines-tabs[data-core-pines-tabs-variant="buttons"] .core-pines-tabs__list { gap: .5rem; }
+.core-pines-tabs[data-core-pines-tabs-variant="buttons"] .core-pines-tabs__trigger { min-height: 2.5rem; padding: .625rem 1rem; border-radius: 9999px; font-size: .75rem; font-weight: 700; letter-spacing: .18em; line-height: 1.25; text-transform: uppercase; }
+.core-pines-tabs[data-core-pines-tabs-variant="buttons"] .core-pines-tabs__trigger:not(.ui-selectable) { border-color: var(--core-pines-tabs-border); background: var(--core-pines-tabs-background); color: var(--core-pines-tabs-hover-content); }
+.core-pines-tabs[data-core-pines-tabs-variant="buttons"] .core-pines-tabs__trigger:not(.ui-selectable):hover { border-color: var(--core-pines-tabs-active-border); background: var(--core-pines-tabs-hover-background); color: var(--core-pines-tabs-hover-content); }
+.core-pines-tabs[data-core-pines-tabs-variant="buttons"] .core-pines-tabs__trigger:not(.ui-selectable).is-active, .core-pines-tabs[data-core-pines-tabs-variant="buttons"] .core-pines-tabs__trigger:not(.ui-selectable)[aria-selected="true"] { border-color: var(--core-pines-tabs-active-border); background: var(--core-pines-tabs-active-background); box-shadow: none; color: var(--core-pines-tabs-active-content); }
+@media (max-width: 640px) { .core-pines-tabs__trigger { padding-inline: .625rem; font-size: .6875rem; } }
+@media (prefers-reduced-motion: reduce) { .core-pines-tabs__trigger { transition: none; } }
+
+.erp-inline-line-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: end;
+}
+
+@media (min-width: 1024px) {
+  .erp-inline-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .erp-inline-form-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .erp-inline-line-row {
+    grid-template-columns: minmax(0, 1fr) 180px;
+  }
+}

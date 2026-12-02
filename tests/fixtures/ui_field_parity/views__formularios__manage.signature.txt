@@ -1,0 +1,32 @@
+<button hx-get=router.php?view=formularios_submissions hx-push-url=admin.php?view=formularios_submissions hx-target=#main-content
+<button hx-get=router.php?view=configuracion_campos&from=formularios&entity_type=form hx-push-url=admin.php?view=configuracion_campos&entity_type=form hx-target=#main-content type=button
+<button hx-get=router.php?view=formularios_builder hx-push-url=admin.php?view=formularios_builder hx-target=#main-content
+<button hx-get=router.php?view=formularios_builder&id=<?php echo (int) $form['id']; ?> hx-push-url=admin.php?view=formularios_builder&id=<?php echo (int) $form['id']; ?> hx-target=#main-content
+<select data-core-select= data-core-select-placeholder=Responsable options=[0*,<?php echo (int) ($user['id'] ?? 0); ?>*]
+<select options=[<?php echo s($optionKey); ?>*]
+<button type=button
+<button type=button
+<button title=Copiar snippet embebible type=button
+<button hx-get=router.php?view=formularios_builder&id=<?php echo (int) $form['id']; ?> hx-push-url=admin.php?view=formularios_builder&id=<?php echo (int) $form['id']; ?> hx-target=#main-content title=Editar formulario
+<button title=<?php echo $publicUrl !== '' ? 'Regenerar enlace' : 'Crear enlace'; ?> type=button
+<button title=Enviar por correo type=button
+<button title=Archivar type=button
+<label
+<select data-core-select= data-core-select-search=false name=status options=[<?php echo s($value); ?>*]
+<label
+<select data-core-select= name=owner options=[<?php echo s($value); ?>*]
+<label
+<select data-core-select= data-core-select-search=false name=link options=[<?php echo s($value); ?>*]
+<button data-email-modal-close=1 type=button
+<input id=formularios-email-form-id name=form_id type=hidden value=0
+<label
+<input id=formularios-email-input name=email placeholder=cliente@dominio.com required= type=email
+<button data-email-modal-close=1 type=button
+<button id=formularios-email-submit type=submit
+<button data-embed-modal-close=1 type=button
+<button data-copy-target=formularios-embed-html type=button
+<textarea id=formularios-embed-html readonly= rows=11
+<button data-copy-target=formularios-embed-php type=button
+<textarea id=formularios-embed-php readonly= rows=11
+<button data-copy-target=formularios-embed-js type=button
+<textarea id=formularios-embed-js readonly= rows=11

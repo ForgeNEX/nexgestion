@@ -1,0 +1,160 @@
+{
+    "slug": "contracts",
+    "name": "Gestión de Contratos",
+    "description": "Crea, redacta o adjunta contratos y documentos legales vinculados a clientes.",
+    "version": "0.2.0",
+    "icon": "scale",
+    "billing": {"sale_enabled": false, "type": "one_time", "amount_cents": 3900, "currency": "EUR", "channels": ["direct", "partner"], "developer_share_percent": 0},
+    "enabled_by_default": false,
+    "install_sql_mysql": "db/install.mysql.sql",
+    "install_sql_sqlite": "db/install.sqlite.sql",
+    "uninstall_sql_mysql": "db/uninstall.mysql.sql",
+    "uninstall_sql_sqlite": "db/uninstall.sqlite.sql",
+    "views": [
+        {
+            "id": "contracts_panel",
+            "title": "Contratos",
+            "file": "panel.php",
+            "menu": true,
+            "order": 170,
+            "permissions": [
+                "ver",
+                "crear",
+                "editar",
+                "eliminar"
+            ]
+        },
+        {
+            "id": "contracts_form",
+            "title": "Editar Contrato",
+            "file": "form.php",
+            "menu": false,
+            "order": 171,
+            "permissions": [
+                "crear",
+                "editar"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "save_contract",
+            "view": "contracts_panel",
+            "file": "save.php",
+            "permission": "contracts_panel.crear",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "delete_contract",
+            "view": "contracts_panel",
+            "file": "delete.php",
+            "permission": "contracts_panel.eliminar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "send_signature_link",
+            "view": "contracts_panel",
+            "file": "send_signature_link.php",
+            "permission": "contracts_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "download_signed_pdf",
+            "view": "contracts_panel",
+            "file": "download_signed_pdf.php",
+            "permission": "contracts_panel.ver",
+            "methods": [
+                "GET",
+                "POST"
+            ]
+        },
+        {
+            "id": "create_signature_envelope",
+            "view": "contracts_panel",
+            "file": "create_signature_envelope.php",
+            "permission": "contracts_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "start_signature_envelope",
+            "view": "contracts_panel",
+            "file": "start_signature_envelope.php",
+            "permission": "contracts_panel.editar",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "get_signature_envelope_status",
+            "view": "contracts_panel",
+            "file": "get_signature_envelope_status.php",
+            "permission": "contracts_panel.ver",
+            "methods": [
+                "GET",
+                "POST"
+            ]
+        },
+        {
+            "id": "validate_signature_envelope",
+            "view": "contracts_panel",
+            "file": "validate_signature_envelope.php",
+            "permission": "contracts_panel.ver",
+            "methods": [
+                "POST"
+            ]
+        },
+        {
+            "id": "get_signature_evidence",
+            "view": "contracts_panel",
+            "file": "get_signature_evidence.php",
+            "permission": "contracts_panel.ver",
+            "methods": [
+                "GET",
+                "POST"
+            ]
+        }
+    ],
+    "mounts": [
+        {
+            "id": "contracts_dashboard",
+            "point": "dashboard.widgets",
+            "widget_id": "contracts_dashboard",
+            "title": "Contratos Activos",
+            "file": "dashboard_widget.php",
+            "size": "small",
+            "order": 90,
+            "permission": "contracts_panel.ver"
+        },
+        {
+            "id": "contracts_client_panel",
+            "point": "client.profile.panels",
+            "tab_id": "contracts",
+            "title": "Contratos",
+            "file": "client_panel.php",
+            "order": 280,
+            "permission": "contracts_panel.ver"
+        }
+    ],
+    "depends_on": [
+        "crm_core"
+    ],
+    "suggests": [
+        "proposals",
+        "broker_hipotecario",
+        "real_estate",
+        "servicios_recurrentes"
+    ],
+    "conflicts_with": [],
+    "provides": [],
+    "consumes": [
+        "crm.signatures.core"
+    ]
+}

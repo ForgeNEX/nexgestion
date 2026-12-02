@@ -1,0 +1,1965 @@
+/* corechat.css - Minimalist Slack/Zulip Style (Fluent Design) */
+
+#main-content.corechat-host {
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#main-content.corechat-host > .corechat-shell {
+    flex: 1;
+    min-height: 0;
+}
+
+.corechat-shell {
+    --corechat-col-channels: 240px;
+    --corechat-col-topics: 280px;
+    --corechat-col-rail: 256px;
+    display: grid;
+    grid-template-columns: var(--corechat-col-channels) var(--corechat-col-topics) minmax(0, 1fr);
+    gap: 0;
+    height: 100%;
+    overflow: hidden;
+    border-top: 1px solid color-mix(in srgb, var(--color-tertiary) 15%, transparent);
+    background-color: #ffffff;
+}
+
+.corechat-column {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid color-mix(in srgb, var(--color-tertiary) 15%, transparent);
+}
+
+.corechat-column--channels {
+    background: color-mix(in srgb, var(--color-surface) 97%, #ffffff 3%);
+}
+
+.corechat-column--topics {
+    background: color-mix(in srgb, var(--color-surface) 99%, #ffffff 1%);
+}
+
+.corechat-shell.is-resizing,
+.corechat-shell.is-resizing * {
+    cursor: col-resize !important;
+    user-select: none !important;
+}
+
+.corechat-column-resizer {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    bottom: 0;
+    width: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: col-resize;
+    z-index: 8;
+}
+
+.corechat-column-resizer::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3px;
+    height: 72px;
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+    background: color-mix(in srgb, var(--color-primary) 14%, var(--color-tertiary) 86%);
+    opacity: 0;
+    transition: opacity 0.18s ease, background 0.18s ease;
+}
+
+.corechat-column:hover > .corechat-column-resizer::before,
+.corechat-feed-tagrail:hover > .corechat-column-resizer--rail::before,
+.corechat-column-resizer:focus-visible::before,
+.corechat-shell.is-resizing .corechat-column-resizer::before {
+    opacity: 1;
+}
+
+.corechat-column-resizer:hover::before,
+.corechat-column-resizer:focus-visible::before,
+.corechat-shell.is-resizing .corechat-column-resizer::before {
+    background: color-mix(in srgb, var(--color-primary) 38%, var(--color-tertiary) 62%);
+}
+
+.corechat-stage {
+    background: #ffffff;
+    border-right: none;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Typography & Titles */
+.corechat-brand__eyebrow,
+.corechat-column__eyebrow {
+    display: block;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--color-primary) 50%, var(--color-tertiary) 50%);
+}
+
+.corechat-brand__title,
+.corechat-column__title {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.corechat-stage__title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.corechat-brand__copy,
+.corechat-column__subtitle,
+.corechat-stage__subtitle,
+.corechat-empty,
+.corechat-composer__placeholder {
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.corechat-composer__actions .corechat-composer__placeholder {
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+}
+
+.corechat-column--channels .corechat-filter-row {
+    justify-content: flex-end;
+}
+
+.corechat-composer-backdrop[x-cloak] {
+    display: none !important;
+}
+
+.corechat-composer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 4vw, 3rem);
+    background: rgba(15, 23, 42, 0.38);
+    backdrop-filter: blur(5px);
+}
+
+.corechat-composer-dialog {
+    width: min(100%, 48rem);
+    max-height: min(90vh, 48rem);
+    overflow-y: auto;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 18%, transparent);
+    border-radius: 1rem;
+    background: var(--color-surface, #fff);
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+}
+
+.corechat-composer-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.35rem 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-tertiary) 13%, transparent);
+}
+
+.corechat-composer-dialog__header h2 {
+    margin: 0.2rem 0 0;
+    color: var(--color-primary);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 700;
+}
+
+.corechat-composer-dialog__header p {
+    margin: 0.35rem 0 0;
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+    font-size: 0.82rem;
+}
+
+.corechat-composer-dialog .corechat-composer {
+    padding: 1.15rem 1.35rem 1.35rem;
+}
+
+.corechat-composer-dialog .corechat-editor .ProseMirror {
+    min-height: 10rem;
+    max-height: 24rem;
+}
+
+.corechat-composer-dialog .corechat-composer__actions {
+    align-items: center;
+}
+
+@media (max-width: 640px) {
+    .corechat-composer-backdrop {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .corechat-composer-dialog {
+        width: 100%;
+        max-height: 94vh;
+        border-radius: 1rem 1rem 0 0;
+    }
+
+    .corechat-composer-dialog .corechat-composer {
+        padding: 1rem;
+    }
+}
+
+/* Headers */
+.corechat-filter-row,
+.corechat-column__header,
+.corechat-stage__header {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-tertiary) 12%, transparent);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.corechat-filter-row {
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.corechat-stage__header {
+    padding: 1rem 1.5rem;
+    position: relative;
+}
+
+.corechat-stage__header-copy {
+    min-width: 0;
+}
+
+.corechat-stage__compact-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: color-mix(in srgb, var(--color-primary) 58%, var(--color-tertiary) 42%);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.corechat-stage__search {
+    position: absolute;
+    top: calc(100% - 0.35rem);
+    right: 1.5rem;
+    z-index: 12;
+    width: min(30rem, calc(100% - 3rem));
+    padding: 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 14%, transparent);
+    border-radius: 0.9rem;
+    background: var(--color-surface, #fff);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+}
+
+.corechat-search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.corechat-search-box {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.6rem;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 18%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 96%, var(--color-tertiary) 4%);
+}
+
+.corechat-search-box:focus-within {
+    border-color: color-mix(in srgb, var(--color-primary) 24%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.corechat-search-box__icon {
+    flex: 0 0 auto;
+    color: color-mix(in srgb, var(--color-primary) 42%, var(--color-tertiary) 58%);
+}
+
+.corechat-search-box__input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 0.87rem;
+}
+
+.corechat-search-box__input:focus,
+.corechat-search-box__input:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.corechat-search-box__input::placeholder {
+    color: color-mix(in srgb, var(--color-primary) 46%, var(--color-tertiary) 54%);
+}
+
+.corechat-icon-btn.is-active {
+    background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    color: var(--color-primary);
+    border-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* Chips & Filters */
+/* Geometria del chip de alcance. La PIEL -reposo, hover y seleccionado- la pone
+   `.ui-selectable--chip` desde `assets/css/src/app.css`: aqui pintarla otra vez
+   seria el segundo origen que este lote retira. Esta hoja va SIN capa, y lo no
+   acapado gana a `@layer components`, asi que declarar `background` o `color`
+   aqui taparia a la primitiva aunque el marcado la pidiera. */
+.corechat-filter-chip {
+    padding: 0.35rem 0.6rem;
+    border-radius: 4px;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Lists */
+.corechat-list {
+    padding: 0.5rem 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.corechat-list-card {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.corechat-list-card:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 6%, transparent);
+}
+
+.corechat-list-card.is-active {
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.corechat-list-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.corechat-list-card__title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+.corechat-list-card.is-active .corechat-list-card__title {
+    font-weight: 600;
+}
+
+.corechat-list-card__actions {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+}
+
+.corechat-list-card__meta, .corechat-list-card__copy {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+}
+
+.corechat-list-card__pill,
+.corechat-state-pill,
+.corechat-chip {
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+    color: var(--color-primary);
+}
+
+.corechat-list-card__counter {
+    background: #ef4444;
+    color: #fff;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.corechat-topic-badge {
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+    color: var(--color-primary);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.corechat-icon-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.corechat-icon-btn:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+    color: var(--color-primary);
+}
+
+.corechat-inline-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.corechat-inline-icon:hover {
+    color: var(--color-primary);
+}
+
+/* Stage & Messages */
+.corechat-stage__messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.corechat-stage.is-feed .corechat-stage__header {
+    order: 1;
+}
+
+.corechat-stage.is-feed .corechat-stage__header.is-feed-header {
+    padding-block: 0.65rem;
+}
+
+.corechat-stage.is-feed .corechat-stage__title {
+    font-size: 1.05rem;
+}
+
+.corechat-stage.is-feed .corechat-topic-tags {
+    order: 2;
+}
+
+.corechat-stage.is-feed .corechat-stage__messages {
+    order: 3;
+}
+
+.corechat-feed-loading {
+    flex: 1;
+}
+
+.corechat-feed-empty {
+    margin: auto;
+    max-width: 34rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: color-mix(in srgb, var(--color-primary) 62%, var(--color-tertiary) 38%);
+}
+
+.corechat-feed-empty__icon {
+    display: inline-flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-primary) 9%, #fff 91%);
+    color: var(--color-primary);
+    font-size: 1.3rem;
+}
+
+.corechat-feed-empty strong {
+    display: block;
+    color: var(--color-primary);
+    font-size: 1.05rem;
+}
+
+.corechat-feed-empty p {
+    margin: 0.45rem 0 1.1rem;
+}
+
+.corechat-feed-post {
+    width: min(100%, 58rem);
+    margin: 0 auto 1.35rem;
+    padding: 1rem 1.25rem 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 15%, transparent);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-surface) 98%, #fff 2%);
+    box-shadow: 0 9px 22px rgba(15, 23, 42, 0.055);
+}
+
+.corechat-feed-post__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.15rem 0.2rem 0.75rem;
+}
+
+.corechat-feed-post__eyebrow {
+    color: color-mix(in srgb, var(--color-primary) 50%, var(--color-tertiary) 50%);
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.corechat-feed-post__title {
+    margin: 0.18rem 0 0;
+    color: var(--color-primary);
+    font-size: 1.15rem;
+    line-height: 1.25;
+}
+
+.corechat-feed-message {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.corechat-feed-message--op {
+    margin-top: 0.15rem !important;
+    margin-bottom: 0.6rem !important;
+}
+
+.corechat-feed-message--reply {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+}
+
+.corechat-feed-replies {
+    margin: 0.25rem 0 0.35rem 1.1rem;
+    padding-left: 0.8rem;
+    border-left: 2px solid color-mix(in srgb, var(--color-primary) 13%, transparent);
+}
+
+.corechat-feed-replies__label {
+    margin: 0 0 0.35rem;
+    color: color-mix(in srgb, var(--color-primary) 53%, var(--color-tertiary) 47%);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.corechat-feed-post__reply {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.65rem 0 0 1.1rem;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 15%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: color-mix(in srgb, var(--color-primary) 72%, var(--color-tertiary) 28%);
+    font-size: 0.78rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.corechat-feed-post__reply:hover {
+    background: color-mix(in srgb, var(--color-primary) 6%, #fff 94%);
+}
+
+.corechat-date-separator {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--color-primary) 50%, var(--color-tertiary) 50%);
+    margin: 1rem 0;
+    position: relative;
+}
+
+.corechat-date-separator::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 1px;
+    background: color-mix(in srgb, var(--color-tertiary) 15%, transparent);
+    z-index: 0;
+}
+
+.corechat-date-separator span {
+    background: #fff;
+    padding: 0 0.75rem;
+    position: relative;
+    z-index: 1;
+}
+
+.corechat-load-more {
+    display: flex;
+    justify-content: center;
+    padding: 0.2rem 1.5rem 0.75rem;
+}
+
+.corechat-load-more__btn {
+    min-height: 2.2rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 18%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 96%, #fff 4%);
+    color: color-mix(in srgb, var(--color-primary) 78%, var(--color-tertiary) 22%);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.corechat-load-more__btn:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+    background: color-mix(in srgb, var(--color-primary) 6%, #fff 94%);
+    color: var(--color-primary);
+}
+
+.corechat-load-more__btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Message Card */
+.corechat-message-card {
+    --corechat-message-accent: var(--color-primary);
+    display: grid;
+    position: relative;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.35rem 1.5rem;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: background 0.1s ease;
+}
+
+.corechat-message-card__body {
+    position: relative;
+    min-width: 0;
+    border-radius: 0.9rem;
+    padding: 0.3rem 0.55rem 0.45rem;
+    transition: box-shadow 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.corechat-message-card:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 4%, transparent);
+}
+
+.corechat-message-card.is-publication-root {
+    margin: 0.65rem 1.25rem 1.25rem;
+    padding: 1rem 1rem 1.05rem;
+    border-color: color-mix(in srgb, var(--corechat-message-accent) 22%, var(--color-tertiary) 78%);
+    border-left: 4px solid var(--corechat-message-accent);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--corechat-message-accent) 9%, var(--color-surface, #fff) 91%);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--corechat-message-accent) 10%, transparent);
+}
+
+.corechat-message-card.is-publication-root:hover {
+    background: color-mix(in srgb, var(--corechat-message-accent) 12%, var(--color-surface, #fff) 88%);
+}
+
+.corechat-message-card.is-publication-root .corechat-message-card__body {
+    padding: 0.1rem 0.25rem 0.15rem;
+}
+
+.corechat-message-card.is-reply {
+    border-left: 2px solid color-mix(in srgb, var(--color-tertiary) 18%, transparent);
+    margin-left: 0.75rem;
+}
+
+.corechat-message-card.is-own:not(.is-publication-root) {
+    background: transparent;
+}
+
+.corechat-message-card.is-unread:not(.is-publication-root) {
+    background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+    border-left: 3px solid var(--color-primary);
+    padding-left: calc(1.5rem - 3px);
+    transition: background 1.5s ease, border-left-color 1.5s ease;
+}
+
+.corechat-message-card.is-publication-root.is-unread {
+    border-color: color-mix(in srgb, var(--color-primary) 34%, var(--corechat-message-accent) 66%);
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--color-primary) 9%, transparent),
+        0 10px 24px color-mix(in srgb, var(--corechat-message-accent) 10%, transparent);
+}
+
+.corechat-message-card.is-reading-focus .corechat-message-card__body {
+    background: color-mix(in srgb, var(--color-primary) 4%, white 96%);
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--color-primary) 24%, transparent),
+        0 0 0 4px color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.corechat-message-card__avatar {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--color-primary) 10%, var(--color-tertiary) 90%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    overflow: hidden;
+}
+
+.corechat-message-card__avatar-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.corechat-message-card__meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin-bottom: 0.15rem;
+}
+
+.corechat-message-card__meta strong {
+    font-size: 0.95rem;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.corechat-message-card__meta span {
+    font-size: 0.75rem;
+    color: color-mix(in srgb, var(--color-primary) 50%, var(--color-tertiary) 50%);
+}
+
+.corechat-message-card__kind {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.45rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--corechat-message-accent) 14%, transparent);
+    color: color-mix(in srgb, var(--corechat-message-accent) 82%, var(--color-primary) 18%) !important;
+    font-size: 0.65rem !important;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.corechat-message-html {
+    font-size: 0.95rem;
+    color: color-mix(in srgb, var(--color-primary) 90%, var(--color-tertiary) 10%);
+    line-height: 1.45;
+}
+
+.corechat-message-html p {
+    margin: 0 0 0.5rem 0;
+}
+.corechat-message-html p:last-child {
+    margin-bottom: 0;
+}
+
+.corechat-media-embed {
+    width: min(100%, 24rem);
+    margin: 0.55rem 0;
+}
+
+.corechat-media-embed__frame {
+    width: 100%;
+    display: block;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 14%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 92%, #f8fafc 8%);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.corechat-media-embed__image {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: color-mix(in srgb, var(--color-surface) 86%, #e5e7eb 14%);
+}
+
+.corechat-media-embed__frame--video {
+    aspect-ratio: 16 / 9;
+}
+
+.corechat-media-embed__iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    border: 0;
+    background: #000;
+}
+
+.corechat-media-embed__meta {
+    margin-top: 0.45rem;
+    font-size: 0.78rem;
+    color: color-mix(in srgb, var(--color-primary) 55%, var(--color-tertiary) 45%);
+}
+
+.corechat-media-embed__meta a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.corechat-media-embed__meta a:hover {
+    color: var(--color-primary);
+}
+
+.corechat-inline-mention {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.08rem 0.4rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent);
+    background: color-mix(in srgb, var(--color-primary) 10%, white 90%);
+    color: color-mix(in srgb, var(--color-primary) 88%, black 12%);
+}
+
+.corechat-inline-mention:hover {
+    background: color-mix(in srgb, var(--color-primary) 16%, white 84%);
+    color: var(--color-primary);
+}
+
+.corechat-inline-mention--user {
+    border-color: color-mix(in srgb, #0f766e 18%, transparent);
+    background: color-mix(in srgb, #0f766e 12%, white 88%);
+    color: #0f766e;
+}
+
+.corechat-inline-mention--entity {
+    border-color: color-mix(in srgb, #1d4ed8 18%, transparent);
+    background: color-mix(in srgb, #1d4ed8 10%, white 90%);
+    color: #1d4ed8;
+}
+
+.corechat-inline-hashtag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, #7c3aed 18%, transparent);
+    background: color-mix(in srgb, #7c3aed 10%, white 90%);
+    color: #6d28d9;
+}
+
+.corechat-inline-hashtag:hover {
+    background: color-mix(in srgb, #7c3aed 15%, white 85%);
+    color: #5b21b6;
+}
+
+.corechat-topic-tags {
+    padding: 0.85rem 1.5rem 0.3rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 98%, #fff 2%);
+}
+
+.corechat-topic-tags__cloud,
+.corechat-topic-tags__scopes,
+.corechat-tag-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.corechat-topic-tags__filter {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-top: 0.7rem;
+}
+
+.corechat-topic-tags__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1px solid color-mix(in srgb, #7c3aed 18%, transparent);
+    background: color-mix(in srgb, #7c3aed 8%, white 92%);
+    color: #5b21b6;
+    border-radius: 999px;
+    padding: 0.28rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.corechat-topic-tags__chip.is-active {
+    background: color-mix(in srgb, #7c3aed 18%, white 82%);
+}
+
+.corechat-topic-tags__count {
+    opacity: 0.72;
+    font-weight: 600;
+}
+
+.corechat-topic-tags__active-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.58rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, #7c3aed 12%, white 88%);
+    color: #5b21b6;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.corechat-tag-topics {
+    margin-top: 0.75rem;
+}
+
+.corechat-tag-topics__item {
+    display: grid;
+    gap: 0.18rem;
+    min-width: 12rem;
+    text-align: left;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 14%, transparent);
+    border-radius: 0.85rem;
+    background: #fff;
+    padding: 0.55rem 0.75rem;
+    cursor: pointer;
+}
+
+.corechat-tag-topics__item strong {
+    color: var(--color-primary);
+    font-size: 0.83rem;
+}
+
+.corechat-tag-topics__item span {
+    color: color-mix(in srgb, var(--color-primary) 58%, var(--color-tertiary) 42%);
+    font-size: 0.74rem;
+}
+
+.corechat-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+}
+
+.corechat-chip--mention {
+    text-decoration: none;
+}
+
+.corechat-chip--mention.is-user {
+    background: color-mix(in srgb, #0f766e 10%, transparent);
+    color: #0f766e;
+}
+
+.corechat-chip--mention.is-updated {
+    border: 1px solid color-mix(in srgb, #d97706 28%, transparent);
+    background: color-mix(in srgb, #d97706 12%, transparent);
+    color: #92400e;
+}
+
+/* Composer */
+.corechat-composer__context {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+    color: color-mix(in srgb, var(--color-primary) 64%, var(--color-tertiary) 36%);
+    font-size: 0.78rem;
+}
+
+.corechat-publication-title {
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.corechat-publication-title span {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: color-mix(in srgb, var(--color-primary) 65%, var(--color-tertiary) 35%);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* De `.corechat-publication-title` se retira SOLO el bloque del `input`. La
+   etiqueta, su titulillo en versalitas y su pie de ayuda no son piel de campo
+   y siguen vivos justo debajo.
+
+   Era una regla de DESCENDENCIA y el campo no llevaba ninguna clase, asi que
+   toda su caja salia de aqui. De sus nueve declaraciones aplicaban tres:
+   relleno de 8,8/11,2 px, cuerpo de 15,2 px y grosor de borde. `min-height:
+   2.45rem` y `border-radius: 0.45rem` perdian contra la regla global del
+   lienzo -medido: el campo salia con `min-height: 38px`, no 39,2-. */
+
+.corechat-publication-title small {
+    display: block;
+    margin-top: 0.3rem;
+    color: color-mix(in srgb, var(--color-primary) 52%, var(--color-tertiary) 48%);
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+.corechat-composer {
+    /* Inherits from wrapper */
+}
+
+.corechat-composer__toolbar {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.4rem 0.5rem;
+    background: color-mix(in srgb, var(--color-surface) 96%, #fff 4%);
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 20%, transparent);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+}
+
+.corechat-toolbar-btn {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.corechat-toolbar-btn:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+    color: var(--color-primary);
+}
+
+.corechat-toolbar-btn.is-active {
+    background: color-mix(in srgb, var(--color-tertiary) 15%, transparent);
+    color: var(--color-primary);
+}
+
+.corechat-composer__canvas {
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 20%, transparent);
+    border-radius: 0 0 6px 6px;
+    background: #fff;
+    padding: 0.75rem;
+}
+
+.corechat-editor .ProseMirror {
+    min-height: 2.5rem;
+    max-height: 12rem;
+    overflow-y: auto;
+    outline: none;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.corechat-composer__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.corechat-send-btn {
+    padding: 0.4rem 1rem;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.corechat-send-btn:hover {
+    opacity: 0.9;
+}
+
+.corechat-send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.corechat-editor-suggest {
+    position: absolute;
+    z-index: 1400;
+    min-width: 280px;
+    max-width: min(420px, calc(100vw - 2rem));
+    max-height: min(320px, calc(100vh - 2rem));
+    overflow-y: auto;
+    padding: 0.35rem;
+    border-radius: 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 14%, transparent);
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+.corechat-editor-suggest__item {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.1rem 0.6rem;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    border: none;
+    border-radius: 0.65rem;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.corechat-editor-suggest__item:hover,
+.corechat-editor-suggest__item.is-active {
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.corechat-editor-suggest__type {
+    grid-row: 1 / span 2;
+    align-self: start;
+    padding: 0.18rem 0.45rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-tertiary) 12%, transparent);
+    color: color-mix(in srgb, var(--color-primary) 78%, var(--color-tertiary) 22%);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.corechat-editor-suggest__title {
+    display: block;
+    min-width: 0;
+    color: var(--color-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.corechat-editor-suggest__subtitle {
+    display: block;
+    min-width: 0;
+    color: color-mix(in srgb, var(--color-primary) 58%, var(--color-tertiary) 42%);
+    font-size: 0.76rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.corechat-dialog-backdrop[x-cloak] {
+    display: none !important;
+}
+
+.corechat-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1250;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+.corechat-dialog {
+    width: min(100%, 30rem);
+    border-radius: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 14%, transparent);
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 22px 52px rgba(15, 23, 42, 0.18);
+    padding: 1rem;
+}
+
+.corechat-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.corechat-dialog__header strong {
+    display: block;
+    color: var(--color-primary);
+    font-size: 0.98rem;
+}
+
+.corechat-dialog__header p {
+    margin: 0.2rem 0 0;
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.corechat-dialog__field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.corechat-dialog__field span {
+    color: var(--color-primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* `.corechat-dialog__input` SE RETIRA por el mismo motivo: un unico sujeto, y
+   migra. De sus ocho declaraciones solo TRES llegaban a aplicarse -relleno de
+   12/14,4 px, ancho completo y grosor de borde-: `min-height: 2.75rem`,
+   `border-radius: 0.8rem`, `background` y `color` los tapaba la regla global
+   del lienzo con `!important`, y el campo salia a 50 px de alto por el
+   relleno, no por ese `min-height`. Medido: 50 px con la hoja, 40 px con la
+   primitiva. */
+
+.corechat-dialog__error {
+    margin: 0.55rem 0 0;
+    color: #b91c1c;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.corechat-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.corechat-message-card__actions {
+    position: absolute;
+    top: -0.75rem;
+    right: 1rem;
+    display: none;
+    background: var(--bg-surface);
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 30%, transparent);
+    border-radius: 0.5rem;
+    padding: 0.25rem;
+    gap: 0.25rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    z-index: 10;
+}
+
+.corechat-message-card:hover .corechat-message-card__actions {
+    display: flex;
+}
+
+.corechat-message-card__actions button {
+    background: transparent;
+    border: none;
+    color: var(--color-tertiary);
+    cursor: pointer;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.corechat-message-card__actions button:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+    color: var(--color-primary);
+}
+
+.corechat-empty {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+}
+
+.corechat-empty strong {
+    display: block;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+/* Launcher */
+.corechat-launcher {
+    position: fixed;
+    right: 1.5rem;
+    bottom: calc(1.5rem + var(--nxg-bottom-safe, 0px));
+    z-index: 70;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--color-surface, #ffffff);
+    color: var(--color-primary, #111827);
+    border: 1px solid color-mix(in srgb, var(--color-secondary, #94a3b8) 22%, transparent);
+    box-shadow: 0 16px 38px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.corechat-launcher:hover {
+    transform: scale(1.05);
+    border-color: color-mix(in srgb, var(--color-tertiary, #38bdf8) 42%, transparent);
+    color: var(--color-tertiary, #38bdf8);
+}
+.corechat-launcher--topbar {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    z-index: auto;
+    width: auto;
+    height: auto;
+    border: 0;
+    border-radius: .45rem;
+    background: transparent;
+    box-shadow: none;
+}
+.corechat-launcher--topbar:hover {
+    transform: none;
+    border-color: transparent;
+    background: color-mix(in srgb, var(--color-tertiary, #38bdf8) 12%, transparent);
+}
+.corechat-launcher__label {
+    display: none;
+}
+.corechat-launcher__badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.4rem;
+    border-radius: 12px;
+    border: 2px solid var(--color-surface, #fff);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .corechat-shell {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+    .corechat-column--topics {
+        display: none;
+    }
+    .corechat-column-resizer {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .corechat-shell {
+        grid-template-columns: 1fr;
+    }
+    .corechat-column--channels {
+        display: none;
+    }
+    .corechat-column-resizer {
+        display: none;
+    }
+    .corechat-composer {
+        padding: 0 1rem 1rem;
+    }
+    .corechat-message-card {
+        padding: 0.35rem 1rem;
+    }
+    .corechat-message-card.is-publication-root {
+        margin: 0.5rem 0.75rem 1rem;
+        padding: 0.85rem 0.8rem 0.9rem;
+    }
+    .corechat-message-card.is-reply {
+        margin-left: 0.35rem;
+    }
+    .corechat-feed-post {
+        width: 100%;
+        margin-bottom: 1rem;
+        padding: 0.75rem 0.7rem 0.85rem;
+        border-radius: 0.75rem;
+    }
+    .corechat-feed-replies {
+        margin-left: 0.35rem;
+        padding-left: 0.45rem;
+    }
+    .corechat-feed-post__reply {
+        margin-left: 0.35rem;
+    }
+}
+
+/* The feed owns the right workspace; the former topic pane remains available
+   in state but is intentionally removed from the visual hierarchy. */
+@media (min-width: 1025px) {
+    .corechat-shell {
+        grid-template-columns: var(--corechat-col-channels) minmax(0, 1fr);
+    }
+
+    .corechat-column--topics {
+        display: none;
+    }
+
+    .corechat-stage.is-feed {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) var(--corechat-col-rail);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .corechat-stage.is-feed .corechat-stage__header {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .corechat-stage.is-feed .corechat-stage__messages {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .corechat-stage.is-feed .corechat-feed-tagrail {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .corechat-column-resizer--rail {
+        top: 0;
+        right: auto;
+        bottom: 0;
+        left: -4px;
+    }
+}
+
+.corechat-feed-tagrail {
+    position: relative;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 1.25rem 1rem 1.5rem;
+    border-left: 1px solid color-mix(in srgb, var(--color-tertiary) 13%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 98%, #f8fafc 2%);
+}
+
+.corechat-feed-tagrail__header h3 {
+    margin: 0.15rem 0 0.25rem;
+    color: var(--color-primary);
+    font-size: 1rem;
+}
+
+.corechat-feed-tagrail__header p {
+    margin: 0 0 1rem;
+    color: color-mix(in srgb, var(--color-primary) 53%, var(--color-tertiary) 47%);
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
+
+.corechat-feed-tagrail__all,
+.corechat-feed-tag {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: color-mix(in srgb, var(--color-primary) 68%, var(--color-tertiary) 32%);
+    font: inherit;
+    font-size: 0.78rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.corechat-feed-tagrail__all {
+    margin-bottom: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    font-weight: 700;
+}
+
+.corechat-feed-tag {
+    padding: 0.48rem 0.65rem;
+}
+
+.corechat-feed-tagrail__all:hover,
+.corechat-feed-tag:hover,
+.corechat-feed-tagrail__all.is-active,
+.corechat-feed-tag.is-active {
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+    color: var(--color-primary);
+}
+
+.corechat-feed-tag small {
+    color: color-mix(in srgb, var(--color-primary) 45%, var(--color-tertiary) 55%);
+    font-size: 0.68rem;
+}
+
+.corechat-feed-tagrail__active {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-tertiary) 14%, transparent);
+    color: color-mix(in srgb, var(--color-primary) 53%, var(--color-tertiary) 47%);
+    font-size: 0.72rem;
+}
+
+.corechat-feed-tagrail__active strong {
+    color: var(--color-primary);
+}
+
+.corechat-feed-tagrail__active button {
+    width: fit-content;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.corechat-feed-pagination {
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem 0 1.5rem;
+}
+
+@media (max-width: 1024px) {
+    .corechat-stage.is-feed .corechat-feed-tagrail {
+        order: 2;
+        max-height: 12rem;
+        border-top: 1px solid color-mix(in srgb, var(--color-tertiary) 13%, transparent);
+        border-left: 0;
+    }
+}
+
+/* Floating Actions */
+.corechat-message-card {
+    position: relative; /* ensure actions can be absolute positioned */
+}
+.corechat-message-actions {
+    position: absolute;
+    top: -12px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--color-background-primary, #fff);
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 20%, transparent);
+    border-radius: 6px;
+    padding: 2px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+html[data-ds-v2="1"] body[data-bs-theme="dark"] .corechat-message-actions {
+    background: var(--color-background-secondary, #1a1a1a);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.corechat-message-card:hover .corechat-message-actions,
+.corechat-message-actions:focus-within {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.corechat-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.corechat-action-btn:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+    color: var(--color-primary);
+}
+.corechat-action-btn.is-supported {
+    color: #ef4444;
+}
+.corechat-action-btn.is-favorite {
+    color: #f59e0b;
+}
+.corechat-action-btn.is-danger:hover {
+    color: #ef4444;
+    background: color-mix(in srgb, #ef4444 10%, transparent);
+}
+.corechat-action-count {
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* Reactions (Active Supports) */
+.corechat-reactions {
+    margin-top: 0.4rem;
+}
+.corechat-reaction-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 20%, transparent);
+    background: transparent;
+    color: color-mix(in srgb, var(--color-primary) 70%, var(--color-tertiary) 30%);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.corechat-reaction-btn:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+}
+.corechat-reaction-btn.is-supported {
+    background: color-mix(in srgb, #ef4444 10%, transparent);
+    border-color: color-mix(in srgb, #ef4444 30%, transparent);
+    color: #ef4444;
+}
+
+.corechat-floating-emoji {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.5rem;
+    z-index: 9999;
+    animation: corechatFloatUp 1s ease-out forwards;
+}
+@keyframes corechatFloatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+}
+
+/* Custom Scrollbars (appear on hover) */
+.corechat-list::-webkit-scrollbar,
+.corechat-stage__messages::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.corechat-list::-webkit-scrollbar-track,
+.corechat-stage__messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.corechat-list::-webkit-scrollbar-thumb,
+.corechat-stage__messages::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.corechat-list:hover::-webkit-scrollbar-thumb,
+.corechat-stage__messages:hover::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-tertiary) 30%, transparent);
+}
+
+.corechat-list::-webkit-scrollbar-thumb:hover,
+.corechat-stage__messages::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 50%, transparent);
+}
+
+/* Inline Creation Form */
+.corechat-inline-creation {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    align-items: center;
+}
+
+/* `.corechat-inline-input` SE RETIRA, no se acota. Vestia los cinco campos de
+   las filas de creacion en linea y NINGUNO MAS en todo el arbol, asi que al
+   migrarlos la regla se quedaba sin sujeto y acotarla con `:not(.ui-field)`
+   habria dejado una regla muerta.
+
+   QUE DECIDIA DE VERDAD, MEDIDO EN CHROMIUM CON LA ASCENDENCIA REAL: el
+   RELLENO (5,6/8 px), el CUERPO (13,6 px) y el GROSOR del borde. Nada mas.
+   CoreChat entra por HTMX en `#main-content`, asi que `theme-runtime-v2.css`
+   ya imponia con `!important` el color del borde, el radio, el fondo y el
+   color del texto: el `border-radius: 4px` y el color de borde escritos aqui
+   NO LLEGABAN A APLICARSE, y el alto salia del suelo global de 38 px.
+
+   EL REPARTO DE ANCHO NO ERA PIEL Y PASA AL MARCADO. `flex: 1` y
+   `min-width: 0` colocan el campo en la fila; ahora van escritos al lado de la
+   primitiva como `flex-1 min-w-0`, con el eje de ancho en `auto` para que la
+   primitiva no emita `w-full` dentro de un flex. Es el mismo movimiento que
+   llevo el hueco de la lupa al marcado en la tienda interna.
+
+   Y EL ESCALON ES `sm`, QUE ES LO QUE LA HOJA QUERIA DECIR: sus botones
+   hermanos `.corechat-inline-btn` miden 2rem, y el campo solo llegaba a 38 px
+   porque se lo imponia el suelo global. Con `sm` la fila queda alineada. */
+
+.corechat-inline-btn {
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: color-mix(in srgb, var(--color-primary) 60%, var(--color-tertiary) 40%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.corechat-inline-btn:hover {
+    background: color-mix(in srgb, var(--color-tertiary) 10%, transparent);
+    color: var(--color-primary);
+}
+
+.corechat-inline-select {
+    min-width: 10.5rem;
+}
+
+.corechat-inline-creation--stacked {
+    position: relative;
+    padding-top: 0;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.corechat-inline-lookup {
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.corechat-inline-lookup__menu {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    right: 0;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.375rem;
+    border: 1px solid color-mix(in srgb, var(--color-tertiary) 18%, transparent);
+    border-radius: 12px;
+    background: var(--color-surface, #fff);
+    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.12);
+}
+
+.corechat-inline-lookup__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    align-items: flex-start;
+    padding: 0.5rem 0.625rem;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.corechat-inline-lookup__item:hover {
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.corechat-inline-lookup__item strong {
+    font-size: 0.82rem;
+    color: var(--color-primary);
+}
+
+.corechat-inline-lookup__item span,
+.corechat-inline-help {
+    font-size: 0.72rem;
+    color: var(--color-tertiary);
+}
+
+/* Feed editorial layer: topics remain navigation, publications own the stage. */
+.corechat-stage.is-feed .corechat-stage__messages {
+    background: color-mix(in srgb, var(--color-surface) 94%, #eef2f7 6%);
+    padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 3rem;
+}
+
+.corechat-stage.is-feed .corechat-feed-post {
+    width: min(100%, 58rem);
+    margin: 0 auto 2.25rem;
+    padding: 0 0 1.5rem;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-tertiary) 18%, transparent);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.corechat-stage.is-feed .corechat-feed-post__header {
+    padding: 0.15rem 0.1rem 0.9rem;
+}
+
+.corechat-stage.is-feed .corechat-feed-post__eyebrow {
+    color: color-mix(in srgb, var(--color-primary) 58%, var(--color-tertiary) 42%);
+}
+
+.corechat-stage.is-feed .corechat-feed-post__title {
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    letter-spacing: -0.02em;
+}
+
+.corechat-stage.is-feed .corechat-feed-message--op {
+    margin: 0 !important;
+    padding: 1.25rem 1.35rem 1.1rem !important;
+    border-left-width: 4px;
+    border-radius: 0.95rem;
+    box-shadow: 0 10px 25px color-mix(in srgb, var(--corechat-message-accent) 9%, transparent);
+}
+
+.corechat-stage.is-feed .corechat-feed-message--op .corechat-message-card__content {
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.corechat-stage.is-feed .corechat-feed-publication-title {
+    margin: 0.5rem 0 0.8rem;
+    color: var(--color-primary);
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.corechat-stage.is-feed .corechat-feed-message .corechat-message-card__actions {
+    position: static;
+    display: flex;
+    width: 100%;
+    margin: 1rem 0 0;
+    padding: 0.55rem 0 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-tertiary) 16%, transparent);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.corechat-stage.is-feed .corechat-feed-replies {
+    margin: 1rem 0 0 1.25rem;
+    padding: 0 0 0 1.15rem;
+    border-left: 0;
+}
+
+.corechat-stage.is-feed .corechat-feed-replies__label {
+    margin-bottom: 0.2rem;
+    color: color-mix(in srgb, var(--color-primary) 52%, var(--color-tertiary) 48%);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.corechat-stage.is-feed .corechat-feed-message--reply {
+    grid-template-columns: 1.9rem minmax(0, 1fr);
+    gap: 0.65rem;
+    margin: 0 !important;
+    padding: 0.8rem 0 !important;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-tertiary) 13%, transparent);
+    background: transparent;
+}
+
+.corechat-stage.is-feed .corechat-feed-message--reply .corechat-message-card__avatar {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    font-size: 0.7rem;
+}
+
+.corechat-stage.is-feed .corechat-feed-message--reply .corechat-message-card__body {
+    padding: 0;
+}
+
+.corechat-stage.is-feed .corechat-feed-message--reply .corechat-message-card__actions {
+    display: none;
+    width: auto;
+    margin-top: 0.35rem;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.corechat-stage.is-feed .corechat-feed-message--reply:hover .corechat-message-card__actions,
+.corechat-stage.is-feed .corechat-feed-message--reply:focus-within .corechat-message-card__actions {
+    display: flex;
+}
+
+.corechat-stage.is-feed .corechat-feed-post__reply {
+    margin: 0.75rem 0 0 1.25rem;
+    border-color: color-mix(in srgb, var(--color-primary) 22%, transparent);
+    background: #fff;
+}
+
+@media (max-width: 768px) {
+    .corechat-stage.is-feed .corechat-stage__messages {
+        padding: 1rem 0.75rem 2rem;
+    }
+
+    .corechat-stage.is-feed .corechat-feed-post {
+        margin-bottom: 1.5rem;
+    }
+
+    .corechat-stage.is-feed .corechat-feed-message--op {
+        padding: 1rem 0.9rem 0.9rem !important;
+    }
+
+    .corechat-stage.is-feed .corechat-feed-replies,
+    .corechat-stage.is-feed .corechat-feed-post__reply {
+        margin-left: 0.45rem;
+    }
+}

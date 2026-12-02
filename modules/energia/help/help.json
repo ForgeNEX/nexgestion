@@ -1,0 +1,53 @@
+{
+  "title": "Módulo Energía",
+  "items": [
+    {
+      "title": "Contratos en vivo",
+      "description": "Gestiona contratos en lista o kanban. Los cambios de estado se reflejan con refresco live y filtros por servicio, estado y fechas."
+    },
+    {
+      "title": "Formulario por tipo de servicio",
+      "description": "El formulario adapta campos según Luz, Gas, CAES, Móvil, Fibra o Dual/Mixto y valida datos obligatorios antes de guardar."
+    },
+    {
+      "title": "Cliente 360 conectado",
+      "description": "Cada cliente puede ver sus contratos energéticos desde la ficha 360 del CRM y crear nuevos contratos ya vinculados sin salir de su contexto."
+    },
+    {
+      "title": "Gerencias y rendimiento",
+      "description": "En Gerencias puedes agrupar líderes y comerciales, revisar métricas del equipo y configurar distribución/comercializadoras permitidas."
+    },
+    {
+      "title": "Liquidaciones",
+      "description": "Genera liquidaciones por período con reparto empresa/gerencia/comercial y exporta CSV contable."
+    },
+    {
+      "title": "Timeline y ahorro",
+      "description": "Cada contrato muestra actividad reciente y ahora puede abrir una calculadora modular de ahorro reutilizando potencia, consumos y parámetros configurables por servicio."
+    },
+    {
+      "title": "Operaciones y bajas",
+      "description": "El módulo añade una vista operativa con pipeline, actividad global, rendimiento por gerencia y seguimiento visible de bajas/cancelaciones."
+    },
+    {
+      "title": "Jerarquía comercial",
+      "description": "Las gerencias ya pueden reflejar director y gerente propios, manteniendo además líderes y miembros dentro del equipo."
+    },
+    {
+      "title": "Liquidación avanzada",
+      "description": "Las liquidaciones empiezan a distinguir director, gerente y recuperaciones por baja anticipada usando la ventana de retrocomisión del contrato."
+    },
+    {
+      "title": "Detalle y auditoría",
+      "description": "Cada liquidación puede abrir su detalle de líneas y las recuperaciones ya admiten estado auditable: pendiente, aplicada o condonada."
+    },
+    {
+      "title": "Recoveries en contexto",
+      "description": "Las recoveries ya aparecen también en operaciones y dentro del expediente del contrato, cerrando el seguimiento entre liquidaciones y actividad comercial."
+    },
+    {
+      "title": "Filtros por responsable",
+      "description": "Operaciones e Informes ya pueden filtrarse por director, gerente o comercial para leer mejor el rendimiento económico de cada capa del equipo."
+    }
+  ]
+}

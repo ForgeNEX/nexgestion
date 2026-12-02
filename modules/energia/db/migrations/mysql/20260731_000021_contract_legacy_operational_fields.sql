@@ -1,0 +1,16 @@
+ALTER TABLE mod_energia_contratos
+  ADD COLUMN tipo_suministro VARCHAR(50) NULL,
+  ADD COLUMN tipo_suministro_gas VARCHAR(50) NULL,
+  ADD COLUMN num_contrato_fibra VARCHAR(100) NULL,
+  ADD COLUMN referencia_alarma VARCHAR(100) NULL,
+  ADD COLUMN direccion_gas VARCHAR(255) NULL,
+  ADD COLUMN segunda_direccion_gas VARCHAR(100) NULL,
+  ADD COLUMN codigo_postal_gas VARCHAR(10) NULL,
+  ADD COLUMN ciudad_gas VARCHAR(100) NULL,
+  ADD COLUMN provincia_gas VARCHAR(100) NULL,
+  ADD COLUMN sevilla_energia TINYINT(1) NOT NULL DEFAULT 0,
+  ADD COLUMN retrocomision_dias INT NOT NULL DEFAULT 0,
+  ADD COLUMN retrocomision_dias_gas INT NOT NULL DEFAULT 0,
+  ADD COLUMN urgente_at DATETIME NULL,
+  ADD COLUMN fecha_real_entrada DATE NULL,
+  ADD COLUMN fecha_ultima_entrada_valida DATE NULL;
